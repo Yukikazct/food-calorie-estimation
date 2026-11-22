@@ -107,7 +107,7 @@ uv pip install --python .venv-sitting-posture/bin/python -e . 'torch==2.8.0' 'to
 实验脚本顺序完成A/B/C三种设置，按验证集Macro-F1选模型，最后评估固定方案的官方测试集并部署。本机三种子实验已完成；新设备首次训练可使用：
 
 ```bash
-.venv-sitting-posture/bin/python scripts/run_food_experiments.py --config configs/clean_v2.json --output runs/food10_v2_rerun42 --device mps --no-deploy
+.venv-sitting-posture/bin/python scripts/run_food_experiments.py --config configs/clean_v2.json --output runs/food10_v2_rerun42 --device mps
 ```
 
 上面的复跑写入独立目录，保存三个条件的预测和选模记录。以下种子 43/44 的旧脚本和历史结果属于早期划分。同一输出有单实例锁；完整实验可跳过，未完成的训练不会伪装成可续训权重，重试需选择新的`--output`。`--wait-for-data`仅用于等待已启动的下载任务。不要同时运行下面的单组命令；它们用于单独复现实验。
