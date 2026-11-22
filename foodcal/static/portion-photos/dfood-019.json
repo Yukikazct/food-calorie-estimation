@@ -1,0 +1,192 @@
+{
+  "class_name": "dfood_019",
+  "name": "炒豆芽",
+  "source_label": "DFood-TJ V3 · Jin 等",
+  "source_url": "https://doi.org/10.57760/sciencedb.28012",
+  "license": "CC0-1.0",
+  "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "preparation": "以原图餐盘外缘和伸出的食材为界保留画面，盘外换为同一底色。各图盘沿统一为 318 像素宽，输出 360 × 360 像素。克数来自原始称重表。",
+  "photos": [
+    {
+      "grams": 86,
+      "url": "/portion-photos/dfood-019-86.jpg",
+      "alt": "金属餐盘中实称 86 克的炒豆芽",
+      "source_image_id": "003109",
+      "source_image_sha256": "06161e2444485654f209a9deceefead0e4de1984005b3d57ac6ebd62230d494e",
+      "crop_xyxy": [
+        0,
+        212,
+        1046,
+        1294
+      ],
+      "plate_ellipse_xyxy": [
+        27,
+        340,
+        983,
+        1166
+      ],
+      "food_outside_rim_polygons": [
+        [
+          [
+            56,
+            1065
+          ],
+          [
+            96,
+            1047
+          ],
+          [
+            146,
+            1027
+          ],
+          [
+            178,
+            1013
+          ],
+          [
+            183,
+            1031
+          ],
+          [
+            150,
+            1041
+          ],
+          [
+            99,
+            1059
+          ],
+          [
+            57,
+            1069
+          ]
+        ]
+      ],
+      "square_origin_xy": [
+        -36,
+        212
+      ],
+      "square_side": 1082,
+      "sha256": "1761b79035d18018c36593444da570ab37ba3d7b73dbe29b0ca25ee7a7e2a93f"
+    },
+    {
+      "grams": 105,
+      "url": "/portion-photos/dfood-019-105.jpg",
+      "alt": "金属餐盘中实称 105 克的炒豆芽",
+      "source_image_id": "003230",
+      "source_image_sha256": "a761f99f9b8f38bf1733a3ee3fbba143be4188050487a92a1a1573ff363d0d2e",
+      "crop_xyxy": [
+        0,
+        266,
+        1080,
+        1403
+      ],
+      "plate_ellipse_xyxy": [
+        49,
+        389,
+        1053,
+        1280
+      ],
+      "food_outside_rim_polygons": [
+        [
+          [
+            799,
+            497
+          ],
+          [
+            832,
+            470
+          ],
+          [
+            907,
+            448
+          ],
+          [
+            907,
+            459
+          ],
+          [
+            842,
+            486
+          ],
+          [
+            815,
+            508
+          ]
+        ]
+      ],
+      "square_origin_xy": [
+        -18,
+        266
+      ],
+      "square_side": 1137,
+      "sha256": "0b39ce3f86fca08aa59670f8fec85ab87972e5bf0b74c9b06cb3d82a90e47337"
+    },
+    {
+      "grams": 127,
+      "url": "/portion-photos/dfood-019-127.jpg",
+      "alt": "金属餐盘中实称 127 克的炒豆芽",
+      "source_image_id": "002946",
+      "source_image_sha256": "a2f577ab3b11e8a497fd43bf8c3947cc76f2797193007de5470aaf5ef5ea1f76",
+      "crop_xyxy": [
+        0,
+        130,
+        1045,
+        1194
+      ],
+      "plate_ellipse_xyxy": [
+        43,
+        238,
+        983,
+        1085
+      ],
+      "food_outside_rim_polygons": [
+        [
+          [
+            502,
+            259
+          ],
+          [
+            513,
+            205
+          ],
+          [
+            529,
+            200
+          ],
+          [
+            524,
+            254
+          ]
+        ],
+        [
+          [
+            961,
+            626
+          ],
+          [
+            983,
+            616
+          ],
+          [
+            994,
+            621
+          ],
+          [
+            994,
+            637
+          ],
+          [
+            961,
+            653
+          ]
+        ]
+      ],
+      "square_origin_xy": [
+        -19,
+        130
+      ],
+      "square_side": 1064,
+      "sha256": "ea8b5c93e0c181ed4e0b488f17970e1d2d0383abcecd9d91bcbf611ad0bc3249"
+    }
+  ]
+}

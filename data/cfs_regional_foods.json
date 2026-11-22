@@ -1,0 +1,2413 @@
+{
+  "schema_version": 1,
+  "unit": "kcal_per_100g",
+  "entries": {
+    "cfs_regional_d6e55974cb9c": {
+      "name_zh": "菠萝包 (2002)",
+      "status": "verified_reference",
+      "category": "中式面包与糕点",
+      "source_label": "香港食物安全中心",
+      "search_names": [
+        "菠蘿包 (2002)",
+        "“Pineapple” bun (2002)",
+        "菠萝包",
+        "菠蘿包"
+      ],
+      "kcal_per_100g_low": 350.0,
+      "kcal_per_100g_high": 350.0,
+      "source_urls": [
+        "https://www.cfs.gov.hk/resources/Nutrient%20profiles_FRL.xlsx"
+      ],
+      "references": [
+        {
+          "description": "香港食物安全中心营养成分表 · 菠萝包 (2002)（每100克 350 千卡）",
+          "kcal_per_100g": 350.0,
+          "url": "https://www.cfs.gov.hk/resources/Nutrient%20profiles_FRL.xlsx"
+        }
+      ],
+      "note": "按香港食物安全中心参考样本和你输入的可食重量计算。配料、油糖用量和烹调方式会影响实际热量。"
+    },
+    "cfs_regional_7bf7c1159815": {
+      "name_zh": "占酱多",
+      "status": "verified_reference",
+      "category": "中式面包与糕点",
+      "source_label": "香港食物安全中心",
+      "search_names": [
+        "占醬多",
+        "Jam and peanut butter toast"
+      ],
+      "kcal_per_100g_low": 330.0,
+      "kcal_per_100g_high": 330.0,
+      "source_urls": [
+        "https://www.cfs.gov.hk/resources/Nutrient%20profiles_FRL.xlsx"
+      ],
+      "references": [
+        {
+          "description": "香港食物安全中心营养成分表 · 占酱多（每100克 330 千卡）",
+          "kcal_per_100g": 330.0,
+          "url": "https://www.cfs.gov.hk/resources/Nutrient%20profiles_FRL.xlsx"
+        }
+      ],
+      "note": "按香港食物安全中心参考样本和你输入的可食重量计算。配料、油糖用量和烹调方式会影响实际热量。"
+    },
+    "cfs_regional_86088dc5ecec": {
+      "name_zh": "奶油多",
+      "status": "verified_reference",
+      "category": "中式面包与糕点",
+      "source_label": "香港食物安全中心",
+      "search_names": [
+        "Condensed milk and butter toast"
+      ],
+      "kcal_per_100g_low": 340.0,
+      "kcal_per_100g_high": 340.0,
+      "source_urls": [
+        "https://www.cfs.gov.hk/resources/Nutrient%20profiles_FRL.xlsx"
+      ],
+      "references": [
+        {
+          "description": "香港食物安全中心营养成分表 · 奶油多（每100克 340 千卡）",
+          "kcal_per_100g": 340.0,
+          "url": "https://www.cfs.gov.hk/resources/Nutrient%20profiles_FRL.xlsx"
+        }
+      ],
+      "note": "按香港食物安全中心参考样本和你输入的可食重量计算。配料、油糖用量和烹调方式会影响实际热量。"
+    },
+    "cfs_regional_6d2c6a860a76": {
+      "name_zh": "牛脷酥",
+      "status": "verified_reference",
+      "category": "中式面包与糕点",
+      "source_label": "香港食物安全中心",
+      "search_names": [
+        "Sweet Chinese doughnut"
+      ],
+      "kcal_per_100g_low": 370.0,
+      "kcal_per_100g_high": 370.0,
+      "source_urls": [
+        "https://www.cfs.gov.hk/resources/Nutrient%20profiles_FRL.xlsx"
+      ],
+      "references": [
+        {
+          "description": "香港食物安全中心营养成分表 · 牛脷酥（每100克 370 千卡）",
+          "kcal_per_100g": 370.0,
+          "url": "https://www.cfs.gov.hk/resources/Nutrient%20profiles_FRL.xlsx"
+        }
+      ],
+      "note": "按香港食物安全中心参考样本和你输入的可食重量计算。配料、油糖用量和烹调方式会影响实际热量。"
+    },
+    "cfs_regional_3842bd3f3bda": {
+      "name_zh": "油炸鬼",
+      "status": "verified_reference",
+      "category": "中式面包与糕点",
+      "source_label": "香港食物安全中心",
+      "search_names": [
+        "Deep-fried Chinese dough sticks (Fried fritter)",
+        "油条",
+        "油條"
+      ],
+      "kcal_per_100g_low": 460.0,
+      "kcal_per_100g_high": 460.0,
+      "source_urls": [
+        "https://www.cfs.gov.hk/resources/Nutrient%20profiles_FRL.xlsx"
+      ],
+      "references": [
+        {
+          "description": "香港食物安全中心营养成分表 · 油炸鬼（每100克 460 千卡）",
+          "kcal_per_100g": 460.0,
+          "url": "https://www.cfs.gov.hk/resources/Nutrient%20profiles_FRL.xlsx"
+        }
+      ],
+      "note": "按香港食物安全中心参考样本和你输入的可食重量计算。配料、油糖用量和烹调方式会影响实际热量。"
+    },
+    "cfs_regional_d8962d0a7fa0": {
+      "name_zh": "菠萝包 (2018)",
+      "status": "verified_reference",
+      "category": "中式面包与糕点",
+      "source_label": "香港食物安全中心",
+      "search_names": [
+        "菠蘿包 (2018)",
+        "\"Pineapple\" bun (2018)",
+        "菠萝包",
+        "菠蘿包"
+      ],
+      "kcal_per_100g_low": 360.0,
+      "kcal_per_100g_high": 360.0,
+      "source_urls": [
+        "https://www.cfs.gov.hk/resources/Nutrient%20profiles_FRL.xlsx"
+      ],
+      "references": [
+        {
+          "description": "香港食物安全中心营养成分表 · 菠萝包 (2018)（每100克 360 千卡）",
+          "kcal_per_100g": 360.0,
+          "url": "https://www.cfs.gov.hk/resources/Nutrient%20profiles_FRL.xlsx"
+        }
+      ],
+      "note": "按香港食物安全中心参考样本和你输入的可食重量计算。配料、油糖用量和烹调方式会影响实际热量。"
+    },
+    "cfs_regional_b75f39986084": {
+      "name_zh": "纸包蛋糕",
+      "status": "verified_reference",
+      "category": "中式面包与糕点",
+      "source_label": "香港食物安全中心",
+      "search_names": [
+        "紙包蛋糕",
+        "“Paper wrapped” cake"
+      ],
+      "kcal_per_100g_low": 330.0,
+      "kcal_per_100g_high": 330.0,
+      "source_urls": [
+        "https://www.cfs.gov.hk/resources/Nutrient%20profiles_FRL.xlsx"
+      ],
+      "references": [
+        {
+          "description": "香港食物安全中心营养成分表 · 纸包蛋糕（每100克 330 千卡）",
+          "kcal_per_100g": 330.0,
+          "url": "https://www.cfs.gov.hk/resources/Nutrient%20profiles_FRL.xlsx"
+        }
+      ],
+      "note": "按香港食物安全中心参考样本和你输入的可食重量计算。配料、油糖用量和烹调方式会影响实际热量。"
+    },
+    "cfs_regional_ad766756e797": {
+      "name_zh": "小蛋挞",
+      "status": "verified_reference",
+      "category": "中式面包与糕点",
+      "source_label": "香港食物安全中心",
+      "search_names": [
+        "小蛋撻",
+        "Egg tart (small)",
+        "蛋挞",
+        "蛋撻"
+      ],
+      "kcal_per_100g_low": 320.0,
+      "kcal_per_100g_high": 320.0,
+      "source_urls": [
+        "https://www.cfs.gov.hk/resources/Nutrient%20profiles_FRL.xlsx"
+      ],
+      "references": [
+        {
+          "description": "香港食物安全中心营养成分表 · 小蛋挞（每100克 320 千卡）",
+          "kcal_per_100g": 320.0,
+          "url": "https://www.cfs.gov.hk/resources/Nutrient%20profiles_FRL.xlsx"
+        }
+      ],
+      "note": "按香港食物安全中心参考样本和你输入的可食重量计算。配料、油糖用量和烹调方式会影响实际热量。"
+    },
+    "cfs_regional_dec985f376ed": {
+      "name_zh": "蛋挞",
+      "status": "verified_reference",
+      "category": "中式面包与糕点",
+      "source_label": "香港食物安全中心",
+      "search_names": [
+        "蛋撻",
+        "Egg tart"
+      ],
+      "kcal_per_100g_low": 310.0,
+      "kcal_per_100g_high": 310.0,
+      "source_urls": [
+        "https://www.cfs.gov.hk/resources/Nutrient%20profiles_FRL.xlsx"
+      ],
+      "references": [
+        {
+          "description": "香港食物安全中心营养成分表 · 蛋挞（每100克 310 千卡）",
+          "kcal_per_100g": 310.0,
+          "url": "https://www.cfs.gov.hk/resources/Nutrient%20profiles_FRL.xlsx"
+        }
+      ],
+      "note": "按香港食物安全中心参考样本和你输入的可食重量计算。配料、油糖用量和烹调方式会影响实际热量。"
+    },
+    "cfs_regional_95fea131378b": {
+      "name_zh": "椰丝挞",
+      "status": "verified_reference",
+      "category": "中式面包与糕点",
+      "source_label": "香港食物安全中心",
+      "search_names": [
+        "椰絲撻",
+        "Shredded coconut tart"
+      ],
+      "kcal_per_100g_low": 460.0,
+      "kcal_per_100g_high": 460.0,
+      "source_urls": [
+        "https://www.cfs.gov.hk/resources/Nutrient%20profiles_FRL.xlsx"
+      ],
+      "references": [
+        {
+          "description": "香港食物安全中心营养成分表 · 椰丝挞（每100克 460 千卡）",
+          "kcal_per_100g": 460.0,
+          "url": "https://www.cfs.gov.hk/resources/Nutrient%20profiles_FRL.xlsx"
+        }
+      ],
+      "note": "按香港食物安全中心参考样本和你输入的可食重量计算。配料、油糖用量和烹调方式会影响实际热量。"
+    },
+    "cfs_regional_9b26eb0e5abe": {
+      "name_zh": "皮蛋酥 (焗)",
+      "status": "verified_reference",
+      "category": "中式面包与糕点",
+      "source_label": "香港食物安全中心",
+      "search_names": [
+        "Pastry with lime preserved egg (baked)"
+      ],
+      "kcal_per_100g_low": 380.0,
+      "kcal_per_100g_high": 380.0,
+      "source_urls": [
+        "https://www.cfs.gov.hk/resources/Nutrient%20profiles_FRL.xlsx"
+      ],
+      "references": [
+        {
+          "description": "香港食物安全中心营养成分表 · 皮蛋酥 (焗)（每100克 380 千卡）",
+          "kcal_per_100g": 380.0,
+          "url": "https://www.cfs.gov.hk/resources/Nutrient%20profiles_FRL.xlsx"
+        }
+      ],
+      "note": "按香港食物安全中心参考样本和你输入的可食重量计算。配料、油糖用量和烹调方式会影响实际热量。"
+    },
+    "cfs_regional_43f7095d07ed": {
+      "name_zh": "葡挞",
+      "status": "verified_reference",
+      "category": "中式面包与糕点",
+      "source_label": "香港食物安全中心",
+      "search_names": [
+        "葡撻",
+        "Portuguese egg tart",
+        "葡式蛋挞",
+        "葡式蛋撻"
+      ],
+      "kcal_per_100g_low": 370.0,
+      "kcal_per_100g_high": 370.0,
+      "source_urls": [
+        "https://www.cfs.gov.hk/resources/Nutrient%20profiles_FRL.xlsx"
+      ],
+      "references": [
+        {
+          "description": "香港食物安全中心营养成分表 · 葡挞（每100克 370 千卡）",
+          "kcal_per_100g": 370.0,
+          "url": "https://www.cfs.gov.hk/resources/Nutrient%20profiles_FRL.xlsx"
+        }
+      ],
+      "note": "按香港食物安全中心参考样本和你输入的可食重量计算。配料、油糖用量和烹调方式会影响实际热量。"
+    },
+    "cfs_regional_161a525dc50e": {
+      "name_zh": "鲜奶挞",
+      "status": "verified_reference",
+      "category": "中式面包与糕点",
+      "source_label": "香港食物安全中心",
+      "search_names": [
+        "鮮奶撻",
+        "Milk tart"
+      ],
+      "kcal_per_100g_low": 330.0,
+      "kcal_per_100g_high": 330.0,
+      "source_urls": [
+        "https://www.cfs.gov.hk/resources/Nutrient%20profiles_FRL.xlsx"
+      ],
+      "references": [
+        {
+          "description": "香港食物安全中心营养成分表 · 鲜奶挞（每100克 330 千卡）",
+          "kcal_per_100g": 330.0,
+          "url": "https://www.cfs.gov.hk/resources/Nutrient%20profiles_FRL.xlsx"
+        }
+      ],
+      "note": "按香港食物安全中心参考样本和你输入的可食重量计算。配料、油糖用量和烹调方式会影响实际热量。"
+    },
+    "cfs_regional_f0f6dadf966a": {
+      "name_zh": "笑口枣",
+      "status": "verified_reference",
+      "category": "中式面包与糕点",
+      "source_label": "香港食物安全中心",
+      "search_names": [
+        "笑口棗",
+        "Chinese style sesame cookies"
+      ],
+      "kcal_per_100g_low": 590.0,
+      "kcal_per_100g_high": 590.0,
+      "source_urls": [
+        "https://www.cfs.gov.hk/resources/Nutrient%20profiles_FRL.xlsx"
+      ],
+      "references": [
+        {
+          "description": "香港食物安全中心营养成分表 · 笑口枣（每100克 590 千卡）",
+          "kcal_per_100g": 590.0,
+          "url": "https://www.cfs.gov.hk/resources/Nutrient%20profiles_FRL.xlsx"
+        }
+      ],
+      "note": "按香港食物安全中心参考样本和你输入的可食重量计算。配料、油糖用量和烹调方式会影响实际热量。"
+    },
+    "cfs_regional_3b58f6031f56": {
+      "name_zh": "油角",
+      "status": "verified_reference",
+      "category": "中式面包与糕点",
+      "source_label": "香港食物安全中心",
+      "search_names": [
+        "Crispy pastry dumpling",
+        "角仔"
+      ],
+      "kcal_per_100g_low": 590.0,
+      "kcal_per_100g_high": 590.0,
+      "source_urls": [
+        "https://www.cfs.gov.hk/resources/Nutrient%20profiles_FRL.xlsx"
+      ],
+      "references": [
+        {
+          "description": "香港食物安全中心营养成分表 · 油角（每100克 590 千卡）",
+          "kcal_per_100g": 590.0,
+          "url": "https://www.cfs.gov.hk/resources/Nutrient%20profiles_FRL.xlsx"
+        }
+      ],
+      "note": "按香港食物安全中心参考样本和你输入的可食重量计算。配料、油糖用量和烹调方式会影响实际热量。"
+    },
+    "cfs_regional_68d80fc513b2": {
+      "name_zh": "炸两",
+      "status": "verified_reference",
+      "category": "中式面包与糕点",
+      "source_label": "香港食物安全中心",
+      "search_names": [
+        "炸兩",
+        "Rice flour roll wrapped fried fritter"
+      ],
+      "kcal_per_100g_low": 230.0,
+      "kcal_per_100g_high": 230.0,
+      "source_urls": [
+        "https://www.cfs.gov.hk/resources/Nutrient%20profiles_FRL.xlsx"
+      ],
+      "references": [
+        {
+          "description": "香港食物安全中心营养成分表 · 炸两（每100克 230 千卡）",
+          "kcal_per_100g": 230.0,
+          "url": "https://www.cfs.gov.hk/resources/Nutrient%20profiles_FRL.xlsx"
+        }
+      ],
+      "note": "按香港食物安全中心参考样本和你输入的可食重量计算。配料、油糖用量和烹调方式会影响实际热量。"
+    },
+    "cfs_regional_e031729765d3": {
+      "name_zh": "豆沙锅饼",
+      "status": "verified_reference",
+      "category": "中式面包与糕点",
+      "source_label": "香港食物安全中心",
+      "search_names": [
+        "豆沙鍋餅",
+        "Red bean pancake"
+      ],
+      "kcal_per_100g_low": 320.0,
+      "kcal_per_100g_high": 320.0,
+      "source_urls": [
+        "https://www.cfs.gov.hk/resources/Nutrient%20profiles_FRL.xlsx"
+      ],
+      "references": [
+        {
+          "description": "香港食物安全中心营养成分表 · 豆沙锅饼（每100克 320 千卡）",
+          "kcal_per_100g": 320.0,
+          "url": "https://www.cfs.gov.hk/resources/Nutrient%20profiles_FRL.xlsx"
+        }
+      ],
+      "note": "按香港食物安全中心参考样本和你输入的可食重量计算。配料、油糖用量和烹调方式会影响实际热量。"
+    },
+    "cfs_regional_f1b2de748a7d": {
+      "name_zh": "葱油饼",
+      "status": "verified_reference",
+      "category": "中式面包与糕点",
+      "source_label": "香港食物安全中心",
+      "search_names": [
+        "葱油餅",
+        "Spring onion pancake"
+      ],
+      "kcal_per_100g_low": 360.0,
+      "kcal_per_100g_high": 360.0,
+      "source_urls": [
+        "https://www.cfs.gov.hk/resources/Nutrient%20profiles_FRL.xlsx"
+      ],
+      "references": [
+        {
+          "description": "香港食物安全中心营养成分表 · 葱油饼（每100克 360 千卡）",
+          "kcal_per_100g": 360.0,
+          "url": "https://www.cfs.gov.hk/resources/Nutrient%20profiles_FRL.xlsx"
+        }
+      ],
+      "note": "按香港食物安全中心参考样本和你输入的可食重量计算。配料、油糖用量和烹调方式会影响实际热量。"
+    },
+    "cfs_regional_07718e5a66b1": {
+      "name_zh": "鸡蛋仔",
+      "status": "verified_reference",
+      "category": "中式面包与糕点",
+      "source_label": "香港食物安全中心",
+      "search_names": [
+        "雞蛋仔",
+        "Egg waffle"
+      ],
+      "kcal_per_100g_low": 350.0,
+      "kcal_per_100g_high": 350.0,
+      "source_urls": [
+        "https://www.cfs.gov.hk/resources/Nutrient%20profiles_FRL.xlsx"
+      ],
+      "references": [
+        {
+          "description": "香港食物安全中心营养成分表 · 鸡蛋仔（每100克 350 千卡）",
+          "kcal_per_100g": 350.0,
+          "url": "https://www.cfs.gov.hk/resources/Nutrient%20profiles_FRL.xlsx"
+        }
+      ],
+      "note": "按香港食物安全中心参考样本和你输入的可食重量计算。配料、油糖用量和烹调方式会影响实际热量。"
+    },
+    "cfs_regional_691d8b2a1aea": {
+      "name_zh": "格仔饼（含牛油, 花生酱, 炼奶, 砂糖）",
+      "status": "verified_reference",
+      "category": "中式面包与糕点",
+      "source_label": "香港食物安全中心",
+      "search_names": [
+        "格仔餅（含牛油, 花生醬, 煉奶, 砂糖）",
+        "Egg Waffle (with butter, peanut butter, condensed milk, granulated sugar)"
+      ],
+      "kcal_per_100g_low": 360.0,
+      "kcal_per_100g_high": 360.0,
+      "source_urls": [
+        "https://www.cfs.gov.hk/resources/Nutrient%20profiles_FRL.xlsx"
+      ],
+      "references": [
+        {
+          "description": "香港食物安全中心营养成分表 · 格仔饼（含牛油, 花生酱, 炼奶, 砂糖）（每100克 360 千卡）",
+          "kcal_per_100g": 360.0,
+          "url": "https://www.cfs.gov.hk/resources/Nutrient%20profiles_FRL.xlsx"
+        }
+      ],
+      "note": "按香港食物安全中心参考样本和你输入的可食重量计算。配料、油糖用量和烹调方式会影响实际热量。"
+    },
+    "cfs_regional_a1b346847cc1": {
+      "name_zh": "叉烧",
+      "status": "verified_reference",
+      "category": "烧卤与炸物",
+      "source_label": "香港食物安全中心",
+      "search_names": [
+        "叉燒",
+        "Barbecued pork"
+      ],
+      "kcal_per_100g_low": 300.0,
+      "kcal_per_100g_high": 300.0,
+      "source_urls": [
+        "https://www.cfs.gov.hk/resources/Nutrient%20profiles_FRL.xlsx"
+      ],
+      "references": [
+        {
+          "description": "香港食物安全中心营养成分表 · 叉烧（每100克 300 千卡）",
+          "kcal_per_100g": 300.0,
+          "url": "https://www.cfs.gov.hk/resources/Nutrient%20profiles_FRL.xlsx"
+        }
+      ],
+      "note": "按香港食物安全中心参考样本和你输入的可食重量计算。配料、油糖用量和烹调方式会影响实际热量。"
+    },
+    "cfs_regional_21de92d797b1": {
+      "name_zh": "烧肉",
+      "status": "verified_reference",
+      "category": "烧卤与炸物",
+      "source_label": "香港食物安全中心",
+      "search_names": [
+        "燒肉",
+        "Roasted pork"
+      ],
+      "kcal_per_100g_low": 310.0,
+      "kcal_per_100g_high": 310.0,
+      "source_urls": [
+        "https://www.cfs.gov.hk/resources/Nutrient%20profiles_FRL.xlsx"
+      ],
+      "references": [
+        {
+          "description": "香港食物安全中心营养成分表 · 烧肉（每100克 310 千卡）",
+          "kcal_per_100g": 310.0,
+          "url": "https://www.cfs.gov.hk/resources/Nutrient%20profiles_FRL.xlsx"
+        }
+      ],
+      "note": "按香港食物安全中心参考样本和你输入的可食重量计算。配料、油糖用量和烹调方式会影响实际热量。"
+    },
+    "cfs_regional_510f2ed44aea": {
+      "name_zh": "乳猪",
+      "status": "verified_reference",
+      "category": "烧卤与炸物",
+      "source_label": "香港食物安全中心",
+      "search_names": [
+        "乳豬",
+        "Roasted suckling pig",
+        "烤乳猪",
+        "烧乳猪"
+      ],
+      "kcal_per_100g_low": 410.0,
+      "kcal_per_100g_high": 410.0,
+      "source_urls": [
+        "https://www.cfs.gov.hk/resources/Nutrient%20profiles_FRL.xlsx"
+      ],
+      "references": [
+        {
+          "description": "香港食物安全中心营养成分表 · 乳猪（每100克 410 千卡）",
+          "kcal_per_100g": 410.0,
+          "url": "https://www.cfs.gov.hk/resources/Nutrient%20profiles_FRL.xlsx"
+        }
+      ],
+      "note": "按香港食物安全中心参考样本和你输入的可食重量计算。配料、油糖用量和烹调方式会影响实际热量。"
+    },
+    "cfs_regional_93daf8b59e6c": {
+      "name_zh": "豉油鸡",
+      "status": "verified_reference",
+      "category": "烧卤与炸物",
+      "source_label": "香港食物安全中心",
+      "search_names": [
+        "豉油雞",
+        "Soy sause chicken",
+        "酱油鸡"
+      ],
+      "kcal_per_100g_low": 250.0,
+      "kcal_per_100g_high": 250.0,
+      "source_urls": [
+        "https://www.cfs.gov.hk/resources/Nutrient%20profiles_FRL.xlsx"
+      ],
+      "references": [
+        {
+          "description": "香港食物安全中心营养成分表 · 豉油鸡（每100克 250 千卡）",
+          "kcal_per_100g": 250.0,
+          "url": "https://www.cfs.gov.hk/resources/Nutrient%20profiles_FRL.xlsx"
+        }
+      ],
+      "note": "按香港食物安全中心参考样本和你输入的可食重量计算。配料、油糖用量和烹调方式会影响实际热量。"
+    },
+    "cfs_regional_3623f652c79c": {
+      "name_zh": "炸鸡脾",
+      "status": "verified_reference",
+      "category": "烧卤与炸物",
+      "source_label": "香港食物安全中心",
+      "search_names": [
+        "炸雞脾",
+        "Deep-Fried Chicken Leg"
+      ],
+      "kcal_per_100g_low": 250.0,
+      "kcal_per_100g_high": 250.0,
+      "source_urls": [
+        "https://www.cfs.gov.hk/resources/Nutrient%20profiles_FRL.xlsx"
+      ],
+      "references": [
+        {
+          "description": "香港食物安全中心营养成分表 · 炸鸡脾（每100克 250 千卡）",
+          "kcal_per_100g": 250.0,
+          "url": "https://www.cfs.gov.hk/resources/Nutrient%20profiles_FRL.xlsx"
+        }
+      ],
+      "note": "按香港食物安全中心参考样本和你输入的可食重量计算。配料、油糖用量和烹调方式会影响实际热量。"
+    },
+    "cfs_regional_d04a0361cb87": {
+      "name_zh": "盐酥鸡",
+      "status": "verified_reference",
+      "category": "烧卤与炸物",
+      "source_label": "香港食物安全中心",
+      "search_names": [
+        "鹽酥雞",
+        "Popcorn Chicken",
+        "咸酥鸡",
+        "鹹酥雞"
+      ],
+      "kcal_per_100g_low": 310.0,
+      "kcal_per_100g_high": 310.0,
+      "source_urls": [
+        "https://www.cfs.gov.hk/resources/Nutrient%20profiles_FRL.xlsx"
+      ],
+      "references": [
+        {
+          "description": "香港食物安全中心营养成分表 · 盐酥鸡（每100克 310 千卡）",
+          "kcal_per_100g": 310.0,
+          "url": "https://www.cfs.gov.hk/resources/Nutrient%20profiles_FRL.xlsx"
+        }
+      ],
+      "note": "按香港食物安全中心参考样本和你输入的可食重量计算。配料、油糖用量和烹调方式会影响实际热量。"
+    },
+    "cfs_regional_e2254caecd1e": {
+      "name_zh": "烧鸭",
+      "status": "verified_reference",
+      "category": "烧卤与炸物",
+      "source_label": "香港食物安全中心",
+      "search_names": [
+        "燒鴨",
+        "Roasted duck"
+      ],
+      "kcal_per_100g_low": 290.0,
+      "kcal_per_100g_high": 290.0,
+      "source_urls": [
+        "https://www.cfs.gov.hk/resources/Nutrient%20profiles_FRL.xlsx"
+      ],
+      "references": [
+        {
+          "description": "香港食物安全中心营养成分表 · 烧鸭（每100克 290 千卡）",
+          "kcal_per_100g": 290.0,
+          "url": "https://www.cfs.gov.hk/resources/Nutrient%20profiles_FRL.xlsx"
+        }
+      ],
+      "note": "按香港食物安全中心参考样本和你输入的可食重量计算。配料、油糖用量和烹调方式会影响实际热量。"
+    },
+    "cfs_regional_7c2fb500ec64": {
+      "name_zh": "卤水鹅肾",
+      "status": "verified_reference",
+      "category": "烧卤与炸物",
+      "source_label": "香港食物安全中心",
+      "search_names": [
+        "鹵水鵝腎",
+        "Lo-shui goose gizzard"
+      ],
+      "kcal_per_100g_low": 160.0,
+      "kcal_per_100g_high": 160.0,
+      "source_urls": [
+        "https://www.cfs.gov.hk/resources/Nutrient%20profiles_FRL.xlsx"
+      ],
+      "references": [
+        {
+          "description": "香港食物安全中心营养成分表 · 卤水鹅肾（每100克 160 千卡）",
+          "kcal_per_100g": 160.0,
+          "url": "https://www.cfs.gov.hk/resources/Nutrient%20profiles_FRL.xlsx"
+        }
+      ],
+      "note": "按香港食物安全中心参考样本和你输入的可食重量计算。配料、油糖用量和烹调方式会影响实际热量。"
+    },
+    "cfs_regional_a97f733a1e44": {
+      "name_zh": "卤水鹅肠",
+      "status": "verified_reference",
+      "category": "烧卤与炸物",
+      "source_label": "香港食物安全中心",
+      "search_names": [
+        "鹵水鵝腸",
+        "Lo-shui goose intestine"
+      ],
+      "kcal_per_100g_low": 210.0,
+      "kcal_per_100g_high": 210.0,
+      "source_urls": [
+        "https://www.cfs.gov.hk/resources/Nutrient%20profiles_FRL.xlsx"
+      ],
+      "references": [
+        {
+          "description": "香港食物安全中心营养成分表 · 卤水鹅肠（每100克 210 千卡）",
+          "kcal_per_100g": 210.0,
+          "url": "https://www.cfs.gov.hk/resources/Nutrient%20profiles_FRL.xlsx"
+        }
+      ],
+      "note": "按香港食物安全中心参考样本和你输入的可食重量计算。配料、油糖用量和烹调方式会影响实际热量。"
+    },
+    "cfs_regional_4dff645e51ad": {
+      "name_zh": "卤水鹅",
+      "status": "verified_reference",
+      "category": "烧卤与炸物",
+      "source_label": "香港食物安全中心",
+      "search_names": [
+        "鹵水鵝",
+        "Lo-shui goose"
+      ],
+      "kcal_per_100g_low": 350.0,
+      "kcal_per_100g_high": 350.0,
+      "source_urls": [
+        "https://www.cfs.gov.hk/resources/Nutrient%20profiles_FRL.xlsx"
+      ],
+      "references": [
+        {
+          "description": "香港食物安全中心营养成分表 · 卤水鹅（每100克 350 千卡）",
+          "kcal_per_100g": 350.0,
+          "url": "https://www.cfs.gov.hk/resources/Nutrient%20profiles_FRL.xlsx"
+        }
+      ],
+      "note": "按香港食物安全中心参考样本和你输入的可食重量计算。配料、油糖用量和烹调方式会影响实际热量。"
+    },
+    "cfs_regional_b36ad2b08582": {
+      "name_zh": "烧鹅 (2019)",
+      "status": "verified_reference",
+      "category": "烧卤与炸物",
+      "source_label": "香港食物安全中心",
+      "search_names": [
+        "燒鵝 (2019)",
+        "Roasted goose (2019)",
+        "烧鹅",
+        "燒鵝"
+      ],
+      "kcal_per_100g_low": 420.0,
+      "kcal_per_100g_high": 420.0,
+      "source_urls": [
+        "https://www.cfs.gov.hk/resources/Nutrient%20profiles_FRL.xlsx"
+      ],
+      "references": [
+        {
+          "description": "香港食物安全中心营养成分表 · 烧鹅 (2019)（每100克 420 千卡）",
+          "kcal_per_100g": 420.0,
+          "url": "https://www.cfs.gov.hk/resources/Nutrient%20profiles_FRL.xlsx"
+        }
+      ],
+      "note": "按香港食物安全中心参考样本和你输入的可食重量计算。配料、油糖用量和烹调方式会影响实际热量。"
+    },
+    "cfs_regional_e551ce79ba9e": {
+      "name_zh": "叉烧餐包",
+      "status": "verified_reference",
+      "category": "中式面包与糕点",
+      "source_label": "香港食物安全中心",
+      "search_names": [
+        "叉燒餐包",
+        "Baked barbecued pork bun"
+      ],
+      "kcal_per_100g_low": 280.0,
+      "kcal_per_100g_high": 280.0,
+      "source_urls": [
+        "https://www.cfs.gov.hk/resources/Nutrient%20profiles_FRL.xlsx"
+      ],
+      "references": [
+        {
+          "description": "香港食物安全中心营养成分表 · 叉烧餐包（每100克 280 千卡）",
+          "kcal_per_100g": 280.0,
+          "url": "https://www.cfs.gov.hk/resources/Nutrient%20profiles_FRL.xlsx"
+        }
+      ],
+      "note": "按香港食物安全中心参考样本和你输入的可食重量计算。配料、油糖用量和烹调方式会影响实际热量。"
+    },
+    "cfs_regional_e3e4e3b65e06": {
+      "name_zh": "椰丝奶油包",
+      "status": "verified_reference",
+      "category": "中式面包与糕点",
+      "source_label": "香港食物安全中心",
+      "search_names": [
+        "椰絲奶油包",
+        "Cream-filled bread with shredded coconut"
+      ],
+      "kcal_per_100g_low": 390.0,
+      "kcal_per_100g_high": 390.0,
+      "source_urls": [
+        "https://www.cfs.gov.hk/resources/Nutrient%20profiles_FRL.xlsx"
+      ],
+      "references": [
+        {
+          "description": "香港食物安全中心营养成分表 · 椰丝奶油包（每100克 390 千卡）",
+          "kcal_per_100g": 390.0,
+          "url": "https://www.cfs.gov.hk/resources/Nutrient%20profiles_FRL.xlsx"
+        }
+      ],
+      "note": "按香港食物安全中心参考样本和你输入的可食重量计算。配料、油糖用量和烹调方式会影响实际热量。"
+    },
+    "cfs_regional_3abd2a9a5b6a": {
+      "name_zh": "菠萝红豆包",
+      "status": "verified_reference",
+      "category": "中式面包与糕点",
+      "source_label": "香港食物安全中心",
+      "search_names": [
+        "菠蘿紅豆包",
+        "Pineapple bun with pureed red bean"
+      ],
+      "kcal_per_100g_low": 320.0,
+      "kcal_per_100g_high": 320.0,
+      "source_urls": [
+        "https://www.cfs.gov.hk/resources/Nutrient%20profiles_FRL.xlsx"
+      ],
+      "references": [
+        {
+          "description": "香港食物安全中心营养成分表 · 菠萝红豆包（每100克 320 千卡）",
+          "kcal_per_100g": 320.0,
+          "url": "https://www.cfs.gov.hk/resources/Nutrient%20profiles_FRL.xlsx"
+        }
+      ],
+      "note": "按香港食物安全中心参考样本和你输入的可食重量计算。配料、油糖用量和烹调方式会影响实际热量。"
+    },
+    "cfs_regional_16c3aa8baf5b": {
+      "name_zh": "肉松包",
+      "status": "verified_reference",
+      "category": "中式面包与糕点",
+      "source_label": "香港食物安全中心",
+      "search_names": [
+        "肉鬆包",
+        "Pork floss bun"
+      ],
+      "kcal_per_100g_low": 330.0,
+      "kcal_per_100g_high": 330.0,
+      "source_urls": [
+        "https://www.cfs.gov.hk/resources/Nutrient%20profiles_FRL.xlsx"
+      ],
+      "references": [
+        {
+          "description": "香港食物安全中心营养成分表 · 肉松包（每100克 330 千卡）",
+          "kcal_per_100g": 330.0,
+          "url": "https://www.cfs.gov.hk/resources/Nutrient%20profiles_FRL.xlsx"
+        }
+      ],
+      "note": "按香港食物安全中心参考样本和你输入的可食重量计算。配料、油糖用量和烹调方式会影响实际热量。"
+    },
+    "cfs_regional_f0f310ea3b46": {
+      "name_zh": "红豆包",
+      "status": "verified_reference",
+      "category": "中式面包与糕点",
+      "source_label": "香港食物安全中心",
+      "search_names": [
+        "紅豆包",
+        "Red bean puree bun"
+      ],
+      "kcal_per_100g_low": 290.0,
+      "kcal_per_100g_high": 290.0,
+      "source_urls": [
+        "https://www.cfs.gov.hk/resources/Nutrient%20profiles_FRL.xlsx"
+      ],
+      "references": [
+        {
+          "description": "香港食物安全中心营养成分表 · 红豆包（每100克 290 千卡）",
+          "kcal_per_100g": 290.0,
+          "url": "https://www.cfs.gov.hk/resources/Nutrient%20profiles_FRL.xlsx"
+        }
+      ],
+      "note": "按香港食物安全中心参考样本和你输入的可食重量计算。配料、油糖用量和烹调方式会影响实际热量。"
+    },
+    "cfs_regional_a06b100c7806": {
+      "name_zh": "栗子包",
+      "status": "verified_reference",
+      "category": "中式面包与糕点",
+      "source_label": "香港食物安全中心",
+      "search_names": [
+        "Chestnut puree bun"
+      ],
+      "kcal_per_100g_low": 300.0,
+      "kcal_per_100g_high": 300.0,
+      "source_urls": [
+        "https://www.cfs.gov.hk/resources/Nutrient%20profiles_FRL.xlsx"
+      ],
+      "references": [
+        {
+          "description": "香港食物安全中心营养成分表 · 栗子包（每100克 300 千卡）",
+          "kcal_per_100g": 300.0,
+          "url": "https://www.cfs.gov.hk/resources/Nutrient%20profiles_FRL.xlsx"
+        }
+      ],
+      "note": "按香港食物安全中心参考样本和你输入的可食重量计算。配料、油糖用量和烹调方式会影响实际热量。"
+    },
+    "cfs_regional_dbf5cb4c33be": {
+      "name_zh": "鸡尾包 (2008)",
+      "status": "verified_reference",
+      "category": "中式面包与糕点",
+      "source_label": "香港食物安全中心",
+      "search_names": [
+        "雞尾包 (2008)",
+        "Cocktail bun (2008)"
+      ],
+      "kcal_per_100g_low": 400.0,
+      "kcal_per_100g_high": 400.0,
+      "source_urls": [
+        "https://www.cfs.gov.hk/resources/Nutrient%20profiles_FRL.xlsx"
+      ],
+      "references": [
+        {
+          "description": "香港食物安全中心营养成分表 · 鸡尾包 (2008)（每100克 400 千卡）",
+          "kcal_per_100g": 400.0,
+          "url": "https://www.cfs.gov.hk/resources/Nutrient%20profiles_FRL.xlsx"
+        }
+      ],
+      "note": "按香港食物安全中心参考样本和你输入的可食重量计算。配料、油糖用量和烹调方式会影响实际热量。"
+    },
+    "cfs_regional_b18cacd55b68": {
+      "name_zh": "叉烧菠萝包",
+      "status": "verified_reference",
+      "category": "中式面包与糕点",
+      "source_label": "香港食物安全中心",
+      "search_names": [
+        "叉燒菠蘿包",
+        "\"Pineapple\" bun with barbecued pork filling"
+      ],
+      "kcal_per_100g_low": 310.0,
+      "kcal_per_100g_high": 310.0,
+      "source_urls": [
+        "https://www.cfs.gov.hk/resources/Nutrient%20profiles_FRL.xlsx"
+      ],
+      "references": [
+        {
+          "description": "香港食物安全中心营养成分表 · 叉烧菠萝包（每100克 310 千卡）",
+          "kcal_per_100g": 310.0,
+          "url": "https://www.cfs.gov.hk/resources/Nutrient%20profiles_FRL.xlsx"
+        }
+      ],
+      "note": "按香港食物安全中心参考样本和你输入的可食重量计算。配料、油糖用量和烹调方式会影响实际热量。"
+    },
+    "cfs_regional_4b3311819db5": {
+      "name_zh": "鸡尾包 (2018)",
+      "status": "verified_reference",
+      "category": "中式面包与糕点",
+      "source_label": "香港食物安全中心",
+      "search_names": [
+        "雞尾包 (2018)",
+        "Cocktail bun (2018)"
+      ],
+      "kcal_per_100g_low": 390.0,
+      "kcal_per_100g_high": 390.0,
+      "source_urls": [
+        "https://www.cfs.gov.hk/resources/Nutrient%20profiles_FRL.xlsx"
+      ],
+      "references": [
+        {
+          "description": "香港食物安全中心营养成分表 · 鸡尾包 (2018)（每100克 390 千卡）",
+          "kcal_per_100g": 390.0,
+          "url": "https://www.cfs.gov.hk/resources/Nutrient%20profiles_FRL.xlsx"
+        }
+      ],
+      "note": "按香港食物安全中心参考样本和你输入的可食重量计算。配料、油糖用量和烹调方式会影响实际热量。"
+    },
+    "cfs_regional_a4b559c52c00": {
+      "name_zh": "响螺煲鸡汤",
+      "status": "verified_reference",
+      "category": "中式汤羹",
+      "source_label": "香港食物安全中心",
+      "search_names": [
+        "響螺煲雞湯",
+        "Chicken and conch soup"
+      ],
+      "kcal_per_100g_low": 18.0,
+      "kcal_per_100g_high": 18.0,
+      "source_urls": [
+        "https://www.cfs.gov.hk/resources/Nutrient%20profiles_FRL.xlsx"
+      ],
+      "references": [
+        {
+          "description": "香港食物安全中心营养成分表 · 响螺煲鸡汤（每100克 18 千卡）",
+          "kcal_per_100g": 18.0,
+          "url": "https://www.cfs.gov.hk/resources/Nutrient%20profiles_FRL.xlsx"
+        }
+      ],
+      "note": "按香港食物安全中心参考样本和你输入的可食重量计算。配料、油糖用量和烹调方式会影响实际热量。"
+    },
+    "cfs_regional_daf2cf396ce8": {
+      "name_zh": "酸辣汤",
+      "status": "verified_reference",
+      "category": "中式汤羹",
+      "source_label": "香港食物安全中心",
+      "search_names": [
+        "酸辣湯",
+        "Hot and sour soup"
+      ],
+      "kcal_per_100g_low": 42.0,
+      "kcal_per_100g_high": 42.0,
+      "source_urls": [
+        "https://www.cfs.gov.hk/resources/Nutrient%20profiles_FRL.xlsx"
+      ],
+      "references": [
+        {
+          "description": "香港食物安全中心营养成分表 · 酸辣汤（每100克 42 千卡）",
+          "kcal_per_100g": 42.0,
+          "url": "https://www.cfs.gov.hk/resources/Nutrient%20profiles_FRL.xlsx"
+        }
+      ],
+      "note": "按香港食物安全中心参考样本和你输入的可食重量计算。配料、油糖用量和烹调方式会影响实际热量。"
+    },
+    "cfs_regional_d4e7f324a2cf": {
+      "name_zh": "粉葛汤",
+      "status": "verified_reference",
+      "category": "中式汤羹",
+      "source_label": "香港食物安全中心",
+      "search_names": [
+        "粉葛湯",
+        "Kudzu root soup"
+      ],
+      "kcal_per_100g_low": 18.0,
+      "kcal_per_100g_high": 18.0,
+      "source_urls": [
+        "https://www.cfs.gov.hk/resources/Nutrient%20profiles_FRL.xlsx"
+      ],
+      "references": [
+        {
+          "description": "香港食物安全中心营养成分表 · 粉葛汤（每100克 18 千卡）",
+          "kcal_per_100g": 18.0,
+          "url": "https://www.cfs.gov.hk/resources/Nutrient%20profiles_FRL.xlsx"
+        }
+      ],
+      "note": "按香港食物安全中心参考样本和你输入的可食重量计算。配料、油糖用量和烹调方式会影响实际热量。"
+    },
+    "cfs_regional_1c2f9ce28da5": {
+      "name_zh": "青红萝卜猪肉汤",
+      "status": "verified_reference",
+      "category": "中式汤羹",
+      "source_label": "香港食物安全中心",
+      "search_names": [
+        "青紅蘿蔔豬肉湯",
+        "Soup with pork, green radish and carrot"
+      ],
+      "kcal_per_100g_low": 13.0,
+      "kcal_per_100g_high": 13.0,
+      "source_urls": [
+        "https://www.cfs.gov.hk/resources/Nutrient%20profiles_FRL.xlsx"
+      ],
+      "references": [
+        {
+          "description": "香港食物安全中心营养成分表 · 青红萝卜猪肉汤（每100克 13 千卡）",
+          "kcal_per_100g": 13.0,
+          "url": "https://www.cfs.gov.hk/resources/Nutrient%20profiles_FRL.xlsx"
+        }
+      ],
+      "note": "按香港食物安全中心参考样本和你输入的可食重量计算。配料、油糖用量和烹调方式会影响实际热量。"
+    },
+    "cfs_regional_3a6699cdc670": {
+      "name_zh": "西湖牛肉羹",
+      "status": "verified_reference",
+      "category": "中式汤羹",
+      "source_label": "香港食物安全中心",
+      "search_names": [
+        "“Xi-hu” beef thick soup"
+      ],
+      "kcal_per_100g_low": 37.0,
+      "kcal_per_100g_high": 37.0,
+      "source_urls": [
+        "https://www.cfs.gov.hk/resources/Nutrient%20profiles_FRL.xlsx"
+      ],
+      "references": [
+        {
+          "description": "香港食物安全中心营养成分表 · 西湖牛肉羹（每100克 37 千卡）",
+          "kcal_per_100g": 37.0,
+          "url": "https://www.cfs.gov.hk/resources/Nutrient%20profiles_FRL.xlsx"
+        }
+      ],
+      "note": "按香港食物安全中心参考样本和你输入的可食重量计算。配料、油糖用量和烹调方式会影响实际热量。"
+    },
+    "cfs_regional_5fe8ae46cdde": {
+      "name_zh": "海鲜羹",
+      "status": "verified_reference",
+      "category": "中式汤羹",
+      "source_label": "香港食物安全中心",
+      "search_names": [
+        "海鮮羹",
+        "Seafood thick soup"
+      ],
+      "kcal_per_100g_low": 33.0,
+      "kcal_per_100g_high": 33.0,
+      "source_urls": [
+        "https://www.cfs.gov.hk/resources/Nutrient%20profiles_FRL.xlsx"
+      ],
+      "references": [
+        {
+          "description": "香港食物安全中心营养成分表 · 海鲜羹（每100克 33 千卡）",
+          "kcal_per_100g": 33.0,
+          "url": "https://www.cfs.gov.hk/resources/Nutrient%20profiles_FRL.xlsx"
+        }
+      ],
+      "note": "按香港食物安全中心参考样本和你输入的可食重量计算。配料、油糖用量和烹调方式会影响实际热量。"
+    },
+    "cfs_regional_b346b58e2644": {
+      "name_zh": "碗仔翅",
+      "status": "verified_reference",
+      "category": "中式汤羹",
+      "source_label": "香港食物安全中心",
+      "search_names": [
+        "Faux Shark's Fin Soup"
+      ],
+      "kcal_per_100g_low": 35.0,
+      "kcal_per_100g_high": 35.0,
+      "source_urls": [
+        "https://www.cfs.gov.hk/resources/Nutrient%20profiles_FRL.xlsx"
+      ],
+      "references": [
+        {
+          "description": "香港食物安全中心营养成分表 · 碗仔翅（每100克 35 千卡）",
+          "kcal_per_100g": 35.0,
+          "url": "https://www.cfs.gov.hk/resources/Nutrient%20profiles_FRL.xlsx"
+        }
+      ],
+      "note": "按香港食物安全中心参考样本和你输入的可食重量计算。配料、油糖用量和烹调方式会影响实际热量。"
+    },
+    "cfs_regional_d17755336d5a": {
+      "name_zh": "鱼肉生菜",
+      "status": "verified_reference",
+      "category": "中式汤羹",
+      "source_label": "香港食物安全中心",
+      "search_names": [
+        "魚肉生菜",
+        "Fish Ball Lettuce Soup"
+      ],
+      "kcal_per_100g_low": 43.0,
+      "kcal_per_100g_high": 43.0,
+      "source_urls": [
+        "https://www.cfs.gov.hk/resources/Nutrient%20profiles_FRL.xlsx"
+      ],
+      "references": [
+        {
+          "description": "香港食物安全中心营养成分表 · 鱼肉生菜（每100克 43 千卡）",
+          "kcal_per_100g": 43.0,
+          "url": "https://www.cfs.gov.hk/resources/Nutrient%20profiles_FRL.xlsx"
+        }
+      ],
+      "note": "按香港食物安全中心参考样本和你输入的可食重量计算。配料、油糖用量和烹调方式会影响实际热量。"
+    },
+    "cfs_regional_68bd5400bf4a": {
+      "name_zh": "豆腐花",
+      "status": "verified_reference",
+      "category": "中式甜品与糖水",
+      "source_label": "香港食物安全中心",
+      "search_names": [
+        "Soybean curd dessert",
+        "豆花"
+      ],
+      "kcal_per_100g_low": 55.0,
+      "kcal_per_100g_high": 55.0,
+      "source_urls": [
+        "https://www.cfs.gov.hk/resources/Nutrient%20profiles_FRL.xlsx"
+      ],
+      "references": [
+        {
+          "description": "香港食物安全中心营养成分表 · 豆腐花（每100克 55 千卡）",
+          "kcal_per_100g": 55.0,
+          "url": "https://www.cfs.gov.hk/resources/Nutrient%20profiles_FRL.xlsx"
+        }
+      ],
+      "note": "按香港食物安全中心参考样本和你输入的可食重量计算。配料、油糖用量和烹调方式会影响实际热量。"
+    },
+    "cfs_regional_30f1c46e360c": {
+      "name_zh": "芝麻糊",
+      "status": "verified_reference",
+      "category": "中式甜品与糖水",
+      "source_label": "香港食物安全中心",
+      "search_names": [
+        "Sesame dessert/ sweet soup"
+      ],
+      "kcal_per_100g_low": 97.0,
+      "kcal_per_100g_high": 97.0,
+      "source_urls": [
+        "https://www.cfs.gov.hk/resources/Nutrient%20profiles_FRL.xlsx"
+      ],
+      "references": [
+        {
+          "description": "香港食物安全中心营养成分表 · 芝麻糊（每100克 97 千卡）",
+          "kcal_per_100g": 97.0,
+          "url": "https://www.cfs.gov.hk/resources/Nutrient%20profiles_FRL.xlsx"
+        }
+      ],
+      "note": "按香港食物安全中心参考样本和你输入的可食重量计算。配料、油糖用量和烹调方式会影响实际热量。"
+    },
+    "cfs_regional_856a8308eea8": {
+      "name_zh": "红豆沙",
+      "status": "verified_reference",
+      "category": "中式甜品与糖水",
+      "source_label": "香港食物安全中心",
+      "search_names": [
+        "紅豆沙",
+        "Red bean dessert/ sweet soup"
+      ],
+      "kcal_per_100g_low": 94.0,
+      "kcal_per_100g_high": 94.0,
+      "source_urls": [
+        "https://www.cfs.gov.hk/resources/Nutrient%20profiles_FRL.xlsx"
+      ],
+      "references": [
+        {
+          "description": "香港食物安全中心营养成分表 · 红豆沙（每100克 94 千卡）",
+          "kcal_per_100g": 94.0,
+          "url": "https://www.cfs.gov.hk/resources/Nutrient%20profiles_FRL.xlsx"
+        }
+      ],
+      "note": "按香港食物安全中心参考样本和你输入的可食重量计算。配料、油糖用量和烹调方式会影响实际热量。"
+    },
+    "cfs_regional_124dd5f8276f": {
+      "name_zh": "绿豆沙",
+      "status": "verified_reference",
+      "category": "中式甜品与糖水",
+      "source_label": "香港食物安全中心",
+      "search_names": [
+        "綠豆沙",
+        "Mung bean dessert/ sweet soup"
+      ],
+      "kcal_per_100g_low": 74.0,
+      "kcal_per_100g_high": 74.0,
+      "source_urls": [
+        "https://www.cfs.gov.hk/resources/Nutrient%20profiles_FRL.xlsx"
+      ],
+      "references": [
+        {
+          "description": "香港食物安全中心营养成分表 · 绿豆沙（每100克 74 千卡）",
+          "kcal_per_100g": 74.0,
+          "url": "https://www.cfs.gov.hk/resources/Nutrient%20profiles_FRL.xlsx"
+        }
+      ],
+      "note": "按香港食物安全中心参考样本和你输入的可食重量计算。配料、油糖用量和烹调方式会影响实际热量。"
+    },
+    "cfs_regional_c7771ed3dd3b": {
+      "name_zh": "豆沙水晶包",
+      "status": "verified_reference",
+      "category": "中式甜品与糖水",
+      "source_label": "香港食物安全中心",
+      "search_names": [
+        "Steamed sago dumpling with red bean paste"
+      ],
+      "kcal_per_100g_low": 210.0,
+      "kcal_per_100g_high": 210.0,
+      "source_urls": [
+        "https://www.cfs.gov.hk/resources/Nutrient%20profiles_FRL.xlsx"
+      ],
+      "references": [
+        {
+          "description": "香港食物安全中心营养成分表 · 豆沙水晶包（每100克 210 千卡）",
+          "kcal_per_100g": 210.0,
+          "url": "https://www.cfs.gov.hk/resources/Nutrient%20profiles_FRL.xlsx"
+        }
+      ],
+      "note": "按香港食物安全中心参考样本和你输入的可食重量计算。配料、油糖用量和烹调方式会影响实际热量。"
+    },
+    "cfs_regional_3f97732e787b": {
+      "name_zh": "杨枝甘露",
+      "status": "verified_reference",
+      "category": "中式甜品与糖水",
+      "source_label": "香港食物安全中心",
+      "search_names": [
+        "楊枝甘露",
+        "Mango sago dessert with pomelo"
+      ],
+      "kcal_per_100g_low": 83.0,
+      "kcal_per_100g_high": 83.0,
+      "source_urls": [
+        "https://www.cfs.gov.hk/resources/Nutrient%20profiles_FRL.xlsx"
+      ],
+      "references": [
+        {
+          "description": "香港食物安全中心营养成分表 · 杨枝甘露（每100克 83 千卡）",
+          "kcal_per_100g": 83.0,
+          "url": "https://www.cfs.gov.hk/resources/Nutrient%20profiles_FRL.xlsx"
+        }
+      ],
+      "note": "按香港食物安全中心参考样本和你输入的可食重量计算。配料、油糖用量和烹调方式会影响实际热量。"
+    },
+    "cfs_regional_d3b0faf1cce7": {
+      "name_zh": "莲蓉水晶包",
+      "status": "verified_reference",
+      "category": "中式甜品与糖水",
+      "source_label": "香港食物安全中心",
+      "search_names": [
+        "蓮蓉水晶包",
+        "Steamed sago dumpling with lotus seed paste"
+      ],
+      "kcal_per_100g_low": 230.0,
+      "kcal_per_100g_high": 230.0,
+      "source_urls": [
+        "https://www.cfs.gov.hk/resources/Nutrient%20profiles_FRL.xlsx"
+      ],
+      "references": [
+        {
+          "description": "香港食物安全中心营养成分表 · 莲蓉水晶包（每100克 230 千卡）",
+          "kcal_per_100g": 230.0,
+          "url": "https://www.cfs.gov.hk/resources/Nutrient%20profiles_FRL.xlsx"
+        }
+      ],
+      "note": "按香港食物安全中心参考样本和你输入的可食重量计算。配料、油糖用量和烹调方式会影响实际热量。"
+    },
+    "cfs_regional_0bc6a6aaca71": {
+      "name_zh": "芒果布甸",
+      "status": "verified_reference",
+      "category": "中式甜品与糖水",
+      "source_label": "香港食物安全中心",
+      "search_names": [
+        "Mango pudding",
+        "芒果布丁"
+      ],
+      "kcal_per_100g_low": 92.0,
+      "kcal_per_100g_high": 92.0,
+      "source_urls": [
+        "https://www.cfs.gov.hk/resources/Nutrient%20profiles_FRL.xlsx"
+      ],
+      "references": [
+        {
+          "description": "香港食物安全中心营养成分表 · 芒果布甸（每100克 92 千卡）",
+          "kcal_per_100g": 92.0,
+          "url": "https://www.cfs.gov.hk/resources/Nutrient%20profiles_FRL.xlsx"
+        }
+      ],
+      "note": "按香港食物安全中心参考样本和你输入的可食重量计算。配料、油糖用量和烹调方式会影响实际热量。"
+    },
+    "cfs_regional_5c5b28a03c2a": {
+      "name_zh": "喳咋",
+      "status": "verified_reference",
+      "category": "中式甜品与糖水",
+      "source_label": "香港食物安全中心",
+      "search_names": [
+        "“Ja ja” (Mixed bean dessert/ sweet soup)"
+      ],
+      "kcal_per_100g_low": 96.0,
+      "kcal_per_100g_high": 96.0,
+      "source_urls": [
+        "https://www.cfs.gov.hk/resources/Nutrient%20profiles_FRL.xlsx"
+      ],
+      "references": [
+        {
+          "description": "香港食物安全中心营养成分表 · 喳咋（每100克 96 千卡）",
+          "kcal_per_100g": 96.0,
+          "url": "https://www.cfs.gov.hk/resources/Nutrient%20profiles_FRL.xlsx"
+        }
+      ],
+      "note": "按香港食物安全中心参考样本和你输入的可食重量计算。配料、油糖用量和烹调方式会影响实际热量。"
+    },
+    "cfs_regional_b8fcc7720531": {
+      "name_zh": "番薯糖水",
+      "status": "verified_reference",
+      "category": "中式甜品与糖水",
+      "source_label": "香港食物安全中心",
+      "search_names": [
+        "Sweet potato dessert/ sweet soup"
+      ],
+      "kcal_per_100g_low": 64.0,
+      "kcal_per_100g_high": 64.0,
+      "source_urls": [
+        "https://www.cfs.gov.hk/resources/Nutrient%20profiles_FRL.xlsx"
+      ],
+      "references": [
+        {
+          "description": "香港食物安全中心营养成分表 · 番薯糖水（每100克 64 千卡）",
+          "kcal_per_100g": 64.0,
+          "url": "https://www.cfs.gov.hk/resources/Nutrient%20profiles_FRL.xlsx"
+        }
+      ],
+      "note": "按香港食物安全中心参考样本和你输入的可食重量计算。配料、油糖用量和烹调方式会影响实际热量。"
+    },
+    "cfs_regional_8e4ca51779f9": {
+      "name_zh": "椰汁马豆糕",
+      "status": "verified_reference",
+      "category": "中式甜品与糖水",
+      "source_label": "香港食物安全中心",
+      "search_names": [
+        "椰汁馬豆糕",
+        "Coconut milk yellow bean pudding"
+      ],
+      "kcal_per_100g_low": 130.0,
+      "kcal_per_100g_high": 130.0,
+      "source_urls": [
+        "https://www.cfs.gov.hk/resources/Nutrient%20profiles_FRL.xlsx"
+      ],
+      "references": [
+        {
+          "description": "香港食物安全中心营养成分表 · 椰汁马豆糕（每100克 130 千卡）",
+          "kcal_per_100g": 130.0,
+          "url": "https://www.cfs.gov.hk/resources/Nutrient%20profiles_FRL.xlsx"
+        }
+      ],
+      "note": "按香港食物安全中心参考样本和你输入的可食重量计算。配料、油糖用量和烹调方式会影响实际热量。"
+    },
+    "cfs_regional_e0cff8b4efed": {
+      "name_zh": "红豆糕",
+      "status": "verified_reference",
+      "category": "中式甜品与糖水",
+      "source_label": "香港食物安全中心",
+      "search_names": [
+        "紅豆糕",
+        "Red bean cake"
+      ],
+      "kcal_per_100g_low": 130.0,
+      "kcal_per_100g_high": 130.0,
+      "source_urls": [
+        "https://www.cfs.gov.hk/resources/Nutrient%20profiles_FRL.xlsx"
+      ],
+      "references": [
+        {
+          "description": "香港食物安全中心营养成分表 · 红豆糕（每100克 130 千卡）",
+          "kcal_per_100g": 130.0,
+          "url": "https://www.cfs.gov.hk/resources/Nutrient%20profiles_FRL.xlsx"
+        }
+      ],
+      "note": "按香港食物安全中心参考样本和你输入的可食重量计算。配料、油糖用量和烹调方式会影响实际热量。"
+    },
+    "cfs_regional_517850008e7c": {
+      "name_zh": "芝麻卷",
+      "status": "verified_reference",
+      "category": "中式甜品与糖水",
+      "source_label": "香港食物安全中心",
+      "search_names": [
+        "Black sesame roll"
+      ],
+      "kcal_per_100g_low": 160.0,
+      "kcal_per_100g_high": 160.0,
+      "source_urls": [
+        "https://www.cfs.gov.hk/resources/Nutrient%20profiles_FRL.xlsx"
+      ],
+      "references": [
+        {
+          "description": "香港食物安全中心营养成分表 · 芝麻卷（每100克 160 千卡）",
+          "kcal_per_100g": 160.0,
+          "url": "https://www.cfs.gov.hk/resources/Nutrient%20profiles_FRL.xlsx"
+        }
+      ],
+      "note": "按香港食物安全中心参考样本和你输入的可食重量计算。配料、油糖用量和烹调方式会影响实际热量。"
+    },
+    "cfs_regional_606b587fa664": {
+      "name_zh": "花生糯米糍",
+      "status": "verified_reference",
+      "category": "中式甜品与糖水",
+      "source_label": "香港食物安全中心",
+      "search_names": [
+        "Peanut glutinous rice dumplings (Lo mai chi)",
+        "麻糬",
+        "麻薯",
+        "糯米糍"
+      ],
+      "kcal_per_100g_low": 280.0,
+      "kcal_per_100g_high": 280.0,
+      "source_urls": [
+        "https://www.cfs.gov.hk/resources/Nutrient%20profiles_FRL.xlsx"
+      ],
+      "references": [
+        {
+          "description": "香港食物安全中心营养成分表 · 花生糯米糍（每100克 280 千卡）",
+          "kcal_per_100g": 280.0,
+          "url": "https://www.cfs.gov.hk/resources/Nutrient%20profiles_FRL.xlsx"
+        }
+      ],
+      "note": "按香港食物安全中心参考样本和你输入的可食重量计算。配料、油糖用量和烹调方式会影响实际热量。"
+    },
+    "cfs_regional_9d4b81fb4933": {
+      "name_zh": "芒果糯米糍",
+      "status": "verified_reference",
+      "category": "中式甜品与糖水",
+      "source_label": "香港食物安全中心",
+      "search_names": [
+        "Mango glutinous rice dumplings (Lo mai chi)",
+        "麻糬",
+        "麻薯",
+        "糯米糍"
+      ],
+      "kcal_per_100g_low": 150.0,
+      "kcal_per_100g_high": 150.0,
+      "source_urls": [
+        "https://www.cfs.gov.hk/resources/Nutrient%20profiles_FRL.xlsx"
+      ],
+      "references": [
+        {
+          "description": "香港食物安全中心营养成分表 · 芒果糯米糍（每100克 150 千卡）",
+          "kcal_per_100g": 150.0,
+          "url": "https://www.cfs.gov.hk/resources/Nutrient%20profiles_FRL.xlsx"
+        }
+      ],
+      "note": "按香港食物安全中心参考样本和你输入的可食重量计算。配料、油糖用量和烹调方式会影响实际热量。"
+    },
+    "cfs_regional_94e21c4cfc52": {
+      "name_zh": "芒果班戟",
+      "status": "verified_reference",
+      "category": "中式甜品与糖水",
+      "source_label": "香港食物安全中心",
+      "search_names": [
+        "Mango pancake, Hong Kong style"
+      ],
+      "kcal_per_100g_low": 160.0,
+      "kcal_per_100g_high": 160.0,
+      "source_urls": [
+        "https://www.cfs.gov.hk/resources/Nutrient%20profiles_FRL.xlsx"
+      ],
+      "references": [
+        {
+          "description": "香港食物安全中心营养成分表 · 芒果班戟（每100克 160 千卡）",
+          "kcal_per_100g": 160.0,
+          "url": "https://www.cfs.gov.hk/resources/Nutrient%20profiles_FRL.xlsx"
+        }
+      ],
+      "note": "按香港食物安全中心参考样本和你输入的可食重量计算。配料、油糖用量和烹调方式会影响实际热量。"
+    },
+    "cfs_regional_6d6b21a4c414": {
+      "name_zh": "杂果杏仁豆腐",
+      "status": "verified_reference",
+      "category": "中式甜品与糖水",
+      "source_label": "香港食物安全中心",
+      "search_names": [
+        "雜果杏仁豆腐",
+        "Almond tofu with mixed fruits"
+      ],
+      "kcal_per_100g_low": 69.0,
+      "kcal_per_100g_high": 69.0,
+      "source_urls": [
+        "https://www.cfs.gov.hk/resources/Nutrient%20profiles_FRL.xlsx"
+      ],
+      "references": [
+        {
+          "description": "香港食物安全中心营养成分表 · 杂果杏仁豆腐（每100克 69 千卡）",
+          "kcal_per_100g": 69.0,
+          "url": "https://www.cfs.gov.hk/resources/Nutrient%20profiles_FRL.xlsx"
+        }
+      ],
+      "note": "按香港食物安全中心参考样本和你输入的可食重量计算。配料、油糖用量和烹调方式会影响实际热量。"
+    },
+    "cfs_regional_907b5032f4c6": {
+      "name_zh": "合桃露",
+      "status": "verified_reference",
+      "category": "中式甜品与糖水",
+      "source_label": "香港食物安全中心",
+      "search_names": [
+        "Walnut sweet soup"
+      ],
+      "kcal_per_100g_low": 120.0,
+      "kcal_per_100g_high": 120.0,
+      "source_urls": [
+        "https://www.cfs.gov.hk/resources/Nutrient%20profiles_FRL.xlsx"
+      ],
+      "references": [
+        {
+          "description": "香港食物安全中心营养成分表 · 合桃露（每100克 120 千卡）",
+          "kcal_per_100g": 120.0,
+          "url": "https://www.cfs.gov.hk/resources/Nutrient%20profiles_FRL.xlsx"
+        }
+      ],
+      "note": "按香港食物安全中心参考样本和你输入的可食重量计算。配料、油糖用量和烹调方式会影响实际热量。"
+    },
+    "cfs_regional_08474ec9ae02": {
+      "name_zh": "炖蛋",
+      "status": "verified_reference",
+      "category": "中式甜品与糖水",
+      "source_label": "香港食物安全中心",
+      "search_names": [
+        "燉蛋",
+        "Steamed egg pudding"
+      ],
+      "kcal_per_100g_low": 97.0,
+      "kcal_per_100g_high": 97.0,
+      "source_urls": [
+        "https://www.cfs.gov.hk/resources/Nutrient%20profiles_FRL.xlsx"
+      ],
+      "references": [
+        {
+          "description": "香港食物安全中心营养成分表 · 炖蛋（每100克 97 千卡）",
+          "kcal_per_100g": 97.0,
+          "url": "https://www.cfs.gov.hk/resources/Nutrient%20profiles_FRL.xlsx"
+        }
+      ],
+      "note": "按香港食物安全中心参考样本和你输入的可食重量计算。配料、油糖用量和烹调方式会影响实际热量。"
+    },
+    "cfs_regional_e57872188bed": {
+      "name_zh": "炖奶",
+      "status": "verified_reference",
+      "category": "中式甜品与糖水",
+      "source_label": "香港食物安全中心",
+      "search_names": [
+        "燉奶",
+        "Steamed milk pudding"
+      ],
+      "kcal_per_100g_low": 82.0,
+      "kcal_per_100g_high": 82.0,
+      "source_urls": [
+        "https://www.cfs.gov.hk/resources/Nutrient%20profiles_FRL.xlsx"
+      ],
+      "references": [
+        {
+          "description": "香港食物安全中心营养成分表 · 炖奶（每100克 82 千卡）",
+          "kcal_per_100g": 82.0,
+          "url": "https://www.cfs.gov.hk/resources/Nutrient%20profiles_FRL.xlsx"
+        }
+      ],
+      "note": "按香港食物安全中心参考样本和你输入的可食重量计算。配料、油糖用量和烹调方式会影响实际热量。"
+    },
+    "cfs_regional_29ce46857924": {
+      "name_zh": "姜汁撞奶",
+      "status": "verified_reference",
+      "category": "中式甜品与糖水",
+      "source_label": "香港食物安全中心",
+      "search_names": [
+        "薑汁撞奶",
+        "Ginger milk pudding"
+      ],
+      "kcal_per_100g_low": 89.0,
+      "kcal_per_100g_high": 89.0,
+      "source_urls": [
+        "https://www.cfs.gov.hk/resources/Nutrient%20profiles_FRL.xlsx"
+      ],
+      "references": [
+        {
+          "description": "香港食物安全中心营养成分表 · 姜汁撞奶（每100克 89 千卡）",
+          "kcal_per_100g": 89.0,
+          "url": "https://www.cfs.gov.hk/resources/Nutrient%20profiles_FRL.xlsx"
+        }
+      ],
+      "note": "按香港食物安全中心参考样本和你输入的可食重量计算。配料、油糖用量和烹调方式会影响实际热量。"
+    },
+    "cfs_regional_df5c94d2180a": {
+      "name_zh": "雪梨雪耳南北杏糖水",
+      "status": "verified_reference",
+      "category": "中式甜品与糖水",
+      "source_label": "香港食物安全中心",
+      "search_names": [
+        "Pear with snow fungus and apricot kernels sweet soup"
+      ],
+      "kcal_per_100g_low": 56.0,
+      "kcal_per_100g_high": 56.0,
+      "source_urls": [
+        "https://www.cfs.gov.hk/resources/Nutrient%20profiles_FRL.xlsx"
+      ],
+      "references": [
+        {
+          "description": "香港食物安全中心营养成分表 · 雪梨雪耳南北杏糖水（每100克 56 千卡）",
+          "kcal_per_100g": 56.0,
+          "url": "https://www.cfs.gov.hk/resources/Nutrient%20profiles_FRL.xlsx"
+        }
+      ],
+      "note": "按香港食物安全中心参考样本和你输入的可食重量计算。配料、油糖用量和烹调方式会影响实际热量。"
+    },
+    "cfs_regional_f873df721682": {
+      "name_zh": "蛋白杏仁茶",
+      "status": "verified_reference",
+      "category": "中式甜品与糖水",
+      "source_label": "香港食物安全中心",
+      "search_names": [
+        "Almond tea with egg white"
+      ],
+      "kcal_per_100g_low": 95.0,
+      "kcal_per_100g_high": 95.0,
+      "source_urls": [
+        "https://www.cfs.gov.hk/resources/Nutrient%20profiles_FRL.xlsx"
+      ],
+      "references": [
+        {
+          "description": "香港食物安全中心营养成分表 · 蛋白杏仁茶（每100克 95 千卡）",
+          "kcal_per_100g": 95.0,
+          "url": "https://www.cfs.gov.hk/resources/Nutrient%20profiles_FRL.xlsx"
+        }
+      ],
+      "note": "按香港食物安全中心参考样本和你输入的可食重量计算。配料、油糖用量和烹调方式会影响实际热量。"
+    },
+    "cfs_regional_c0e801dad3c4": {
+      "name_zh": "雪耳木瓜糖水",
+      "status": "verified_reference",
+      "category": "中式甜品与糖水",
+      "source_label": "香港食物安全中心",
+      "search_names": [
+        "Papaya and snow fungus sweet soup"
+      ],
+      "kcal_per_100g_low": 43.0,
+      "kcal_per_100g_high": 43.0,
+      "source_urls": [
+        "https://www.cfs.gov.hk/resources/Nutrient%20profiles_FRL.xlsx"
+      ],
+      "references": [
+        {
+          "description": "香港食物安全中心营养成分表 · 雪耳木瓜糖水（每100克 43 千卡）",
+          "kcal_per_100g": 43.0,
+          "url": "https://www.cfs.gov.hk/resources/Nutrient%20profiles_FRL.xlsx"
+        }
+      ],
+      "note": "按香港食物安全中心参考样本和你输入的可食重量计算。配料、油糖用量和烹调方式会影响实际热量。"
+    },
+    "cfs_regional_87f7e295d2f1": {
+      "name_zh": "腐竹白果糖水",
+      "status": "verified_reference",
+      "category": "中式甜品与糖水",
+      "source_label": "香港食物安全中心",
+      "search_names": [
+        "Beancurd sheet and ginkgo nut sweet soup"
+      ],
+      "kcal_per_100g_low": 79.0,
+      "kcal_per_100g_high": 79.0,
+      "source_urls": [
+        "https://www.cfs.gov.hk/resources/Nutrient%20profiles_FRL.xlsx"
+      ],
+      "references": [
+        {
+          "description": "香港食物安全中心营养成分表 · 腐竹白果糖水（每100克 79 千卡）",
+          "kcal_per_100g": 79.0,
+          "url": "https://www.cfs.gov.hk/resources/Nutrient%20profiles_FRL.xlsx"
+        }
+      ],
+      "note": "按香港食物安全中心参考样本和你输入的可食重量计算。配料、油糖用量和烹调方式会影响实际热量。"
+    },
+    "cfs_regional_44fa6e0008cf": {
+      "name_zh": "腐竹鸡蛋糖水",
+      "status": "verified_reference",
+      "category": "中式甜品与糖水",
+      "source_label": "香港食物安全中心",
+      "search_names": [
+        "腐竹雞蛋糖水",
+        "Beancurd sheet and egg sweet soup"
+      ],
+      "kcal_per_100g_low": 90.0,
+      "kcal_per_100g_high": 90.0,
+      "source_urls": [
+        "https://www.cfs.gov.hk/resources/Nutrient%20profiles_FRL.xlsx"
+      ],
+      "references": [
+        {
+          "description": "香港食物安全中心营养成分表 · 腐竹鸡蛋糖水（每100克 90 千卡）",
+          "kcal_per_100g": 90.0,
+          "url": "https://www.cfs.gov.hk/resources/Nutrient%20profiles_FRL.xlsx"
+        }
+      ],
+      "note": "按香港食物安全中心参考样本和你输入的可食重量计算。配料、油糖用量和烹调方式会影响实际热量。"
+    },
+    "cfs_regional_b9d723e03ffb": {
+      "name_zh": "腰果糊",
+      "status": "verified_reference",
+      "category": "中式甜品与糖水",
+      "source_label": "香港食物安全中心",
+      "search_names": [
+        "Cashew sweet soup"
+      ],
+      "kcal_per_100g_low": 110.0,
+      "kcal_per_100g_high": 110.0,
+      "source_urls": [
+        "https://www.cfs.gov.hk/resources/Nutrient%20profiles_FRL.xlsx"
+      ],
+      "references": [
+        {
+          "description": "香港食物安全中心营养成分表 · 腰果糊（每100克 110 千卡）",
+          "kcal_per_100g": 110.0,
+          "url": "https://www.cfs.gov.hk/resources/Nutrient%20profiles_FRL.xlsx"
+        }
+      ],
+      "note": "按香港食物安全中心参考样本和你输入的可食重量计算。配料、油糖用量和烹调方式会影响实际热量。"
+    },
+    "cfs_regional_176749e66a6b": {
+      "name_zh": "紫米露",
+      "status": "verified_reference",
+      "category": "中式甜品与糖水",
+      "source_label": "香港食物安全中心",
+      "search_names": [
+        "Black glutinous rice sweet soup"
+      ],
+      "kcal_per_100g_low": 75.0,
+      "kcal_per_100g_high": 75.0,
+      "source_urls": [
+        "https://www.cfs.gov.hk/resources/Nutrient%20profiles_FRL.xlsx"
+      ],
+      "references": [
+        {
+          "description": "香港食物安全中心营养成分表 · 紫米露（每100克 75 千卡）",
+          "kcal_per_100g": 75.0,
+          "url": "https://www.cfs.gov.hk/resources/Nutrient%20profiles_FRL.xlsx"
+        }
+      ],
+      "note": "按香港食物安全中心参考样本和你输入的可食重量计算。配料、油糖用量和烹调方式会影响实际热量。"
+    },
+    "cfs_regional_11b8b8a1f00a": {
+      "name_zh": "麦米花生糖水",
+      "status": "verified_reference",
+      "category": "中式甜品与糖水",
+      "source_label": "香港食物安全中心",
+      "search_names": [
+        "麥米花生糖水",
+        "Groat and peanut sweet soup"
+      ],
+      "kcal_per_100g_low": 79.0,
+      "kcal_per_100g_high": 79.0,
+      "source_urls": [
+        "https://www.cfs.gov.hk/resources/Nutrient%20profiles_FRL.xlsx"
+      ],
+      "references": [
+        {
+          "description": "香港食物安全中心营养成分表 · 麦米花生糖水（每100克 79 千卡）",
+          "kcal_per_100g": 79.0,
+          "url": "https://www.cfs.gov.hk/resources/Nutrient%20profiles_FRL.xlsx"
+        }
+      ],
+      "note": "按香港食物安全中心参考样本和你输入的可食重量计算。配料、油糖用量和烹调方式会影响实际热量。"
+    },
+    "cfs_regional_82dfe2b6195a": {
+      "name_zh": "马蹄绿豆爽",
+      "status": "verified_reference",
+      "category": "中式甜品与糖水",
+      "source_label": "香港食物安全中心",
+      "search_names": [
+        "馬蹄綠豆爽",
+        "Water chestnut and mung bean sweet soup"
+      ],
+      "kcal_per_100g_low": 63.0,
+      "kcal_per_100g_high": 63.0,
+      "source_urls": [
+        "https://www.cfs.gov.hk/resources/Nutrient%20profiles_FRL.xlsx"
+      ],
+      "references": [
+        {
+          "description": "香港食物安全中心营养成分表 · 马蹄绿豆爽（每100克 63 千卡）",
+          "kcal_per_100g": 63.0,
+          "url": "https://www.cfs.gov.hk/resources/Nutrient%20profiles_FRL.xlsx"
+        }
+      ],
+      "note": "按香港食物安全中心参考样本和你输入的可食重量计算。配料、油糖用量和烹调方式会影响实际热量。"
+    },
+    "cfs_regional_99c07bb2ca1f": {
+      "name_zh": "椰汁杂果凉粉",
+      "status": "verified_reference",
+      "category": "中式甜品与糖水",
+      "source_label": "香港食物安全中心",
+      "search_names": [
+        "椰汁雜果涼粉",
+        "Grass jelly and mixed fruits with coconut milk"
+      ],
+      "kcal_per_100g_low": 46.0,
+      "kcal_per_100g_high": 46.0,
+      "source_urls": [
+        "https://www.cfs.gov.hk/resources/Nutrient%20profiles_FRL.xlsx"
+      ],
+      "references": [
+        {
+          "description": "香港食物安全中心营养成分表 · 椰汁杂果凉粉（每100克 46 千卡）",
+          "kcal_per_100g": 46.0,
+          "url": "https://www.cfs.gov.hk/resources/Nutrient%20profiles_FRL.xlsx"
+        }
+      ],
+      "note": "按香港食物安全中心参考样本和你输入的可食重量计算。配料、油糖用量和烹调方式会影响实际热量。"
+    },
+    "cfs_regional_85c37512acf9": {
+      "name_zh": "芒果西米捞",
+      "status": "verified_reference",
+      "category": "中式甜品与糖水",
+      "source_label": "香港食物安全中心",
+      "search_names": [
+        "芒果西米撈",
+        "Mango sago"
+      ],
+      "kcal_per_100g_low": 68.0,
+      "kcal_per_100g_high": 68.0,
+      "source_urls": [
+        "https://www.cfs.gov.hk/resources/Nutrient%20profiles_FRL.xlsx"
+      ],
+      "references": [
+        {
+          "description": "香港食物安全中心营养成分表 · 芒果西米捞（每100克 68 千卡）",
+          "kcal_per_100g": 68.0,
+          "url": "https://www.cfs.gov.hk/resources/Nutrient%20profiles_FRL.xlsx"
+        }
+      ],
+      "note": "按香港食物安全中心参考样本和你输入的可食重量计算。配料、油糖用量和烹调方式会影响实际热量。"
+    },
+    "cfs_regional_2bce05498157": {
+      "name_zh": "雪蛤膏糖水",
+      "status": "verified_reference",
+      "category": "中式甜品与糖水",
+      "source_label": "香港食物安全中心",
+      "search_names": [
+        "Hasma sweet soup"
+      ],
+      "kcal_per_100g_low": 46.0,
+      "kcal_per_100g_high": 46.0,
+      "source_urls": [
+        "https://www.cfs.gov.hk/resources/Nutrient%20profiles_FRL.xlsx"
+      ],
+      "references": [
+        {
+          "description": "香港食物安全中心营养成分表 · 雪蛤膏糖水（每100克 46 千卡）",
+          "kcal_per_100g": 46.0,
+          "url": "https://www.cfs.gov.hk/resources/Nutrient%20profiles_FRL.xlsx"
+        }
+      ],
+      "note": "按香港食物安全中心参考样本和你输入的可食重量计算。配料、油糖用量和烹调方式会影响实际热量。"
+    },
+    "cfs_regional_8ea9f08e38f2": {
+      "name_zh": "椰汁西米露",
+      "status": "verified_reference",
+      "category": "中式甜品与糖水",
+      "source_label": "香港食物安全中心",
+      "search_names": [
+        "Sago in coconut milk"
+      ],
+      "kcal_per_100g_low": 77.0,
+      "kcal_per_100g_high": 77.0,
+      "source_urls": [
+        "https://www.cfs.gov.hk/resources/Nutrient%20profiles_FRL.xlsx"
+      ],
+      "references": [
+        {
+          "description": "香港食物安全中心营养成分表 · 椰汁西米露（每100克 77 千卡）",
+          "kcal_per_100g": 77.0,
+          "url": "https://www.cfs.gov.hk/resources/Nutrient%20profiles_FRL.xlsx"
+        }
+      ],
+      "note": "按香港食物安全中心参考样本和你输入的可食重量计算。配料、油糖用量和烹调方式会影响实际热量。"
+    },
+    "cfs_regional_61ae1795cdf8": {
+      "name_zh": "高力豆沙 (糖霜面层)",
+      "status": "verified_reference",
+      "category": "中式甜品与糖水",
+      "source_label": "香港食物安全中心",
+      "search_names": [
+        "高力豆沙 (糖霜面層)",
+        "Souffle egg white ball with red bean paste, with icing sugar"
+      ],
+      "kcal_per_100g_low": 260.0,
+      "kcal_per_100g_high": 260.0,
+      "source_urls": [
+        "https://www.cfs.gov.hk/resources/Nutrient%20profiles_FRL.xlsx"
+      ],
+      "references": [
+        {
+          "description": "香港食物安全中心营养成分表 · 高力豆沙 (糖霜面层)（每100克 260 千卡）",
+          "kcal_per_100g": 260.0,
+          "url": "https://www.cfs.gov.hk/resources/Nutrient%20profiles_FRL.xlsx"
+        }
+      ],
+      "note": "按香港食物安全中心参考样本和你输入的可食重量计算。配料、油糖用量和烹调方式会影响实际热量。"
+    },
+    "cfs_regional_095d665a048e": {
+      "name_zh": "西米布甸",
+      "status": "verified_reference",
+      "category": "中式甜品与糖水",
+      "source_label": "香港食物安全中心",
+      "search_names": [
+        "Baked sago pudding",
+        "西米布丁"
+      ],
+      "kcal_per_100g_low": 150.0,
+      "kcal_per_100g_high": 150.0,
+      "source_urls": [
+        "https://www.cfs.gov.hk/resources/Nutrient%20profiles_FRL.xlsx"
+      ],
+      "references": [
+        {
+          "description": "香港食物安全中心营养成分表 · 西米布甸（每100克 150 千卡）",
+          "kcal_per_100g": 150.0,
+          "url": "https://www.cfs.gov.hk/resources/Nutrient%20profiles_FRL.xlsx"
+        }
+      ],
+      "note": "按香港食物安全中心参考样本和你输入的可食重量计算。配料、油糖用量和烹调方式会影响实际热量。"
+    },
+    "cfs_regional_591ed47ec73c": {
+      "name_zh": "擂沙汤丸",
+      "status": "verified_reference",
+      "category": "中式甜品与糖水",
+      "source_label": "香港食物安全中心",
+      "search_names": [
+        "擂沙湯丸",
+        "Black sesame glutinous rice balls, coated with peanut powder",
+        "擂沙汤圆",
+        "汤圆",
+        "湯圓"
+      ],
+      "kcal_per_100g_low": 330.0,
+      "kcal_per_100g_high": 330.0,
+      "source_urls": [
+        "https://www.cfs.gov.hk/resources/Nutrient%20profiles_FRL.xlsx"
+      ],
+      "references": [
+        {
+          "description": "香港食物安全中心营养成分表 · 擂沙汤丸（每100克 330 千卡）",
+          "kcal_per_100g": 330.0,
+          "url": "https://www.cfs.gov.hk/resources/Nutrient%20profiles_FRL.xlsx"
+        }
+      ],
+      "note": "按香港食物安全中心参考样本和你输入的可食重量计算。配料、油糖用量和烹调方式会影响实际热量。"
+    },
+    "cfs_regional_2c151645e6e6": {
+      "name_zh": "芒果椰汁糯米饭",
+      "status": "verified_reference",
+      "category": "中式甜品与糖水",
+      "source_label": "香港食物安全中心",
+      "search_names": [
+        "芒果椰汁糯米飯",
+        "Mango and coconut milk sticky rice"
+      ],
+      "kcal_per_100g_low": 170.0,
+      "kcal_per_100g_high": 170.0,
+      "source_urls": [
+        "https://www.cfs.gov.hk/resources/Nutrient%20profiles_FRL.xlsx"
+      ],
+      "references": [
+        {
+          "description": "香港食物安全中心营养成分表 · 芒果椰汁糯米饭（每100克 170 千卡）",
+          "kcal_per_100g": 170.0,
+          "url": "https://www.cfs.gov.hk/resources/Nutrient%20profiles_FRL.xlsx"
+        }
+      ],
+      "note": "按香港食物安全中心参考样本和你输入的可食重量计算。配料、油糖用量和烹调方式会影响实际热量。"
+    },
+    "cfs_regional_f2d2d4cc2c81": {
+      "name_zh": "酒糟丸子",
+      "status": "verified_reference",
+      "category": "中式甜品与糖水",
+      "source_label": "香港食物安全中心",
+      "search_names": [
+        "Glutinous rice balls in fermented rice wine soup"
+      ],
+      "kcal_per_100g_low": 100.0,
+      "kcal_per_100g_high": 100.0,
+      "source_urls": [
+        "https://www.cfs.gov.hk/resources/Nutrient%20profiles_FRL.xlsx"
+      ],
+      "references": [
+        {
+          "description": "香港食物安全中心营养成分表 · 酒糟丸子（每100克 100 千卡）",
+          "kcal_per_100g": 100.0,
+          "url": "https://www.cfs.gov.hk/resources/Nutrient%20profiles_FRL.xlsx"
+        }
+      ],
+      "note": "按香港食物安全中心参考样本和你输入的可食重量计算。配料、油糖用量和烹调方式会影响实际热量。"
+    },
+    "cfs_regional_b83eb2abbc8b": {
+      "name_zh": "芝麻汤丸糖水",
+      "status": "verified_reference",
+      "category": "中式甜品与糖水",
+      "source_label": "香港食物安全中心",
+      "search_names": [
+        "芝麻湯丸糖水",
+        "Sweet soup with black sesame glutinous rice balls",
+        "芝麻汤圆",
+        "汤圆",
+        "湯圓"
+      ],
+      "kcal_per_100g_low": 150.0,
+      "kcal_per_100g_high": 150.0,
+      "source_urls": [
+        "https://www.cfs.gov.hk/resources/Nutrient%20profiles_FRL.xlsx"
+      ],
+      "references": [
+        {
+          "description": "香港食物安全中心营养成分表 · 芝麻汤丸糖水（每100克 150 千卡）",
+          "kcal_per_100g": 150.0,
+          "url": "https://www.cfs.gov.hk/resources/Nutrient%20profiles_FRL.xlsx"
+        }
+      ],
+      "note": "按香港食物安全中心参考样本和你输入的可食重量计算。配料、油糖用量和烹调方式会影响实际热量。"
+    },
+    "cfs_regional_6a6ba76834d0": {
+      "name_zh": "糖不甩",
+      "status": "verified_reference",
+      "category": "中式甜品与糖水",
+      "source_label": "香港食物安全中心",
+      "search_names": [
+        "Glutinous rice balls coated with crushed peanut and sesame"
+      ],
+      "kcal_per_100g_low": 240.0,
+      "kcal_per_100g_high": 240.0,
+      "source_urls": [
+        "https://www.cfs.gov.hk/resources/Nutrient%20profiles_FRL.xlsx"
+      ],
+      "references": [
+        {
+          "description": "香港食物安全中心营养成分表 · 糖不甩（每100克 240 千卡）",
+          "kcal_per_100g": 240.0,
+          "url": "https://www.cfs.gov.hk/resources/Nutrient%20profiles_FRL.xlsx"
+        }
+      ],
+      "note": "按香港食物安全中心参考样本和你输入的可食重量计算。配料、油糖用量和烹调方式会影响实际热量。"
+    },
+    "cfs_regional_79339d9a8b7b": {
+      "name_zh": "雪耳海底椰椰汁糖水",
+      "status": "verified_reference",
+      "category": "中式甜品与糖水",
+      "source_label": "香港食物安全中心",
+      "search_names": [
+        "Snow fungus and sea coconut in coconut milk sweet soup"
+      ],
+      "kcal_per_100g_low": 69.0,
+      "kcal_per_100g_high": 69.0,
+      "source_urls": [
+        "https://www.cfs.gov.hk/resources/Nutrient%20profiles_FRL.xlsx"
+      ],
+      "references": [
+        {
+          "description": "香港食物安全中心营养成分表 · 雪耳海底椰椰汁糖水（每100克 69 千卡）",
+          "kcal_per_100g": 69.0,
+          "url": "https://www.cfs.gov.hk/resources/Nutrient%20profiles_FRL.xlsx"
+        }
+      ],
+      "note": "按香港食物安全中心参考样本和你输入的可食重量计算。配料、油糖用量和烹调方式会影响实际热量。"
+    },
+    "cfs_regional_02f6f277c65f": {
+      "name_zh": "栗子糊",
+      "status": "verified_reference",
+      "category": "中式甜品与糖水",
+      "source_label": "香港食物安全中心",
+      "search_names": [
+        "Chestnut sweet soup"
+      ],
+      "kcal_per_100g_low": 78.0,
+      "kcal_per_100g_high": 78.0,
+      "source_urls": [
+        "https://www.cfs.gov.hk/resources/Nutrient%20profiles_FRL.xlsx"
+      ],
+      "references": [
+        {
+          "description": "香港食物安全中心营养成分表 · 栗子糊（每100克 78 千卡）",
+          "kcal_per_100g": 78.0,
+          "url": "https://www.cfs.gov.hk/resources/Nutrient%20profiles_FRL.xlsx"
+        }
+      ],
+      "note": "按香港食物安全中心参考样本和你输入的可食重量计算。配料、油糖用量和烹调方式会影响实际热量。"
+    },
+    "cfs_regional_5951a18672a1": {
+      "name_zh": "砵仔糕（黄糖红豆）",
+      "status": "verified_reference",
+      "category": "中式甜品与糖水",
+      "source_label": "香港食物安全中心",
+      "search_names": [
+        "砵仔糕 （黃糖紅豆）",
+        "Red Bean Puddings (Brown sugar)"
+      ],
+      "kcal_per_100g_low": 130.0,
+      "kcal_per_100g_high": 130.0,
+      "source_urls": [
+        "https://www.cfs.gov.hk/resources/Nutrient%20profiles_FRL.xlsx"
+      ],
+      "references": [
+        {
+          "description": "香港食物安全中心营养成分表 · 砵仔糕（黄糖红豆）（每100克 130 千卡）",
+          "kcal_per_100g": 130.0,
+          "url": "https://www.cfs.gov.hk/resources/Nutrient%20profiles_FRL.xlsx"
+        }
+      ],
+      "note": "按香港食物安全中心参考样本和你输入的可食重量计算。配料、油糖用量和烹调方式会影响实际热量。"
+    },
+    "cfs_regional_fb4cc54d3115": {
+      "name_zh": "珍珠奶茶（原味，2018）",
+      "status": "verified_reference",
+      "category": "茶饮",
+      "source_label": "香港食物安全中心",
+      "search_names": [
+        "珍珠奶茶",
+        "Pearl tapioca milk tea"
+      ],
+      "kcal_per_100g_low": 58,
+      "kcal_per_100g_high": 94,
+      "source_urls": [
+        "https://www.cfs.gov.hk/english/programme/programme_rafs/files/Sugar_and_energy_in_tea_based_beverages.pdf#page=36"
+      ],
+      "references": [
+        {
+          "description": "香港食安中心茶饮研究第36页 · 珍珠奶茶原味样本每100克能量最低 58 千卡",
+          "kcal_per_100g": 58,
+          "url": "https://www.cfs.gov.hk/english/programme/programme_rafs/files/Sugar_and_energy_in_tea_based_beverages.pdf#page=36"
+        },
+        {
+          "description": "香港食安中心茶饮研究第36页 · 珍珠奶茶原味样本每100克能量最高 94 千卡",
+          "kcal_per_100g": 94,
+          "url": "https://www.cfs.gov.hk/english/programme/programme_rafs/files/Sugar_and_energy_in_tea_based_beverages.pdf#page=36"
+        }
+      ],
+      "note": "2018年香港非预包装原味样本均值为每100克 78 千卡。热量区间按该研究中观测到的最低与最高能量密度和你输入的实际可食克数计算。",
+      "range_kind": "observed_sample_range",
+      "serving": {
+        "grams": 520,
+        "unit": "杯",
+        "source": "https://www.cfs.gov.hk/english/programme/programme_rafs/files/Sugar_and_energy_in_tea_based_beverages.pdf#page=36",
+        "source_label": "香港食安中心茶饮研究 · 第36页"
+      }
+    },
+    "cfs_regional_1927db829183": {
+      "name_zh": "芋香奶茶（原味，2018）",
+      "status": "verified_reference",
+      "category": "茶饮",
+      "source_label": "香港食物安全中心",
+      "search_names": [
+        "芋香奶茶",
+        "Taro milk tea"
+      ],
+      "kcal_per_100g_low": 45,
+      "kcal_per_100g_high": 100,
+      "source_urls": [
+        "https://www.cfs.gov.hk/english/programme/programme_rafs/files/Sugar_and_energy_in_tea_based_beverages.pdf#page=36"
+      ],
+      "references": [
+        {
+          "description": "香港食安中心茶饮研究第36页 · 芋香奶茶原味样本每100克能量最低 45 千卡",
+          "kcal_per_100g": 45,
+          "url": "https://www.cfs.gov.hk/english/programme/programme_rafs/files/Sugar_and_energy_in_tea_based_beverages.pdf#page=36"
+        },
+        {
+          "description": "香港食安中心茶饮研究第36页 · 芋香奶茶原味样本每100克能量最高 100 千卡",
+          "kcal_per_100g": 100,
+          "url": "https://www.cfs.gov.hk/english/programme/programme_rafs/files/Sugar_and_energy_in_tea_based_beverages.pdf#page=36"
+        }
+      ],
+      "note": "2018年香港非预包装原味样本均值为每100克 74 千卡。热量区间按该研究中观测到的最低与最高能量密度和你输入的实际可食克数计算。",
+      "range_kind": "observed_sample_range",
+      "serving": {
+        "grams": 550,
+        "unit": "杯",
+        "source": "https://www.cfs.gov.hk/english/programme/programme_rafs/files/Sugar_and_energy_in_tea_based_beverages.pdf#page=36",
+        "source_label": "香港食安中心茶饮研究 · 第36页"
+      }
+    },
+    "cfs_regional_669f9ec9c7a4": {
+      "name_zh": "芝士奶盖绿茶（原味，2018）",
+      "status": "verified_reference",
+      "category": "茶饮",
+      "source_label": "香港食物安全中心",
+      "search_names": [
+        "芝士奶盖绿茶",
+        "芝士奶蓋／奶蓋綠茶",
+        "Cheese milk foam/Milk foam"
+      ],
+      "kcal_per_100g_low": 40,
+      "kcal_per_100g_high": 74,
+      "source_urls": [
+        "https://www.cfs.gov.hk/english/programme/programme_rafs/files/Sugar_and_energy_in_tea_based_beverages.pdf#page=36"
+      ],
+      "references": [
+        {
+          "description": "香港食安中心茶饮研究第36页 · 芝士奶盖绿茶原味样本每100克能量最低 40 千卡",
+          "kcal_per_100g": 40,
+          "url": "https://www.cfs.gov.hk/english/programme/programme_rafs/files/Sugar_and_energy_in_tea_based_beverages.pdf#page=36"
+        },
+        {
+          "description": "香港食安中心茶饮研究第36页 · 芝士奶盖绿茶原味样本每100克能量最高 74 千卡",
+          "kcal_per_100g": 74,
+          "url": "https://www.cfs.gov.hk/english/programme/programme_rafs/files/Sugar_and_energy_in_tea_based_beverages.pdf#page=36"
+        }
+      ],
+      "note": "2018年香港非预包装原味样本均值为每100克 57 千卡。热量区间按该研究中观测到的最低与最高能量密度和你输入的实际可食克数计算。",
+      "range_kind": "observed_sample_range",
+      "serving": {
+        "grams": 580,
+        "unit": "杯",
+        "source": "https://www.cfs.gov.hk/english/programme/programme_rafs/files/Sugar_and_energy_in_tea_based_beverages.pdf#page=36",
+        "source_label": "香港食安中心茶饮研究 · 第36页"
+      }
+    },
+    "cfs_regional_8f4cd943d4cc": {
+      "name_zh": "抹茶拿铁（原味，2018）",
+      "status": "verified_reference",
+      "category": "茶饮",
+      "source_label": "香港食物安全中心",
+      "search_names": [
+        "抹茶拿铁",
+        "抹茶拿鐵",
+        "Matcha Latte"
+      ],
+      "kcal_per_100g_low": 38,
+      "kcal_per_100g_high": 74,
+      "source_urls": [
+        "https://www.cfs.gov.hk/english/programme/programme_rafs/files/Sugar_and_energy_in_tea_based_beverages.pdf#page=36"
+      ],
+      "references": [
+        {
+          "description": "香港食安中心茶饮研究第36页 · 抹茶拿铁原味样本每100克能量最低 38 千卡",
+          "kcal_per_100g": 38,
+          "url": "https://www.cfs.gov.hk/english/programme/programme_rafs/files/Sugar_and_energy_in_tea_based_beverages.pdf#page=36"
+        },
+        {
+          "description": "香港食安中心茶饮研究第36页 · 抹茶拿铁原味样本每100克能量最高 74 千卡",
+          "kcal_per_100g": 74,
+          "url": "https://www.cfs.gov.hk/english/programme/programme_rafs/files/Sugar_and_energy_in_tea_based_beverages.pdf#page=36"
+        }
+      ],
+      "note": "2018年香港非预包装原味样本均值为每100克 56 千卡。热量区间按该研究中观测到的最低与最高能量密度和你输入的实际可食克数计算。",
+      "range_kind": "observed_sample_range",
+      "serving": {
+        "grams": 490,
+        "unit": "杯",
+        "source": "https://www.cfs.gov.hk/english/programme/programme_rafs/files/Sugar_and_energy_in_tea_based_beverages.pdf#page=36",
+        "source_label": "香港食安中心茶饮研究 · 第36页"
+      }
+    },
+    "cfs_regional_e77f94f4ee10": {
+      "name_zh": "百香果红茶（原味，2018）",
+      "status": "verified_reference",
+      "category": "茶饮",
+      "source_label": "香港食物安全中心",
+      "search_names": [
+        "百香果红茶",
+        "百香果紅茶",
+        "Passion fruit black tea"
+      ],
+      "kcal_per_100g_low": 30,
+      "kcal_per_100g_high": 56,
+      "source_urls": [
+        "https://www.cfs.gov.hk/english/programme/programme_rafs/files/Sugar_and_energy_in_tea_based_beverages.pdf#page=36"
+      ],
+      "references": [
+        {
+          "description": "香港食安中心茶饮研究第36页 · 百香果红茶原味样本每100克能量最低 30 千卡",
+          "kcal_per_100g": 30,
+          "url": "https://www.cfs.gov.hk/english/programme/programme_rafs/files/Sugar_and_energy_in_tea_based_beverages.pdf#page=36"
+        },
+        {
+          "description": "香港食安中心茶饮研究第36页 · 百香果红茶原味样本每100克能量最高 56 千卡",
+          "kcal_per_100g": 56,
+          "url": "https://www.cfs.gov.hk/english/programme/programme_rafs/files/Sugar_and_energy_in_tea_based_beverages.pdf#page=36"
+        }
+      ],
+      "note": "2018年香港非预包装原味样本均值为每100克 41 千卡。热量区间按该研究中观测到的最低与最高能量密度和你输入的实际可食克数计算。",
+      "range_kind": "observed_sample_range",
+      "serving": {
+        "grams": 530,
+        "unit": "杯",
+        "source": "https://www.cfs.gov.hk/english/programme/programme_rafs/files/Sugar_and_energy_in_tea_based_beverages.pdf#page=36",
+        "source_label": "香港食安中心茶饮研究 · 第36页"
+      }
+    },
+    "cfs_regional_52a4b7553823": {
+      "name_zh": "芒果绿茶（原味，2018）",
+      "status": "verified_reference",
+      "category": "茶饮",
+      "source_label": "香港食物安全中心",
+      "search_names": [
+        "芒果绿茶",
+        "芒果綠茶",
+        "Mango green tea"
+      ],
+      "kcal_per_100g_low": 30,
+      "kcal_per_100g_high": 46,
+      "source_urls": [
+        "https://www.cfs.gov.hk/english/programme/programme_rafs/files/Sugar_and_energy_in_tea_based_beverages.pdf#page=36"
+      ],
+      "references": [
+        {
+          "description": "香港食安中心茶饮研究第36页 · 芒果绿茶原味样本每100克能量最低 30 千卡",
+          "kcal_per_100g": 30,
+          "url": "https://www.cfs.gov.hk/english/programme/programme_rafs/files/Sugar_and_energy_in_tea_based_beverages.pdf#page=36"
+        },
+        {
+          "description": "香港食安中心茶饮研究第36页 · 芒果绿茶原味样本每100克能量最高 46 千卡",
+          "kcal_per_100g": 46,
+          "url": "https://www.cfs.gov.hk/english/programme/programme_rafs/files/Sugar_and_energy_in_tea_based_beverages.pdf#page=36"
+        }
+      ],
+      "note": "2018年香港非预包装原味样本均值为每100克 37 千卡。热量区间按该研究中观测到的最低与最高能量密度和你输入的实际可食克数计算。",
+      "range_kind": "observed_sample_range",
+      "serving": {
+        "grams": 590,
+        "unit": "杯",
+        "source": "https://www.cfs.gov.hk/english/programme/programme_rafs/files/Sugar_and_energy_in_tea_based_beverages.pdf#page=36",
+        "source_label": "香港食安中心茶饮研究 · 第36页"
+      }
+    },
+    "cfs_regional_cc70ce852163": {
+      "name_zh": "茉莉绿茶（原味，2018）",
+      "status": "verified_reference",
+      "category": "茶饮",
+      "source_label": "香港食物安全中心",
+      "search_names": [
+        "茉莉绿茶",
+        "茉莉綠茶",
+        "Jasmine green tea"
+      ],
+      "kcal_per_100g_low": 21,
+      "kcal_per_100g_high": 36,
+      "source_urls": [
+        "https://www.cfs.gov.hk/english/programme/programme_rafs/files/Sugar_and_energy_in_tea_based_beverages.pdf#page=36"
+      ],
+      "references": [
+        {
+          "description": "香港食安中心茶饮研究第36页 · 茉莉绿茶原味样本每100克能量最低 21 千卡",
+          "kcal_per_100g": 21,
+          "url": "https://www.cfs.gov.hk/english/programme/programme_rafs/files/Sugar_and_energy_in_tea_based_beverages.pdf#page=36"
+        },
+        {
+          "description": "香港食安中心茶饮研究第36页 · 茉莉绿茶原味样本每100克能量最高 36 千卡",
+          "kcal_per_100g": 36,
+          "url": "https://www.cfs.gov.hk/english/programme/programme_rafs/files/Sugar_and_energy_in_tea_based_beverages.pdf#page=36"
+        }
+      ],
+      "note": "2018年香港非预包装原味样本均值为每100克 29 千卡。热量区间按该研究中观测到的最低与最高能量密度和你输入的实际可食克数计算。",
+      "range_kind": "observed_sample_range",
+      "serving": {
+        "grams": 590,
+        "unit": "杯",
+        "source": "https://www.cfs.gov.hk/english/programme/programme_rafs/files/Sugar_and_energy_in_tea_based_beverages.pdf#page=36",
+        "source_label": "香港食安中心茶饮研究 · 第36页"
+      }
+    },
+    "cfs_regional_8736bc9129c1": {
+      "name_zh": "蜂蜜绿茶（原味，2018）",
+      "status": "verified_reference",
+      "category": "茶饮",
+      "source_label": "香港食物安全中心",
+      "search_names": [
+        "蜂蜜绿茶",
+        "蜂蜜綠茶",
+        "Honey green tea"
+      ],
+      "kcal_per_100g_low": 20,
+      "kcal_per_100g_high": 40,
+      "source_urls": [
+        "https://www.cfs.gov.hk/english/programme/programme_rafs/files/Sugar_and_energy_in_tea_based_beverages.pdf#page=36"
+      ],
+      "references": [
+        {
+          "description": "香港食安中心茶饮研究第36页 · 蜂蜜绿茶原味样本每100克能量最低 20 千卡",
+          "kcal_per_100g": 20,
+          "url": "https://www.cfs.gov.hk/english/programme/programme_rafs/files/Sugar_and_energy_in_tea_based_beverages.pdf#page=36"
+        },
+        {
+          "description": "香港食安中心茶饮研究第36页 · 蜂蜜绿茶原味样本每100克能量最高 40 千卡",
+          "kcal_per_100g": 40,
+          "url": "https://www.cfs.gov.hk/english/programme/programme_rafs/files/Sugar_and_energy_in_tea_based_beverages.pdf#page=36"
+        }
+      ],
+      "note": "2018年香港非预包装原味样本均值为每100克 29 千卡。热量区间按该研究中观测到的最低与最高能量密度和你输入的实际可食克数计算。",
+      "range_kind": "observed_sample_range",
+      "serving": {
+        "grams": 510,
+        "unit": "杯",
+        "source": "https://www.cfs.gov.hk/english/programme/programme_rafs/files/Sugar_and_energy_in_tea_based_beverages.pdf#page=36",
+        "source_label": "香港食安中心茶饮研究 · 第36页"
+      }
+    }
+  },
+  "source_sha256": {
+    "https://www.cfs.gov.hk/resources/Nutrient%20profiles_FRL.xlsx": "75c77d304a3d2199a1bac3326e9e0458e798f5519e569f4422556b3104ec475d",
+    "https://www.cfs.gov.hk/english/programme/programme_rafs/files/Sugar_and_energy_in_tea_based_beverages.pdf#page=36": "39426e9461c5b330c67179cd2ed7e8bc9130febfa7138a21d003b0bc9bcddbea"
+  }
+}

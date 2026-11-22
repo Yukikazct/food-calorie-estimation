@@ -1,0 +1,870 @@
+{
+  "schema_version": 1,
+  "unit": "kcal_per_100g",
+  "entries": {
+    "omni_recipe_1": {
+      "name_zh": "麻婆豆腐（OmniFood8K 研究配方）",
+      "status": "verified_reference",
+      "category": "研究配方",
+      "source_label": "OmniFood8K · 食材能量换算",
+      "search_names": [
+        "麻婆豆腐",
+        "Mapo tofu"
+      ],
+      "kcal_per_100g_low": 191.2,
+      "kcal_per_100g_high": 191.2,
+      "source_urls": [
+        "https://doi.org/10.48550/arXiv.2604.12356",
+        "https://drive.google.com/file/d/1tUIa1jXMLxRGLyex_jVkmqmHneIMU0wG/view"
+      ],
+      "references": [
+        {
+          "description": "OmniFood8K · 麻婆豆腐，配方 ID 1，每100克 191.2 千卡",
+          "kcal_per_100g": 191.2,
+          "url": "https://drive.google.com/file/d/1tUIa1jXMLxRGLyex_jVkmqmHneIMU0wG/view"
+        }
+      ],
+      "note": "用研究记录的样品重量及食材能量总和换算，仅对应此研究配方。食用时请按实际克数填写。"
+    },
+    "omni_recipe_4": {
+      "name_zh": "青椒豆腐（OmniFood8K 研究配方）",
+      "status": "verified_reference",
+      "category": "研究配方",
+      "source_label": "OmniFood8K · 食材能量换算",
+      "search_names": [
+        "青椒豆腐",
+        "Green pepper with tofu"
+      ],
+      "kcal_per_100g_low": 163.4,
+      "kcal_per_100g_high": 163.4,
+      "source_urls": [
+        "https://doi.org/10.48550/arXiv.2604.12356",
+        "https://drive.google.com/file/d/1tUIa1jXMLxRGLyex_jVkmqmHneIMU0wG/view"
+      ],
+      "references": [
+        {
+          "description": "OmniFood8K · 青椒豆腐，配方 ID 4，每100克 163.4 千卡",
+          "kcal_per_100g": 163.4,
+          "url": "https://drive.google.com/file/d/1tUIa1jXMLxRGLyex_jVkmqmHneIMU0wG/view"
+        }
+      ],
+      "note": "用研究记录的样品重量及食材能量总和换算，仅对应此研究配方。食用时请按实际克数填写。"
+    },
+    "omni_recipe_25": {
+      "name_zh": "西红柿炒鸡蛋（OmniFood8K 研究配方）",
+      "status": "verified_reference",
+      "category": "研究配方",
+      "source_label": "OmniFood8K · 食材能量换算",
+      "search_names": [
+        "西红柿炒鸡蛋",
+        "Scrambled eggs with tomato"
+      ],
+      "kcal_per_100g_low": 123.6,
+      "kcal_per_100g_high": 123.6,
+      "source_urls": [
+        "https://doi.org/10.48550/arXiv.2604.12356",
+        "https://drive.google.com/file/d/1tUIa1jXMLxRGLyex_jVkmqmHneIMU0wG/view"
+      ],
+      "references": [
+        {
+          "description": "OmniFood8K · 西红柿炒鸡蛋，配方 ID 25，每100克 123.6 千卡",
+          "kcal_per_100g": 123.6,
+          "url": "https://drive.google.com/file/d/1tUIa1jXMLxRGLyex_jVkmqmHneIMU0wG/view"
+        }
+      ],
+      "note": "用研究记录的样品重量及食材能量总和换算，仅对应此研究配方。食用时请按实际克数填写。"
+    },
+    "omni_recipe_37": {
+      "name_zh": "青椒火腿肠（OmniFood8K 研究配方）",
+      "status": "verified_reference",
+      "category": "研究配方",
+      "source_label": "OmniFood8K · 食材能量换算",
+      "search_names": [
+        "青椒火腿肠",
+        "Stir-fried green pepper with sausage"
+      ],
+      "kcal_per_100g_low": 239.7,
+      "kcal_per_100g_high": 239.7,
+      "source_urls": [
+        "https://doi.org/10.48550/arXiv.2604.12356",
+        "https://drive.google.com/file/d/1tUIa1jXMLxRGLyex_jVkmqmHneIMU0wG/view"
+      ],
+      "references": [
+        {
+          "description": "OmniFood8K · 青椒火腿肠，配方 ID 37，每100克 239.7 千卡",
+          "kcal_per_100g": 239.7,
+          "url": "https://drive.google.com/file/d/1tUIa1jXMLxRGLyex_jVkmqmHneIMU0wG/view"
+        }
+      ],
+      "note": "用研究记录的样品重量及食材能量总和换算，仅对应此研究配方。食用时请按实际克数填写。"
+    },
+    "omni_recipe_53": {
+      "name_zh": "青椒土豆丝（OmniFood8K 研究配方）",
+      "status": "verified_reference",
+      "category": "研究配方",
+      "source_label": "OmniFood8K · 食材能量换算",
+      "search_names": [
+        "青椒土豆丝",
+        "Stir-fried green pepper with shredded potato"
+      ],
+      "kcal_per_100g_low": 138.4,
+      "kcal_per_100g_high": 138.4,
+      "source_urls": [
+        "https://doi.org/10.48550/arXiv.2604.12356",
+        "https://drive.google.com/file/d/1tUIa1jXMLxRGLyex_jVkmqmHneIMU0wG/view"
+      ],
+      "references": [
+        {
+          "description": "OmniFood8K · 青椒土豆丝，配方 ID 53，每100克 138.4 千卡",
+          "kcal_per_100g": 138.4,
+          "url": "https://drive.google.com/file/d/1tUIa1jXMLxRGLyex_jVkmqmHneIMU0wG/view"
+        }
+      ],
+      "note": "用研究记录的样品重量及食材能量总和换算，仅对应此研究配方。食用时请按实际克数填写。"
+    },
+    "omni_recipe_61": {
+      "name_zh": "黄瓜鸡蛋（OmniFood8K 研究配方）",
+      "status": "verified_reference",
+      "category": "研究配方",
+      "source_label": "OmniFood8K · 食材能量换算",
+      "search_names": [
+        "黄瓜鸡蛋",
+        "Cucumber with egg"
+      ],
+      "kcal_per_100g_low": 145.1,
+      "kcal_per_100g_high": 145.1,
+      "source_urls": [
+        "https://doi.org/10.48550/arXiv.2604.12356",
+        "https://drive.google.com/file/d/1tUIa1jXMLxRGLyex_jVkmqmHneIMU0wG/view"
+      ],
+      "references": [
+        {
+          "description": "OmniFood8K · 黄瓜鸡蛋，配方 ID 61，每100克 145.1 千卡",
+          "kcal_per_100g": 145.1,
+          "url": "https://drive.google.com/file/d/1tUIa1jXMLxRGLyex_jVkmqmHneIMU0wG/view"
+        }
+      ],
+      "note": "用研究记录的样品重量及食材能量总和换算，仅对应此研究配方。食用时请按实际克数填写。"
+    },
+    "omni_recipe_70": {
+      "name_zh": "黄瓜火腿肠（OmniFood8K 研究配方）",
+      "status": "verified_reference",
+      "category": "研究配方",
+      "source_label": "OmniFood8K · 食材能量换算",
+      "search_names": [
+        "黄瓜火腿肠",
+        "Cucumber with sausage"
+      ],
+      "kcal_per_100g_low": 174.8,
+      "kcal_per_100g_high": 174.8,
+      "source_urls": [
+        "https://doi.org/10.48550/arXiv.2604.12356",
+        "https://drive.google.com/file/d/1tUIa1jXMLxRGLyex_jVkmqmHneIMU0wG/view"
+      ],
+      "references": [
+        {
+          "description": "OmniFood8K · 黄瓜火腿肠，配方 ID 70，每100克 174.8 千卡",
+          "kcal_per_100g": 174.8,
+          "url": "https://drive.google.com/file/d/1tUIa1jXMLxRGLyex_jVkmqmHneIMU0wG/view"
+        }
+      ],
+      "note": "用研究记录的样品重量及食材能量总和换算，仅对应此研究配方。食用时请按实际克数填写。"
+    },
+    "omni_recipe_73": {
+      "name_zh": "醋溜土豆丝（OmniFood8K 研究配方）",
+      "status": "verified_reference",
+      "category": "研究配方",
+      "source_label": "OmniFood8K · 食材能量换算",
+      "search_names": [
+        "醋溜土豆丝",
+        "Hot and sour shredded potato"
+      ],
+      "kcal_per_100g_low": 157.4,
+      "kcal_per_100g_high": 157.4,
+      "source_urls": [
+        "https://doi.org/10.48550/arXiv.2604.12356",
+        "https://drive.google.com/file/d/1tUIa1jXMLxRGLyex_jVkmqmHneIMU0wG/view"
+      ],
+      "references": [
+        {
+          "description": "OmniFood8K · 醋溜土豆丝，配方 ID 73，每100克 157.4 千卡",
+          "kcal_per_100g": 157.4,
+          "url": "https://drive.google.com/file/d/1tUIa1jXMLxRGLyex_jVkmqmHneIMU0wG/view"
+        }
+      ],
+      "note": "用研究记录的样品重量及食材能量总和换算，仅对应此研究配方。食用时请按实际克数填写。"
+    },
+    "omni_recipe_84": {
+      "name_zh": "青椒炒肉（OmniFood8K 研究配方）",
+      "status": "verified_reference",
+      "category": "研究配方",
+      "source_label": "OmniFood8K · 食材能量换算",
+      "search_names": [
+        "青椒炒肉",
+        "Stir-fried green pepper with meat"
+      ],
+      "kcal_per_100g_low": 357.1,
+      "kcal_per_100g_high": 357.1,
+      "source_urls": [
+        "https://doi.org/10.48550/arXiv.2604.12356",
+        "https://drive.google.com/file/d/1tUIa1jXMLxRGLyex_jVkmqmHneIMU0wG/view"
+      ],
+      "references": [
+        {
+          "description": "OmniFood8K · 青椒炒肉，配方 ID 84，每100克 357.1 千卡",
+          "kcal_per_100g": 357.1,
+          "url": "https://drive.google.com/file/d/1tUIa1jXMLxRGLyex_jVkmqmHneIMU0wG/view"
+        }
+      ],
+      "note": "用研究记录的样品重量及食材能量总和换算，仅对应此研究配方。食用时请按实际克数填写。"
+    },
+    "omni_recipe_96": {
+      "name_zh": "肉末茄子（OmniFood8K 研究配方）",
+      "status": "verified_reference",
+      "category": "研究配方",
+      "source_label": "OmniFood8K · 食材能量换算",
+      "search_names": [
+        "肉末茄子",
+        "Minced meat with eggplant"
+      ],
+      "kcal_per_100g_low": 231.6,
+      "kcal_per_100g_high": 231.6,
+      "source_urls": [
+        "https://doi.org/10.48550/arXiv.2604.12356",
+        "https://drive.google.com/file/d/1tUIa1jXMLxRGLyex_jVkmqmHneIMU0wG/view"
+      ],
+      "references": [
+        {
+          "description": "OmniFood8K · 肉末茄子，配方 ID 96，每100克 231.6 千卡",
+          "kcal_per_100g": 231.6,
+          "url": "https://drive.google.com/file/d/1tUIa1jXMLxRGLyex_jVkmqmHneIMU0wG/view"
+        }
+      ],
+      "note": "用研究记录的样品重量及食材能量总和换算，仅对应此研究配方。食用时请按实际克数填写。"
+    },
+    "omni_recipe_106": {
+      "name_zh": "土豆肉丝（OmniFood8K 研究配方）",
+      "status": "verified_reference",
+      "category": "研究配方",
+      "source_label": "OmniFood8K · 食材能量换算",
+      "search_names": [
+        "土豆肉丝",
+        "Shredded pork with potato"
+      ],
+      "kcal_per_100g_low": 364.9,
+      "kcal_per_100g_high": 364.9,
+      "source_urls": [
+        "https://doi.org/10.48550/arXiv.2604.12356",
+        "https://drive.google.com/file/d/1tUIa1jXMLxRGLyex_jVkmqmHneIMU0wG/view"
+      ],
+      "references": [
+        {
+          "description": "OmniFood8K · 土豆肉丝，配方 ID 106，每100克 364.9 千卡",
+          "kcal_per_100g": 364.9,
+          "url": "https://drive.google.com/file/d/1tUIa1jXMLxRGLyex_jVkmqmHneIMU0wG/view"
+        }
+      ],
+      "note": "用研究记录的样品重量及食材能量总和换算，仅对应此研究配方。食用时请按实际克数填写。"
+    },
+    "omni_recipe_123": {
+      "name_zh": "青椒茄子（OmniFood8K 研究配方）",
+      "status": "verified_reference",
+      "category": "研究配方",
+      "source_label": "OmniFood8K · 食材能量换算",
+      "search_names": [
+        "青椒茄子",
+        "Stir-fried green pepper with eggplant"
+      ],
+      "kcal_per_100g_low": 100.4,
+      "kcal_per_100g_high": 100.4,
+      "source_urls": [
+        "https://doi.org/10.48550/arXiv.2604.12356",
+        "https://drive.google.com/file/d/1tUIa1jXMLxRGLyex_jVkmqmHneIMU0wG/view"
+      ],
+      "references": [
+        {
+          "description": "OmniFood8K · 青椒茄子，配方 ID 123，每100克 100.4 千卡",
+          "kcal_per_100g": 100.4,
+          "url": "https://drive.google.com/file/d/1tUIa1jXMLxRGLyex_jVkmqmHneIMU0wG/view"
+        }
+      ],
+      "note": "用研究记录的样品重量及食材能量总和换算，仅对应此研究配方。食用时请按实际克数填写。"
+    },
+    "omni_recipe_124": {
+      "name_zh": "青椒煎蛋（OmniFood8K 研究配方）",
+      "status": "verified_reference",
+      "category": "研究配方",
+      "source_label": "OmniFood8K · 食材能量换算",
+      "search_names": [
+        "青椒煎蛋",
+        "Pan-fried egg with green pepper"
+      ],
+      "kcal_per_100g_low": 274.7,
+      "kcal_per_100g_high": 274.7,
+      "source_urls": [
+        "https://doi.org/10.48550/arXiv.2604.12356",
+        "https://drive.google.com/file/d/1tUIa1jXMLxRGLyex_jVkmqmHneIMU0wG/view"
+      ],
+      "references": [
+        {
+          "description": "OmniFood8K · 青椒煎蛋，配方 ID 124，每100克 274.7 千卡",
+          "kcal_per_100g": 274.7,
+          "url": "https://drive.google.com/file/d/1tUIa1jXMLxRGLyex_jVkmqmHneIMU0wG/view"
+        }
+      ],
+      "note": "用研究记录的样品重量及食材能量总和换算，仅对应此研究配方。食用时请按实际克数填写。"
+    },
+    "omni_recipe_127": {
+      "name_zh": "清炒空心菜（OmniFood8K 研究配方）",
+      "status": "verified_reference",
+      "category": "研究配方",
+      "source_label": "OmniFood8K · 食材能量换算",
+      "search_names": [
+        "清炒空心菜",
+        "Stir-fried water spinach"
+      ],
+      "kcal_per_100g_low": 165.8,
+      "kcal_per_100g_high": 165.8,
+      "source_urls": [
+        "https://doi.org/10.48550/arXiv.2604.12356",
+        "https://drive.google.com/file/d/1tUIa1jXMLxRGLyex_jVkmqmHneIMU0wG/view"
+      ],
+      "references": [
+        {
+          "description": "OmniFood8K · 清炒空心菜，配方 ID 127，每100克 165.8 千卡",
+          "kcal_per_100g": 165.8,
+          "url": "https://drive.google.com/file/d/1tUIa1jXMLxRGLyex_jVkmqmHneIMU0wG/view"
+        }
+      ],
+      "note": "用研究记录的样品重量及食材能量总和换算，仅对应此研究配方。食用时请按实际克数填写。"
+    },
+    "omni_recipe_136": {
+      "name_zh": "荷包蛋（OmniFood8K 研究配方）",
+      "status": "verified_reference",
+      "category": "研究配方",
+      "source_label": "OmniFood8K · 食材能量换算",
+      "search_names": [
+        "荷包蛋",
+        "Fried egg"
+      ],
+      "kcal_per_100g_low": 397.3,
+      "kcal_per_100g_high": 397.3,
+      "source_urls": [
+        "https://doi.org/10.48550/arXiv.2604.12356",
+        "https://drive.google.com/file/d/1tUIa1jXMLxRGLyex_jVkmqmHneIMU0wG/view"
+      ],
+      "references": [
+        {
+          "description": "OmniFood8K · 荷包蛋，配方 ID 136，每100克 397.3 千卡",
+          "kcal_per_100g": 397.3,
+          "url": "https://drive.google.com/file/d/1tUIa1jXMLxRGLyex_jVkmqmHneIMU0wG/view"
+        }
+      ],
+      "note": "用研究记录的样品重量及食材能量总和换算，仅对应此研究配方。食用时请按实际克数填写。"
+    },
+    "omni_recipe_149": {
+      "name_zh": "蛋炒饭（OmniFood8K 研究配方）",
+      "status": "verified_reference",
+      "category": "研究配方",
+      "source_label": "OmniFood8K · 食材能量换算",
+      "search_names": [
+        "蛋炒饭",
+        "Egg fried rice"
+      ],
+      "kcal_per_100g_low": 167.4,
+      "kcal_per_100g_high": 167.4,
+      "source_urls": [
+        "https://doi.org/10.48550/arXiv.2604.12356",
+        "https://drive.google.com/file/d/1tUIa1jXMLxRGLyex_jVkmqmHneIMU0wG/view"
+      ],
+      "references": [
+        {
+          "description": "OmniFood8K · 蛋炒饭，配方 ID 149，每100克 167.4 千卡",
+          "kcal_per_100g": 167.4,
+          "url": "https://drive.google.com/file/d/1tUIa1jXMLxRGLyex_jVkmqmHneIMU0wG/view"
+        }
+      ],
+      "note": "用研究记录的样品重量及食材能量总和换算，仅对应此研究配方。食用时请按实际克数填写。"
+    },
+    "omni_recipe_157": {
+      "name_zh": "凉拌黄瓜（OmniFood8K 研究配方）",
+      "status": "verified_reference",
+      "category": "研究配方",
+      "source_label": "OmniFood8K · 食材能量换算",
+      "search_names": [
+        "凉拌黄瓜",
+        "Cold cucumber salad"
+      ],
+      "kcal_per_100g_low": 19.2,
+      "kcal_per_100g_high": 19.2,
+      "source_urls": [
+        "https://doi.org/10.48550/arXiv.2604.12356",
+        "https://drive.google.com/file/d/1tUIa1jXMLxRGLyex_jVkmqmHneIMU0wG/view"
+      ],
+      "references": [
+        {
+          "description": "OmniFood8K · 凉拌黄瓜，配方 ID 157，每100克 19.2 千卡",
+          "kcal_per_100g": 19.2,
+          "url": "https://drive.google.com/file/d/1tUIa1jXMLxRGLyex_jVkmqmHneIMU0wG/view"
+        }
+      ],
+      "note": "用研究记录的样品重量及食材能量总和换算，仅对应此研究配方。食用时请按实际克数填写。"
+    },
+    "omni_recipe_160": {
+      "name_zh": "紫菜蛋花汤（OmniFood8K 研究配方）",
+      "status": "verified_reference",
+      "category": "研究配方",
+      "source_label": "OmniFood8K · 食材能量换算",
+      "search_names": [
+        "紫菜蛋花汤",
+        "Laver and egg drop soup"
+      ],
+      "kcal_per_100g_low": 11.9,
+      "kcal_per_100g_high": 11.9,
+      "source_urls": [
+        "https://doi.org/10.48550/arXiv.2604.12356",
+        "https://drive.google.com/file/d/1tUIa1jXMLxRGLyex_jVkmqmHneIMU0wG/view"
+      ],
+      "references": [
+        {
+          "description": "OmniFood8K · 紫菜蛋花汤，配方 ID 160，每100克 11.9 千卡",
+          "kcal_per_100g": 11.9,
+          "url": "https://drive.google.com/file/d/1tUIa1jXMLxRGLyex_jVkmqmHneIMU0wG/view"
+        }
+      ],
+      "note": "用研究记录的样品重量及食材能量总和换算，仅对应此研究配方。食用时请按实际克数填写。"
+    },
+    "omni_recipe_198": {
+      "name_zh": "豌豆炒玉米（OmniFood8K 研究配方）",
+      "status": "verified_reference",
+      "category": "研究配方",
+      "source_label": "OmniFood8K · 食材能量换算",
+      "search_names": [
+        "豌豆炒玉米",
+        "Stir-fried peas with corn"
+      ],
+      "kcal_per_100g_low": 228.9,
+      "kcal_per_100g_high": 228.9,
+      "source_urls": [
+        "https://doi.org/10.48550/arXiv.2604.12356",
+        "https://drive.google.com/file/d/1tUIa1jXMLxRGLyex_jVkmqmHneIMU0wG/view"
+      ],
+      "references": [
+        {
+          "description": "OmniFood8K · 豌豆炒玉米，配方 ID 198，每100克 228.9 千卡",
+          "kcal_per_100g": 228.9,
+          "url": "https://drive.google.com/file/d/1tUIa1jXMLxRGLyex_jVkmqmHneIMU0wG/view"
+        }
+      ],
+      "note": "用研究记录的样品重量及食材能量总和换算，仅对应此研究配方。食用时请按实际克数填写。"
+    },
+    "omni_recipe_205": {
+      "name_zh": "清炒玉米粒（OmniFood8K 研究配方）",
+      "status": "verified_reference",
+      "category": "研究配方",
+      "source_label": "OmniFood8K · 食材能量换算",
+      "search_names": [
+        "清炒玉米粒",
+        "Stir-fried corn kernels"
+      ],
+      "kcal_per_100g_low": 320.6,
+      "kcal_per_100g_high": 320.6,
+      "source_urls": [
+        "https://doi.org/10.48550/arXiv.2604.12356",
+        "https://drive.google.com/file/d/1tUIa1jXMLxRGLyex_jVkmqmHneIMU0wG/view"
+      ],
+      "references": [
+        {
+          "description": "OmniFood8K · 清炒玉米粒，配方 ID 205，每100克 320.6 千卡",
+          "kcal_per_100g": 320.6,
+          "url": "https://drive.google.com/file/d/1tUIa1jXMLxRGLyex_jVkmqmHneIMU0wG/view"
+        }
+      ],
+      "note": "用研究记录的样品重量及食材能量总和换算，仅对应此研究配方。食用时请按实际克数填写。"
+    },
+    "omni_recipe_208": {
+      "name_zh": "清炒胡萝卜片（OmniFood8K 研究配方）",
+      "status": "verified_reference",
+      "category": "研究配方",
+      "source_label": "OmniFood8K · 食材能量换算",
+      "search_names": [
+        "清炒胡萝卜片",
+        "Stir-fried carrot slices"
+      ],
+      "kcal_per_100g_low": 221.7,
+      "kcal_per_100g_high": 221.7,
+      "source_urls": [
+        "https://doi.org/10.48550/arXiv.2604.12356",
+        "https://drive.google.com/file/d/1tUIa1jXMLxRGLyex_jVkmqmHneIMU0wG/view"
+      ],
+      "references": [
+        {
+          "description": "OmniFood8K · 清炒胡萝卜片，配方 ID 208，每100克 221.7 千卡",
+          "kcal_per_100g": 221.7,
+          "url": "https://drive.google.com/file/d/1tUIa1jXMLxRGLyex_jVkmqmHneIMU0wG/view"
+        }
+      ],
+      "note": "用研究记录的样品重量及食材能量总和换算，仅对应此研究配方。食用时请按实际克数填写。"
+    },
+    "omni_recipe_212": {
+      "name_zh": "清炒花菜（OmniFood8K 研究配方）",
+      "status": "verified_reference",
+      "category": "研究配方",
+      "source_label": "OmniFood8K · 食材能量换算",
+      "search_names": [
+        "清炒花菜",
+        "Stir-fried cauliflower"
+      ],
+      "kcal_per_100g_low": 126.2,
+      "kcal_per_100g_high": 126.2,
+      "source_urls": [
+        "https://doi.org/10.48550/arXiv.2604.12356",
+        "https://drive.google.com/file/d/1tUIa1jXMLxRGLyex_jVkmqmHneIMU0wG/view"
+      ],
+      "references": [
+        {
+          "description": "OmniFood8K · 清炒花菜，配方 ID 212，每100克 126.2 千卡",
+          "kcal_per_100g": 126.2,
+          "url": "https://drive.google.com/file/d/1tUIa1jXMLxRGLyex_jVkmqmHneIMU0wG/view"
+        }
+      ],
+      "note": "用研究记录的样品重量及食材能量总和换算，仅对应此研究配方。食用时请按实际克数填写。"
+    },
+    "omni_recipe_227": {
+      "name_zh": "清炒藕片（OmniFood8K 研究配方）",
+      "status": "verified_reference",
+      "category": "研究配方",
+      "source_label": "OmniFood8K · 食材能量换算",
+      "search_names": [
+        "清炒藕片",
+        "Stir-fried lotus root slices"
+      ],
+      "kcal_per_100g_low": 215.0,
+      "kcal_per_100g_high": 215.0,
+      "source_urls": [
+        "https://doi.org/10.48550/arXiv.2604.12356",
+        "https://drive.google.com/file/d/1tUIa1jXMLxRGLyex_jVkmqmHneIMU0wG/view"
+      ],
+      "references": [
+        {
+          "description": "OmniFood8K · 清炒藕片，配方 ID 227，每100克 215 千卡",
+          "kcal_per_100g": 215.0,
+          "url": "https://drive.google.com/file/d/1tUIa1jXMLxRGLyex_jVkmqmHneIMU0wG/view"
+        }
+      ],
+      "note": "用研究记录的样品重量及食材能量总和换算，仅对应此研究配方。食用时请按实际克数填写。"
+    },
+    "omni_recipe_241": {
+      "name_zh": "清炒豆角（OmniFood8K 研究配方）",
+      "status": "verified_reference",
+      "category": "研究配方",
+      "source_label": "OmniFood8K · 食材能量换算",
+      "search_names": [
+        "清炒豆角",
+        "Stir-fried long beans"
+      ],
+      "kcal_per_100g_low": 160.0,
+      "kcal_per_100g_high": 160.0,
+      "source_urls": [
+        "https://doi.org/10.48550/arXiv.2604.12356",
+        "https://drive.google.com/file/d/1tUIa1jXMLxRGLyex_jVkmqmHneIMU0wG/view"
+      ],
+      "references": [
+        {
+          "description": "OmniFood8K · 清炒豆角，配方 ID 241，每100克 160 千卡",
+          "kcal_per_100g": 160.0,
+          "url": "https://drive.google.com/file/d/1tUIa1jXMLxRGLyex_jVkmqmHneIMU0wG/view"
+        }
+      ],
+      "note": "用研究记录的样品重量及食材能量总和换算，仅对应此研究配方。食用时请按实际克数填写。"
+    },
+    "omni_recipe_247": {
+      "name_zh": "清炒豆芽（OmniFood8K 研究配方）",
+      "status": "verified_reference",
+      "category": "研究配方",
+      "source_label": "OmniFood8K · 食材能量换算",
+      "search_names": [
+        "清炒豆芽",
+        "Stir-fried bean sprouts"
+      ],
+      "kcal_per_100g_low": 181.2,
+      "kcal_per_100g_high": 181.2,
+      "source_urls": [
+        "https://doi.org/10.48550/arXiv.2604.12356",
+        "https://drive.google.com/file/d/1tUIa1jXMLxRGLyex_jVkmqmHneIMU0wG/view"
+      ],
+      "references": [
+        {
+          "description": "OmniFood8K · 清炒豆芽，配方 ID 247，每100克 181.2 千卡",
+          "kcal_per_100g": 181.2,
+          "url": "https://drive.google.com/file/d/1tUIa1jXMLxRGLyex_jVkmqmHneIMU0wG/view"
+        }
+      ],
+      "note": "用研究记录的样品重量及食材能量总和换算，仅对应此研究配方。食用时请按实际克数填写。"
+    },
+    "omni_recipe_260": {
+      "name_zh": "豌豆火腿肠（OmniFood8K 研究配方）",
+      "status": "verified_reference",
+      "category": "研究配方",
+      "source_label": "OmniFood8K · 食材能量换算",
+      "search_names": [
+        "豌豆火腿肠",
+        "Peas with sausage"
+      ],
+      "kcal_per_100g_low": 370.4,
+      "kcal_per_100g_high": 370.4,
+      "source_urls": [
+        "https://doi.org/10.48550/arXiv.2604.12356",
+        "https://drive.google.com/file/d/1tUIa1jXMLxRGLyex_jVkmqmHneIMU0wG/view"
+      ],
+      "references": [
+        {
+          "description": "OmniFood8K · 豌豆火腿肠，配方 ID 260，每100克 370.4 千卡",
+          "kcal_per_100g": 370.4,
+          "url": "https://drive.google.com/file/d/1tUIa1jXMLxRGLyex_jVkmqmHneIMU0wG/view"
+        }
+      ],
+      "note": "用研究记录的样品重量及食材能量总和换算，仅对应此研究配方。食用时请按实际克数填写。"
+    },
+    "omni_recipe_264": {
+      "name_zh": "清炒生菜（OmniFood8K 研究配方）",
+      "status": "verified_reference",
+      "category": "研究配方",
+      "source_label": "OmniFood8K · 食材能量换算",
+      "search_names": [
+        "清炒生菜",
+        "Stir-fried lettuce"
+      ],
+      "kcal_per_100g_low": 106.0,
+      "kcal_per_100g_high": 106.0,
+      "source_urls": [
+        "https://doi.org/10.48550/arXiv.2604.12356",
+        "https://drive.google.com/file/d/1tUIa1jXMLxRGLyex_jVkmqmHneIMU0wG/view"
+      ],
+      "references": [
+        {
+          "description": "OmniFood8K · 清炒生菜，配方 ID 264，每100克 106 千卡",
+          "kcal_per_100g": 106.0,
+          "url": "https://drive.google.com/file/d/1tUIa1jXMLxRGLyex_jVkmqmHneIMU0wG/view"
+        }
+      ],
+      "note": "用研究记录的样品重量及食材能量总和换算，仅对应此研究配方。食用时请按实际克数填写。"
+    },
+    "omni_recipe_278": {
+      "name_zh": "青椒炒鸡蛋（OmniFood8K 研究配方）",
+      "status": "verified_reference",
+      "category": "研究配方",
+      "source_label": "OmniFood8K · 食材能量换算",
+      "search_names": [
+        "青椒炒鸡蛋",
+        "Stir-fried green pepper with egg"
+      ],
+      "kcal_per_100g_low": 153.5,
+      "kcal_per_100g_high": 153.5,
+      "source_urls": [
+        "https://doi.org/10.48550/arXiv.2604.12356",
+        "https://drive.google.com/file/d/1tUIa1jXMLxRGLyex_jVkmqmHneIMU0wG/view"
+      ],
+      "references": [
+        {
+          "description": "OmniFood8K · 青椒炒鸡蛋，配方 ID 278，每100克 153.5 千卡",
+          "kcal_per_100g": 153.5,
+          "url": "https://drive.google.com/file/d/1tUIa1jXMLxRGLyex_jVkmqmHneIMU0wG/view"
+        }
+      ],
+      "note": "用研究记录的样品重量及食材能量总和换算，仅对应此研究配方。食用时请按实际克数填写。"
+    },
+    "omni_recipe_305": {
+      "name_zh": "胡萝卜丝炒肉（OmniFood8K 研究配方）",
+      "status": "verified_reference",
+      "category": "研究配方",
+      "source_label": "OmniFood8K · 食材能量换算",
+      "search_names": [
+        "胡萝卜丝炒肉",
+        "Stir-fried shredded carrot with meat"
+      ],
+      "kcal_per_100g_low": 463.7,
+      "kcal_per_100g_high": 463.7,
+      "source_urls": [
+        "https://doi.org/10.48550/arXiv.2604.12356",
+        "https://drive.google.com/file/d/1tUIa1jXMLxRGLyex_jVkmqmHneIMU0wG/view"
+      ],
+      "references": [
+        {
+          "description": "OmniFood8K · 胡萝卜丝炒肉，配方 ID 305，每100克 463.7 千卡",
+          "kcal_per_100g": 463.7,
+          "url": "https://drive.google.com/file/d/1tUIa1jXMLxRGLyex_jVkmqmHneIMU0wG/view"
+        }
+      ],
+      "note": "用研究记录的样品重量及食材能量总和换算，仅对应此研究配方。食用时请按实际克数填写。"
+    },
+    "omni_recipe_3774": {
+      "name_zh": "水煮花生（OmniFood8K 研究配方）",
+      "status": "verified_reference",
+      "category": "研究配方",
+      "source_label": "OmniFood8K · 食材能量换算",
+      "search_names": [
+        "水煮花生",
+        "Boiled peanuts"
+      ],
+      "kcal_per_100g_low": 258.7,
+      "kcal_per_100g_high": 258.7,
+      "source_urls": [
+        "https://doi.org/10.48550/arXiv.2604.12356",
+        "https://drive.google.com/file/d/1tUIa1jXMLxRGLyex_jVkmqmHneIMU0wG/view"
+      ],
+      "references": [
+        {
+          "description": "OmniFood8K · 水煮花生，配方 ID 3774，每100克 258.7 千卡",
+          "kcal_per_100g": 258.7,
+          "url": "https://drive.google.com/file/d/1tUIa1jXMLxRGLyex_jVkmqmHneIMU0wG/view"
+        }
+      ],
+      "note": "用研究记录的样品重量及食材能量总和换算，仅对应此研究配方。食用时请按实际克数填写。"
+    },
+    "omni_recipe_344": {
+      "name_zh": "蒜薹炒肉（OmniFood8K 研究配方）",
+      "status": "verified_reference",
+      "category": "研究配方",
+      "source_label": "OmniFood8K · 食材能量换算",
+      "search_names": [
+        "蒜薹炒肉",
+        "Stir-fried garlic scapes with meat"
+      ],
+      "kcal_per_100g_low": 316.7,
+      "kcal_per_100g_high": 316.7,
+      "source_urls": [
+        "https://doi.org/10.48550/arXiv.2604.12356",
+        "https://drive.google.com/file/d/1tUIa1jXMLxRGLyex_jVkmqmHneIMU0wG/view"
+      ],
+      "references": [
+        {
+          "description": "OmniFood8K · 蒜薹炒肉，配方 ID 344，每100克 316.7 千卡",
+          "kcal_per_100g": 316.7,
+          "url": "https://drive.google.com/file/d/1tUIa1jXMLxRGLyex_jVkmqmHneIMU0wG/view"
+        }
+      ],
+      "note": "用研究记录的样品重量及食材能量总和换算，仅对应此研究配方。食用时请按实际克数填写。"
+    },
+    "omni_recipe_350": {
+      "name_zh": "肉沫玉米粒（OmniFood8K 研究配方）",
+      "status": "verified_reference",
+      "category": "研究配方",
+      "source_label": "OmniFood8K · 食材能量换算",
+      "search_names": [
+        "肉沫玉米粒",
+        "Minced meat with corn kernels"
+      ],
+      "kcal_per_100g_low": 316.2,
+      "kcal_per_100g_high": 316.2,
+      "source_urls": [
+        "https://doi.org/10.48550/arXiv.2604.12356",
+        "https://drive.google.com/file/d/1tUIa1jXMLxRGLyex_jVkmqmHneIMU0wG/view"
+      ],
+      "references": [
+        {
+          "description": "OmniFood8K · 肉沫玉米粒，配方 ID 350，每100克 316.2 千卡",
+          "kcal_per_100g": 316.2,
+          "url": "https://drive.google.com/file/d/1tUIa1jXMLxRGLyex_jVkmqmHneIMU0wG/view"
+        }
+      ],
+      "note": "用研究记录的样品重量及食材能量总和换算，仅对应此研究配方。食用时请按实际克数填写。"
+    },
+    "omni_recipe_358": {
+      "name_zh": "芹菜炒肉（OmniFood8K 研究配方）",
+      "status": "verified_reference",
+      "category": "研究配方",
+      "source_label": "OmniFood8K · 食材能量换算",
+      "search_names": [
+        "芹菜炒肉",
+        "Stir-fried celery with meat"
+      ],
+      "kcal_per_100g_low": 345.9,
+      "kcal_per_100g_high": 345.9,
+      "source_urls": [
+        "https://doi.org/10.48550/arXiv.2604.12356",
+        "https://drive.google.com/file/d/1tUIa1jXMLxRGLyex_jVkmqmHneIMU0wG/view"
+      ],
+      "references": [
+        {
+          "description": "OmniFood8K · 芹菜炒肉，配方 ID 358，每100克 345.9 千卡",
+          "kcal_per_100g": 345.9,
+          "url": "https://drive.google.com/file/d/1tUIa1jXMLxRGLyex_jVkmqmHneIMU0wG/view"
+        }
+      ],
+      "note": "用研究记录的样品重量及食材能量总和换算，仅对应此研究配方。食用时请按实际克数填写。"
+    },
+    "omni_recipe_374": {
+      "name_zh": "炒山药（OmniFood8K 研究配方）",
+      "status": "verified_reference",
+      "category": "研究配方",
+      "source_label": "OmniFood8K · 食材能量换算",
+      "search_names": [
+        "炒山药",
+        "Stir-fried Chinese yam"
+      ],
+      "kcal_per_100g_low": 139.0,
+      "kcal_per_100g_high": 139.0,
+      "source_urls": [
+        "https://doi.org/10.48550/arXiv.2604.12356",
+        "https://drive.google.com/file/d/1tUIa1jXMLxRGLyex_jVkmqmHneIMU0wG/view"
+      ],
+      "references": [
+        {
+          "description": "OmniFood8K · 炒山药，配方 ID 374，每100克 139 千卡",
+          "kcal_per_100g": 139.0,
+          "url": "https://drive.google.com/file/d/1tUIa1jXMLxRGLyex_jVkmqmHneIMU0wG/view"
+        }
+      ],
+      "note": "用研究记录的样品重量及食材能量总和换算，仅对应此研究配方。食用时请按实际克数填写。"
+    },
+    "omni_recipe_381": {
+      "name_zh": "小葱炒鸡蛋（OmniFood8K 研究配方）",
+      "status": "verified_reference",
+      "category": "研究配方",
+      "source_label": "OmniFood8K · 食材能量换算",
+      "search_names": [
+        "小葱炒鸡蛋",
+        "Stir-fried scallion with egg"
+      ],
+      "kcal_per_100g_low": 315.2,
+      "kcal_per_100g_high": 315.2,
+      "source_urls": [
+        "https://doi.org/10.48550/arXiv.2604.12356",
+        "https://drive.google.com/file/d/1tUIa1jXMLxRGLyex_jVkmqmHneIMU0wG/view"
+      ],
+      "references": [
+        {
+          "description": "OmniFood8K · 小葱炒鸡蛋，配方 ID 381，每100克 315.2 千卡",
+          "kcal_per_100g": 315.2,
+          "url": "https://drive.google.com/file/d/1tUIa1jXMLxRGLyex_jVkmqmHneIMU0wG/view"
+        }
+      ],
+      "note": "用研究记录的样品重量及食材能量总和换算，仅对应此研究配方。食用时请按实际克数填写。"
+    },
+    "omni_recipe_391": {
+      "name_zh": "苦瓜炒鸡蛋（OmniFood8K 研究配方）",
+      "status": "verified_reference",
+      "category": "研究配方",
+      "source_label": "OmniFood8K · 食材能量换算",
+      "search_names": [
+        "苦瓜炒鸡蛋",
+        "Stir-fried bitter melon with egg"
+      ],
+      "kcal_per_100g_low": 194.5,
+      "kcal_per_100g_high": 194.5,
+      "source_urls": [
+        "https://doi.org/10.48550/arXiv.2604.12356",
+        "https://drive.google.com/file/d/1tUIa1jXMLxRGLyex_jVkmqmHneIMU0wG/view"
+      ],
+      "references": [
+        {
+          "description": "OmniFood8K · 苦瓜炒鸡蛋，配方 ID 391，每100克 194.5 千卡",
+          "kcal_per_100g": 194.5,
+          "url": "https://drive.google.com/file/d/1tUIa1jXMLxRGLyex_jVkmqmHneIMU0wG/view"
+        }
+      ],
+      "note": "用研究记录的样品重量及食材能量总和换算，仅对应此研究配方。食用时请按实际克数填写。"
+    }
+  }
+}

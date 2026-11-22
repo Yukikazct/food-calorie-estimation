@@ -6,7 +6,7 @@ from pathlib import Path
 import tempfile
 import unittest
 
-from foodcal.data import make_manifest
+from foodcal.data import file_hash, make_manifest
 
 
 class FoodDataTests(unittest.TestCase):
@@ -61,3 +61,32 @@ class FoodDataTests(unittest.TestCase):
             make_manifest(self.root, self.root / "prepared", self.config)
         with self.assertRaisesRegex(ValueError, "already exists"):
             make_manifest(self.root, self.root, self.config)
+
+    def test_reviewed_group_uses_official_test_before_validation_or_training(self):
+        original = self.root / "original"
+        make_manifest(self.root, original, self.config)
+        with (original / "manifest.csv").open() as handle:
+            rows = list(csv.DictReader(handle))
+        pizza = {split: next(row for row in rows if row["class_name"] == "pizza" and row["split"] == split)
+                 for split in ("train", "val", "test")}
+        review = self.root / "review.csv"
+        with review.open("w", newline="") as handle:
+            writer = csv.writer(handle)
+            writer.writerow(("first_id", "first_sha256", "second_id", "second_sha256", "reason"))
+            for other in ("val", "test"):
+                writer.writerow((pizza["train"]["sample_id"], pizza["train"]["sha256"],
+                                 pizza[other]["sample_id"], pizza[other]["sha256"], "review fixture"))
+        output = self.root / "reviewed"
+        report = make_manifest(self.root, output, self.config, reviewed_duplicates=review)
+        self.assertEqual({item["sample_id"] for item in report["reviewed_duplicates"]["excluded"]},
+                         {pizza[split]["sample_id"] for split in ("train", "val")})
+        self.assertEqual(report["reviewed_duplicates"]["sha256"], file_hash(review))
+        with (output / "manifest.csv").open() as handle:
+            actual = list(csv.DictReader(handle))
+        self.assertEqual([row for row in rows if row["split"] == "test"],
+                         [row for row in actual if row["split"] == "test"])
+        review.write_text(review.read_text().replace(pizza["test"]["sha256"], "0" * 64))
+        invalid = self.root / "invalid"
+        with self.assertRaisesRegex(ValueError, "no longer matches"):
+            make_manifest(self.root, invalid, self.config, reviewed_duplicates=review)
+        self.assertFalse(invalid.exists())

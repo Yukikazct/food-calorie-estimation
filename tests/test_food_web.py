@@ -1,4 +1,8 @@
 """Local API readiness and input boundary checks, without fabricated predictions."""
+import base64
+import hashlib
+from concurrent.futures import ThreadPoolExecutor
+import io
 import json
 from pathlib import Path
 import tempfile
@@ -8,10 +12,91 @@ from unittest.mock import patch, MagicMock
 import urllib.error
 import urllib.request
 
+from PIL import Image
+
 from foodcal.web import FoodApp, create_server
 
 
 class FoodWebTests(unittest.TestCase):
+    def test_different_model_routes_share_cold_start_lock(self):
+        first_entered, finish_first, second_entered = (threading.Event() for _ in range(3))
+        app = MagicMock()
+        app.info.return_value = {}
+        app.estimate.return_value = {"accepted": True}
+        def plate(_):
+            first_entered.set()
+            if not finish_first.wait(3):
+                raise RuntimeError("test timed out")
+            return {}
+        def regional(_):
+            second_entered.set()
+            return {}
+        app.estimate_chinese_plate.side_effect = plate
+        app.lookup_regional_dish.side_effect = regional
+        with create_server(app,0) as server, ThreadPoolExecutor(max_workers=2) as pool:
+            worker = threading.Thread(target=server.serve_forever,daemon=True)
+            worker.start()
+            origin = f"http://127.0.0.1:{server.server_port}"
+            try:
+                with urllib.request.urlopen(origin+"/api/info",timeout=3) as response:
+                    token = json.load(response)["token"]
+                def post(path):
+                    request = urllib.request.Request(origin+path,data=b"{}",headers={"X-Food-Token":token})
+                    with urllib.request.urlopen(request,timeout=3) as response:
+                        return json.load(response)
+                active = pool.submit(post,"/api/estimate-chinese-plate")
+                self.assertTrue(first_entered.wait(2))
+                next_request = pool.submit(post,"/api/lookup-regional-dish")
+                self.assertEqual(post("/api/estimate"),{"accepted": True})
+                self.assertFalse(second_entered.wait(.2))
+                finish_first.set()
+                self.assertEqual(active.result(),{})
+                self.assertEqual(next_request.result(),{})
+                self.assertTrue(second_entered.is_set())
+            finally:
+                finish_first.set()
+                server.shutdown()
+                worker.join(timeout=2)
+
+    def test_annotation_validation_binds_to_uploaded_image_and_requires_token(self):
+        from foodcal.annotations import image_identity
+        image = io.BytesIO()
+        Image.new("RGB", (100, 80), "red").save(image, format="PNG")
+        raw = image.getvalue()
+        document = {"schema_version": 1, "image": image_identity(raw, "fixture.png"),
+                    "source": {"split": "unassigned", "domain": "other"},
+                    "review": {"complete": False}, "regions": [], "portions": []}
+        payload = {"image": base64.b64encode(raw).decode("ascii"), "annotation": document}
+        app = FoodApp(checkpoint="models/nonexistent-annotation-test.pt")
+        server = create_server(app, 0)
+        thread = threading.Thread(target=server.serve_forever, daemon=True)
+        thread.start()
+        url = f"http://127.0.0.1:{server.server_port}"
+        try:
+            with urllib.request.urlopen(url + "/api/info") as response:
+                info = json.load(response)
+
+            def request(body, token=info["token"]):
+                return urllib.request.Request(url + "/api/annotations/validate", data=json.dumps(body).encode(),
+                                              headers={"X-Food-Token": token})
+
+            with urllib.request.urlopen(request(payload)) as response:
+                result = json.load(response)["annotation"]
+            self.assertEqual(result["image"]["sha256"], document["image"]["sha256"])
+            self.assertEqual(result["label_status"], "draft")
+            mismatched = {**document, "image": {**document["image"], "sha256": "0" * 64}}
+            for req, status in ((request(payload, "wrong"), 403),
+                                (request({**payload, "annotation": mismatched}), 400),
+                                (request({"annotation": document}), 400),
+                                (request({**payload, "image": "invalid-base64"}), 400)):
+                with self.subTest(status=status), self.assertRaises(urllib.error.HTTPError) as caught:
+                    urllib.request.urlopen(req)
+                self.assertEqual(caught.exception.code, status)
+        finally:
+            server.shutdown()
+            server.server_close()
+            thread.join(timeout=2)
+
     def test_model_becomes_available_after_atomic_deployment(self):
         with tempfile.TemporaryDirectory() as directory:
             checkpoint = Path(directory) / "trained.pt"
@@ -33,6 +118,12 @@ class FoodWebTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             app.estimate({"class_name": "pizza", "grams": True})
 
+    def test_single_item_grams_rejects_extreme_values_without_float_overflow(self):
+        app = FoodApp(checkpoint="models/nonexistent-food-test-checkpoint.pt")
+        for grams in (10 ** 400, float("inf"), float("nan"), 0, -1, 5001, True, "100"):
+            with self.subTest(grams=grams), self.assertRaises(ValueError):
+                app.estimate({"class_name": "pizza", "grams": grams})
+
     def test_local_api_serves_page_requires_token_and_protects_paths(self):
         app = FoodApp(checkpoint="models/nonexistent-food-test-checkpoint.pt")
         server = create_server(app, 0)
@@ -43,10 +134,31 @@ class FoodWebTests(unittest.TestCase):
             with urllib.request.urlopen(url + "/api/info") as response:
                 info = json.load(response)
             self.assertEqual(info["app"], "food-calorie")
-            for path in ("/", "/app.js"):
+            for path, content_type in (("/", "text/html"), ("/app.js", "text/javascript"), ("/personal-portions.js", "text/javascript"),
+                                       ("/app.css", "text/css"), ("/meal-example.jpg", "image/jpeg")):
                 with urllib.request.urlopen(url + path) as response:
                     self.assertEqual(response.status, 200)
+                    self.assertEqual(response.headers.get_content_type(), content_type)
                     self.assertTrue(response.read())
+            with urllib.request.urlopen(url + "/portion-photos/catalog.json") as response:
+                catalog = json.load(response)["references"]
+            self.assertEqual(info["portion_photo_guides"], {ref["class_name"]:ref["url"] for ref in catalog})
+            self.assertIn("dfood_039", info["portion_photo_guides"])
+            for ref in catalog:
+                with urllib.request.urlopen(url + ref["url"]) as response:
+                    guide = json.load(response)
+                self.assertEqual(guide["class_name"], ref["class_name"])
+                weights = [photo["grams"] for photo in guide["photos"]]
+                self.assertEqual(weights, sorted(set(weights)))
+                if guide["class_name"] == "dfood_000":
+                    self.assertEqual(weights, [100, 155, 219])
+                for entry in guide["photos"]:
+                    with urllib.request.urlopen(url + entry["url"]) as response:
+                        self.assertEqual(response.headers.get_content_type(), "image/jpeg")
+                        content = response.read()
+                    self.assertEqual(hashlib.sha256(content).hexdigest(), entry["sha256"])
+                    with Image.open(io.BytesIO(content)) as image:
+                        self.assertEqual(image.size, (360, 360))
             for request, expected in (
                 (urllib.request.Request(url + "/api/info", headers={"Host": "outside.invalid"}), 403),
                 (urllib.request.Request(url + "/api/estimate", data=b"{}"), 403),

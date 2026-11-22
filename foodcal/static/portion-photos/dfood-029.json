@@ -1,0 +1,89 @@
+{
+  "class_name": "dfood_029",
+  "name": "炒西葫芦",
+  "source_label": "DFood-TJ V3 · Jin 等",
+  "source_url": "https://doi.org/10.57760/sciencedb.28012",
+  "license": "CC0-1.0",
+  "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "preparation": "以原图餐盘外缘和伸出的食材为界保留画面，盘外换为同一底色。各图盘沿统一为 318 像素宽，输出 360 × 360 像素。克数来自原始称重表。",
+  "photos": [
+    {
+      "grams": 106,
+      "url": "/portion-photos/dfood-029-106.jpg",
+      "alt": "金属餐盘中实称 106 克的炒西葫芦",
+      "source_image_id": "003076",
+      "source_image_sha256": "9aadab131b64bfa9f5f075aeba30636810ac1c6b7e1b8c255f61f1e86568d572",
+      "crop_xyxy": [
+        0,
+        306,
+        1037,
+        1345
+      ],
+      "plate_ellipse_xyxy": [
+        59,
+        410,
+        977,
+        1242
+      ],
+      "food_outside_rim_polygons": [],
+      "square_origin_xy": [
+        -2,
+        306
+      ],
+      "square_side": 1039,
+      "sha256": "22ec5cf95784804749dc028a34a81dea1982963e518cf767dda9301de89d8781"
+    },
+    {
+      "grams": 126,
+      "url": "/portion-photos/dfood-029-126.jpg",
+      "alt": "金属餐盘中实称 126 克的炒西葫芦",
+      "source_image_id": "001391",
+      "source_image_sha256": "ef37b9464b376b6c0d0b828568aadd450252e5cb09593eca0b848789dfee851d",
+      "crop_xyxy": [
+        50,
+        52,
+        1071,
+        1073
+      ],
+      "plate_ellipse_xyxy": [
+        109,
+        147,
+        1011,
+        979
+      ],
+      "food_outside_rim_polygons": [],
+      "square_origin_xy": [
+        50,
+        52
+      ],
+      "square_side": 1021,
+      "sha256": "44e863a5c25e62bf3247ee60f1f884fab30c18cc42b469da470251e3038e7674"
+    },
+    {
+      "grams": 149,
+      "url": "/portion-photos/dfood-029-149.jpg",
+      "alt": "金属餐盘中实称 149 克的炒西葫芦",
+      "source_image_id": "002632",
+      "source_image_sha256": "2b68420ec49b11324affab79297138315785d32ea1082873369589a81b52068a",
+      "crop_xyxy": [
+        64,
+        172,
+        1166,
+        1274
+      ],
+      "plate_ellipse_xyxy": [
+        128,
+        282,
+        1101,
+        1165
+      ],
+      "food_outside_rim_polygons": [],
+      "square_origin_xy": [
+        64,
+        172
+      ],
+      "square_side": 1102,
+      "sha256": "976b952ea07004d419e047c1f7b47a05832216b4fa654c6966d8b142206d7484"
+    }
+  ]
+}

@@ -1,0 +1,89 @@
+{
+  "class_name": "dfood_034",
+  "name": "荠菜肉圆",
+  "source_label": "DFood-TJ V3 · Jin 等",
+  "source_url": "https://doi.org/10.57760/sciencedb.28012",
+  "license": "CC0-1.0",
+  "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "preparation": "以原图餐盘外缘和伸出的食材为界保留画面，盘外换为同一底色。各图盘沿统一为 318 像素宽，输出 360 × 360 像素。克数来自原始称重表。",
+  "photos": [
+    {
+      "grams": 81,
+      "url": "/portion-photos/dfood-034-81.jpg",
+      "alt": "金属餐盘中实称 81 克的荠菜肉圆",
+      "source_image_id": "002493",
+      "source_image_sha256": "f4bd107bd83960b1b1c162780039d1624b754da6e0d7f4ac7b67505f65050e00",
+      "crop_xyxy": [
+        30,
+        232,
+        1058,
+        1260
+      ],
+      "plate_ellipse_xyxy": [
+        90,
+        320,
+        998,
+        1171
+      ],
+      "food_outside_rim_polygons": [],
+      "square_origin_xy": [
+        30,
+        232
+      ],
+      "square_side": 1028,
+      "sha256": "ad4fa1c154a2d526dc105477787cf24122d2adedc72a13059e7fe178be756d5a"
+    },
+    {
+      "grams": 97,
+      "url": "/portion-photos/dfood-034-97.jpg",
+      "alt": "金属餐盘中实称 97 克的荠菜肉圆",
+      "source_image_id": "001198",
+      "source_image_sha256": "325c8cd4a3af44588f20259486d02111ff875fed63f4939ce5c014ffbcc9fa0d",
+      "crop_xyxy": [
+        11,
+        0,
+        1243,
+        1125
+      ],
+      "plate_ellipse_xyxy": [
+        83,
+        0,
+        1171,
+        1018
+      ],
+      "food_outside_rim_polygons": [],
+      "square_origin_xy": [
+        11,
+        -107
+      ],
+      "square_side": 1232,
+      "sha256": "712d90405e6d6692aef51ae065907422c7bd9f30a2b34281190cd91bd3d62ce0"
+    },
+    {
+      "grams": 123,
+      "url": "/portion-photos/dfood-034-123.jpg",
+      "alt": "金属餐盘中实称 123 克的荠菜肉圆",
+      "source_image_id": "002925",
+      "source_image_sha256": "de65eef330bfcdf5c644ac12da6d7132cb98dce03ff977d2d1f2d26aef457772",
+      "crop_xyxy": [
+        0,
+        236,
+        972,
+        1245
+      ],
+      "plate_ellipse_xyxy": [
+        22,
+        351,
+        913,
+        1129
+      ],
+      "food_outside_rim_polygons": [],
+      "square_origin_xy": [
+        -37,
+        236
+      ],
+      "square_side": 1009,
+      "sha256": "198ca0360fcdb7203b559f70933e8930face80b7873307513238359a99d2885b"
+    }
+  ]
+}

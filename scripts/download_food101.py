@@ -16,7 +16,8 @@ from foodcal.data import ARCHIVE_BYTES, ARCHIVE_MD5, ARCHIVE_URL, extract_subset
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--prepare", action="store_true")
-    parser.add_argument("--output", default="data/processed/food101_10")
+    parser.add_argument("--config", default="configs/clean_v2.json")
+    parser.add_argument("--output")
     args = parser.parse_args()
     os.chdir(ROOT)
     raw = Path("data/raw")
@@ -77,12 +78,13 @@ def main():
         status.write_text(json.dumps({"state": "verified", "bytes": ARCHIVE_BYTES, "url": ARCHIVE_URL,
                                      "md5": ARCHIVE_MD5}, indent=2)+"\n")
         if args.prepare:
-            config = load_config()
+            config = load_config(args.config)
+            output = Path(args.output) if args.output else Path(config["data"]["manifest"]).parent
             print("Extracting the selected ten classes...", flush=True)
             count = extract_subset(archive, raw / "food-101", config["classes"])
-            report = make_manifest(raw / "food-101", args.output, config)
+            report = make_manifest(raw / "food-101", output, config)
             status.write_text(json.dumps({"state": "prepared", "bytes": ARCHIVE_BYTES,
-                                         "selected_images": count, "manifest": str(Path(args.output)/"manifest.csv"),
+                                         "selected_images": count, "manifest": str(output / "manifest.csv"),
                                          "counts": report["counts"], "md5": ARCHIVE_MD5}, indent=2)+"\n")
             print(json.dumps(report["counts"]), flush=True)
 

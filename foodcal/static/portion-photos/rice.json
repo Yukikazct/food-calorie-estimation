@@ -1,0 +1,53 @@
+{
+  "class_name": "dfood_000",
+  "name": "米饭",
+  "source_label": "DFood-TJ V3 · Jin 等",
+  "source_url": "https://doi.org/10.57760/sciencedb.28012",
+  "license": "CC0-1.0",
+  "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "preparation": "裁取餐盘或电子秤至方形，原色等比缩放至 360 × 360 像素。按来源记录展示整克。",
+  "photos": [
+    {
+      "grams": 100,
+      "url": "/portion-photos/rice-100.jpg",
+      "alt": "白碗中实称 100 克的米饭",
+      "source_image_id": "000001",
+      "source_image_sha256": "00bdd690232b141bb4c075ba06853f087aa5af51447ac6e2418a08ec9aefc13d",
+      "crop_xyxy": [
+        0,
+        0,
+        1080,
+        1080
+      ],
+      "sha256": "89d2e977277aa7489a48a3a85149a92e8dd9da93c60d128bce9f377b303efd08"
+    },
+    {
+      "grams": 155,
+      "url": "/portion-photos/rice-155.jpg",
+      "alt": "电子秤上实称 155 克的米饭",
+      "source_image_id": "001031",
+      "source_image_sha256": "ff94dda110b41808df1577beb6146043ce25a37a9f530fe0720d849f82de32e6",
+      "crop_xyxy": [
+        0,
+        344,
+        1080,
+        1424
+      ],
+      "sha256": "fe8f16afdd01f4245ed9f3074888108e21cea32721bc6e4bc10d262ed5b189db"
+    },
+    {
+      "grams": 219,
+      "url": "/portion-photos/rice-219.jpg",
+      "alt": "电子秤上实称 219 克的米饭",
+      "source_image_id": "001201",
+      "source_image_sha256": "ecced1d27478b6b9226091cd996a45a752dbee0ea5a07d3435c645e88362c739",
+      "crop_xyxy": [
+        80,
+        230,
+        1104,
+        1254
+      ],
+      "sha256": "d94da47d23697169dd750817aa23dbd02b0be0b94ba9303af583eb0d15b74f2f"
+    }
+  ]
+}

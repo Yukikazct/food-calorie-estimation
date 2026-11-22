@@ -7,13 +7,19 @@ name = "food-calorie-project"
 version = "0.1.0"
 description = "Food image classification and portion-based calorie estimation course project"
 requires-python = ">=3.12"
-dependencies = ["numpy>=1.24,<3", "torch>=2.2,<3", "torchvision>=0.17,<1", "Pillow>=10", "matplotlib>=3.7,<4", "requests>=2.31,<3"]
+dependencies = ["numpy>=1.24,<3", "torch>=2.2,<3", "torchvision>=0.17,<1", "Pillow>=10", "matplotlib>=3.7,<4", "requests>=2.31,<3", "transformers>=4.57,<5", "safetensors>=0.4,<1"]
 
 [project.scripts]
 foodcal = "foodcal.cli:main"
+
+[project.optional-dependencies]
+demo = ["opencv-python>=4.8,<5"]
+open-food = ["mlx==0.29.3; sys_platform == 'darwin' and platform_machine == 'arm64'", "mlx-vlm==0.3.7; sys_platform == 'darwin' and platform_machine == 'arm64'", "mlx-lm==0.28.3; sys_platform == 'darwin' and platform_machine == 'arm64'"]
+instance-mass = ["ultralytics==8.4.184", "opencv-python>=4.8,<5"]
+foodlmm = ["sentencepiece==0.2.1", "mlx==0.29.3; sys_platform == 'darwin' and platform_machine == 'arm64'", "mlx-lm==0.28.3; sys_platform == 'darwin' and platform_machine == 'arm64'"]
 
 [tool.setuptools.packages.find]
 include = ["foodcal*"]
 
 [tool.setuptools.package-data]
-foodcal = ["static/*.html", "static/*.js"]
+foodcal = ["static/*.html", "static/*.js", "static/*.css", "static/*.jpg", "static/portion-photos/*.json", "static/portion-photos/*.jpg"]

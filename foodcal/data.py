@@ -64,9 +64,57 @@ def extract_subset(archive, image_root, classes):
     return count
 
 
-def make_manifest(image_root, output, config):
+def _reviewed_exclusions(records, review_file):
+    """Keep verified same-source groups in their highest priority split."""
+    by_id = {row["sample_id"]: row for row in records}
+    links = defaultdict(set)
+    with Path(review_file).open(encoding="utf-8", newline="") as handle:
+        reader = csv.DictReader(handle)
+        required = {"first_id", "first_sha256", "second_id", "second_sha256", "reason"}
+        if not required.issubset(reader.fieldnames or []):
+            raise ValueError("Reviewed duplicate file is missing required columns")
+        for pair in reader:
+            first, second = pair["first_id"], pair["second_id"]
+            if first == second or not (pair["reason"] or "").strip():
+                raise ValueError("A reviewed link needs two distinct image IDs and a reason")
+            for side, name in (("first", first), ("second", second)):
+                if name not in by_id or by_id[name]["sha256"] != pair[side + "_sha256"]:
+                    raise ValueError("Reviewed duplicate image no longer matches its source: " + str(name))
+            links[first].add(second)
+            links[second].add(first)
+
+    # Exact hash members can connect reviewed links even if they were in one split.
+    exact_groups = defaultdict(list)
+    for row in records:
+        exact_groups[row["sha256"]].append(row["sample_id"])
+    visited = set()
+    exclusions = []
+    priority = {"train": 0, "val": 1, "test": 2}
+    for initial in sorted(links):
+        if initial in visited:
+            continue
+        group = []
+        pending = [initial]
+        visited.add(initial)
+        while pending:
+            name = pending.pop()
+            group.append(by_id[name])
+            related = links.get(name, set()).union(exact_groups[by_id[name]["sha256"]])
+            pending.extend(related - visited)
+            visited.update(related)
+        kept = max((row["split"] for row in group), key=priority.__getitem__)
+        members = sorted(row["sample_id"] for row in group)
+        exclusions.extend({"sample_id": row["sample_id"], "excluded_split": row["split"],
+                           "kept_split": kept, "group": members}
+                          for row in sorted(group, key=lambda row: row["sample_id"]) if row["split"] != kept)
+    return exclusions
+
+
+def make_manifest(image_root, output, config, *, reviewed_duplicates=None):
     """Retain official test; validation is class-stratified by exact-image group."""
     config = load_config(config) if isinstance(config, (str, Path)) else config
+    if reviewed_duplicates is None:
+        reviewed_duplicates = config["data"].get("reviewed_duplicates")
     image_root, output = Path(image_root).resolve(), Path(output)
     if output.exists():
         raise ValueError("Output directory already exists; choose a new manifest version")
@@ -95,6 +143,7 @@ def make_manifest(image_root, output, config):
                                 "source_split": source_split, "split": source_split, "sha256": file_hash(path)})
     test_hashes = {r["sha256"] for r in records if r["source_split"] == "test"}
     excluded = [r for r in records if r["source_split"] == "train" and r["sha256"] in test_hashes]
+    original_records = records
     records = [r for r in records if not (r["source_split"] == "train" and r["sha256"] in test_hashes)]
     training_groups = defaultdict(list)
     for row in records:
@@ -112,6 +161,9 @@ def make_manifest(image_root, output, config):
         for key in groups[:count]:
             for row in training_groups[key]:
                 row["split"] = "val"
+    reviewed = _reviewed_exclusions(original_records, reviewed_duplicates) if reviewed_duplicates is not None else []
+    omitted = {row["sample_id"] for row in reviewed}
+    records = [row for row in records if row["sample_id"] not in omitted]
     output.mkdir(parents=True)
     for row in records:
         row["image_path"] = os.path.relpath(row["image_path"], output.resolve())
@@ -130,5 +182,9 @@ def make_manifest(image_root, output, config):
               "license": "Images remain property of original owners; Food-101 authors describe use beyond scientific fair use as requiring negotiation with owners",
               "source_url": "https://data.vision.ee.ethz.ch/cvl/datasets_extra/food-101/",
               "training_completed": False}
+    if reviewed_duplicates is not None:
+        report["reviewed_duplicates"] = {"path": str(reviewed_duplicates),
+                                          "sha256": file_hash(reviewed_duplicates), "excluded": reviewed,
+                                          "priority": ["test", "val", "train"]}
     (output / "preparation.json").write_text(json.dumps(report, ensure_ascii=False, indent=2) + "\n")
     return report

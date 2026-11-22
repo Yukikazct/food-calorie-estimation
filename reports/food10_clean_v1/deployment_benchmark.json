@@ -1,0 +1,60 @@
+{
+  "checkpoint_sha256": "b126b5b238a371ed849f5e8249b9cafb0ddd00f40dbe02281b66a30c8ae47ac6",
+  "manifest_sha256": "9c3ca4fb56a3cc13743ad826c2fec73f92de16cbd327e049220b86d4d4249963",
+  "architecture": "mobilenet_v3_small",
+  "input_shape": [
+    1,
+    3,
+    224,
+    224
+  ],
+  "total_parameters": 1528106,
+  "conv_linear_macs": 55496640,
+  "mac_scope": "Conv2d and Linear only, one multiply-accumulate counts as one MAC; excludes bias/BN/activation/pooling/other elementwise operations",
+  "device": "mps",
+  "cpu_threads": 5,
+  "warmup_iterations": 5,
+  "timing_sample_ids": [
+    "pizza/1069629",
+    "pizza/1088332",
+    "hamburger/100517",
+    "hamburger/1010695",
+    "french_fries/1026314",
+    "french_fries/1035421",
+    "hot_dog/1013916",
+    "hot_dog/1023510",
+    "fried_rice/1019981",
+    "fried_rice/1052689",
+    "gyoza/1101243",
+    "gyoza/1105406",
+    "sushi/1049178",
+    "sushi/1060699",
+    "ice_cream/1152340",
+    "ice_cream/1169627",
+    "waffles/100242",
+    "waffles/1021349",
+    "spaghetti_bolognese/1038906",
+    "spaghetti_bolognese/1075884"
+  ],
+  "timing_split": "val",
+  "pure_forward": {
+    "mean_ms": 4.56011020578444,
+    "median_ms": 4.2859579843934625,
+    "min_ms": 3.9105829782783985,
+    "max_ms": 6.93470798432827,
+    "samples": 20
+  },
+  "pure_forward_scope": "Synchronized batch1 model forward on preloaded device tensors; excludes decode/transforms/transfer/softmax/HTTP",
+  "image_to_top3": {
+    "mean_ms": 11.070746043697,
+    "median_ms": 7.300750003196299,
+    "min_ms": 6.48199999704957,
+    "max_ms": 82.27416698355228,
+    "samples": 20
+  },
+  "image_to_top3_scope": "Warm filesystem image decode, preprocessing, host-device transfer, model, softmax and CPU top3; excludes HTTP/browser/cold loading",
+  "scope": "Timing and complexity of a trained checkpoint, not an accuracy evaluation; no browser FPS or peak-memory claim",
+  "mps_current_allocated_bytes": 19032832,
+  "mps_driver_allocated_bytes": 70189056,
+  "memory_scope": "End-of-benchmark allocation snapshot, not peak memory"
+}

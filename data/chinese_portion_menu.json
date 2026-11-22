@@ -1,0 +1,574 @@
+{
+  "source": "https://doi.org/10.57760/sciencedb.28012",
+  "version": "DFood-TJ V3",
+  "source_member": "DFoodTJ-Nutr/density.xlsx",
+  "column": "Energy mass density (kcal/g)",
+  "archive_sha256": "36eb81b01fae2a946f9515dd63b17477133c236920f5b4289f0ddf4db5d90105",
+  "unit": "kcal_per_100g",
+  "foods": [
+    {
+      "id": 0,
+      "name": "米饭",
+      "name_en": "Rice",
+      "kcal_per_100g": 116.0
+    },
+    {
+      "id": 1,
+      "name": "卤鹅",
+      "name_en": "Spiced goose",
+      "kcal_per_100g": 236.65
+    },
+    {
+      "id": 2,
+      "name": "生菜",
+      "name_en": "Sauteed lettuce",
+      "kcal_per_100g": 26.28
+    },
+    {
+      "id": 3,
+      "name": "菠菜",
+      "name_en": "Spinach",
+      "kcal_per_100g": 28.0
+    },
+    {
+      "id": 4,
+      "name": "酱鸭",
+      "name_en": "Braised duck with soy sauce",
+      "kcal_per_100g": 266.0
+    },
+    {
+      "id": 5,
+      "name": "荞麦馒头",
+      "name_en": "Buckwheat bread",
+      "kcal_per_100g": 228.39
+    },
+    {
+      "id": 6,
+      "name": "鸡蛋",
+      "name_en": "Egg",
+      "kcal_per_100g": 139.0
+    },
+    {
+      "id": 7,
+      "name": "海参",
+      "name_en": "Sea cucumber",
+      "kcal_per_100g": 78.0
+    },
+    {
+      "id": 8,
+      "name": "地瓜叶",
+      "name_en": "Sweet potato leaves",
+      "kcal_per_100g": 27.0
+    },
+    {
+      "id": 9,
+      "name": "菜包",
+      "name_en": "Steamed vegetable bun",
+      "kcal_per_100g": 139.92
+    },
+    {
+      "id": 10,
+      "name": "菜肉馄饨",
+      "name_en": "Pork and vegetable wonton",
+      "kcal_per_100g": 223.0
+    },
+    {
+      "id": 11,
+      "name": "回锅肉",
+      "name_en": "Double cooked pork",
+      "kcal_per_100g": 287.36
+    },
+    {
+      "id": 12,
+      "name": "青椒",
+      "name_en": "Green pepper",
+      "kcal_per_100g": 22.0
+    },
+    {
+      "id": 15,
+      "name": "杂粮饭",
+      "name_en": "Coarse grain",
+      "kcal_per_100g": 117.5
+    },
+    {
+      "id": 16,
+      "name": "蒸南瓜",
+      "name_en": "Pumpkin",
+      "kcal_per_100g": 20.91
+    },
+    {
+      "id": 17,
+      "name": "莴笋肉丝",
+      "name_en": "Lettuce shredded meat",
+      "kcal_per_100g": 76.56
+    },
+    {
+      "id": 18,
+      "name": "青菜",
+      "name_en": "Sauteed vegetable",
+      "kcal_per_100g": 18.0
+    },
+    {
+      "id": 19,
+      "name": "炒豆芽",
+      "name_en": "Sauteed bean sprouts",
+      "kcal_per_100g": 34.21
+    },
+    {
+      "id": 20,
+      "name": "清蒸鸡",
+      "name_en": "Steamed chicken",
+      "kcal_per_100g": 235.92
+    },
+    {
+      "id": 21,
+      "name": "黄瓜炒肉",
+      "name_en": "Cucumber fried pork",
+      "kcal_per_100g": 175.79
+    },
+    {
+      "id": 22,
+      "name": "馒头",
+      "name_en": "Steamed bun",
+      "kcal_per_100g": 223.0
+    },
+    {
+      "id": 23,
+      "name": "大排",
+      "name_en": "Grilled pork ribs",
+      "kcal_per_100g": 237.91
+    },
+    {
+      "id": 24,
+      "name": "红烧鱼块",
+      "name_en": "Braised fish fillets",
+      "kcal_per_100g": 125.17
+    },
+    {
+      "id": 25,
+      "name": "清蒸鳊鱼段",
+      "name_en": "Steamed bream",
+      "kcal_per_100g": 114.24
+    },
+    {
+      "id": 26,
+      "name": "肉糜茄子",
+      "name_en": "Eggplant with mince pork",
+      "kcal_per_100g": 158.28
+    },
+    {
+      "id": 27,
+      "name": "农家小炒肉",
+      "name_en": "Shredded Pork with Vegetables",
+      "kcal_per_100g": 194.34
+    },
+    {
+      "id": 28,
+      "name": "胡萝卜烩小排",
+      "name_en": "Carrot Braised Short Ribs",
+      "kcal_per_100g": 99.33
+    },
+    {
+      "id": 29,
+      "name": "炒西葫芦",
+      "name_en": "Squash",
+      "kcal_per_100g": 35.73
+    },
+    {
+      "id": 30,
+      "name": "葱油冬瓜",
+      "name_en": "Scallion oil winter melon",
+      "kcal_per_100g": 24.72
+    },
+    {
+      "id": 31,
+      "name": "京酱肉丝",
+      "name_en": "Shredded pork in Beijing sauce",
+      "kcal_per_100g": 169.9
+    },
+    {
+      "id": 32,
+      "name": "茭白胡萝卜肉丝",
+      "name_en": "Zizania carrot shredded pork",
+      "kcal_per_100g": 90.98
+    },
+    {
+      "id": 33,
+      "name": "油麦菜",
+      "name_en": "Leaf lettuce",
+      "kcal_per_100g": 41.8
+    },
+    {
+      "id": 34,
+      "name": "荠菜肉圆",
+      "name_en": "Shepherd",
+      "kcal_per_100g": 332.63
+    },
+    {
+      "id": 35,
+      "name": "白切鸭",
+      "name_en": "Cut white duck",
+      "kcal_per_100g": 251.29
+    },
+    {
+      "id": 36,
+      "name": "白萝卜烧肉",
+      "name_en": "Roast meat with white radish",
+      "kcal_per_100g": 429.36
+    },
+    {
+      "id": 37,
+      "name": "青椒肉丝",
+      "name_en": "Shredded pork and green pepper",
+      "kcal_per_100g": 92.28
+    },
+    {
+      "id": 38,
+      "name": "炒花菜",
+      "name_en": "fried cauliflower",
+      "kcal_per_100g": 53.49
+    },
+    {
+      "id": 39,
+      "name": "清蒸肉丸",
+      "name_en": "Steamed meatball",
+      "kcal_per_100g": 259.24
+    },
+    {
+      "id": 40,
+      "name": "西红柿炒鸡蛋",
+      "name_en": "Scrambled egg with tomato",
+      "kcal_per_100g": 71.11
+    },
+    {
+      "id": 41,
+      "name": "清炒虾仁",
+      "name_en": "Sauteed Shrimp meat",
+      "kcal_per_100g": 208.72
+    },
+    {
+      "id": 42,
+      "name": "白菜",
+      "name_en": "Chinese cabbage",
+      "kcal_per_100g": 45.49
+    },
+    {
+      "id": 43,
+      "name": "青椒塞肉",
+      "name_en": "Pork stuffed green pepper",
+      "kcal_per_100g": 92.28
+    },
+    {
+      "id": 44,
+      "name": "青椒肉片",
+      "name_en": "Green pepper meat",
+      "kcal_per_100g": 92.28
+    },
+    {
+      "id": 45,
+      "name": "香菇蒸鸡",
+      "name_en": "Steamed Chicken with Mushroom",
+      "kcal_per_100g": 186.31
+    },
+    {
+      "id": 46,
+      "name": "空心菜",
+      "name_en": "tumis kangkung",
+      "kcal_per_100g": 30.91
+    },
+    {
+      "id": 47,
+      "name": "炒芹菜",
+      "name_en": "Stir-fry celery",
+      "kcal_per_100g": 17.0
+    },
+    {
+      "id": 48,
+      "name": "木须肉",
+      "name_en": "Stir-fried pork with egg and fungus",
+      "kcal_per_100g": 120.51
+    },
+    {
+      "id": 49,
+      "name": "白米虾",
+      "name_en": "White rice shrimp",
+      "kcal_per_100g": 81.0
+    },
+    {
+      "id": 50,
+      "name": "炒卷心菜",
+      "name_en": "Fried cabbage",
+      "kcal_per_100g": 34.81
+    },
+    {
+      "id": 51,
+      "name": "清蒸鲳鱼",
+      "name_en": "Steamed pomfret",
+      "kcal_per_100g": 135.52
+    },
+    {
+      "id": 52,
+      "name": "木耳炒肉丝",
+      "name_en": "Braised Fungus with pork slice",
+      "kcal_per_100g": 94.43
+    },
+    {
+      "id": 53,
+      "name": "清蒸鱼片",
+      "name_en": "Steamed Perch",
+      "kcal_per_100g": 112.72
+    },
+    {
+      "id": 54,
+      "name": "炒荷兰豆",
+      "name_en": "Fry pea",
+      "kcal_per_100g": 25.59
+    },
+    {
+      "id": 55,
+      "name": "豇豆",
+      "name_en": "cowpea",
+      "kcal_per_100g": 32.0
+    },
+    {
+      "id": 56,
+      "name": "油焖大虾",
+      "name_en": "Braised Shrimp in chili oil",
+      "kcal_per_100g": 93.56
+    },
+    {
+      "id": 57,
+      "name": "番茄烩肉片",
+      "name_en": "Sirloin tomatoes",
+      "kcal_per_100g": 84.06
+    },
+    {
+      "id": 58,
+      "name": "啤酒鸭",
+      "name_en": "Beer duck",
+      "kcal_per_100g": 225.2
+    },
+    {
+      "id": 59,
+      "name": "百叶结烧肉",
+      "name_en": "Braised pork with tofu skin knot",
+      "kcal_per_100g": 448.16
+    },
+    {
+      "id": 60,
+      "name": "炒丝瓜",
+      "name_en": "Fried towel gourd",
+      "kcal_per_100g": 30.29
+    },
+    {
+      "id": 61,
+      "name": "黄焖鸡",
+      "name_en": "chicken braised with brown sauce",
+      "kcal_per_100g": 119.6
+    },
+    {
+      "id": 62,
+      "name": "白菜肉丸",
+      "name_en": "Chinese cabbage meatballs",
+      "kcal_per_100g": 161.94
+    },
+    {
+      "id": 63,
+      "name": "苋菜",
+      "name_en": "Amaranth",
+      "kcal_per_100g": 51.87
+    },
+    {
+      "id": 64,
+      "name": "炒莲藕",
+      "name_en": "Fried lotus root",
+      "kcal_per_100g": 47.0
+    },
+    {
+      "id": 65,
+      "name": "红烧鲫鱼",
+      "name_en": "Braise in soy sauce carp",
+      "kcal_per_100g": 120.83
+    },
+    {
+      "id": 66,
+      "name": "清蒸鲈鱼",
+      "name_en": "Steamed Perch",
+      "kcal_per_100g": 115.53
+    },
+    {
+      "id": 67,
+      "name": "葱油白萝卜",
+      "name_en": "White radish with scallion oil",
+      "kcal_per_100g": 44.64
+    },
+    {
+      "id": 68,
+      "name": "杭椒牛柳",
+      "name_en": "Sauteed Beef Fillet with Hot Green Pepper",
+      "kcal_per_100g": 81.0
+    },
+    {
+      "id": 69,
+      "name": "三杯鸡",
+      "name_en": "Stewed Chicken with Three Cups Sauce",
+      "kcal_per_100g": 127.87
+    },
+    {
+      "id": 71,
+      "name": "鸡腿",
+      "name_en": "Chicken drumsticks",
+      "kcal_per_100g": 177.11
+    },
+    {
+      "id": 72,
+      "name": "口水黄瓜",
+      "name_en": "Cucumber in sauce",
+      "kcal_per_100g": 42.0
+    },
+    {
+      "id": 73,
+      "name": "豉汁蒸排骨",
+      "name_en": "Steamed spare ribs in black bean sauce",
+      "kcal_per_100g": 265.1
+    },
+    {
+      "id": 75,
+      "name": "炒菌菇",
+      "name_en": "Fried fungus mushroom",
+      "kcal_per_100g": 75.0
+    },
+    {
+      "id": 76,
+      "name": "豆干",
+      "name_en": "Dried bean curd",
+      "kcal_per_100g": 197.0
+    },
+    {
+      "id": 81,
+      "name": "剁椒鱼头",
+      "name_en": "Steamed Fish Head with Diced Hot Red Peppers",
+      "kcal_per_100g": 107.24
+    },
+    {
+      "id": 86,
+      "name": "洋葱炒肉",
+      "name_en": "Fried meat with onion",
+      "kcal_per_100g": 115.25
+    },
+    {
+      "id": 87,
+      "name": "萝卜排骨汤",
+      "name_en": "Pork ribs soup with radish",
+      "kcal_per_100g": 98.68
+    },
+    {
+      "id": 97,
+      "name": "炒鸡蛋",
+      "name_en": "Scrambled eggs",
+      "kcal_per_100g": 155.69
+    },
+    {
+      "id": 100,
+      "name": "芹菜香干",
+      "name_en": "Celery and tofu",
+      "kcal_per_100g": 74.21
+    },
+    {
+      "id": 101,
+      "name": "白斩鸡",
+      "name_en": "Boiled chicken",
+      "kcal_per_100g": 90.24
+    },
+    {
+      "id": 107,
+      "name": "红烧牛肉",
+      "name_en": "Braised beef",
+      "kcal_per_100g": 162.25
+    },
+    {
+      "id": 110,
+      "name": "清炒山药",
+      "name_en": "Fried Yam",
+      "kcal_per_100g": 68.28
+    },
+    {
+      "id": 121,
+      "name": "烤鸡肉串",
+      "name_en": "Grilled chicken kebab",
+      "kcal_per_100g": 191.81
+    },
+    {
+      "id": 133,
+      "name": "松仁玉米",
+      "name_en": "Sauteed Sweet Corn with Pine Nuts",
+      "kcal_per_100g": 256.15
+    },
+    {
+      "id": 134,
+      "name": "糖醋里脊",
+      "name_en": "Fried Sweet and Sour Tenderloin",
+      "kcal_per_100g": 146.47
+    },
+    {
+      "id": 135,
+      "name": "炒苦瓜",
+      "name_en": "sauteed bitter melon",
+      "kcal_per_100g": 38.95
+    },
+    {
+      "id": 136,
+      "name": "蚝油西兰花",
+      "name_en": "Broccoli with Oyster Sauce",
+      "kcal_per_100g": 47.4
+    },
+    {
+      "id": 137,
+      "name": "蚝油杏鲍菇",
+      "name_en": "Oyster mushroom",
+      "kcal_per_100g": 124.93
+    },
+    {
+      "id": 140,
+      "name": "手撕包菜",
+      "name_en": "Shredded cabbage",
+      "kcal_per_100g": 42.15
+    },
+    {
+      "id": 159,
+      "name": "春卷",
+      "name_en": "Spring rolls",
+      "kcal_per_100g": 465.0
+    },
+    {
+      "id": 160,
+      "name": "糖醋排骨",
+      "name_en": "Sweet and sour spare ribs",
+      "kcal_per_100g": 431.28
+    },
+    {
+      "id": 161,
+      "name": "土豆炖牛腩",
+      "name_en": "Stewed sirloin potatoes",
+      "kcal_per_100g": 183.83
+    },
+    {
+      "id": 185,
+      "name": "酸辣土豆丝",
+      "name_en": "Potato silk",
+      "kcal_per_100g": 86.13
+    },
+    {
+      "id": 186,
+      "name": "鱼香肉丝",
+      "name_en": "Fish-flavored shredded pork",
+      "kcal_per_100g": 109.41
+    },
+    {
+      "id": 222,
+      "name": "猪肝",
+      "name_en": "Pork liver",
+      "kcal_per_100g": 123.98
+    }
+  ]
+}

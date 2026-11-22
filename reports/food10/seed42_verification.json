@@ -1,0 +1,27 @@
+{
+  "created_utc": "2026-11-10T04:43:49.448144+00:00",
+  "scope": "Independent recomputation from real saved validation/test predictions; no retraining or inference replay",
+  "metric_method": "Python integer confusion counts and exact Fraction arithmetic; no project metric helper imported",
+  "passed": true,
+  "check_count": 123,
+  "issues": [],
+  "verifier_sha256": "3ab7efbc7ef76141c7b287d3eb883c272ad7fd12428352eac3e883bc1fb648ea",
+  "manifest_sha256": "037472c1eaa676746494cab786b2760d1373929241c0021424ad4fa505fd0f9d",
+  "counts": {
+    "train": 6000,
+    "val": 1500,
+    "test": 2500
+  },
+  "selected_checkpoint_sha256": "bb43236b2a3d2bab5b523b365d2508cf3b67dab1c3be09dc1ee14cab6b2be1d4",
+  "source_provenance": {
+    "historical_commit": "91d7643c7160a2c02d8d221684e69401a2892d86",
+    "recorded_suite_sha256": "557b111ad86be5210204424d3eb8ba8dc66a32cd0a73fdb76485815ee50d524c",
+    "historical_suite_sha256": "557b111ad86be5210204424d3eb8ba8dc66a32cd0a73fdb76485815ee50d524c",
+    "current_suite_sha256": "eeafce83ad9af48f04b18a140b7a8c2a1430e5899fa26cf42f280afc789cc7c5",
+    "current_suite_matches_recorded_version": false,
+    "current_suite_modified_utc": "2026-11-10T04:41:54.357536+00:00",
+    "explanation": "Current suite was extended after seed42 completed with --no-deploy for subsequent seed43/44 runs. Historical committed source matches the original protocol hash exactly; core model/training/metrics remain unchanged.",
+    "saved_historical_source": "suite_recorded_91d7643.py",
+    "saved_current_diff": "suite_since_recorded.diff"
+  }
+}

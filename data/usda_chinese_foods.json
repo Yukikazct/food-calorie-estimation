@@ -1,0 +1,61 @@
+{
+  "schema_version": 1,
+  "unit": "kcal_per_100g",
+  "source": "USDA FoodData Central",
+  "source_checked_utc": "2026-11-22T11:37:08Z",
+  "entries": {
+    "usda_chinese_kung_pao_chicken": {
+      "name_zh": "宫保鸡丁（USDA 参考）",
+      "status": "verified_reference",
+      "category": "餐馆菜品",
+      "source_label": "USDA FoodData Central",
+      "search_names": [
+        "宫保鸡丁",
+        "宮保雞丁",
+        "宫爆鸡丁",
+        "宮爆雞丁",
+        "Kung pao chicken",
+        "Restaurant, Chinese, kung pao chicken"
+      ],
+      "kcal_per_100g_low": 129,
+      "kcal_per_100g_high": 129,
+      "source_urls": [
+        "https://fdc.nal.usda.gov/food-details/2706796/nutrients",
+        "https://fdc.nal.usda.gov/food-details/167676/nutrients"
+      ],
+      "references": [
+        {
+          "description": "USDA FNDDS · Kung pao chicken（每100克 129 千卡）",
+          "source_description": "Kung pao chicken",
+          "fdc_id": 2706796,
+          "food_code": "27445220",
+          "data_type": "Survey (FNDDS)",
+          "published_date": "2024-10-31",
+          "nutrient_id": 1008,
+          "nutrient_unit": "KCAL",
+          "basis_grams": 100,
+          "kcal_per_100g": 129,
+          "url": "https://fdc.nal.usda.gov/food-details/2706796/nutrients",
+          "api_resource": "https://api.nal.usda.gov/fdc/v1/food/2706796",
+          "source_response_sha256": "9e8a2c0b9cfa890b6fc4008d6b76db7f9981363b8d71ce1d892c69fc816158cd"
+        },
+        {
+          "description": "USDA SR Legacy · Restaurant, Chinese, kung pao chicken（每100克 129 千卡）",
+          "source_description": "Restaurant, Chinese, kung pao chicken",
+          "fdc_id": 167676,
+          "ndb_number": 36619,
+          "data_type": "SR Legacy",
+          "published_date": "2019-04-01",
+          "nutrient_id": 1008,
+          "nutrient_unit": "KCAL",
+          "basis_grams": 100,
+          "kcal_per_100g": 129,
+          "url": "https://fdc.nal.usda.gov/food-details/167676/nutrients",
+          "api_resource": "https://api.nal.usda.gov/fdc/v1/food/167676",
+          "source_response_sha256": "9246ccb65bf421dfdefd085ab1800ee8d8088bc61594c0e977635f7541f1b1f4"
+        }
+      ],
+      "note": "两条 USDA 宫保鸡丁参考记录均为每100克129千卡。此条目仅用于单独核对过的宫保鸡丁份量，米饭等配菜分开计算。配方、配料和用油会影响实际热量。"
+    }
+  }
+}

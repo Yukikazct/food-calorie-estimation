@@ -1,0 +1,51 @@
+{
+  "project": "food-calorie",
+  "classes": [
+    "pizza",
+    "hamburger",
+    "french_fries",
+    "hot_dog",
+    "fried_rice",
+    "gyoza",
+    "sushi",
+    "ice_cream",
+    "waffles",
+    "spaghetti_bolognese"
+  ],
+  "class_names_zh": [
+    "披萨",
+    "汉堡",
+    "薯条",
+    "热狗",
+    "炒饭",
+    "煎饺",
+    "寿司",
+    "冰淇淋",
+    "华夫饼",
+    "肉酱意大利面"
+  ],
+  "data": {
+    "dataset": "Food-101",
+    "seed": 42,
+    "validation_fraction": 0.2,
+    "manifest": "data/processed/food101_10_clean_v2/manifest.csv",
+    "reviewed_duplicates": "configs/food101_reviewed_pairs.csv"
+  },
+  "model": {
+    "architecture": "mobilenet_v3_small",
+    "pretrained_weights": "models/pretrained/mobilenet_v3_small-047dcff4.pth",
+    "input_size": 224
+  },
+  "training": {
+    "seed": 42,
+    "batch_size": 32,
+    "epochs": 12,
+    "patience": 4,
+    "learning_rate": 0.001,
+    "backbone_learning_rate": 0.0001,
+    "num_workers": 0
+  },
+  "nutrition": {
+    "path": "data/nutrition.json"
+  }
+}

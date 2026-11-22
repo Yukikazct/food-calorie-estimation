@@ -1,0 +1,89 @@
+{
+  "class_name": "dfood_030",
+  "name": "葱油冬瓜",
+  "source_label": "DFood-TJ V3 · Jin 等",
+  "source_url": "https://doi.org/10.57760/sciencedb.28012",
+  "license": "CC0-1.0",
+  "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "preparation": "以原图餐盘外缘和伸出的食材为界保留画面，盘外换为同一底色。各图盘沿统一为 318 像素宽，输出 360 × 360 像素。克数来自原始称重表。",
+  "photos": [
+    {
+      "grams": 113,
+      "url": "/portion-photos/dfood-030-113.jpg",
+      "alt": "金属餐盘中实称 113 克的葱油冬瓜",
+      "source_image_id": "001443",
+      "source_image_sha256": "852f6755c5db0a2729a548a57de427171247c2510019e7a432a71c2b99324e5c",
+      "crop_xyxy": [
+        0,
+        110,
+        414,
+        550
+      ],
+      "plate_ellipse_xyxy": [
+        0,
+        155,
+        389,
+        506
+      ],
+      "food_outside_rim_polygons": [],
+      "square_origin_xy": [
+        -26,
+        110
+      ],
+      "square_side": 440,
+      "sha256": "13718abe41531777b77088a398e8d243a7d979481bd0731655344bede1385cd7"
+    },
+    {
+      "grams": 132,
+      "url": "/portion-photos/dfood-030-132.jpg",
+      "alt": "金属餐盘中实称 132 克的葱油冬瓜",
+      "source_image_id": "003213",
+      "source_image_sha256": "e3b801a534e9f424369d325b83b6412c805835b2c3b6e15951d50591288299e5",
+      "crop_xyxy": [
+        0,
+        315,
+        1075,
+        1440
+      ],
+      "plate_ellipse_xyxy": [
+        16,
+        432,
+        1010,
+        1323
+      ],
+      "food_outside_rim_polygons": [],
+      "square_origin_xy": [
+        -50,
+        315
+      ],
+      "square_side": 1125,
+      "sha256": "0d33b2cea7c023b3550b021207887c998a1f8609bf56b03a7c5c506aeeae6005"
+    },
+    {
+      "grams": 146,
+      "url": "/portion-photos/dfood-030-146.jpg",
+      "alt": "金属餐盘中实称 146 克的葱油冬瓜",
+      "source_image_id": "002501",
+      "source_image_sha256": "04b902be3c5627bbf1593dc79f42bfe029ad121c02fa9e88a6ebf66deb825f10",
+      "crop_xyxy": [
+        0,
+        0,
+        1164,
+        1184
+      ],
+      "plate_ellipse_xyxy": [
+        32,
+        122,
+        1094,
+        1043
+      ],
+      "food_outside_rim_polygons": [],
+      "square_origin_xy": [
+        -38,
+        -18
+      ],
+      "square_side": 1202,
+      "sha256": "5d344743a8873aed129f3ee68514d4297b990def25f6f2c4630ef026b7c32fcd"
+    }
+  ]
+}

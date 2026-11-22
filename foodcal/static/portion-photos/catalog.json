@@ -1,0 +1,49 @@
+{
+  "references": [
+    {
+      "class_name": "dfood_000",
+      "name": "米饭",
+      "url": "/portion-photos/rice.json"
+    },
+    {
+      "class_name": "dfood_015",
+      "name": "杂粮饭",
+      "url": "/portion-photos/dfood-015.json"
+    },
+    {
+      "class_name": "dfood_018",
+      "name": "青菜",
+      "url": "/portion-photos/dfood-018.json"
+    },
+    {
+      "class_name": "dfood_019",
+      "name": "炒豆芽",
+      "url": "/portion-photos/dfood-019.json"
+    },
+    {
+      "class_name": "dfood_029",
+      "name": "炒西葫芦",
+      "url": "/portion-photos/dfood-029.json"
+    },
+    {
+      "class_name": "dfood_030",
+      "name": "葱油冬瓜",
+      "url": "/portion-photos/dfood-030.json"
+    },
+    {
+      "class_name": "dfood_034",
+      "name": "荠菜肉圆",
+      "url": "/portion-photos/dfood-034.json"
+    },
+    {
+      "class_name": "dfood_039",
+      "name": "清蒸肉丸",
+      "url": "/portion-photos/dfood-039.json"
+    },
+    {
+      "class_name": "dfood_136",
+      "name": "蚝油西兰花",
+      "url": "/portion-photos/dfood-136.json"
+    }
+  ]
+}

@@ -1,0 +1,42 @@
+{
+  "schema_version": 1,
+  "unit": "kcal_per_100g",
+  "entries": {
+    "tw_brand_sunnyhills_pineapple_sg": {
+      "name_zh": "凤梨酥（微热山丘，新加坡标签）",
+      "status": "verified_reference",
+      "category": "台湾糕点（品牌标签）",
+      "search_names": [
+        "凤梨酥",
+        "鳳梨酥",
+        "微熱山丘",
+        "SunnyHills pineapple cake"
+      ],
+      "source_label": "微热山丘 · 新加坡商品营养标签",
+      "kcal_per_100g_low": 400.0,
+      "kcal_per_100g_high": 400.0,
+      "source_urls": [
+        "https://www.sunnyhills.com.sg/products/pineapple-cake-5pcs",
+        "https://www.sunnyhills.com.sg/products/pineapple-cake-10pcs"
+      ],
+      "references": [
+        {
+          "description": "微热山丘 · 新加坡商品营养标签 · 每个 50 克，200 千卡",
+          "kcal_per_100g": 400.0,
+          "url": "https://www.sunnyhills.com.sg/products/pineapple-cake-5pcs"
+        }
+      ],
+      "note": "5 个装和 10 个装的发布标签一致。此值对应微热山丘的新加坡商品页面，请按实际包装和食用克数核对。",
+      "serving": {
+        "grams": 50,
+        "unit": "个",
+        "source": "https://www.sunnyhills.com.sg/products/pineapple-cake-5pcs",
+        "source_label": "微热山丘 · 新加坡商品营养标签"
+      }
+    }
+  },
+  "source_sha256": {
+    "https://www.sunnyhills.com.sg/products/pineapple-cake-5pcs": "9ac5f6ccf354012553d94104bb2c45c788e7d852ed9702bc85012c7febd39aba",
+    "https://www.sunnyhills.com.sg/products/pineapple-cake-10pcs": "57219e169f44235341300228ffbf1af416b3a5b96bf1c95ad4897eedfd310b86"
+  }
+}

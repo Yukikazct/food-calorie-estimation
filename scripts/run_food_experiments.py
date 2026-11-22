@@ -25,6 +25,8 @@ def main():
     parser.add_argument('--config', default='configs/default.json')
     parser.add_argument('--output', default='runs/food10_seed42')
     parser.add_argument('--device', default='auto')
+    parser.add_argument('--no-deploy', action='store_true',
+                        help='Evaluate the fixed controls without writing the deployed model or its metadata')
     parser.add_argument('--wait-for-data', action='store_true', help='Wait for the already-running dataset downloader to release its lock')
     args = parser.parse_args()
     os.chdir(ROOT)
@@ -54,7 +56,10 @@ def main():
                     'suite_implementation_sha256': file_hash(Path(__file__)),
                     'conditions': conditions, 'selection': 'Highest validation macro-F1; earliest condition breaks ties',
                     'evaluation': 'Select deployment before opening test; evaluate all fixed controls once',
-                    'scope': 'One training seed; not a repeated-seed estimate', 'device': args.device}
+                    'scope': 'One training seed; not a repeated-seed estimate', 'device': args.device,
+                    'deployment': {'enabled': not args.no_deploy, 'target': 'models/food10/best.pt',
+                                   'policy': 'Preserve deployment without writing model or metadata' if args.no_deploy
+                                   else 'Deploy validation winner only if target is absent or matches its checkpoint'}}
         protocol = json.loads(json.dumps(protocol))
         protocol_path = out / 'suite_protocol.json'
         if protocol_path.exists():
@@ -122,16 +127,20 @@ def main():
                                 'test_accuracy': metrics['accuracy'], 'test_macro_f1': metrics['macro_f1'],
                                 'training_seconds': summary['elapsed_seconds']})
             target = Path('models/food10/best.pt')
-            target.parent.mkdir(parents=True, exist_ok=True)
-            if target.exists() and file_hash(target) != selection['checkpoint_sha256']:
-                raise ValueError('A different deployment checkpoint exists; it was preserved')
-            if not target.exists():
-                temporary = target.with_suffix('.tmp')
-                shutil.copyfile(out / selected / 'checkpoint.pt', temporary)
-                temporary.replace(target)
-            save(target.with_suffix('.json'), {**selection, 'suite': str(out), 'manifest_sha256': protocol['manifest_sha256']})
-            save(out / 'comparison.json', {'selection': selection, 'results': results, 'scope': protocol['scope']})
-            save(out / 'status.json', {'state': 'completed', 'selected': selected, 'checkpoint': str(target)})
+            if not args.no_deploy:
+                target.parent.mkdir(parents=True, exist_ok=True)
+                if target.exists() and file_hash(target) != selection['checkpoint_sha256']:
+                    raise ValueError('A different deployment checkpoint exists; it was preserved')
+                if not target.exists():
+                    temporary = target.with_suffix('.tmp')
+                    shutil.copyfile(out / selected / 'checkpoint.pt', temporary)
+                    temporary.replace(target)
+                save(target.with_suffix('.json'), {**selection, 'suite': str(out), 'manifest_sha256': protocol['manifest_sha256']})
+            save(out / 'comparison.json', {'selection': selection, 'results': results, 'scope': protocol['scope'],
+                                          'deployment': protocol['deployment']})
+            save(out / 'status.json', {'state': 'completed', 'selected': selected,
+                 'checkpoint': str(out / selected / 'checkpoint.pt') if args.no_deploy else str(target),
+                 'deployed': not args.no_deploy})
             print(json.dumps(results, ensure_ascii=False, indent=2), flush=True)
         except BaseException as exc:
             save(out / 'status.json', {'state': 'failed' if isinstance(exc, Exception) else 'interrupted',

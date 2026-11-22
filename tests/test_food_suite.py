@@ -94,12 +94,12 @@ class FoodSuiteTests(unittest.TestCase):
         (output / "confusion_matrix.csv").write_text("mock,confusion\n")
         return metrics
 
-    def run_suite(self, train=None, evaluate=None):
+    def run_suite(self, train=None, evaluate=None, no_deploy=False):
         original_cwd = Path.cwd()
         try:
             with patch.object(suite, "ROOT", self.root), patch.object(
                 sys, "argv", [str(SCRIPT), "--config", str(self.config_path),
-                              "--output", str(self.output), "--device", "cpu"]
+                              "--output", str(self.output), "--device", "cpu"] + (["--no-deploy"] if no_deploy else [])
             ), patch.object(suite, "train", side_effect=train or self.fake_train) as train_call, patch.object(
                 suite, "evaluate", side_effect=evaluate or self.fake_evaluate
             ) as evaluate_call, patch(
@@ -166,6 +166,25 @@ class FoodSuiteTests(unittest.TestCase):
             self.run_suite(train=AssertionError("Completed training must not repeat"),
                            evaluate=AssertionError("Changed testing must not silently repeat"))
         self.assertEqual(self.read_json("status.json")["state"], "failed")
+
+    def test_no_deploy_preserves_existing_model_and_metadata(self):
+        target = self.root / "models/food10/best.pt"
+        target.parent.mkdir(parents=True)
+        target.write_bytes(b"previously selected deployment from seed 42")
+        metadata = target.with_suffix(".json")
+        metadata.write_bytes(b'{"suite": "original seed 42", "preserve": true}\n')
+        original = {path: path.read_bytes() for path in (target, metadata)}
+        train_call, evaluate_call = self.run_suite(no_deploy=True)
+        self.assertEqual(train_call.call_count, 3)
+        self.assertEqual(evaluate_call.call_count, 3)
+        for path, content in original.items():
+            self.assertEqual(path.read_bytes(), content)
+        self.assertFalse(self.read_json("suite_protocol.json")["deployment"]["enabled"])
+        self.assertFalse(self.read_json("comparison.json")["deployment"]["enabled"])
+        status = self.read_json("status.json")
+        self.assertEqual(status["state"], "completed")
+        self.assertFalse(status["deployed"])
+        self.assertEqual(Path(status["checkpoint"]), self.output / "B_last_block/checkpoint.pt")
 
 
 if __name__ == "__main__":

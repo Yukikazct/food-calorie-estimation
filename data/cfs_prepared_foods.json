@@ -1,0 +1,3030 @@
+{
+  "source": "https://www.cfs.gov.hk/resources/Nutrient%20profiles_FRL.xlsx",
+  "workbook_sha256": "75c77d304a3d2199a1bac3326e9e0458e798f5519e569f4422556b3104ec475d",
+  "unit": "kcal_per_100g",
+  "serving_source": "https://www.cfs.gov.hk/tc_chi/programme/programme_rafs/files/congee_rice_and_noodles_c.pdf",
+  "piece_source": "https://www.cfs.gov.hk/english/programme/programme_rafs/files/20070227_ra_dim_sum_pdf_full_e.pdf",
+  "foods": [
+    {
+      "id": "cfs_5a27fae9b82b",
+      "name": "虾饺",
+      "name_en": "“Ha gau” (Steamed fresh prawn dumpling)",
+      "name_zh_hant": "蝦餃",
+      "category": "中式点心",
+      "kcal_per_100g": 160.0,
+      "piece_reference": {
+        "kcal_per_unit": 50.0,
+        "study_kcal_per_100g": 160.0,
+        "unit": "个"
+      }
+    },
+    {
+      "id": "cfs_b4f50bdb2cc2",
+      "name": "烧卖",
+      "name_en": "“Siu mai” (Steamed stuffed dumpling with shrimp)",
+      "name_zh_hant": "燒賣",
+      "category": "中式点心",
+      "kcal_per_100g": 200.0,
+      "piece_reference": {
+        "kcal_per_unit": 61.0,
+        "study_kcal_per_100g": 210.0,
+        "unit": "个"
+      }
+    },
+    {
+      "id": "cfs_6f9ed3f3f88f",
+      "name": "叉烧包",
+      "name_en": "Steamed barbecued pork bun",
+      "name_zh_hant": "叉燒包",
+      "category": "中式点心",
+      "kcal_per_100g": 260.0,
+      "piece_reference": {
+        "kcal_per_unit": 150.0,
+        "study_kcal_per_100g": 270.0,
+        "unit": "个"
+      }
+    },
+    {
+      "id": "cfs_e7932b69f1e0",
+      "name": "山竹牛肉",
+      "name_en": "Steamed beancurd with beef ball",
+      "name_zh_hant": "山竹牛肉",
+      "category": "中式点心",
+      "kcal_per_100g": 180.0,
+      "piece_reference": {
+        "kcal_per_unit": 93.0,
+        "study_kcal_per_100g": 190.0,
+        "unit": "个"
+      }
+    },
+    {
+      "id": "cfs_edce3fe3044e",
+      "name": "牛肉肠粉",
+      "name_en": "Steamed rice-flour roll with beef",
+      "name_zh_hant": "牛肉腸粉",
+      "category": "中式点心",
+      "kcal_per_100g": 100.0,
+      "piece_reference": {
+        "kcal_per_unit": 88.0,
+        "study_kcal_per_100g": 110.0,
+        "unit": "条"
+      }
+    },
+    {
+      "id": "cfs_ac91cfe74ccc",
+      "name": "鲜虾肠粉",
+      "name_en": "Steamed rice-flour roll with shrimps",
+      "name_zh_hant": "鮮蝦腸粉",
+      "category": "中式点心",
+      "kcal_per_100g": 100.0,
+      "piece_reference": {
+        "kcal_per_unit": 81.0,
+        "study_kcal_per_100g": 110.0,
+        "unit": "条"
+      }
+    },
+    {
+      "id": "cfs_13d74d5aea4c",
+      "name": "猪肠粉",
+      "name_en": "Steamed rice-flour roll",
+      "name_zh_hant": "豬腸粉",
+      "category": "中式点心",
+      "kcal_per_100g": 110.0
+    },
+    {
+      "id": "cfs_60d12333da88",
+      "name": "煎萝卜糕",
+      "name_en": "Pan-fried turnip cake",
+      "name_zh_hant": "煎蘿蔔糕",
+      "category": "中式点心",
+      "kcal_per_100g": 130.0
+    },
+    {
+      "id": "cfs_fdca5ce8b707",
+      "name": "蒸萝卜糕",
+      "name_en": "Steamed turnip cake",
+      "name_zh_hant": "蒸蘿蔔糕",
+      "category": "中式点心",
+      "kcal_per_100g": 87.0,
+      "piece_reference": {
+        "kcal_per_unit": 170.0,
+        "study_kcal_per_100g": 95.0,
+        "unit": "个"
+      }
+    },
+    {
+      "id": "cfs_62e5458190aa",
+      "name": "糯米鸡",
+      "name_en": "Sticky rice wrapped in lotus leaf",
+      "name_zh_hant": "糯米雞",
+      "category": "中式点心",
+      "kcal_per_100g": 210.0
+    },
+    {
+      "id": "cfs_664fa69d7f4c",
+      "name": "奶皇包",
+      "name_en": "“Sweet milky bun” (Steamed egg custard bun)",
+      "name_zh_hant": "奶皇包",
+      "category": "中式点心",
+      "kcal_per_100g": 250.0,
+      "piece_reference": {
+        "kcal_per_unit": 120.0,
+        "study_kcal_per_100g": 260.0,
+        "unit": "个"
+      }
+    },
+    {
+      "id": "cfs_4a64e5890c07",
+      "name": "煎肠粉",
+      "name_en": "Pan-fried rice flour roll",
+      "name_zh_hant": "煎腸粉",
+      "category": "中式点心",
+      "kcal_per_100g": 140.0
+    },
+    {
+      "id": "cfs_7c0c6cf968c6",
+      "name": "叉烧肠粉",
+      "name_en": "Steamed rice-flour roll with barbecued pork",
+      "name_zh_hant": "叉燒腸粉",
+      "category": "中式点心",
+      "kcal_per_100g": 140.0,
+      "piece_reference": {
+        "kcal_per_unit": 110.0,
+        "study_kcal_per_100g": 140.0,
+        "unit": "条"
+      }
+    },
+    {
+      "id": "cfs_3710edd86133",
+      "name": "棉花鸡",
+      "name_en": "Steamed chicken with fish maw",
+      "name_zh_hant": "棉花雞",
+      "category": "中式点心",
+      "kcal_per_100g": 140.0
+    },
+    {
+      "id": "cfs_057f0313db22",
+      "name": "珍珠鸡",
+      "name_en": "Mini-sized sticky rice wrapped in lotus leaf",
+      "name_zh_hant": "珍珠雞",
+      "category": "中式点心",
+      "kcal_per_100g": 220.0
+    },
+    {
+      "id": "cfs_69474efa7bd4",
+      "name": "鸡扎",
+      "name_en": "Steamed beancurd sheet roll with chicken",
+      "name_zh_hant": "雞扎",
+      "category": "中式点心",
+      "kcal_per_100g": 170.0
+    },
+    {
+      "id": "cfs_11cf184d0e4f",
+      "name": "马拉糕",
+      "name_en": "“Mai lai” cake (Malaysian brown sugar sponge cake)",
+      "name_zh_hant": "馬拉糕",
+      "category": "中式点心",
+      "kcal_per_100g": 280.0
+    },
+    {
+      "id": "cfs_adb211645db1",
+      "name": "菜肉包",
+      "name_en": "Steamed vegetable and meat bun",
+      "name_zh_hant": "菜肉包",
+      "category": "中式点心",
+      "kcal_per_100g": 230.0
+    },
+    {
+      "id": "cfs_1f4b3b89629a",
+      "name": "潮州粉果",
+      "name_en": "Steamed dumpling (Chiuchow style)",
+      "name_zh_hant": "潮州粉果",
+      "category": "中式点心",
+      "kcal_per_100g": 150.0
+    },
+    {
+      "id": "cfs_d1ada2bd4375",
+      "name": "鸡包仔",
+      "name_en": "Steamed chicken bun",
+      "name_zh_hant": "雞包仔",
+      "category": "中式点心",
+      "kcal_per_100g": 220.0,
+      "piece_reference": {
+        "kcal_per_unit": 120.0,
+        "study_kcal_per_100g": 230.0,
+        "unit": "个"
+      }
+    },
+    {
+      "id": "cfs_167d5997ba8e",
+      "name": "豉汁蒸排骨",
+      "name_en": "Steamed pork ribs with black bean sauce",
+      "name_zh_hant": "豉汁蒸排骨",
+      "category": "中式点心",
+      "kcal_per_100g": 220.0
+    },
+    {
+      "id": "cfs_94c91c3472a5",
+      "name": "豉汁蒸凤爪",
+      "name_en": "Steamed chicken feet with black bean sauce",
+      "name_zh_hant": "豉汁蒸鳳爪",
+      "category": "中式点心",
+      "kcal_per_100g": 190.0
+    },
+    {
+      "id": "cfs_e6459a0a86d4",
+      "name": "煎芋头糕",
+      "name_en": "Pan-fried taro cake",
+      "name_zh_hant": "煎芋頭糕",
+      "category": "中式点心",
+      "kcal_per_100g": 160.0
+    },
+    {
+      "id": "cfs_3039e03fd5fa",
+      "name": "煎马蹄糕",
+      "name_en": "Pan-fried water chestnut cake",
+      "name_zh_hant": "煎馬蹄糕",
+      "category": "中式点心",
+      "kcal_per_100g": 140.0,
+      "piece_reference": {
+        "kcal_per_unit": 110.0,
+        "study_kcal_per_100g": 140.0,
+        "unit": "个"
+      }
+    },
+    {
+      "id": "cfs_cba7c9df1efc",
+      "name": "小笼包",
+      "name_en": "Steamed pork dumpling (Shanghai style)",
+      "name_zh_hant": "小籠包",
+      "category": "中式点心",
+      "kcal_per_100g": 230.0,
+      "piece_reference": {
+        "kcal_per_unit": 85.0,
+        "study_kcal_per_100g": 230.0,
+        "unit": "个"
+      }
+    },
+    {
+      "id": "cfs_3b1f6b031ffe",
+      "name": "蒸带子肠粉",
+      "name_en": "Steamed rice-flour roll with scallops",
+      "name_zh_hant": "蒸帶子腸粉",
+      "category": "中式点心",
+      "kcal_per_100g": 100.0
+    },
+    {
+      "id": "cfs_848f8f31afd2",
+      "name": "蒸罗汉斋肠粉",
+      "name_en": "Steamed rice-flour roll with vegetarian stuffing",
+      "name_zh_hant": "蒸羅漢齋腸粉",
+      "category": "中式点心",
+      "kcal_per_100g": 91.0
+    },
+    {
+      "id": "cfs_fc57e7fc7d66",
+      "name": "灌汤饺",
+      "name_en": "Steamed dumpling in soup",
+      "name_zh_hant": "灌湯餃",
+      "category": "中式点心",
+      "kcal_per_100g": 54.0
+    },
+    {
+      "id": "cfs_c26dc4c4ee17",
+      "name": "上素蒸粉果",
+      "name_en": "Steamed vegetarian dumpling",
+      "name_zh_hant": "上素蒸粉果",
+      "category": "中式点心",
+      "kcal_per_100g": 110.0,
+      "piece_reference": {
+        "kcal_per_unit": 52.0,
+        "study_kcal_per_100g": 120.0,
+        "unit": "个"
+      }
+    },
+    {
+      "id": "cfs_85061fc0176f",
+      "name": "生煎菜肉包",
+      "name_en": "Pan-fried vegetable and meat bun",
+      "name_zh_hant": "生煎菜肉包",
+      "category": "中式点心",
+      "kcal_per_100g": 260.0
+    },
+    {
+      "id": "cfs_47dbb84d3d88",
+      "name": "炸云吞",
+      "name_en": "Deep-fried wonton",
+      "name_zh_hant": "炸雲吞",
+      "category": "中式点心",
+      "kcal_per_100g": 420.0
+    },
+    {
+      "id": "cfs_6670b9a5d268",
+      "name": "蟹粉小笼包",
+      "name_en": "Steamed pork dumpling with crab meat (Shanghai style)",
+      "name_zh_hant": "蟹粉小籠包",
+      "category": "中式点心",
+      "kcal_per_100g": 220.0
+    },
+    {
+      "id": "cfs_39973f6896f6",
+      "name": "柱侯金钱肚",
+      "name_en": "Honeycomb tripe with “Chu Hau” sauce",
+      "name_zh_hant": "柱侯金錢肚",
+      "category": "中式点心",
+      "kcal_per_100g": 130.0
+    },
+    {
+      "id": "cfs_6142e361a0ff",
+      "name": "豉汁蒸鱼云",
+      "name_en": "Steamed fish head with black bean sauce",
+      "name_zh_hant": "豉汁蒸魚雲",
+      "category": "中式点心",
+      "kcal_per_100g": 160.0
+    },
+    {
+      "id": "cfs_f57553bdc5fe",
+      "name": "蒜茸蒸鱿鱼",
+      "name_en": "Steamed squid with garlic",
+      "name_zh_hant": "蒜茸蒸魷魚",
+      "category": "中式点心",
+      "kcal_per_100g": 110.0
+    },
+    {
+      "id": "cfs_e5d284346674",
+      "name": "姜葱牛柏叶",
+      "name_en": "Steamed beef tripe with ginger and spring onion",
+      "name_zh_hant": "薑葱牛柏葉",
+      "category": "中式点心",
+      "kcal_per_100g": 92.0
+    },
+    {
+      "id": "cfs_609b821b4494",
+      "name": "煎腐皮卷 (2003)",
+      "name_en": "Pan-fried beancurd sheet roll (2003)",
+      "name_zh_hant": "煎腐皮卷 (2003)",
+      "category": "中式点心",
+      "kcal_per_100g": 310.0
+    },
+    {
+      "id": "cfs_6a314480ebf3",
+      "name": "鸭脚扎",
+      "name_en": "Steamed beancurd sheet roll with duck feet",
+      "name_zh_hant": "鴨腳扎",
+      "category": "中式点心",
+      "kcal_per_100g": 220.0
+    },
+    {
+      "id": "cfs_dae6d0289e22",
+      "name": "鲜竹卷",
+      "name_en": "Steamed beancurd sheet roll",
+      "name_zh_hant": "鮮竹卷",
+      "category": "中式点心",
+      "kcal_per_100g": 260.0,
+      "piece_reference": {
+        "kcal_per_unit": 150.0,
+        "study_kcal_per_100g": 260.0,
+        "unit": "个"
+      }
+    },
+    {
+      "id": "cfs_fc2690525dcd",
+      "name": "鸡丝粉卷",
+      "name_en": "Steamed rice flour roll with shredded chicken",
+      "name_zh_hant": "雞絲粉卷",
+      "category": "中式点心",
+      "kcal_per_100g": 150.0
+    },
+    {
+      "id": "cfs_8e0854cbb88d",
+      "name": "炸馒头",
+      "name_en": "Deep-fried Chinese bun",
+      "name_zh_hant": "炸饅頭",
+      "category": "中式点心",
+      "kcal_per_100g": 420.0
+    },
+    {
+      "id": "cfs_b30356b4aa8f",
+      "name": "蛋黄莲蓉包",
+      "name_en": "Steamed lotus seed paste and egg yolk bun",
+      "name_zh_hant": "蛋黃蓮蓉包",
+      "category": "中式点心",
+      "kcal_per_100g": 300.0,
+      "piece_reference": {
+        "kcal_per_unit": 170.0,
+        "study_kcal_per_100g": 310.0,
+        "unit": "个"
+      }
+    },
+    {
+      "id": "cfs_f74414cc1367",
+      "name": "糯米卷",
+      "name_en": "Steamed glutinous rice roll",
+      "name_zh_hant": "糯米卷",
+      "category": "中式点心",
+      "kcal_per_100g": 260.0,
+      "piece_reference": {
+        "kcal_per_unit": 260.0,
+        "study_kcal_per_100g": 270.0,
+        "unit": "个"
+      }
+    },
+    {
+      "id": "cfs_ec2746c04396",
+      "name": "萝卜丝酥饼",
+      "name_en": "Shredded turnip puff pastry",
+      "name_zh_hant": "蘿蔔絲酥餅",
+      "category": "中式点心",
+      "kcal_per_100g": 280.0
+    },
+    {
+      "id": "cfs_7d3bc09fb6c2",
+      "name": "大包",
+      "name_en": "Steamed bun with assorted stuffing",
+      "name_zh_hant": "大包",
+      "category": "中式点心",
+      "kcal_per_100g": 220.0
+    },
+    {
+      "id": "cfs_e9902ddbd837",
+      "name": "咖喱蒸鱿鱼",
+      "name_en": "Steamed curry squid",
+      "name_zh_hant": "咖喱蒸魷魚",
+      "category": "中式点心",
+      "kcal_per_100g": 97.0
+    },
+    {
+      "id": "cfs_7212a2c9511a",
+      "name": "春卷",
+      "name_en": "Spring roll",
+      "name_zh_hant": "春卷",
+      "category": "中式点心",
+      "kcal_per_100g": 320.0
+    },
+    {
+      "id": "cfs_0b4fc427a9bd",
+      "name": "芋角",
+      "name_en": "Deep-fried taro dumpling",
+      "name_zh_hant": "芋角",
+      "category": "中式点心",
+      "kcal_per_100g": 360.0
+    },
+    {
+      "id": "cfs_95de75f19c80",
+      "name": "咸水角",
+      "name_en": "Deep-fried meat dumpling",
+      "name_zh_hant": "鹹水角",
+      "category": "中式点心",
+      "kcal_per_100g": 330.0,
+      "piece_reference": {
+        "kcal_per_unit": 170.0,
+        "study_kcal_per_100g": 340.0,
+        "unit": "个"
+      }
+    },
+    {
+      "id": "cfs_aeca986d33d1",
+      "name": "叉烧酥",
+      "name_en": "Barbecued pork puff pastry",
+      "name_zh_hant": "叉燒酥",
+      "category": "中式点心",
+      "kcal_per_100g": 430.0,
+      "piece_reference": {
+        "kcal_per_unit": 200.0,
+        "study_kcal_per_100g": 450.0,
+        "unit": "个"
+      }
+    },
+    {
+      "id": "cfs_ee279453f75e",
+      "name": "炸鲮鱼球",
+      "name_en": "Deep-fried minced dace fish ball",
+      "name_zh_hant": "炸鯪魚球",
+      "category": "中式点心",
+      "kcal_per_100g": 160.0
+    },
+    {
+      "id": "cfs_4202d4f04c38",
+      "name": "蒸虾米肠粉",
+      "name_en": "Steamed rice-flour roll with dried shrimp",
+      "name_zh_hant": "蒸蝦米腸粉",
+      "category": "中式点心",
+      "kcal_per_100g": 120.0
+    },
+    {
+      "id": "cfs_2030996207a3",
+      "name": "腊肠卷",
+      "name_en": "Steamed Chinese sausage roll",
+      "name_zh_hant": "臘腸卷",
+      "category": "中式点心",
+      "kcal_per_100g": 370.0
+    },
+    {
+      "id": "cfs_db694c88688b",
+      "name": "寿桃包 (含莲蓉不含蛋黄)",
+      "name_en": "Steamed Chinese birthday bun (with lotus seed paste and without egg yolk)",
+      "name_zh_hant": "壽桃包 (含蓮蓉不含蛋黃)",
+      "category": "中式点心",
+      "kcal_per_100g": 290.0
+    },
+    {
+      "id": "cfs_e0b162c1d9a7",
+      "name": "蒸鲮鱼球",
+      "name_en": "Steamed minced dace fish ball",
+      "name_zh_hant": "蒸鯪魚球",
+      "category": "中式点心",
+      "kcal_per_100g": 170.0
+    },
+    {
+      "id": "cfs_467004cdd6c4",
+      "name": "炸斋春卷",
+      "name_en": "Deep-fried vegetarian spring roll",
+      "name_zh_hant": "炸齋春捲",
+      "category": "中式点心",
+      "kcal_per_100g": 370.0
+    },
+    {
+      "id": "cfs_a3af121ed834",
+      "name": "煎锅贴",
+      "name_en": "Pan-fried pork dumpling/potsticker",
+      "name_zh_hant": "煎鍋貼",
+      "category": "中式点心",
+      "kcal_per_100g": 280.0
+    },
+    {
+      "id": "cfs_6660d459d616",
+      "name": "煎墨鱼饼",
+      "name_en": "Pan-fried cuttlefish patty",
+      "name_zh_hant": "煎墨魚餅",
+      "category": "中式点心",
+      "kcal_per_100g": 170.0
+    },
+    {
+      "id": "cfs_61e267586ef0",
+      "name": "桂花糕",
+      "name_en": "Osmanthus cake",
+      "name_zh_hant": "桂花糕",
+      "category": "中式点心",
+      "kcal_per_100g": 87.0
+    },
+    {
+      "id": "cfs_d4b9a817f01d",
+      "name": "煎腐皮卷 (2015)",
+      "name_en": "Pan-fried beancurd sheet roll (2015)",
+      "name_zh_hant": "煎腐皮卷 (2015)",
+      "category": "中式点心",
+      "kcal_per_100g": 300.0
+    },
+    {
+      "id": "cfs_3216bb14d337",
+      "name": "红枣糕",
+      "name_en": "Red date cake",
+      "name_zh_hant": "紅棗糕",
+      "category": "中式点心",
+      "kcal_per_100g": 190.0
+    },
+    {
+      "id": "cfs_1ae642a07907",
+      "name": "牛肉烧卖",
+      "name_en": "Beef “siu mai”",
+      "name_zh_hant": "牛肉燒賣",
+      "category": "中式点心",
+      "kcal_per_100g": 180.0
+    },
+    {
+      "id": "cfs_7101506c7492",
+      "name": "香茜饺",
+      "name_en": "Coriander dumpling",
+      "name_zh_hant": "香茜餃",
+      "category": "中式点心",
+      "kcal_per_100g": 160.0
+    },
+    {
+      "id": "cfs_5f8be977b4f7",
+      "name": "红油抄手",
+      "name_en": "Wonton with hot and spicy dressing",
+      "name_zh_hant": "紅油抄手",
+      "category": "中式点心",
+      "kcal_per_100g": 180.0
+    },
+    {
+      "id": "cfs_79f90b61df4b",
+      "name": "烧腩卷",
+      "name_en": "Steamed roasted pork roll",
+      "name_zh_hant": "燒腩卷",
+      "category": "中式点心",
+      "kcal_per_100g": 260.0
+    },
+    {
+      "id": "cfs_ea90ef46cc53",
+      "name": "麻蓉包",
+      "name_en": "Steamed sesame seed paste bun",
+      "name_zh_hant": "麻蓉包",
+      "category": "中式点心",
+      "kcal_per_100g": 340.0
+    },
+    {
+      "id": "cfs_4a1be7699dff",
+      "name": "煎南瓜饼",
+      "name_en": "Pan-fried pumpkin cake",
+      "name_zh_hant": "煎南瓜餅",
+      "category": "中式点心",
+      "kcal_per_100g": 330.0
+    },
+    {
+      "id": "cfs_2e2189f8ed54",
+      "name": "菠菜饺",
+      "name_en": "Steamed spinach dumpling",
+      "name_zh_hant": "菠菜餃",
+      "category": "中式点心",
+      "kcal_per_100g": 120.0
+    },
+    {
+      "id": "cfs_0075192c9e33",
+      "name": "炸鲜奶",
+      "name_en": "Deep-fried milk pudding",
+      "name_zh_hant": "炸鮮奶",
+      "category": "中式点心",
+      "kcal_per_100g": 310.0
+    },
+    {
+      "id": "cfs_db67c4f7be56",
+      "name": "菜肉云吞",
+      "name_en": "Wonton with pork and vegetable",
+      "name_zh_hant": "菜肉雲吞",
+      "category": "中式点心",
+      "kcal_per_100g": 130.0
+    },
+    {
+      "id": "cfs_057e6e51b64d",
+      "name": "素菜包",
+      "name_en": "Steamed vegetable bun",
+      "name_zh_hant": "素菜包",
+      "category": "中式点心",
+      "kcal_per_100g": 200.0
+    },
+    {
+      "id": "cfs_a76d125d679a",
+      "name": "鲜虾粉果",
+      "name_en": "Steamed dumpling with shrimp and vegetable",
+      "name_zh_hant": "鮮蝦粉果",
+      "category": "中式点心",
+      "kcal_per_100g": 150.0
+    },
+    {
+      "id": "cfs_69ac28dea3ea",
+      "name": "炸明虾角",
+      "name_en": "Deep-fried prawn dumpling",
+      "name_zh_hant": "炸明蝦角",
+      "category": "中式点心",
+      "kcal_per_100g": 260.0
+    },
+    {
+      "id": "cfs_35a2b5e2d68a",
+      "name": "蒸斋粉卷",
+      "name_en": "Steamed rice-flour sheet roll with vegetarian stuffing",
+      "name_zh_hant": "蒸齋粉卷",
+      "category": "中式点心",
+      "kcal_per_100g": 97.0
+    },
+    {
+      "id": "cfs_05c50d8a2112",
+      "name": "豆苗饺",
+      "name_en": "Steamed pea shoot dumpling",
+      "name_zh_hant": "豆苗餃",
+      "category": "中式点心",
+      "kcal_per_100g": 140.0
+    },
+    {
+      "id": "cfs_171e0d8ceab2",
+      "name": "鱼皮饺",
+      "name_en": "“Yu pei gau” (meat dumpling with fish skin)",
+      "name_zh_hant": "魚皮餃",
+      "category": "中式点心",
+      "kcal_per_100g": 180.0
+    },
+    {
+      "id": "cfs_93d5080b5019",
+      "name": "芹菜饺",
+      "name_en": "Celery dumpling",
+      "name_zh_hant": "芹菜餃",
+      "category": "中式点心",
+      "kcal_per_100g": 170.0
+    },
+    {
+      "id": "cfs_0fd5c3f50831",
+      "name": "生煎包",
+      "name_en": "Pan-fried pork bun",
+      "name_zh_hant": "生煎包",
+      "category": "中式点心",
+      "kcal_per_100g": 240.0
+    },
+    {
+      "id": "cfs_06470855c2ba",
+      "name": "鲜虾云吞",
+      "name_en": "Wonton with shrimp and pork",
+      "name_zh_hant": "鮮蝦雲吞",
+      "category": "中式点心",
+      "kcal_per_100g": 110.0
+    },
+    {
+      "id": "cfs_401b5028f3be",
+      "name": "菜肉水饺",
+      "name_en": "Dumpling with pork and vegetable",
+      "name_zh_hant": "菜肉水餃",
+      "category": "中式点心",
+      "kcal_per_100g": 160.0
+    },
+    {
+      "id": "cfs_505d197d3886",
+      "name": "鱼肉烧卖（不连酱汁）",
+      "name_en": "Fish Meat Siu Mai (No seasoning)",
+      "name_zh_hant": "魚肉燒賣（不連醬汁）",
+      "category": "中式点心",
+      "kcal_per_100g": 240.0
+    },
+    {
+      "id": "cfs_cc3159cf33f5",
+      "name": "净肠粉 (2021)",
+      "name_en": "Steamed plain rice-roll (2021)",
+      "name_zh_hant": "淨腸粉 (2021)",
+      "category": "中式点心",
+      "kcal_per_100g": 100.0
+    },
+    {
+      "id": "cfs_445cd56473a8",
+      "name": "牛肉肠粉 (2021)",
+      "name_en": "Steamed rice-roll with beef (2021)",
+      "name_zh_hant": "牛肉腸粉 (2021)",
+      "category": "中式点心",
+      "kcal_per_100g": 120.0
+    },
+    {
+      "id": "cfs_68b23bfb4b5e",
+      "name": "叉烧肠粉 (2021)",
+      "name_en": "Steamed rice-roll with barbecue pork (2021)",
+      "name_zh_hant": "叉燒腸粉 (2021)",
+      "category": "中式点心",
+      "kcal_per_100g": 150.0
+    },
+    {
+      "id": "cfs_112d26025bf5",
+      "name": "蒸叉烧包 (2021)",
+      "name_en": "Steamed bun with barbecue pork (2021)",
+      "name_zh_hant": "蒸叉燒包 (2021)",
+      "category": "中式点心",
+      "kcal_per_100g": 240.0
+    },
+    {
+      "id": "cfs_251ea70933dc",
+      "name": "蒸菜肉包 (2021)",
+      "name_en": "Steamed bun with pork and vegetables (2021)",
+      "name_zh_hant": "蒸菜肉包 (2021)",
+      "category": "中式点心",
+      "kcal_per_100g": 230.0
+    },
+    {
+      "id": "cfs_42aa56eac3f9",
+      "name": "煎萝卜糕 (2021)",
+      "name_en": "Pan-fried turnip cake (2021)",
+      "name_zh_hant": "煎蘿蔔糕 (2021)",
+      "category": "中式点心",
+      "kcal_per_100g": 130.0
+    },
+    {
+      "id": "cfs_dfc5ceda02e7",
+      "name": "珍珠鸡 (2021)",
+      "name_en": "Glutinous rice wrapped in lotus leaf (2021)",
+      "name_zh_hant": "珍珠雞 (2021)",
+      "category": "中式点心",
+      "kcal_per_100g": 190.0
+    },
+    {
+      "id": "cfs_8fd44fa07096",
+      "name": "牛肉球 (2021)",
+      "name_en": "Steamed minced beef ball (2021)",
+      "name_zh_hant": "牛肉球 (2021)",
+      "category": "中式点心",
+      "kcal_per_100g": 160.0
+    },
+    {
+      "id": "cfs_66fcebdb1a66",
+      "name": "虾饺 (2021)",
+      "name_en": "Shrimp dumpling (2021)",
+      "name_zh_hant": "蝦餃 (2021)",
+      "category": "中式点心",
+      "kcal_per_100g": 150.0
+    },
+    {
+      "id": "cfs_169019546c29",
+      "name": "蒸粉果",
+      "name_en": "Steamed Fan-guo",
+      "name_zh_hant": "蒸粉果",
+      "category": "中式点心",
+      "kcal_per_100g": 130.0
+    },
+    {
+      "id": "cfs_0217c6e14ee3",
+      "name": "虾肉烧卖 (2021)",
+      "name_en": "Shrimp siu mai (2021)",
+      "name_zh_hant": "蝦肉燒賣 (2021)",
+      "category": "中式点心",
+      "kcal_per_100g": 170.0
+    },
+    {
+      "id": "cfs_55a42bcb4222",
+      "name": "鲜虾春卷",
+      "name_en": "Spring roll with shrimp",
+      "name_zh_hant": "鮮蝦春卷",
+      "category": "中式点心",
+      "kcal_per_100g": 340.0
+    },
+    {
+      "id": "cfs_04f088308e37",
+      "name": "皮蛋瘦肉粥",
+      "name_en": "Congee with preserved egg and pork",
+      "name_zh_hant": "皮蛋瘦肉粥",
+      "category": "粥",
+      "kcal_per_100g": 52.0,
+      "serving_grams": 470
+    },
+    {
+      "id": "cfs_e986d533f583",
+      "name": "柴鱼花生粥",
+      "name_en": "Congee with dried fish, peanut and pork",
+      "name_zh_hant": "柴魚花生粥",
+      "category": "粥",
+      "kcal_per_100g": 58.0,
+      "serving_grams": 470
+    },
+    {
+      "id": "cfs_581da6ad4c51",
+      "name": "白粥",
+      "name_en": "Plain congee",
+      "name_zh_hant": "白粥",
+      "category": "粥",
+      "kcal_per_100g": 32.0,
+      "serving_grams": 450
+    },
+    {
+      "id": "cfs_a1dd945c4fcd",
+      "name": "及第粥",
+      "name_en": "Congee with pig giblets",
+      "name_zh_hant": "及第粥",
+      "category": "粥",
+      "kcal_per_100g": 60.0,
+      "serving_grams": 500
+    },
+    {
+      "id": "cfs_8f33b8386722",
+      "name": "艇仔粥",
+      "name_en": "Boat congee",
+      "name_zh_hant": "艇仔粥",
+      "category": "粥",
+      "kcal_per_100g": 64.0,
+      "serving_grams": 450
+    },
+    {
+      "id": "cfs_db7c14e66c0c",
+      "name": "咸蛋蒸肉饼",
+      "name_en": "Steamed pork patty with salted egg",
+      "name_zh_hant": "鹹蛋蒸肉餅",
+      "category": "港式小菜",
+      "kcal_per_100g": 250.0
+    },
+    {
+      "id": "cfs_0bbd873e5cb2",
+      "name": "粟米鱼块",
+      "name_en": "Fish fillet with sweet corn sauce",
+      "name_zh_hant": "粟米魚塊",
+      "category": "港式小菜",
+      "kcal_per_100g": 170.0
+    },
+    {
+      "id": "cfs_95ebc6ac8251",
+      "name": "榄菜肉松四季豆",
+      "name_en": "Sauteed French bean with minced pork and Chinese preserved olive",
+      "name_zh_hant": "欖菜肉鬆四季豆",
+      "category": "港式小菜",
+      "kcal_per_100g": 130.0
+    },
+    {
+      "id": "cfs_323ed045ff13",
+      "name": "虾仁炒蛋",
+      "name_en": "Scrambled egg with shrimp",
+      "name_zh_hant": "蝦仁炒蛋",
+      "category": "港式小菜",
+      "kcal_per_100g": 230.0
+    },
+    {
+      "id": "cfs_a4d99617fca8",
+      "name": "鱼香茄子煲",
+      "name_en": "Eggplant casserole with salted fish and minced pork",
+      "name_zh_hant": "魚香茄子煲",
+      "category": "港式小菜",
+      "kcal_per_100g": 140.0
+    },
+    {
+      "id": "cfs_36bd3c9abfb1",
+      "name": "西芹炒鸡柳",
+      "name_en": "Stir-fried celery with chicken fillet",
+      "name_zh_hant": "西芹炒雞柳",
+      "category": "港式小菜",
+      "kcal_per_100g": 91.0
+    },
+    {
+      "id": "cfs_2615afe5f060",
+      "name": "中式牛柳",
+      "name_en": "Beef fillet with sweet and sour sauce",
+      "name_zh_hant": "中式牛柳",
+      "category": "港式小菜",
+      "kcal_per_100g": 170.0
+    },
+    {
+      "id": "cfs_e2c0cfe4e0cf",
+      "name": "西兰花炒鱼块",
+      "name_en": "Stir-fried broccoli with fish fillet",
+      "name_zh_hant": "西蘭花炒魚塊",
+      "category": "港式小菜",
+      "kcal_per_100g": 110.0
+    },
+    {
+      "id": "cfs_ae2e40ae361f",
+      "name": "北菇西兰花",
+      "name_en": "Broccoli with braised Chinese mushroom",
+      "name_zh_hant": "北菇西蘭花",
+      "category": "港式小菜",
+      "kcal_per_100g": 48.0
+    },
+    {
+      "id": "cfs_9dd4d55fa0fd",
+      "name": "菠萝咕噜肉",
+      "name_en": "Pork and pineapple with sweet and sour sauce",
+      "name_zh_hant": "菠蘿咕嚕肉",
+      "category": "港式小菜",
+      "kcal_per_100g": 240.0
+    },
+    {
+      "id": "cfs_3afea29f2a0a",
+      "name": "斋卤味拼盘",
+      "name_en": "Vegetarian wheat gluten (Lo-Mei) platter",
+      "name_zh_hant": "齋鹵味拼盤",
+      "category": "港式小菜",
+      "kcal_per_100g": 200.0
+    },
+    {
+      "id": "cfs_7bb680e00e09",
+      "name": "素鱼香茄子",
+      "name_en": "Braised eggplant",
+      "name_zh_hant": "素魚香茄子",
+      "category": "港式小菜",
+      "kcal_per_100g": 120.0
+    },
+    {
+      "id": "cfs_4d6da3d4e510",
+      "name": "罗汉斋",
+      "name_en": "Buddha's delight",
+      "name_zh_hant": "羅漢齋",
+      "category": "港式小菜",
+      "kcal_per_100g": 60.0
+    },
+    {
+      "id": "cfs_ae0c32c0e9f8",
+      "name": "红烧豆腐",
+      "name_en": "Braised tofu",
+      "name_zh_hant": "紅燒豆腐",
+      "category": "港式小菜",
+      "kcal_per_100g": 94.0
+    },
+    {
+      "id": "cfs_79205a90f9e3",
+      "name": "菠萝素咕噜肉",
+      "name_en": "Sweet and sour vegetarian pork with pineapple",
+      "name_zh_hant": "菠蘿素咕嚕肉",
+      "category": "港式小菜",
+      "kcal_per_100g": 180.0
+    },
+    {
+      "id": "cfs_92a10637433f",
+      "name": "芋头鱼",
+      "name_en": "Vegetarian taro fish",
+      "name_zh_hant": "芋頭魚",
+      "category": "港式小菜",
+      "kcal_per_100g": 270.0
+    },
+    {
+      "id": "cfs_3b0ef0b0abb5",
+      "name": "口水鸡",
+      "name_en": "Steamed chicken in chilli oil sauce",
+      "name_zh_hant": "口水雞",
+      "category": "港式小菜",
+      "kcal_per_100g": 250.0
+    },
+    {
+      "id": "cfs_39dc02a24064",
+      "name": "花雕醉鸡",
+      "name_en": "Chicken in Chinese yellow wine",
+      "name_zh_hant": "花雕醉雞",
+      "category": "港式小菜",
+      "kcal_per_100g": 220.0
+    },
+    {
+      "id": "cfs_3d0283092111",
+      "name": "镇江肴肉",
+      "name_en": "Zhenjiang style chilled pork jelly",
+      "name_zh_hant": "鎮江肴肉",
+      "category": "港式小菜",
+      "kcal_per_100g": 120.0
+    },
+    {
+      "id": "cfs_1dc098b171ce",
+      "name": "咸鱼蒸肉饼",
+      "name_en": "Steamed pork patty with salted fish",
+      "name_zh_hant": "鹹魚蒸肉餅",
+      "category": "港式小菜",
+      "kcal_per_100g": 250.0
+    },
+    {
+      "id": "cfs_f38ec9030ed9",
+      "name": "回锅肉",
+      "name_en": "Sauteed pork slices with assorted vegetable in chilli sauce",
+      "name_zh_hant": "回鍋肉",
+      "category": "港式小菜",
+      "kcal_per_100g": 200.0
+    },
+    {
+      "id": "cfs_46c61010c721",
+      "name": "麻婆豆腐",
+      "name_en": "Braised bean curd and minced pork in chilli sauce",
+      "name_zh_hant": "麻婆豆腐",
+      "category": "港式小菜",
+      "kcal_per_100g": 130.0
+    },
+    {
+      "id": "cfs_ec796145eab1",
+      "name": "西柠鸡",
+      "name_en": "Deep fried chicken with lemon sauce",
+      "name_zh_hant": "西檸雞",
+      "category": "港式小菜",
+      "kcal_per_100g": 260.0
+    },
+    {
+      "id": "cfs_87e5d30b3df2",
+      "name": "京都骨",
+      "name_en": "Peking-style spareribs",
+      "name_zh_hant": "京都骨",
+      "category": "港式小菜",
+      "kcal_per_100g": 210.0
+    },
+    {
+      "id": "cfs_5dd0f3b90796",
+      "name": "椒盐鲜鱿",
+      "name_en": "Deep fried squid with salt and pepper",
+      "name_zh_hant": "椒鹽鮮魷",
+      "category": "港式小菜",
+      "kcal_per_100g": 350.0
+    },
+    {
+      "id": "cfs_a70e776a1fc7",
+      "name": "椒盐排骨",
+      "name_en": "Deep fried spare ribs with salt and pepper",
+      "name_zh_hant": "椒鹽排骨",
+      "category": "港式小菜",
+      "kcal_per_100g": 290.0
+    },
+    {
+      "id": "cfs_dde625c03d5e",
+      "name": "椒盐九肚鱼",
+      "name_en": "Deep fried bombay duck with salt and pepper",
+      "name_zh_hant": "椒鹽九肚魚",
+      "category": "港式小菜",
+      "kcal_per_100g": 300.0
+    },
+    {
+      "id": "cfs_5bd2b64a4fd5",
+      "name": "咸肉粽",
+      "name_en": "Salted meat rice dumpling",
+      "name_zh_hant": "鹹肉粽",
+      "category": "其它即食食物",
+      "kcal_per_100g": 180.0
+    },
+    {
+      "id": "cfs_5590cbed2961",
+      "name": "碱水粽",
+      "name_en": "“Gan-shui” rice dumpling",
+      "name_zh_hant": "鹼水粽",
+      "category": "其它即食食物",
+      "kcal_per_100g": 160.0
+    },
+    {
+      "id": "cfs_53b8dd138324",
+      "name": "麻香拌海蜇",
+      "name_en": "Marinated jellyfish",
+      "name_zh_hant": "麻香拌海蜇",
+      "category": "其它即食食物",
+      "kcal_per_100g": 78.0
+    },
+    {
+      "id": "cfs_25929688538c",
+      "name": "咖喱鱼蛋",
+      "name_en": "Curry fish ball",
+      "name_zh_hant": "咖喱魚蛋",
+      "category": "其它即食食物",
+      "kcal_per_100g": 130.0
+    },
+    {
+      "id": "cfs_5f669c99c6d7",
+      "name": "煎酿三宝",
+      "name_en": "“Deep-fried three treasures” (Eggplant, bell pepper and fried tofu stuffed with minced dace)",
+      "name_zh_hant": "煎釀三寶",
+      "category": "其它即食食物",
+      "kcal_per_100g": 110.0
+    },
+    {
+      "id": "cfs_7e625d35c81e",
+      "name": "臭豆腐",
+      "name_en": "“Stinky tofu”",
+      "name_zh_hant": "臭豆腐",
+      "category": "其它即食食物",
+      "kcal_per_100g": 150.0
+    },
+    {
+      "id": "cfs_15769f3869e7",
+      "name": "上海炒年糕",
+      "name_en": "Stir-fried Shanghai-style new year pudding",
+      "name_zh_hant": "上海炒年糕",
+      "category": "其它即食食物",
+      "kcal_per_100g": 160.0
+    },
+    {
+      "id": "cfs_470ee00060c4",
+      "name": "粢饭",
+      "name_en": "Glutinous rice roll with fried fritter",
+      "name_zh_hant": "粢飯",
+      "category": "其它即食食物",
+      "kcal_per_100g": 260.0
+    },
+    {
+      "id": "cfs_689a07589d98",
+      "name": "日式煎饺子",
+      "name_en": "Pan-fried gyoza",
+      "name_zh_hant": "日式煎餃子",
+      "category": "其它即食食物",
+      "kcal_per_100g": 240.0
+    },
+    {
+      "id": "cfs_b8c5752ce45f",
+      "name": "炸咖喱角",
+      "name_en": "Deep-fried curry puff",
+      "name_zh_hant": "炸咖喱角",
+      "category": "其它即食食物",
+      "kcal_per_100g": 300.0
+    },
+    {
+      "id": "cfs_fda0f729b616",
+      "name": "越式蒸粉卷/越式蒸粉卷包",
+      "name_en": "Vietnamese-style steamed rice-flour sheet roll",
+      "name_zh_hant": "越式蒸粉卷/越式蒸粉卷包",
+      "category": "其它即食食物",
+      "kcal_per_100g": 170.0
+    },
+    {
+      "id": "cfs_74837e8d867e",
+      "name": "鸡丝粉皮",
+      "name_en": "Shredded mungbean-flour sheet with shredded chicken",
+      "name_zh_hant": "雞絲粉皮",
+      "category": "其它即食食物",
+      "kcal_per_100g": 150.0
+    },
+    {
+      "id": "cfs_2fa1a51655eb",
+      "name": "珍珠 (于不加糖珍珠奶茶中)",
+      "name_en": "Peral tapioca (in \"no added sugar\" pearl tapioca milk tea)",
+      "name_zh_hant": "珍珠 (於不加糖珍珠奶茶中)",
+      "category": "其它即食食物",
+      "kcal_per_100g": 110.0
+    },
+    {
+      "id": "cfs_de8a71264d48",
+      "name": "泰式炸虾饼",
+      "name_en": "Thai Style Deep-Fried Prawn Cake",
+      "name_zh_hant": "泰式炸蝦餅",
+      "category": "其它即食食物",
+      "kcal_per_100g": 230.0
+    },
+    {
+      "id": "cfs_7e3f47b13adb",
+      "name": "越式春卷",
+      "name_en": "Vietnamese Spring Rolls",
+      "name_zh_hant": "越式春卷",
+      "category": "其它即食食物",
+      "kcal_per_100g": 240.0
+    },
+    {
+      "id": "cfs_a6b2e54346ec",
+      "name": "章鱼小丸子",
+      "name_en": "Takoyaki",
+      "name_zh_hant": "章魚小丸子",
+      "category": "其它即食食物",
+      "kcal_per_100g": 210.0
+    },
+    {
+      "id": "cfs_9295f2fad197",
+      "name": "日式炸芝士年糕",
+      "name_en": "Japanese Fried Cheese Rice Cake",
+      "name_zh_hant": "日式炸芝士年糕",
+      "category": "其它即食食物",
+      "kcal_per_100g": 300.0
+    },
+    {
+      "id": "cfs_6a40e06e8754",
+      "name": "蚵仔煎",
+      "name_en": "Oyster Omelet",
+      "name_zh_hant": "蚵仔煎",
+      "category": "其它即食食物",
+      "kcal_per_100g": 180.0
+    },
+    {
+      "id": "cfs_63ac6dc6542e",
+      "name": "蒜泥白肉",
+      "name_en": "Sliced Pork with Garlic Sauce",
+      "name_zh_hant": "蒜泥白肉",
+      "category": "其它即食食物",
+      "kcal_per_100g": 310.0
+    },
+    {
+      "id": "cfs_a0385e4cfc2e",
+      "name": "雪菜肉丝炒年糕",
+      "name_en": "Fried rice cake with shredded pork and preserved vegetable",
+      "name_zh_hant": "雪菜肉絲炒年糕",
+      "category": "其它即食食物",
+      "kcal_per_100g": 170.0
+    },
+    {
+      "id": "cfs_bf4867a90af3",
+      "name": "火腿通粉",
+      "name_en": "Macaroni with ham",
+      "name_zh_hant": "火腿通粉",
+      "category": "即食粉面",
+      "kcal_per_100g": 80.0
+    },
+    {
+      "id": "cfs_1b50a5ce1443",
+      "name": "炒米粉",
+      "name_en": "Fried vermicelli",
+      "name_zh_hant": "炒米粉",
+      "category": "即食粉面",
+      "kcal_per_100g": 160.0,
+      "serving_grams": 410
+    },
+    {
+      "id": "cfs_fdf103dd6581",
+      "name": "豉油皇炒面",
+      "name_en": "Fried noodles with soy sauce",
+      "name_zh_hant": "豉油皇炒麵",
+      "category": "即食粉面",
+      "kcal_per_100g": 160.0,
+      "serving_grams": 400
+    },
+    {
+      "id": "cfs_64bab36a1c5a",
+      "name": "雪菜肉丝汤米粉",
+      "name_en": "Rice vermicelli in soup with preserved mustard green and shredded pork",
+      "name_zh_hant": "雪菜肉絲湯米粉",
+      "category": "即食粉面",
+      "kcal_per_100g": 79.0,
+      "serving_grams": 420
+    },
+    {
+      "id": "cfs_293d5a871283",
+      "name": "午餐肉蛋即食面",
+      "name_en": "Instant noodles in soup with luncheon meat and egg",
+      "name_zh_hant": "午餐肉蛋即食麵",
+      "category": "即食粉面",
+      "kcal_per_100g": 140.0
+    },
+    {
+      "id": "cfs_3c760cd3c2f0",
+      "name": "五香肉丁即食面",
+      "name_en": "Instant noodles in soup with spicy minced pork",
+      "name_zh_hant": "五香肉丁即食麵",
+      "category": "即食粉面",
+      "kcal_per_100g": 150.0,
+      "serving_grams": 450
+    },
+    {
+      "id": "cfs_df24a6d8befd",
+      "name": "沙爹牛肉即食面",
+      "name_en": "Instant noodles in soup with satay beef",
+      "name_zh_hant": "沙爹牛肉即食麵",
+      "category": "即食粉面",
+      "kcal_per_100g": 120.0,
+      "serving_grams": 500
+    },
+    {
+      "id": "cfs_cc61071b52f8",
+      "name": "鲜鱼片汤米粉",
+      "name_en": "Rice vermicelli in soup with sliced freshwater fish",
+      "name_zh_hant": "鮮魚片湯米粉",
+      "category": "即食粉面",
+      "kcal_per_100g": 67.0,
+      "serving_grams": 670
+    },
+    {
+      "id": "cfs_c571d8956e21",
+      "name": "时菜牛肉炒河粉",
+      "name_en": "Fried flat noodles with sliced beef and assorted vegetable",
+      "name_zh_hant": "時菜牛肉炒河粉",
+      "category": "即食粉面",
+      "kcal_per_100g": 120.0,
+      "serving_grams": 780
+    },
+    {
+      "id": "cfs_a7f9e63ab2e4",
+      "name": "干炒牛肉河粉",
+      "name_en": "Fried flat noodles with sliced beef",
+      "name_zh_hant": "乾炒牛肉河粉",
+      "category": "即食粉面",
+      "kcal_per_100g": 140.0,
+      "serving_grams": 650
+    },
+    {
+      "id": "cfs_78f940063e4d",
+      "name": "星州炒米粉",
+      "name_en": "Fried rice vermicelli (Singapore style)",
+      "name_zh_hant": "星州炒米粉",
+      "category": "即食粉面",
+      "kcal_per_100g": 160.0,
+      "serving_grams": 610
+    },
+    {
+      "id": "cfs_b083219c9f52",
+      "name": "厦门炒米粉",
+      "name_en": "Fried rice vermicelli (Xiamen style)",
+      "name_zh_hant": "廈門炒米粉",
+      "category": "即食粉面",
+      "kcal_per_100g": 160.0,
+      "serving_grams": 670
+    },
+    {
+      "id": "cfs_2e47dd3b4153",
+      "name": "豉椒排骨炒面",
+      "name_en": "Fried noodles with preserved black bean, assorted pepper and spare rib",
+      "name_zh_hant": "豉椒排骨炒麵",
+      "category": "即食粉面",
+      "kcal_per_100g": 220.0,
+      "serving_grams": 740
+    },
+    {
+      "id": "cfs_6d5d84fafad2",
+      "name": "炒贵刁",
+      "name_en": "Fried flat noodles with assorted meat, seafood and chilli sauce (Thai style)",
+      "name_zh_hant": "炒貴刁",
+      "category": "即食粉面",
+      "kcal_per_100g": 160.0,
+      "serving_grams": 770
+    },
+    {
+      "id": "cfs_b8372a2341c1",
+      "name": "豉椒牛肉炒面",
+      "name_en": "Fried noodles with preserved black bean, assorted pepper and beef",
+      "name_zh_hant": "豉椒牛肉炒麵",
+      "category": "即食粉面",
+      "kcal_per_100g": 170.0,
+      "serving_grams": 630
+    },
+    {
+      "id": "cfs_0654a8768833",
+      "name": "豉椒肉片炒面",
+      "name_en": "Fried noodles with preserved black bean, assorted pepper and sliced pork",
+      "name_zh_hant": "豉椒肉片炒麵",
+      "category": "即食粉面",
+      "kcal_per_100g": 170.0
+    },
+    {
+      "id": "cfs_8fe3ce298801",
+      "name": "豉椒鱿鱼炒面",
+      "name_en": "Fried noodles with preserved black bean, assorted pepper and squid",
+      "name_zh_hant": "豉椒魷魚炒麵",
+      "category": "即食粉面",
+      "kcal_per_100g": 160.0,
+      "serving_grams": 650
+    },
+    {
+      "id": "cfs_8ac82c8071b6",
+      "name": "干烧伊面",
+      "name_en": "Braised E-Fu noodles",
+      "name_zh_hant": "乾燒伊麵",
+      "category": "即食粉面",
+      "kcal_per_100g": 190.0
+    },
+    {
+      "id": "cfs_4eccece1b39b",
+      "name": "凉瓜牛肉炒面",
+      "name_en": "Fried noodles with bitter melon and beef",
+      "name_zh_hant": "涼瓜牛肉炒麵",
+      "category": "即食粉面",
+      "kcal_per_100g": 170.0,
+      "serving_grams": 680
+    },
+    {
+      "id": "cfs_32ad92b4c431",
+      "name": "凉瓜肉片炒面",
+      "name_en": "Fried noodles with bitter melon and sliced pork",
+      "name_zh_hant": "涼瓜肉片炒麵",
+      "category": "即食粉面",
+      "kcal_per_100g": 170.0
+    },
+    {
+      "id": "cfs_df0bc7bc1d90",
+      "name": "味菜排骨炒面",
+      "name_en": "Fried noodles with preserved vegetable and spare rib",
+      "name_zh_hant": "味菜排骨炒麵",
+      "category": "即食粉面",
+      "kcal_per_100g": 180.0,
+      "serving_grams": 760
+    },
+    {
+      "id": "cfs_67f20859c91d",
+      "name": "味菜肉片炒面",
+      "name_en": "Fried noodles with preserved vegetable and sliced pork",
+      "name_zh_hant": "味菜肉片炒麵",
+      "category": "即食粉面",
+      "kcal_per_100g": 160.0
+    },
+    {
+      "id": "cfs_0686139bc1a2",
+      "name": "味菜鱿鱼炒面",
+      "name_en": "Fried noodles with preserved vegetable and squid",
+      "name_zh_hant": "味菜魷魚炒麵",
+      "category": "即食粉面",
+      "kcal_per_100g": 140.0,
+      "serving_grams": 750
+    },
+    {
+      "id": "cfs_13b906508b02",
+      "name": "时菜牛肉炒面",
+      "name_en": "Fried noodles with vegetable and beef",
+      "name_zh_hant": "時菜牛肉炒麵",
+      "category": "即食粉面",
+      "kcal_per_100g": 160.0,
+      "serving_grams": 580
+    },
+    {
+      "id": "cfs_e8bda9956c74",
+      "name": "时菜排骨炒面",
+      "name_en": "Fried noodles with vegetable and spare rib",
+      "name_zh_hant": "時菜排骨炒麵",
+      "category": "即食粉面",
+      "kcal_per_100g": 190.0,
+      "serving_grams": 650
+    },
+    {
+      "id": "cfs_d72c5b0aea0d",
+      "name": "时菜肉片炒面",
+      "name_en": "Fried noodles with vegetable and sliced pork",
+      "name_zh_hant": "時菜肉片炒麵",
+      "category": "即食粉面",
+      "kcal_per_100g": 160.0
+    },
+    {
+      "id": "cfs_e110b05c6106",
+      "name": "雪菜肉丝炆米粉",
+      "name_en": "Stewed rice vermicelli with preserved mustard green and shredded pork",
+      "name_zh_hant": "雪菜肉絲炆米粉",
+      "category": "即食粉面",
+      "kcal_per_100g": 110.0
+    },
+    {
+      "id": "cfs_dd250f6e9106",
+      "name": "海鲜炒乌冬",
+      "name_en": "Fried Udon with seafood",
+      "name_zh_hant": "海鮮炒烏冬",
+      "category": "即食粉面",
+      "kcal_per_100g": 110.0,
+      "serving_grams": 740
+    },
+    {
+      "id": "cfs_339aa9530ebf",
+      "name": "雪菜烧鸭丝炆米粉",
+      "name_en": "Stewed rice vermicelli with preserved mustard green and shredded roasted duck",
+      "name_zh_hant": "雪菜燒鴨絲炆米粉",
+      "category": "即食粉面",
+      "kcal_per_100g": 130.0,
+      "serving_grams": 720
+    },
+    {
+      "id": "cfs_5448c83e6d42",
+      "name": "猪扒炒即食面",
+      "name_en": "Fried instant noodles with pork chop",
+      "name_zh_hant": "豬扒炒即食麵",
+      "category": "即食粉面",
+      "kcal_per_100g": 220.0,
+      "serving_grams": 550
+    },
+    {
+      "id": "cfs_80e1fd038380",
+      "name": "云吞汤幼面条",
+      "name_en": "Wheat noodles (thin) in soup with wonton",
+      "name_zh_hant": "雲吞湯幼麵條",
+      "category": "即食粉面",
+      "kcal_per_100g": 71.0,
+      "serving_grams": 630
+    },
+    {
+      "id": "cfs_3c04a3031f84",
+      "name": "云吞汤粗面条",
+      "name_en": "Wheat noodles (thick) in soup with wonton",
+      "name_zh_hant": "雲吞湯粗麵條",
+      "category": "即食粉面",
+      "kcal_per_100g": 67.0,
+      "serving_grams": 630
+    },
+    {
+      "id": "cfs_a80998155f4f",
+      "name": "云吞汤米粉",
+      "name_en": "Rice vermicelli in soup with wonton",
+      "name_zh_hant": "雲吞湯米粉",
+      "category": "即食粉面",
+      "kcal_per_100g": 71.0,
+      "serving_grams": 720
+    },
+    {
+      "id": "cfs_f426e14ab23e",
+      "name": "云吞汤河粉",
+      "name_en": "“Ho Fan” (Flat noodles) in soup with wonton",
+      "name_zh_hant": "雲吞湯河粉",
+      "category": "即食粉面",
+      "kcal_per_100g": 78.0,
+      "serving_grams": 720
+    },
+    {
+      "id": "cfs_bc4c2cfc55ee",
+      "name": "牛腩汤幼面条",
+      "name_en": "Wheat noodles (thin) in soup with stewed beef brisket",
+      "name_zh_hant": "牛腩湯幼麵條",
+      "category": "即食粉面",
+      "kcal_per_100g": 81.0,
+      "serving_grams": 640
+    },
+    {
+      "id": "cfs_99180ce1a7c2",
+      "name": "牛腩汤粗面条",
+      "name_en": "Wheat noodles (thick) in soup with stewed beef brisket",
+      "name_zh_hant": "牛腩湯粗麵條",
+      "category": "即食粉面",
+      "kcal_per_100g": 79.0,
+      "serving_grams": 620
+    },
+    {
+      "id": "cfs_c52dfd48f82c",
+      "name": "牛腩汤米粉",
+      "name_en": "Rice vermicelli in soup with stewed beef brisket",
+      "name_zh_hant": "牛腩湯米粉",
+      "category": "即食粉面",
+      "kcal_per_100g": 82.0,
+      "serving_grams": 700
+    },
+    {
+      "id": "cfs_fc8adeaa4f9b",
+      "name": "牛腩汤河粉",
+      "name_en": "“Ho Fan” (Flat noodles) in soup with stewed beef brisket",
+      "name_zh_hant": "牛腩湯河粉",
+      "category": "即食粉面",
+      "kcal_per_100g": 86.0,
+      "serving_grams": 720
+    },
+    {
+      "id": "cfs_c1db2732b002",
+      "name": "鱼蛋汤米粉",
+      "name_en": "Rice vermicelli in soup with fish ball",
+      "name_zh_hant": "魚蛋湯米粉",
+      "category": "即食粉面",
+      "kcal_per_100g": 58.0,
+      "serving_grams": 700
+    },
+    {
+      "id": "cfs_643f43492103",
+      "name": "鱼蛋汤河粉",
+      "name_en": "“Ho Fan” (Flat noodles)  in soup with fish ball",
+      "name_zh_hant": "魚蛋湯河粉",
+      "category": "即食粉面",
+      "kcal_per_100g": 63.0,
+      "serving_grams": 720
+    },
+    {
+      "id": "cfs_68d8c157c998",
+      "name": "鱼蛋汤幼面条",
+      "name_en": "Wheat noodles (thin) in soup with fish ball",
+      "name_zh_hant": "魚蛋湯幼麵條",
+      "category": "即食粉面",
+      "kcal_per_100g": 55.0,
+      "serving_grams": 640
+    },
+    {
+      "id": "cfs_2ccd336340a5",
+      "name": "鱼蛋汤粗面条",
+      "name_en": "Wheat noodles (thick) in soup with fish ball",
+      "name_zh_hant": "魚蛋湯粗麵條",
+      "category": "即食粉面",
+      "kcal_per_100g": 55.0,
+      "serving_grams": 620
+    },
+    {
+      "id": "cfs_a4dd5b63b684",
+      "name": "墨鱼丸汤米粉",
+      "name_en": "Rice vermicelli in soup with cuttlefish ball",
+      "name_zh_hant": "墨魚丸湯米粉",
+      "category": "即食粉面",
+      "kcal_per_100g": 64.0,
+      "serving_grams": 700
+    },
+    {
+      "id": "cfs_08ebf93d3b8b",
+      "name": "墨鱼丸汤河粉",
+      "name_en": "“Ho Fan” (Flat noodles) in soup with cuttlefish ball",
+      "name_zh_hant": "墨魚丸湯河粉",
+      "category": "即食粉面",
+      "kcal_per_100g": 67.0,
+      "serving_grams": 690
+    },
+    {
+      "id": "cfs_201224c5a175",
+      "name": "墨鱼丸汤幼面条",
+      "name_en": "Wheat noodles (thin) in soup with cuttlefish ball",
+      "name_zh_hant": "墨魚丸湯幼麵條",
+      "category": "即食粉面",
+      "kcal_per_100g": 59.0,
+      "serving_grams": 620
+    },
+    {
+      "id": "cfs_f44829a6f6c6",
+      "name": "墨鱼丸汤粗面条",
+      "name_en": "Wheat noodles (thick) in soup with cuttlefish ball",
+      "name_zh_hant": "墨魚丸湯粗麵條",
+      "category": "即食粉面",
+      "kcal_per_100g": 58.0,
+      "serving_grams": 640
+    },
+    {
+      "id": "cfs_313da8c18c1e",
+      "name": "贡丸汤幼面条",
+      "name_en": "Wheat noodles (thin) in soup with “pork and Chinese mushroom ball”",
+      "name_zh_hant": "貢丸湯幼麵條",
+      "category": "即食粉面",
+      "kcal_per_100g": 66.0,
+      "serving_grams": 660
+    },
+    {
+      "id": "cfs_c5ec8cbb7e52",
+      "name": "贡丸汤河粉",
+      "name_en": "“Ho Fan” (Flat noodles) in soup with “pork and Chinese mushroom ball”",
+      "name_zh_hant": "貢丸湯河粉",
+      "category": "即食粉面",
+      "kcal_per_100g": 74.0,
+      "serving_grams": 680
+    },
+    {
+      "id": "cfs_14536b22f2e1",
+      "name": "贡丸汤米粉",
+      "name_en": "Rice vermicelli in soup with “pork and Chinese mushroom ball”",
+      "name_zh_hant": "貢丸湯米粉",
+      "category": "即食粉面",
+      "kcal_per_100g": 69.0,
+      "serving_grams": 730
+    },
+    {
+      "id": "cfs_f64a0a08e1dc",
+      "name": "贡丸汤粗面条",
+      "name_en": "Wheat noodles (thick) in soup with “pork and Chinese mushroom ball”",
+      "name_zh_hant": "貢丸湯粗麵條",
+      "category": "即食粉面",
+      "kcal_per_100g": 62.0,
+      "serving_grams": 660
+    },
+    {
+      "id": "cfs_ffdd35aefcdd",
+      "name": "牛丸汤幼面条",
+      "name_en": "Wheat noodles (thin) in soup with beef ball",
+      "name_zh_hant": "牛丸湯幼麵條",
+      "category": "即食粉面",
+      "kcal_per_100g": 63.0,
+      "serving_grams": 600
+    },
+    {
+      "id": "cfs_1fd05373cb9d",
+      "name": "牛丸汤河粉",
+      "name_en": "“Ho Fan” (Flat noodles) in soup with beef ball",
+      "name_zh_hant": "牛丸湯河粉",
+      "category": "即食粉面",
+      "kcal_per_100g": 65.0,
+      "serving_grams": 700
+    },
+    {
+      "id": "cfs_20f24f304172",
+      "name": "牛丸汤米粉",
+      "name_en": "Rice vermicelli in soup with beef ball",
+      "name_zh_hant": "牛丸湯米粉",
+      "category": "即食粉面",
+      "kcal_per_100g": 66.0,
+      "serving_grams": 670
+    },
+    {
+      "id": "cfs_ecb83b1b9358",
+      "name": "牛丸汤粗面条",
+      "name_en": "Wheat noodles (thick) in soup with beef ball",
+      "name_zh_hant": "牛丸湯粗麵條",
+      "category": "即食粉面",
+      "kcal_per_100g": 63.0,
+      "serving_grams": 620
+    },
+    {
+      "id": "cfs_4d4dbafa5f87",
+      "name": "鱼片汤幼面条",
+      "name_en": "Wheat noodles (thin) in soup with sliced “fish cake”",
+      "name_zh_hant": "魚片湯幼麵條",
+      "category": "即食粉面",
+      "kcal_per_100g": 56.0,
+      "serving_grams": 580
+    },
+    {
+      "id": "cfs_5c0d31f0db4a",
+      "name": "鱼片汤河粉",
+      "name_en": "“Ho Fan” (Flat noodles) in soup with sliced “fish cake”",
+      "name_zh_hant": "魚片湯河粉",
+      "category": "即食粉面",
+      "kcal_per_100g": 62.0,
+      "serving_grams": 640
+    },
+    {
+      "id": "cfs_d42af1e39b21",
+      "name": "鱼片汤米粉",
+      "name_en": "Rice vermicelli in soup with sliced “fish cake”",
+      "name_zh_hant": "魚片湯米粉",
+      "category": "即食粉面",
+      "kcal_per_100g": 61.0,
+      "serving_grams": 650
+    },
+    {
+      "id": "cfs_0e9f040f5953",
+      "name": "鱼片汤粗面条",
+      "name_en": "Wheat noodles (thick) in soup with sliced “fish cake”",
+      "name_zh_hant": "魚片湯粗麵條",
+      "category": "即食粉面",
+      "kcal_per_100g": 55.0,
+      "serving_grams": 570
+    },
+    {
+      "id": "cfs_c7e02261981d",
+      "name": "鱼皮饺汤幼面条",
+      "name_en": "Wheat noodles (thin) in soup with “Yu pei gau” (meat dumpling with fish skin)",
+      "name_zh_hant": "魚皮餃湯幼麵條",
+      "category": "即食粉面",
+      "kcal_per_100g": 69.0,
+      "serving_grams": 590
+    },
+    {
+      "id": "cfs_a15feea201e4",
+      "name": "鱼皮饺汤河粉",
+      "name_en": "“Ho Fan” (Flat noodles) in soup with “Yu pei gau” (meat dumpling with fish skin)",
+      "name_zh_hant": "魚皮餃湯河粉",
+      "category": "即食粉面",
+      "kcal_per_100g": 77.0,
+      "serving_grams": 670
+    },
+    {
+      "id": "cfs_791140e989a1",
+      "name": "鱼皮饺汤米粉",
+      "name_en": "Rice vermicelli in soup with “Yu pei gau” (meat dumpling with fish skin)",
+      "name_zh_hant": "魚皮餃湯米粉",
+      "category": "即食粉面",
+      "kcal_per_100g": 81.0,
+      "serving_grams": 660
+    },
+    {
+      "id": "cfs_b2117f923a98",
+      "name": "鱼皮饺汤粗面条",
+      "name_en": "Wheat noodles (thick) in soup with “Yu pei gau” (meat dumpling with fish skin)",
+      "name_zh_hant": "魚皮餃湯粗麵條",
+      "category": "即食粉面",
+      "kcal_per_100g": 81.0,
+      "serving_grams": 590
+    },
+    {
+      "id": "cfs_324a2e56507c",
+      "name": "牛筋汤幼面条",
+      "name_en": "Wheat noodles (thin) in soup with beef tendon",
+      "name_zh_hant": "牛筋湯幼麵條",
+      "category": "即食粉面",
+      "kcal_per_100g": 73.0,
+      "serving_grams": 620
+    },
+    {
+      "id": "cfs_a7f9f52d7e94",
+      "name": "牛筋汤河粉",
+      "name_en": "“Ho Fan” (Flat noodles) in soup with beef tendon",
+      "name_zh_hant": "牛筋湯河粉",
+      "category": "即食粉面",
+      "kcal_per_100g": 78.0,
+      "serving_grams": 680
+    },
+    {
+      "id": "cfs_291627b1e949",
+      "name": "牛筋汤米粉",
+      "name_en": "Rice vermicelli in soup with beef tendon",
+      "name_zh_hant": "牛筋湯米粉",
+      "category": "即食粉面",
+      "kcal_per_100g": 80.0,
+      "serving_grams": 680
+    },
+    {
+      "id": "cfs_7ea6b2936257",
+      "name": "牛筋汤粗面条",
+      "name_en": "Wheat noodles (thick) in soup with beef tendon",
+      "name_zh_hant": "牛筋湯粗麵條",
+      "category": "即食粉面",
+      "kcal_per_100g": 72.0,
+      "serving_grams": 590
+    },
+    {
+      "id": "cfs_52796dceae67",
+      "name": "杂锦海鲜汤乌冬",
+      "name_en": "Udon in soup with assorted seafood",
+      "name_zh_hant": "雜錦海鮮湯烏冬",
+      "category": "即食粉面",
+      "kcal_per_100g": 58.0
+    },
+    {
+      "id": "cfs_c39f89aac759",
+      "name": "水饺汤粗面条",
+      "name_en": "Wheat noodles (thick) in soup with meat and vegetable dumpling",
+      "name_zh_hant": "水餃湯粗麵條",
+      "category": "即食粉面",
+      "kcal_per_100g": 66.0,
+      "serving_grams": 580
+    },
+    {
+      "id": "cfs_422d7e8cbc60",
+      "name": "牛肚汤粗面条",
+      "name_en": "Wheat noodles (thick) in soup with cattle tripe",
+      "name_zh_hant": "牛肚湯粗麵條",
+      "category": "即食粉面",
+      "kcal_per_100g": 61.0
+    },
+    {
+      "id": "cfs_66d7e49433b1",
+      "name": "牛杂汤粗面条",
+      "name_en": "Wheat noodles (thick) in soup with cattle offal",
+      "name_zh_hant": "牛雜湯粗麵條",
+      "category": "即食粉面",
+      "kcal_per_100g": 73.0
+    },
+    {
+      "id": "cfs_9354d6fef6e4",
+      "name": "焗肉酱意粉",
+      "name_en": "Baked spaghetti with meat sauce",
+      "name_zh_hant": "焗肉醬意粉",
+      "category": "即食粉面",
+      "kcal_per_100g": 140.0
+    },
+    {
+      "id": "cfs_c27a6f3964ab",
+      "name": "肉丝炒面 (2008)",
+      "name_en": "Fried noodles with shredded pork (2008)",
+      "name_zh_hant": "肉絲炒麵 (2008)",
+      "category": "即食粉面",
+      "kcal_per_100g": 160.0
+    },
+    {
+      "id": "cfs_8a622e015782",
+      "name": "鸡煨面",
+      "name_en": "Noodles cooked with shredded chicken and stock",
+      "name_zh_hant": "雞煨面",
+      "category": "即食粉面",
+      "kcal_per_100g": 64.0
+    },
+    {
+      "id": "cfs_26cf5675469c",
+      "name": "台湾牛肉面",
+      "name_en": "Taiwanese-style noodles with stewed beef in soup",
+      "name_zh_hant": "台灣牛肉麵",
+      "category": "即食粉面",
+      "kcal_per_100g": 80.0
+    },
+    {
+      "id": "cfs_5240df0305de",
+      "name": "日式叉烧拉面",
+      "name_en": "Japanese-style sliced pork ramen",
+      "name_zh_hant": "日式叉燒拉麵",
+      "category": "即食粉面",
+      "kcal_per_100g": 85.0
+    },
+    {
+      "id": "cfs_7df64f7abc12",
+      "name": "上海粗炒面",
+      "name_en": "Shanghai-style stir-fried thick noodles",
+      "name_zh_hant": "上海粗炒麵",
+      "category": "即食粉面",
+      "kcal_per_100g": 130.0
+    },
+    {
+      "id": "cfs_2f4a975f5a4b",
+      "name": "罗汉斋炒面",
+      "name_en": "Fried noodles with assorted vegetables and fungus",
+      "name_zh_hant": "羅漢齋炒麵",
+      "category": "即食粉面",
+      "kcal_per_100g": 130.0
+    },
+    {
+      "id": "cfs_018ec02674dc",
+      "name": "烧鸭濑粉",
+      "name_en": "“Lai Fan” rice noodles with roasted duck in soup",
+      "name_zh_hant": "燒鴨瀨粉",
+      "category": "即食粉面",
+      "kcal_per_100g": 93.0
+    },
+    {
+      "id": "cfs_7f915f21ee40",
+      "name": "北菇菜远辫面",
+      "name_en": "Egg noodles with Chinese mushroom and Chinese flowering cabbage",
+      "name_zh_hant": "北菇菜遠辮面",
+      "category": "即食粉面",
+      "kcal_per_100g": 83.0
+    },
+    {
+      "id": "cfs_117e709e7f84",
+      "name": "鸿图窝面",
+      "name_en": "Noodles with crab meat and egg in soup",
+      "name_zh_hant": "鴻圖窩面",
+      "category": "即食粉面",
+      "kcal_per_100g": 80.0
+    },
+    {
+      "id": "cfs_8714f0afc923",
+      "name": "肉丝炒面 (2014)",
+      "name_en": "Fried noodles with shredded pork (2014)",
+      "name_zh_hant": "肉絲炒麵 (2014)",
+      "category": "即食粉面",
+      "kcal_per_100g": 130.0
+    },
+    {
+      "id": "cfs_b4a49e77f959",
+      "name": "干炒猪扒意粉",
+      "name_en": "Stir-fried spaghetti with pork chop",
+      "name_zh_hant": "幹炒豬扒意粉",
+      "category": "即食粉面",
+      "kcal_per_100g": 140.0
+    },
+    {
+      "id": "cfs_c2461e05e017",
+      "name": "黑椒牛柳丝炒面",
+      "name_en": "Fried egg noodles with shredded beef and black pepper sauce",
+      "name_zh_hant": "黑椒牛柳絲炒麵",
+      "category": "即食粉面",
+      "kcal_per_100g": 180.0
+    },
+    {
+      "id": "cfs_483dd38a1671",
+      "name": "滑蛋牛肉炒河",
+      "name_en": "Fried flat rice noodles with beef and egg",
+      "name_zh_hant": "滑蛋牛肉炒河",
+      "category": "即食粉面",
+      "kcal_per_100g": 140.0
+    },
+    {
+      "id": "cfs_0457f9caec69",
+      "name": "虾仁炒河",
+      "name_en": "Fried flat rice noodles with shrimp",
+      "name_zh_hant": "蝦仁炒河",
+      "category": "即食粉面",
+      "kcal_per_100g": 130.0
+    },
+    {
+      "id": "cfs_b63db8101a17",
+      "name": "八珍炒面",
+      "name_en": "Fried egg noodles with pig’s offal, pork and seafood (eight delights)",
+      "name_zh_hant": "八珍炒麵",
+      "category": "即食粉面",
+      "kcal_per_100g": 170.0
+    },
+    {
+      "id": "cfs_3808750f4407",
+      "name": "牛肉炒公仔面",
+      "name_en": "Stir-fried instant noodles with beef",
+      "name_zh_hant": "牛肉炒公仔面",
+      "category": "即食粉面",
+      "kcal_per_100g": 190.0
+    },
+    {
+      "id": "cfs_d46c2924c536",
+      "name": "蚬肉天使面",
+      "name_en": "Angel hair pasta with clam",
+      "name_zh_hant": "蜆肉天使面",
+      "category": "即食粉面",
+      "kcal_per_100g": 130.0
+    },
+    {
+      "id": "cfs_af80dea44df2",
+      "name": "炸酱面",
+      "name_en": "Noodles with spicy meat sauce",
+      "name_zh_hant": "炸醬麵",
+      "category": "即食粉面",
+      "kcal_per_100g": 140.0
+    },
+    {
+      "id": "cfs_42f67b97bbf3",
+      "name": "白汁吞拿鱼意粉",
+      "name_en": "Spaghetti with tuna fish and white sauce",
+      "name_zh_hant": "白汁吞拿魚意粉",
+      "category": "即食粉面",
+      "kcal_per_100g": 120.0
+    },
+    {
+      "id": "cfs_1679713c470c",
+      "name": "白汁蘑菇意粉",
+      "name_en": "Spaghetti with mushroom and white sauce",
+      "name_zh_hant": "白汁蘑菇意粉",
+      "category": "即食粉面",
+      "kcal_per_100g": 120.0
+    },
+    {
+      "id": "cfs_5c117f9b57d1",
+      "name": "芝士火腿烟肉意粉",
+      "name_en": "Spaghetti with cheese, ham, bacon and white sauce",
+      "name_zh_hant": "芝士火腿煙肉意粉",
+      "category": "即食粉面",
+      "kcal_per_100g": 130.0
+    },
+    {
+      "id": "cfs_c32e561cea8f",
+      "name": "泰式炒金边粉",
+      "name_en": "Pad Thai",
+      "name_zh_hant": "泰式炒金邊粉",
+      "category": "即食粉面",
+      "kcal_per_100g": 190.0
+    },
+    {
+      "id": "cfs_738bf6792f1c",
+      "name": "黑椒汁鸡扒意粉",
+      "name_en": "Spaghetti with chicken fillet and black pepper sauce",
+      "name_zh_hant": "黑椒汁雞扒意粉",
+      "category": "即食粉面",
+      "kcal_per_100g": 150.0
+    },
+    {
+      "id": "cfs_3b792aa22a3d",
+      "name": "鸡丝冷面",
+      "name_en": "Cold noodles with shredded chicken",
+      "name_zh_hant": "雞絲冷面",
+      "category": "即食粉面",
+      "kcal_per_100g": 190.0
+    },
+    {
+      "id": "cfs_3fea219bb307",
+      "name": "担担面",
+      "name_en": "“Dan dan”/ Sichuan noodles",
+      "name_zh_hant": "擔擔麵",
+      "category": "即食粉面",
+      "kcal_per_100g": 130.0
+    },
+    {
+      "id": "cfs_a22bed5cf9d3",
+      "name": "南乳猪手面",
+      "name_en": "Noodles with pork knuckle cooked with fermented red bean curd in soup",
+      "name_zh_hant": "南乳豬手面",
+      "category": "即食粉面",
+      "kcal_per_100g": 90.0
+    },
+    {
+      "id": "cfs_64c1894d975c",
+      "name": "鸡丝檬粉",
+      "name_en": "Vietnamese rice noodles with shredded chicken",
+      "name_zh_hant": "雞絲檬粉",
+      "category": "即食粉面",
+      "kcal_per_100g": 110.0
+    },
+    {
+      "id": "cfs_c1aeae2024b1",
+      "name": "酸辣米线",
+      "name_en": "Rice vermicelli in sour and spicy soup",
+      "name_zh_hant": "酸辣米線",
+      "category": "即食粉面",
+      "kcal_per_100g": 68.0
+    },
+    {
+      "id": "cfs_014ec99aac50",
+      "name": "上海汤面",
+      "name_en": "Shanghai-style noodles in soup",
+      "name_zh_hant": "上海湯麵",
+      "category": "即食粉面",
+      "kcal_per_100g": 69.0
+    },
+    {
+      "id": "cfs_0651e3901db9",
+      "name": "叉烧濑粉",
+      "name_en": "“Lai Fan” rice noodles with BBQ pork in soup",
+      "name_zh_hant": "叉燒瀨粉",
+      "category": "即食粉面",
+      "kcal_per_100g": 93.0
+    },
+    {
+      "id": "cfs_f0fbf51d9e58",
+      "name": "越南牛肉河粉",
+      "name_en": "Vietnamese-style flat rice noodles with beef",
+      "name_zh_hant": "越南牛肉河粉",
+      "category": "即食粉面",
+      "kcal_per_100g": 76.0
+    },
+    {
+      "id": "cfs_00ca27f684a3",
+      "name": "冬荫功金边粉（食物连汤）",
+      "name_en": "Noodles in Tom Yum Soup (Food and Soup)",
+      "name_zh_hant": "冬蔭功金邊粉（食物連湯）",
+      "category": "即食粉面",
+      "kcal_per_100g": 81.0
+    },
+    {
+      "id": "cfs_6e8d9ee04bfa",
+      "name": "冬荫功金边粉（不喝汤）",
+      "name_en": "Noodles in Tom Yum Soup (Food)",
+      "name_zh_hant": "冬蔭功金邊粉（不喝湯 ）",
+      "category": "即食粉面",
+      "kcal_per_100g": 98.0
+    },
+    {
+      "id": "cfs_fe8580fa3c23",
+      "name": "冬荫功金边粉（汤底）",
+      "name_en": "Noodles in Tom Yum Soup (Soup)",
+      "name_zh_hant": "冬蔭功金邊粉（湯底）",
+      "category": "即食粉面",
+      "kcal_per_100g": 55.0
+    },
+    {
+      "id": "cfs_6d2b5e81e267",
+      "name": "麻辣米线 – 腩肉 、墨鱼丸（食物连汤）",
+      "name_en": "Spicy rice noodles with pork belly and cuttlefish ball (Food and Soup)",
+      "name_zh_hant": "麻辣米線 – 腩肉 、墨魚丸（食物連湯）",
+      "category": "即食粉面",
+      "kcal_per_100g": 87.0
+    },
+    {
+      "id": "cfs_4ff76b7cbd8f",
+      "name": "麻辣米线 – 腩肉 、墨鱼丸（不喝汤）",
+      "name_en": "Spicy rice noodles with pork belly and cuttlefish ball (Food)",
+      "name_zh_hant": "麻辣米線 – 腩肉 、墨魚丸（不喝湯）",
+      "category": "即食粉面",
+      "kcal_per_100g": 120.0
+    },
+    {
+      "id": "cfs_6942d26a286a",
+      "name": "麻辣米线 – 腩肉 、墨鱼丸（汤底）",
+      "name_en": "Spicy rice noodles with pork belly and cuttlefish ball (Soup)",
+      "name_zh_hant": "麻辣米線 – 腩肉 、墨魚丸（湯底）",
+      "category": "即食粉面",
+      "kcal_per_100g": 19.0
+    },
+    {
+      "id": "cfs_20263baa0fa8",
+      "name": "叉烧拉面 – 猪骨汤底（食物连汤）",
+      "name_en": "BBQ pork ramen in pork bone soup (Food and Soup)",
+      "name_zh_hant": "叉燒拉麵 – 豬骨湯底（食物連湯）",
+      "category": "即食粉面",
+      "kcal_per_100g": 110.0
+    },
+    {
+      "id": "cfs_4f90db1a9c89",
+      "name": "叉烧拉面 – 猪骨汤底（不喝汤）",
+      "name_en": "BBQ pork ramen in pork bone soup (Food)",
+      "name_zh_hant": "叉燒拉麵 – 豬骨湯底（不喝湯）",
+      "category": "即食粉面",
+      "kcal_per_100g": 140.0
+    },
+    {
+      "id": "cfs_ce95230fb28b",
+      "name": "叉烧拉面 – 猪骨汤底（汤底）",
+      "name_en": "BBQ pork ramen in pork bone soup (Soup)",
+      "name_zh_hant": "叉燒拉麵 – 豬骨湯底（湯底）",
+      "category": "即食粉面",
+      "kcal_per_100g": 57.0
+    },
+    {
+      "id": "cfs_78c885eecde0",
+      "name": "云吞幼面（食物连汤）",
+      "name_en": "Wheat noodles (thin) in soup with wonton (Food and Soup)",
+      "name_zh_hant": "雲吞幼面（食物連湯）",
+      "category": "即食粉面",
+      "kcal_per_100g": 69.0
+    },
+    {
+      "id": "cfs_a22554c93062",
+      "name": "云吞幼面（不喝汤）",
+      "name_en": "Wheat noodles (thin) in soup with wonton (Food)",
+      "name_zh_hant": "雲吞幼面（不喝湯）",
+      "category": "即食粉面",
+      "kcal_per_100g": 110.0
+    },
+    {
+      "id": "cfs_66807a1fc012",
+      "name": "云吞幼面（汤底）",
+      "name_en": "Wheat noodles (thin) in soup with wonton (Soup)",
+      "name_zh_hant": "雲吞幼面（湯底）",
+      "category": "即食粉面",
+      "kcal_per_100g": 7.5
+    },
+    {
+      "id": "cfs_a880e8ba46fa",
+      "name": "担担面（食物连汤）",
+      "name_en": "Dan Dan noodles with spicy and minced pork (Food and Soup)",
+      "name_zh_hant": "擔擔麵（食物連湯）",
+      "category": "即食粉面",
+      "kcal_per_100g": 160.0
+    },
+    {
+      "id": "cfs_c59376d78019",
+      "name": "担担面（食物）",
+      "name_en": "Dan Dan noodles with spicy and minced pork (Food)",
+      "name_zh_hant": "擔擔麵（食物）",
+      "category": "即食粉面",
+      "kcal_per_100g": 160.0
+    },
+    {
+      "id": "cfs_f2aa32227b0e",
+      "name": "担担面（汤底）",
+      "name_en": "Dan Dan noodles with spicy and minced pork (Soup)",
+      "name_zh_hant": "擔擔麵（湯底）",
+      "category": "即食粉面",
+      "kcal_per_100g": 150.0
+    },
+    {
+      "id": "cfs_de114a4ab688",
+      "name": "越式生牛肉河（食物连汤）",
+      "name_en": "Pho with thin sliced beef (Food and Soup)",
+      "name_zh_hant": "越式生牛肉河（食物連湯）",
+      "category": "即食粉面",
+      "kcal_per_100g": 64.0
+    },
+    {
+      "id": "cfs_d1706aaf6680",
+      "name": "越式生牛肉河（食物）",
+      "name_en": "Pho with thin sliced beef (Food)",
+      "name_zh_hant": "越式生牛肉河（食物）",
+      "category": "即食粉面",
+      "kcal_per_100g": 99.0
+    },
+    {
+      "id": "cfs_1b9adac58eaf",
+      "name": "越式生牛肉河（汤底）",
+      "name_en": "Pho with thin sliced beef (Soup)",
+      "name_zh_hant": "越式生牛肉河（湯底）",
+      "category": "即食粉面",
+      "kcal_per_100g": 14.0
+    },
+    {
+      "id": "cfs_ea328135b7f3",
+      "name": "炸排骨汤面（食物连汤）",
+      "name_en": "Noodles in soup with fried pork chop (Food and Soup)",
+      "name_zh_hant": "炸排骨湯麵（食物連湯）",
+      "category": "即食粉面",
+      "kcal_per_100g": 98.0
+    },
+    {
+      "id": "cfs_de0771b1d1f8",
+      "name": "炸排骨汤面（食物）",
+      "name_en": "Noodles in soup with fried pork chop (Food)",
+      "name_zh_hant": "炸排骨湯麵（食物）",
+      "category": "即食粉面",
+      "kcal_per_100g": 150.0
+    },
+    {
+      "id": "cfs_00afdc565428",
+      "name": "炸排骨汤面（汤底）",
+      "name_en": "Noodles in soup with fried pork chop (Soup)",
+      "name_zh_hant": "炸排骨湯麵（湯底）",
+      "category": "即食粉面",
+      "kcal_per_100g": 8.2
+    },
+    {
+      "id": "cfs_8c19415627e5",
+      "name": "红烧牛肉面（食物连汤）",
+      "name_en": "Stewed beef noodles (Food and Soup)",
+      "name_zh_hant": "紅燒牛肉麵（食物連湯）",
+      "category": "即食粉面",
+      "kcal_per_100g": 93.0
+    },
+    {
+      "id": "cfs_a6dfcd5c94f4",
+      "name": "红烧牛肉面（食物）",
+      "name_en": "Stewed beef noodles (Food)",
+      "name_zh_hant": "紅燒牛肉麵（食物）",
+      "category": "即食粉面",
+      "kcal_per_100g": 130.0
+    },
+    {
+      "id": "cfs_6316e2d04381",
+      "name": "红烧牛肉面（汤底）",
+      "name_en": "Stewed beef noodles (Soup)",
+      "name_zh_hant": "紅燒牛肉麵（湯底）",
+      "category": "即食粉面",
+      "kcal_per_100g": 22.0
+    },
+    {
+      "id": "cfs_0e9e3b2d763e",
+      "name": "海鲜喇沙（食物连汤）",
+      "name_en": "Seafood laksa (Food and Soup)",
+      "name_zh_hant": "海鮮喇沙（食物連湯）",
+      "category": "即食粉面",
+      "kcal_per_100g": 100.0
+    },
+    {
+      "id": "cfs_337e448771c3",
+      "name": "海鲜喇沙（食物）",
+      "name_en": "Seafood laksa (Food)",
+      "name_zh_hant": "海鮮喇沙（食物）",
+      "category": "即食粉面",
+      "kcal_per_100g": 120.0
+    },
+    {
+      "id": "cfs_9ba24be39bfe",
+      "name": "海鲜喇沙（汤底）",
+      "name_en": "Seafood laksa (Soup)",
+      "name_zh_hant": "海鮮喇沙（湯底）",
+      "category": "即食粉面",
+      "kcal_per_100g": 84.0
+    },
+    {
+      "id": "cfs_c46c790c1faa",
+      "name": "辣海鲜汤面（食物连汤）",
+      "name_en": "Noodles with assorted seafood in spicy soup (Food and Soup)",
+      "name_zh_hant": "辣海鮮湯麵（食物連湯）",
+      "category": "即食粉面",
+      "kcal_per_100g": 71.0
+    },
+    {
+      "id": "cfs_71a29fb6dc57",
+      "name": "辣海鲜汤面（食物）",
+      "name_en": "Noodles with assorted seafood in spicy soup (Food)",
+      "name_zh_hant": "辣海鮮湯麵（食物）",
+      "category": "即食粉面",
+      "kcal_per_100g": 92.0
+    },
+    {
+      "id": "cfs_e480ceb167a9",
+      "name": "辣海鲜汤面（汤底）",
+      "name_en": "Noodles with assorted seafood in spicy soup (Soup)",
+      "name_zh_hant": "辣海鮮湯麵（湯底）",
+      "category": "即食粉面",
+      "kcal_per_100g": 36.0
+    },
+    {
+      "id": "cfs_39ce70079488",
+      "name": "韩式炒粉丝（牛肉）",
+      "name_en": "Japchae (Beef)",
+      "name_zh_hant": "韓式炒粉絲（牛肉）",
+      "category": "即食粉面",
+      "kcal_per_100g": 160.0
+    },
+    {
+      "id": "cfs_e1e1b80816d0",
+      "name": "松露野菌意粉",
+      "name_en": "Pasta with truffle and mushroom",
+      "name_zh_hant": "松露野菌意粉",
+      "category": "即食粉面",
+      "kcal_per_100g": 130.0
+    },
+    {
+      "id": "cfs_6e7b2fdcd66e",
+      "name": "酸辣汤面（连汤）",
+      "name_en": "Noodles in hot and sour soup (with soup)",
+      "name_zh_hant": "酸辣湯麵（連湯）",
+      "category": "即食粉面",
+      "kcal_per_100g": 73.0
+    },
+    {
+      "id": "cfs_b6667ef942ef",
+      "name": "冬瓜肉粒汤饭",
+      "name_en": "Rice in soup with winter melon and diced pork",
+      "name_zh_hant": "冬瓜肉粒湯飯",
+      "category": "饭",
+      "kcal_per_100g": 81.0,
+      "serving_grams": 720
+    },
+    {
+      "id": "cfs_0ef9f571a2f4",
+      "name": "冬菇蒸鸡饭",
+      "name_en": "Steamed rice with chicken and winter mushroom",
+      "name_zh_hant": "冬菇蒸雞飯",
+      "category": "饭",
+      "kcal_per_100g": 160.0
+    },
+    {
+      "id": "cfs_aa90a1c75ae9",
+      "name": "豉汁凤爪排骨饭",
+      "name_en": "Steamed rice with pork rib, chicken feet and black bean sauce",
+      "name_zh_hant": "豉汁鳳爪排骨飯",
+      "category": "饭",
+      "kcal_per_100g": 180.0,
+      "serving_grams": 490
+    },
+    {
+      "id": "cfs_30b50092e82a",
+      "name": "生炒牛肉饭",
+      "name_en": "Fried rice with shredded beef and lettuce",
+      "name_zh_hant": "生炒牛肉飯",
+      "category": "饭",
+      "kcal_per_100g": 190.0,
+      "serving_grams": 610
+    },
+    {
+      "id": "cfs_7a4820d411d5",
+      "name": "生炒鸡丝饭",
+      "name_en": "Fried rice with shredded chicken",
+      "name_zh_hant": "生炒雞絲飯",
+      "category": "饭",
+      "kcal_per_100g": 190.0,
+      "serving_grams": 600
+    },
+    {
+      "id": "cfs_4392b7a53dee",
+      "name": "西炒饭",
+      "name_en": "Fried rice with pork and tomato sauce",
+      "name_zh_hant": "西炒飯",
+      "category": "饭",
+      "kcal_per_100g": 180.0,
+      "serving_grams": 680
+    },
+    {
+      "id": "cfs_6c03ae08d536",
+      "name": "福建炒饭",
+      "name_en": "Fried rice (Fujian style)",
+      "name_zh_hant": "福建炒飯",
+      "category": "饭",
+      "kcal_per_100g": 140.0,
+      "serving_grams": 960
+    },
+    {
+      "id": "cfs_5f20abb1b172",
+      "name": "鸳鸯炒饭",
+      "name_en": "Fried rice with shredded chicken and shrimp",
+      "name_zh_hant": "鴛鴦炒飯",
+      "category": "饭",
+      "kcal_per_100g": 130.0,
+      "serving_grams": 1100
+    },
+    {
+      "id": "cfs_896bf10b60ac",
+      "name": "咸鱼鸡粒炒饭",
+      "name_en": "Fried rice with diced chicken and salted fish",
+      "name_zh_hant": "鹹魚雞粒炒飯",
+      "category": "饭",
+      "kcal_per_100g": 190.0,
+      "serving_grams": 690
+    },
+    {
+      "id": "cfs_e914e8338f11",
+      "name": "鱆鱼鸡粒炒饭",
+      "name_en": "Fried rice with diced chicken and dried octopus",
+      "name_zh_hant": "鱆魚雞粒炒飯",
+      "category": "饭",
+      "kcal_per_100g": 190.0,
+      "serving_grams": 740
+    },
+    {
+      "id": "cfs_9d799a3b5de7",
+      "name": "菠萝鸡粒炒饭",
+      "name_en": "Fried rice with diced chicken and pineapple",
+      "name_zh_hant": "菠蘿雞粒炒飯",
+      "category": "饭",
+      "kcal_per_100g": 190.0
+    },
+    {
+      "id": "cfs_45c21acd2db9",
+      "name": "瑶柱蛋白炒饭",
+      "name_en": "Fried rice with egg white and dried scallop",
+      "name_zh_hant": "瑤柱蛋白炒飯",
+      "category": "饭",
+      "kcal_per_100g": 180.0,
+      "serving_grams": 690
+    },
+    {
+      "id": "cfs_98f06772c8be",
+      "name": "时菜牛肉饭",
+      "name_en": "Steamed rice with stir-fried vegetable and sliced beef",
+      "name_zh_hant": "時菜牛肉飯",
+      "category": "饭",
+      "kcal_per_100g": 110.0,
+      "serving_grams": 700
+    },
+    {
+      "id": "cfs_0d643c17fc30",
+      "name": "焗猪扒饭",
+      "name_en": "Baked pork chop with rice",
+      "name_zh_hant": "焗豬扒飯",
+      "category": "饭",
+      "kcal_per_100g": 190.0,
+      "serving_grams": 710
+    },
+    {
+      "id": "cfs_31aec7fcc7fa",
+      "name": "滑蛋虾仁饭",
+      "name_en": "Steamed rice with stir-fried egg and shrimp",
+      "name_zh_hant": "滑蛋蝦仁飯",
+      "category": "饭",
+      "kcal_per_100g": 120.0,
+      "serving_grams": 580
+    },
+    {
+      "id": "cfs_0415385aad38",
+      "name": "焖萝卜牛腩饭",
+      "name_en": "Steamed rice with stewed beef brisket and radish",
+      "name_zh_hant": "燜蘿蔔牛腩飯",
+      "category": "饭",
+      "kcal_per_100g": 120.0,
+      "serving_grams": 750
+    },
+    {
+      "id": "cfs_e9e59cf46a58",
+      "name": "枝竹火腩饭",
+      "name_en": "Steamed rice with beancurd sheet and roasted pork",
+      "name_zh_hant": "枝竹火腩飯",
+      "category": "饭",
+      "kcal_per_100g": 170.0
+    },
+    {
+      "id": "cfs_d0b678b71282",
+      "name": "粟米肉粒饭",
+      "name_en": "Steamed rice with diced pork and sweet corn",
+      "name_zh_hant": "粟米肉粒飯",
+      "category": "饭",
+      "kcal_per_100g": 120.0,
+      "serving_grams": 760
+    },
+    {
+      "id": "cfs_b6097b9001ac",
+      "name": "鲜茄牛肉配炒饭",
+      "name_en": "Fried rice with stir-fried tomato and sliced beef",
+      "name_zh_hant": "鮮茄牛肉配炒飯",
+      "category": "饭",
+      "kcal_per_100g": 140.0,
+      "serving_grams": 780
+    },
+    {
+      "id": "cfs_3d7c673532fd",
+      "name": "鲜茄牛肉饭",
+      "name_en": "Steamed rice with stir-fried tomato and sliced beef",
+      "name_zh_hant": "鮮茄牛肉飯",
+      "category": "饭",
+      "kcal_per_100g": 120.0,
+      "serving_grams": 780
+    },
+    {
+      "id": "cfs_0685904f86c9",
+      "name": "叉烧饭",
+      "name_en": "Steamed rice with barbecued pork",
+      "name_zh_hant": "叉燒飯",
+      "category": "饭",
+      "kcal_per_100g": 200.0,
+      "serving_grams": 520
+    },
+    {
+      "id": "cfs_efe8da39d39a",
+      "name": "白切鸡饭",
+      "name_en": "Steamed rice with steamed plain chicken",
+      "name_zh_hant": "白切雞飯",
+      "category": "饭",
+      "kcal_per_100g": 170.0,
+      "serving_grams": 550
+    },
+    {
+      "id": "cfs_b6220fd612ef",
+      "name": "豉油鸡饭",
+      "name_en": "Steamed rice with steamed soy sauce chicken",
+      "name_zh_hant": "豉油雞飯",
+      "category": "饭",
+      "kcal_per_100g": 180.0,
+      "serving_grams": 460
+    },
+    {
+      "id": "cfs_fa41d11c1ac2",
+      "name": "烧肉饭",
+      "name_en": "Steamed rice with roasted pork",
+      "name_zh_hant": "燒肉飯",
+      "category": "饭",
+      "kcal_per_100g": 200.0,
+      "serving_grams": 470
+    },
+    {
+      "id": "cfs_da363b292d27",
+      "name": "烧鹅饭",
+      "name_en": "Steamed rice with roasted goose",
+      "name_zh_hant": "燒鵝飯",
+      "category": "饭",
+      "kcal_per_100g": 190.0,
+      "serving_grams": 530
+    },
+    {
+      "id": "cfs_019682a6eace",
+      "name": "沙爹牛肉饭",
+      "name_en": "Steamed rice with satay beef",
+      "name_zh_hant": "沙爹牛肉飯",
+      "category": "饭",
+      "kcal_per_100g": 120.0,
+      "serving_grams": 700
+    },
+    {
+      "id": "cfs_faf4ae46f8fe",
+      "name": "咖喱牛腩饭",
+      "name_en": "Steamed rice with curry beef brisket",
+      "name_zh_hant": "咖喱牛腩飯",
+      "category": "饭",
+      "kcal_per_100g": 160.0
+    },
+    {
+      "id": "cfs_8851d0a99afd",
+      "name": "鱼香茄子饭",
+      "name_en": "Steamed rice with stewed eggplant and shredded salty fish",
+      "name_zh_hant": "魚香茄子飯",
+      "category": "饭",
+      "kcal_per_100g": 150.0,
+      "serving_grams": 720
+    },
+    {
+      "id": "cfs_3cc7aa8c8fe2",
+      "name": "方鱼肉碎汤饭",
+      "name_en": "Rice in soup with dried fish and minced pork",
+      "name_zh_hant": "方魚肉碎湯飯",
+      "category": "饭",
+      "kcal_per_100g": 72.0,
+      "serving_grams": 660
+    },
+    {
+      "id": "cfs_c4e524861411",
+      "name": "时菜肉片饭",
+      "name_en": "Steamed rice with stir-fried vegetable and sliced pork",
+      "name_zh_hant": "時菜肉片飯",
+      "category": "饭",
+      "kcal_per_100g": 120.0
+    },
+    {
+      "id": "cfs_e0c0d0ebad18",
+      "name": "土鱿蒸肉饼饭",
+      "name_en": "Steamed minced pork and dried squid with rice",
+      "name_zh_hant": "土魷蒸肉餅飯",
+      "category": "饭",
+      "kcal_per_100g": 210.0
+    },
+    {
+      "id": "cfs_2f6083252380",
+      "name": "蒸鲩鱼饭",
+      "name_en": "Steamed grass carp with rice",
+      "name_zh_hant": "蒸鯇魚飯",
+      "category": "饭",
+      "kcal_per_100g": 140.0,
+      "serving_grams": 710
+    },
+    {
+      "id": "cfs_a3b0b86cc8c8",
+      "name": "白汁鸡丝饭",
+      "name_en": "Rice with chicken and creamy sauce",
+      "name_zh_hant": "白汁雞絲飯",
+      "category": "饭",
+      "kcal_per_100g": 140.0
+    },
+    {
+      "id": "cfs_d73ac7f81787",
+      "name": "扬州炒饭",
+      "name_en": "Fried rice (Yangzhou style)",
+      "name_zh_hant": "揚州炒飯",
+      "category": "饭",
+      "kcal_per_100g": 190.0,
+      "serving_grams": 620
+    },
+    {
+      "id": "cfs_684e7ee09215",
+      "name": "印度尼西亚炒饭",
+      "name_en": "Indonesian fried rice",
+      "name_zh_hant": "印尼炒飯",
+      "category": "饭",
+      "kcal_per_100g": 190.0
+    },
+    {
+      "id": "cfs_90c77f13d147",
+      "name": "白汁焗海鲜饭",
+      "name_en": "Baked rice with seafood and white sauce",
+      "name_zh_hant": "白汁焗海鮮飯",
+      "category": "饭",
+      "kcal_per_100g": 160.0
+    },
+    {
+      "id": "cfs_de105e2ab0eb",
+      "name": "上海排骨菜饭",
+      "name_en": "Shanghai-style rice with chopped vegetable and sparerib",
+      "name_zh_hant": "上海排骨菜飯",
+      "category": "饭",
+      "kcal_per_100g": 180.0
+    },
+    {
+      "id": "cfs_7f2a835dd71d",
+      "name": "鸭腿汤饭",
+      "name_en": "Rice with duck leg in soup",
+      "name_zh_hant": "鴨腿湯飯",
+      "category": "饭",
+      "kcal_per_100g": 92.0
+    },
+    {
+      "id": "cfs_562716f16c6c",
+      "name": "斑腩饭",
+      "name_en": "Rice with deep-fried fish fillet",
+      "name_zh_hant": "斑腩飯",
+      "category": "饭",
+      "kcal_per_100g": 160.0
+    },
+    {
+      "id": "cfs_7136b6e762af",
+      "name": "麻婆豆腐饭",
+      "name_en": "Rice with spicy tofu / Rice with “Ma-po” tofu",
+      "name_zh_hant": "麻婆豆腐飯",
+      "category": "饭",
+      "kcal_per_100g": 140.0
+    },
+    {
+      "id": "cfs_726e6110dc0b",
+      "name": "粟米鸡丝饭",
+      "name_en": "Rice with sweet corn and shredded chicken",
+      "name_zh_hant": "粟米雞絲飯",
+      "category": "饭",
+      "kcal_per_100g": 130.0
+    },
+    {
+      "id": "cfs_6c763e62f36c",
+      "name": "葡汁鸡皇饭",
+      "name_en": "Rice with chicken and Portuguese sauce",
+      "name_zh_hant": "葡汁雞皇飯",
+      "category": "饭",
+      "kcal_per_100g": 160.0
+    },
+    {
+      "id": "cfs_b12f63cdc5c7",
+      "name": "杂锦鱼生饭",
+      "name_en": "Rice with assorted sashimi",
+      "name_zh_hant": "雜錦魚生飯",
+      "category": "饭",
+      "kcal_per_100g": 160.0
+    },
+    {
+      "id": "cfs_a28eced960fa",
+      "name": "凉瓜鸡饭",
+      "name_en": "Rice with bitter melon and chicken",
+      "name_zh_hant": "涼瓜雞飯",
+      "category": "饭",
+      "kcal_per_100g": 140.0
+    },
+    {
+      "id": "cfs_947b49fc4860",
+      "name": "鳳梨火腿扒饭",
+      "name_en": "Rice with ham steak and pineapple",
+      "name_zh_hant": "菠蘿火腿扒飯",
+      "category": "饭",
+      "kcal_per_100g": 130.0
+    },
+    {
+      "id": "cfs_0a1cfc99bbda",
+      "name": "荷叶饭",
+      "name_en": "Fried rice steamed in lotus leaf",
+      "name_zh_hant": "荷葉飯",
+      "category": "饭",
+      "kcal_per_100g": 190.0
+    },
+    {
+      "id": "cfs_fe0429a275c4",
+      "name": "焗鸡扒饭",
+      "name_en": "Baked rice with chicken fillet",
+      "name_zh_hant": "焗雞扒飯",
+      "category": "饭",
+      "kcal_per_100g": 190.0
+    },
+    {
+      "id": "cfs_fbe36291b0c7",
+      "name": "餐蛋饭",
+      "name_en": "Rice with luncheon meat and fried egg",
+      "name_zh_hant": "餐蛋飯",
+      "category": "饭",
+      "kcal_per_100g": 180.0
+    },
+    {
+      "id": "cfs_0c5384f228f9",
+      "name": "腊味糯米饭",
+      "name_en": "Glutinous rice with assorted preserved meat and Chinese sausage",
+      "name_zh_hant": "臘味糯米飯",
+      "category": "饭",
+      "kcal_per_100g": 230.0
+    },
+    {
+      "id": "cfs_a8b72de7b77a",
+      "name": "白汁龙脷柳(鲶鱼柳)饭",
+      "name_en": "Rice with catfish fillet and white sauce",
+      "name_zh_hant": "白汁龍脷柳(鯰魚柳)飯",
+      "category": "饭",
+      "kcal_per_100g": 160.0
+    },
+    {
+      "id": "cfs_7892cfc2bca2",
+      "name": "芙蓉蛋饭",
+      "name_en": "Rice with Chinese-style egg omelette (“Fu-rong” egg)",
+      "name_zh_hant": "芙蓉蛋飯",
+      "category": "饭",
+      "kcal_per_100g": 190.0
+    },
+    {
+      "id": "cfs_e73f40bc6fed",
+      "name": "鳳梨海鲜炒饭",
+      "name_en": "Fried rice with pineapple and seafood",
+      "name_zh_hant": "菠蘿海鮮炒飯",
+      "category": "饭",
+      "kcal_per_100g": 190.0
+    },
+    {
+      "id": "cfs_49c65d4df21a",
+      "name": "豆腐火腩饭",
+      "name_en": "Rice with tofu and roasted pork",
+      "name_zh_hant": "豆腐火腩飯",
+      "category": "饭",
+      "kcal_per_100g": 170.0
+    },
+    {
+      "id": "cfs_0590c27f5d2f",
+      "name": "咖喱汁吉列猪扒饭",
+      "name_en": "Rice with deep-fried breaded pork chop and curry sauce",
+      "name_zh_hant": "咖喱汁吉列豬扒飯",
+      "category": "饭",
+      "kcal_per_100g": 180.0
+    },
+    {
+      "id": "cfs_b47141791883",
+      "name": "黑椒牛柳饭",
+      "name_en": "Rice with beef fillet and black pepper sauce",
+      "name_zh_hant": "黑椒牛柳飯",
+      "category": "饭",
+      "kcal_per_100g": 140.0
+    },
+    {
+      "id": "cfs_3cdb9204230f",
+      "name": "日式蛋包饭, 咖哩汁",
+      "name_en": "Japanese omelette rice, in curry sauce",
+      "name_zh_hant": "日式蛋包飯, 咖哩汁",
+      "category": "饭",
+      "kcal_per_100g": 180.0
+    },
+    {
+      "id": "cfs_325e0e29ec48",
+      "name": "甜蛋寿司",
+      "name_en": "Sushi, egg nigiri",
+      "name_zh_hant": "甜蛋壽司",
+      "category": "饭",
+      "kcal_per_100g": 180.0
+    },
+    {
+      "id": "cfs_caa600b100d0",
+      "name": "烧鳗鱼寿司",
+      "name_en": "Sushi, grilled eel nigiri",
+      "name_zh_hant": "燒鰻魚壽司",
+      "category": "饭",
+      "kcal_per_100g": 210.0
+    },
+    {
+      "id": "cfs_8bffd7e4a419",
+      "name": "花之卷（三文鱼）",
+      "name_en": "Sushi, salmon and flying fish roe roll",
+      "name_zh_hant": "花之卷（三文魚）",
+      "category": "饭",
+      "kcal_per_100g": 190.0
+    },
+    {
+      "id": "cfs_2e5dce965f92",
+      "name": "腐皮寿司",
+      "name_en": "Sushi, inari (fried tofu pockets)",
+      "name_zh_hant": "腐皮壽司",
+      "category": "饭",
+      "kcal_per_100g": 190.0
+    },
+    {
+      "id": "cfs_148e0ac744bf",
+      "name": "海胆手卷",
+      "name_en": "Sushi, sea urchin hand roll",
+      "name_zh_hant": "海膽手卷",
+      "category": "饭",
+      "kcal_per_100g": 160.0
+    },
+    {
+      "id": "cfs_b9a94aae58a4",
+      "name": "软壳蟹手卷",
+      "name_en": "Sushi, soft shell crab hand roll",
+      "name_zh_hant": "軟殼蟹手卷",
+      "category": "饭",
+      "kcal_per_100g": 230.0
+    },
+    {
+      "id": "cfs_808bda9bd8f5",
+      "name": "炸虾卷",
+      "name_en": "Sushi, shrimp tempura roll",
+      "name_zh_hant": "炸蝦卷",
+      "category": "饭",
+      "kcal_per_100g": 200.0
+    },
+    {
+      "id": "cfs_c3ed400f1576",
+      "name": "鳗鱼手卷",
+      "name_en": "Sushi, eel hand roll",
+      "name_zh_hant": "鰻魚手卷",
+      "category": "饭",
+      "kcal_per_100g": 200.0
+    },
+    {
+      "id": "cfs_8f8815c89249",
+      "name": "太卷",
+      "name_en": "Sushi, Futo roll",
+      "name_zh_hant": "太卷",
+      "category": "饭",
+      "kcal_per_100g": 160.0
+    },
+    {
+      "id": "cfs_ebddb4604009",
+      "name": "三文鱼子手卷",
+      "name_en": "Sushi, salmon roe hand roll",
+      "name_zh_hant": "三文魚子手卷",
+      "category": "饭",
+      "kcal_per_100g": 170.0
+    },
+    {
+      "id": "cfs_e47522fa5f73",
+      "name": "鳗鱼卷",
+      "name_en": "Sushi, eel roll",
+      "name_zh_hant": "鰻魚卷",
+      "category": "饭",
+      "kcal_per_100g": 180.0
+    },
+    {
+      "id": "cfs_4cb8eaedae11",
+      "name": "吞拿鱼手卷",
+      "name_en": "Sushi, tuna hand roll",
+      "name_zh_hant": "吞拿魚手卷",
+      "category": "饭",
+      "kcal_per_100g": 160.0
+    },
+    {
+      "id": "cfs_f7a7a5a5cb39",
+      "name": "三文魚手卷",
+      "name_en": "Sushi, salmon hand roll",
+      "name_zh_hant": "三文魚手卷",
+      "category": "饭",
+      "kcal_per_100g": 180.0
+    },
+    {
+      "id": "cfs_f0734ca702d7",
+      "name": "加州卷",
+      "name_en": "Sushi, California roll",
+      "name_zh_hant": "加州卷",
+      "category": "饭",
+      "kcal_per_100g": 150.0
+    },
+    {
+      "id": "cfs_64aef48c39dd",
+      "name": "加州手卷",
+      "name_en": "Sushi, California hand roll",
+      "name_zh_hant": "加州手卷",
+      "category": "饭",
+      "kcal_per_100g": 160.0
+    },
+    {
+      "id": "cfs_5fad6af3de0b",
+      "name": "泡菜炒饭（含蛋）",
+      "name_en": "Korean Kimchi Fried Rice (With egg)",
+      "name_zh_hant": "泡菜炒飯（含蛋）",
+      "category": "饭",
+      "kcal_per_100g": 180.0
+    },
+    {
+      "id": "cfs_6a3396d2f1ed",
+      "name": "鳗鱼炒饭",
+      "name_en": "Unagi Fried Rice",
+      "name_zh_hant": "鰻魚炒飯",
+      "category": "饭",
+      "kcal_per_100g": 220.0
+    },
+    {
+      "id": "cfs_d5fe5e1e458e",
+      "name": "台式鲁肉饭（不包括蛋）",
+      "name_en": "Taiwanese Braised Minced Pork Rice (Without egg)",
+      "name_zh_hant": "台式魯肉飯（不包括蛋）",
+      "category": "饭",
+      "kcal_per_100g": 180.0
+    },
+    {
+      "id": "cfs_0b08deda58d5",
+      "name": "素福建炒饭",
+      "name_en": "Vegetarian Fukien style fried rice",
+      "name_zh_hant": "素福建炒飯",
+      "category": "饭",
+      "kcal_per_100g": 130.0
+    }
+  ]
+}

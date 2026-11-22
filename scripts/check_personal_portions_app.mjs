@@ -1,0 +1,100 @@
+import assert from 'node:assert/strict';
+import {mkdir, writeFile} from 'node:fs/promises';
+import {join, resolve} from 'node:path';
+import {openBrowser} from './browser_client.mjs';
+
+const output = resolve(process.env.FOOD_PERSONAL_APP_OUTPUT || 'runs/fixed_container_reference_v1/personal_app');
+await mkdir(output,{recursive:true});
+const app = process.env.FOOD_APP_URL || 'http://127.0.0.1:8780/';
+const browser = await openBrowser(app,{width:390,height:844});
+try {
+  const {click,choose,upload,evaluate,until} = browser;
+  const value = selector => evaluate(`document.querySelector(${JSON.stringify(selector)}).value`);
+  const count = selector => evaluate(`document.querySelectorAll(${JSON.stringify(selector)}).length`);
+  const checks = [];
+  const ricePhoto = resolve('foodcal/static/portion-photos/rice-100.jpg');
+  const guide = '#singlePersonal .personal-portions';
+  const save = async (panel, grams, vessel, photo=ricePhoto) => {
+    await upload(panel+' .personal-portion-file',photo);
+    await choose(panel+' .personal-portion-grams',grams,'input');
+    await choose(panel+' .personal-portion-vessel',vessel,'input');
+    await click(panel+' .personal-portion-save');
+    await until(`document.querySelector(${JSON.stringify(panel+' .personal-portion-image')})?.naturalWidth > 0`);
+  };
+  const rice = async panel => {
+    await click(panel+' .chinese-menu-search summary');
+    await choose(panel+' .menu-query','米饭','input');
+    await click(panel+' .menu-choose');
+  };
+  await until("typeof info!=='undefined' && info?.chinese_reference_foods?.length");
+  await choose('#mode','single');
+  await rice('#singleMenu');
+  assert.equal(await value('#food'),'dfood_000');
+  await click(guide+' summary'); await save(guide,'100','白碗');
+  assert.equal(await value('#grams'),'');
+  assert.equal(await count(guide+' .personal-portion-card'),1);
+  await click(guide+' .personal-portion-use'); assert.equal(await value('#grams'),'100');
+  await click('#estimate'); await until("document.querySelector('#result').textContent === '116.0 千卡' && !busy");
+  await choose('#grams','120','input');
+  await click('#estimate'); await until("document.querySelector('#result').textContent === '139.2 千卡' && !busy");
+  await click('#saveSingleMeal');
+  await until("JSON.parse(localStorage.getItem('foodcal_meals_v1') || '[]').length === 1");
+  assert.equal(await evaluate("JSON.parse(localStorage.foodcal_meals_v1)[0].items[0].portion_method"),'entered');
+  checks.push('single_dish_user_adopts_100g_rice_then_edits_120g_and_recalculates');
+  await browser.call('Page.reload',{ignoreCache:true});
+  await until("typeof info!=='undefined' && info?.chinese_reference_foods?.length");
+  await choose('#mode','multi'); await click('#addManualItem');
+  const first = '#mealItems .meal-item:first-child';
+  const second = '#mealItems .meal-item:nth-child(2)';
+  await rice(first);
+  await click(first+' .personal-portions summary');
+  await until(`document.querySelector('${first} .personal-portion-image')?.naturalWidth === 360`);
+  assert.equal(await value(first+' .item-grams'),'');
+  await click(first+' .personal-portion-use');
+  assert.equal(await value(first+' .item-grams'),'100');
+  assert.equal(await evaluate(`document.querySelector('${first} .item-confirmed').checked`),false);
+  await click(first+' .item-confirmed');
+  await click('#addManualItem');
+  await choose(second+' .item-food','pizza');
+  await click(second+' .personal-portions summary');
+  assert.equal(await count(second+' .personal-portion-card'),0);
+  assert.equal(await value(second+' .item-grams'),'');
+  await choose(second+' .usda-variant','fdc_2708615');
+  await choose(second+' .item-grams','43','input'); await click(second+' .item-confirmed');
+  await click('#estimateMeal');
+  await until("document.querySelector('#mealResult').textContent.includes('230.4 千卡') && !busy");
+  await click('#saveMeal');
+  await until("JSON.parse(localStorage.getItem('foodcal_meals_v1') || '[]').length === 2");
+  assert.deepEqual(await evaluate("JSON.parse(localStorage.foodcal_meals_v1)[1].items.map(i=>i.portion_method)"),['personal_photo','entered']);
+  checks.push('reload_recovers_photo_under_app_csp_and_multi_item_requires_confirmation',
+              'other_recipe_has_no_reference_or_weight_and_meal_total_uses_two_confirmed_portions',
+              'diary_distinguishes_personal_reference_and_manual_correction');
+  await click(first+' .personal-portions summary');
+  await until(`document.querySelector('${first} .personal-portion-image')?.naturalWidth === 360`);
+  await evaluate(`document.querySelector('${first} .personal-portions').scrollIntoView({block:'start'})`);
+  assert(await evaluate("document.documentElement.scrollWidth<=innerWidth+1"));
+  await browser.capture(join(output,'personal-portion-mobile.png'));
+  await click(first+' .personal-portion-delete');
+  await until(`document.querySelectorAll('${first} .personal-portion-card').length===0`);
+  assert.equal(await value(first+' .item-grams'),'100');
+  await choose(first+' .item-food','pizza');
+  assert.equal(await value(first+' .item-grams'),'');
+  checks.push('deleting_saved_reference_keeps_current_meal_and_switching_dish_clears_derived_weight');
+  await choose('#mode','single');
+  await choose('#food','pizza');
+  await choose('#singleMenu .usda-variant','fdc_2708615');
+  await click(guide+' summary');
+  await save(guide,'86','薄底披萨餐盘（交互测试）',resolve('data/raw/food-101/images/pizza/2279642.jpg'));
+  await click(guide+' .personal-portion-use'); assert.equal(await value('#grams'),'86');
+  await choose('#singleMenu .usda-variant','');
+  assert.equal(await value('#food'),'pizza');
+  assert.equal(await value('#grams'),'');
+  await click(guide+' summary');
+  assert.equal(await count(guide+' .personal-portion-card'),0);
+  checks.push('switch_from_exact_usda_recipe_to_base_clears_personal_reference_derived_grams');
+  assert.deepEqual(browser.errors,[]);
+  await writeFile(join(output,'verification.json'),JSON.stringify({passed:true,app,checks,
+    first_reference:{food:'dfood_000',photo:'rice-100.jpg',grams:100,net_kcal:116,corrected_grams:120,corrected_kcal:139.2},
+    scope:'Isolated browser profile, normal app controls and HTTP nutrition estimates. The USDA branch is a bookkeeping scenario.'},null,2)+'\n');
+  console.log(checks);
+} finally {await browser.close();}

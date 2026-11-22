@@ -1,0 +1,89 @@
+{
+  "class_name": "dfood_039",
+  "name": "清蒸肉丸",
+  "source_label": "DFood-TJ V3 · Jin 等",
+  "source_url": "https://doi.org/10.57760/sciencedb.28012",
+  "license": "CC0-1.0",
+  "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "preparation": "以原图餐盘外缘和伸出的食材为界保留画面，盘外换为同一底色。各图盘沿统一为 318 像素宽，输出 360 × 360 像素。克数来自原始称重表。",
+  "photos": [
+    {
+      "grams": 68,
+      "url": "/portion-photos/dfood-039-68.jpg",
+      "alt": "金属餐盘中实称 68 克的清蒸肉丸",
+      "source_image_id": "002580",
+      "source_image_sha256": "9be392f0bc37886c638d3650386a6077d468bffe095691baf9a26a734624202d",
+      "crop_xyxy": [
+        68,
+        111,
+        873,
+        916
+      ],
+      "plate_ellipse_xyxy": [
+        115,
+        211,
+        826,
+        816
+      ],
+      "food_outside_rim_polygons": [],
+      "square_origin_xy": [
+        68,
+        111
+      ],
+      "square_side": 805,
+      "sha256": "ba92a74c8bbd0095efd2f43c927e766e121d58e9d470e199db46ec4debf9d597"
+    },
+    {
+      "grams": 81,
+      "url": "/portion-photos/dfood-039-81.jpg",
+      "alt": "金属餐盘中实称 81 克的清蒸肉丸",
+      "source_image_id": "001676",
+      "source_image_sha256": "b0ca9970fbd1ece1d20fdfaa8b711f4b1a9b6fa850a8867b08dc662514a8bd72",
+      "crop_xyxy": [
+        96,
+        159,
+        1096,
+        1159
+      ],
+      "plate_ellipse_xyxy": [
+        154,
+        256,
+        1037,
+        1062
+      ],
+      "food_outside_rim_polygons": [],
+      "square_origin_xy": [
+        96,
+        159
+      ],
+      "square_side": 1000,
+      "sha256": "8ec34c87fa7418813f261e54aa55536a3a4264a836df5ec97311ba8fe3dfd1cd"
+    },
+    {
+      "grams": 99,
+      "url": "/portion-photos/dfood-039-99.jpg",
+      "alt": "金属餐盘中实称 99 克的清蒸肉丸",
+      "source_image_id": "001232",
+      "source_image_sha256": "027be6898a78f51bd89d28c4dec087a04bdc3c40c7328f6194f09b84d2c3447c",
+      "crop_xyxy": [
+        177,
+        216,
+        1083,
+        1122
+      ],
+      "plate_ellipse_xyxy": [
+        230,
+        307,
+        1030,
+        1030
+      ],
+      "food_outside_rim_polygons": [],
+      "square_origin_xy": [
+        177,
+        216
+      ],
+      "square_side": 906,
+      "sha256": "dc9d1d2c2790f420601012b1fbe74dcffe56460aa27baddb3894a9e1a8661949"
+    }
+  ]
+}

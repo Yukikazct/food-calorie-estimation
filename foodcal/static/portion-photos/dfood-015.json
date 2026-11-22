@@ -1,0 +1,89 @@
+{
+  "class_name": "dfood_015",
+  "name": "杂粮饭",
+  "source_label": "DFood-TJ V3 · Jin 等",
+  "source_url": "https://doi.org/10.57760/sciencedb.28012",
+  "license": "CC0-1.0",
+  "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "preparation": "以原图餐盘外缘和伸出的食材为界保留画面，盘外换为同一底色。各图盘沿统一为 318 像素宽，输出 360 × 360 像素。克数来自原始称重表。",
+  "photos": [
+    {
+      "grams": 156,
+      "url": "/portion-photos/dfood-015-156.jpg",
+      "alt": "金属餐盘中实称 156 克的杂粮饭",
+      "source_image_id": "002460",
+      "source_image_sha256": "7c25167da367949fd15b035402645a4d1bd7c920a45e227c93655d4de1108530",
+      "crop_xyxy": [
+        0,
+        338,
+        999,
+        1359
+      ],
+      "plate_ellipse_xyxy": [
+        38,
+        432,
+        940,
+        1264
+      ],
+      "food_outside_rim_polygons": [],
+      "square_origin_xy": [
+        -22,
+        338
+      ],
+      "square_side": 1021,
+      "sha256": "1497cd0b18f7f812345ababac76e08d865848a3f0e69a0f6d90df0703cfa7683"
+    },
+    {
+      "grams": 207,
+      "url": "/portion-photos/dfood-015-207.jpg",
+      "alt": "金属餐盘中实称 207 克的杂粮饭",
+      "source_image_id": "001735",
+      "source_image_sha256": "6a332af00731bd8c6aa1662cbe47cc541d555da2cb760a8de8c192aafd0350a0",
+      "crop_xyxy": [
+        118,
+        0,
+        1162,
+        1040
+      ],
+      "plate_ellipse_xyxy": [
+        179,
+        102,
+        1101,
+        934
+      ],
+      "food_outside_rim_polygons": [],
+      "square_origin_xy": [
+        118,
+        -4
+      ],
+      "square_side": 1044,
+      "sha256": "95332ae7f528e4b473ef60043cbf5817fa20191ca6948ed2c6890873e88ceda7"
+    },
+    {
+      "grams": 289,
+      "url": "/portion-photos/dfood-015-289.jpg",
+      "alt": "金属餐盘中实称 289 克的杂粮饭",
+      "source_image_id": "003214",
+      "source_image_sha256": "2d0892bcd6eb465f2048f7a032632fd71e1844774ce9d723bbfb5c9f02efeb5d",
+      "crop_xyxy": [
+        0,
+        344,
+        971,
+        1335
+      ],
+      "plate_ellipse_xyxy": [
+        38,
+        448,
+        913,
+        1231
+      ],
+      "food_outside_rim_polygons": [],
+      "square_origin_xy": [
+        -20,
+        344
+      ],
+      "square_side": 991,
+      "sha256": "b1112e65f37a9601f1298562e552673efa75784fa578912ed3362334f06a6fde"
+    }
+  ]
+}

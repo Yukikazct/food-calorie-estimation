@@ -1,0 +1,152 @@
+{
+  "class_name": "dfood_136",
+  "name": "蚝油西兰花",
+  "source_label": "DFood-TJ V3 · Jin 等",
+  "source_url": "https://doi.org/10.57760/sciencedb.28012",
+  "license": "CC0-1.0",
+  "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "preparation": "以原图餐盘外缘和伸出的食材为界保留画面，盘外换为同一底色。各图盘沿统一为 318 像素宽，输出 360 × 360 像素。克数来自原始称重表。",
+  "photos": [
+    {
+      "grams": 112,
+      "url": "/portion-photos/dfood-136-112.jpg",
+      "alt": "金属餐盘中实称 112 克的蚝油西兰花",
+      "source_image_id": "002615",
+      "source_image_sha256": "5999dfb69acdd643c8a752f8883a8e76082605a99e2d7f254f77e35e4bf47267",
+      "crop_xyxy": [
+        0,
+        304,
+        1047,
+        1404
+      ],
+      "plate_ellipse_xyxy": [
+        11,
+        416,
+        983,
+        1291
+      ],
+      "food_outside_rim_polygons": [],
+      "square_origin_xy": [
+        -53,
+        304
+      ],
+      "square_side": 1100,
+      "sha256": "529f1fcf815c4e8c89e61c3bb8563d23891dfdf2b41e97052abe9a0c2d506178"
+    },
+    {
+      "grams": 130,
+      "url": "/portion-photos/dfood-136-130.jpg",
+      "alt": "金属餐盘中实称 130 克的蚝油西兰花",
+      "source_image_id": "003229",
+      "source_image_sha256": "89141a6e6593e456c40a677a86e1e22597debb4cf985e078094ea15d3caf21ac",
+      "crop_xyxy": [
+        0,
+        282,
+        1035,
+        1364
+      ],
+      "plate_ellipse_xyxy": [
+        16,
+        394,
+        972,
+        1253
+      ],
+      "food_outside_rim_polygons": [],
+      "square_origin_xy": [
+        -47,
+        282
+      ],
+      "square_side": 1082,
+      "sha256": "d9ca5fb77cec176110c3cf020a44e7bb851920890019c0ce6060ccd2d89dea05"
+    },
+    {
+      "grams": 150,
+      "url": "/portion-photos/dfood-136-150.jpg",
+      "alt": "金属餐盘中实称 150 克的蚝油西兰花",
+      "source_image_id": "003111",
+      "source_image_sha256": "2bf618642cdc18ab3e7b1aad891517169ac9c824469a3a971f75c4be2e29b267",
+      "crop_xyxy": [
+        0,
+        362,
+        907,
+        1279
+      ],
+      "plate_ellipse_xyxy": [
+        43,
+        459,
+        853,
+        1183
+      ],
+      "food_outside_rim_polygons": [
+        [
+          [
+            39,
+            1130
+          ],
+          [
+            51,
+            1118
+          ],
+          [
+            76,
+            1097
+          ],
+          [
+            105,
+            1076
+          ],
+          [
+            119,
+            1066
+          ],
+          [
+            157,
+            1046
+          ],
+          [
+            189,
+            1027
+          ],
+          [
+            194,
+            1064
+          ],
+          [
+            146,
+            1080
+          ],
+          [
+            124,
+            1093
+          ],
+          [
+            103,
+            1117
+          ],
+          [
+            66,
+            1136
+          ],
+          [
+            52,
+            1140
+          ],
+          [
+            42,
+            1139
+          ],
+          [
+            39,
+            1136
+          ]
+        ]
+      ],
+      "square_origin_xy": [
+        -10,
+        362
+      ],
+      "square_side": 917,
+      "sha256": "781e17a355884f5a859cf48674b739ecc15171f8ef8c97b3009a22df356e2c9d"
+    }
+  ]
+}

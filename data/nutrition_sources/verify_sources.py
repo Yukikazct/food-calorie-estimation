@@ -3,6 +3,7 @@
 Run from the project root with the project's configured Python environment.
 This script uses only the files distributed with the repository.
 """
+import argparse
 from datetime import datetime, timezone
 from pathlib import Path
 import hashlib
@@ -21,7 +22,7 @@ def sha256(path):
     return hashlib.sha256(path.read_bytes()).hexdigest()
 
 
-def verify():
+def verify(output=HERE / "verification.json"):
     table_path = ROOT / "data/nutrition.json"
     table = json.loads(table_path.read_text(encoding="utf-8"))
     source_path = HERE / "usda_energy_records.json"
@@ -92,11 +93,14 @@ def verify():
             "No image classification performance or real meal measurement is evaluated here.",
         ],
     }
-    (HERE / "verification.json").write_text(json.dumps(result, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    output.parent.mkdir(parents=True, exist_ok=True)
+    output.write_text(json.dumps(result, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     print(json.dumps({key: result[key] for key in ("status", "class_count", "search_reference_count")}, ensure_ascii=False))
     print(f"Separate food-detail crosschecks: {len(detail_checks)} passed")
     return result
 
 
 if __name__ == "__main__":
-    verify()
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--output", type=Path, default=HERE / "verification.json")
+    verify(parser.parse_args().output)
