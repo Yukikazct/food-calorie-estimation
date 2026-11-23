@@ -48,7 +48,7 @@ def _large_file_hash(path, fingerprint):
 def implementation_hash(package_dir=None):
     """Hash backend package source; live-served static HTML/JS is excluded."""
     directory = Path(package_dir) if package_dir is not None else Path(__file__).parent
-    files = sorted(directory.glob("*.py"))
+    files = sorted([*directory.glob("*.py"), *directory.glob("*.m")])
     if not files:
         raise ValueError("未找到服务端实现文件，无法确认运行版本")
     result = hashlib.sha256()
@@ -67,6 +67,7 @@ def instance_identity(config, checkpoint, requested_device, *, implementation_sh
         root = Path(__file__).resolve().parents[1]
         auxiliary_assets = {name: file_sha256(root / path) for name, path in {
             "chinese_portion_menu": "data/chinese_portion_menu.json",
+            "meal_allocation_prior": "data/meal_allocation_prior.json",
             "portion_photo_catalog": "foodcal/static/portion-photos/catalog.json",
             "cfs_prepared_foods": "data/cfs_prepared_foods.json",
             "cfs_regional_foods": "data/cfs_regional_foods.json",

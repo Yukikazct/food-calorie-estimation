@@ -12,6 +12,8 @@ import threading
 from urllib.parse import urlsplit
 
 from .data import file_hash, load_config
+from .label_photo import available as label_photo_available
+from .packaged import is_packaged_food, package_energy
 from .regions import MAX_REGIONS, MAX_VERTICES, isolate_region, region_name_candidates, overlap_warnings, validate_id, validate_regions
 from .runtime import implementation_hash, instance_identity
 
@@ -282,6 +284,7 @@ class FoodApp:
                                           "kcal_per_100g_high": entry["kcal_per_100g_high"],
                                           "servings": entry["servings"]} for key, entry in usda_entries.items()],
                 "portion_photo_guides": self.portion_photo_guides,
+                "package_label_photo_ready": label_photo_available(),
                 "chinese_reference_foods": [{"id": key, "name": entry["name_zh"], "nutrition_ready": True,
                                              "category": entry.get("category", ""),
                                              "source_label": entry.get("source_label", ""),
@@ -302,9 +305,16 @@ class FoodApp:
         data["entries"].update(variants)
         return data
 
+    def preview_package_label(self, payload):
+        from .label_photo import read_package_photo
+        return read_package_photo(self._decode_image(payload))
+
     def estimate(self, payload):
         from .nutrition import MAX_GRAMS, estimate_calories
         name = payload.get("class_name")
+        if is_packaged_food(name):
+            result, _ = package_energy(name, payload.get("package_label"), payload.get("grams"))
+            return result
         if name not in self.config["classes"] and (
             not isinstance(name, str) or (name not in self.menu_entries and not name.startswith("fdc_"))
         ):
@@ -358,27 +368,37 @@ class FoodApp:
             if item.get("confirmed") is not True:
                 raise ValueError("请逐项确认菜品与克数后再合计热量")
             class_name = item.get("class_name")
-            if class_name not in self.config["classes"] and (
+            packaged = is_packaged_food(class_name)
+            if not packaged and class_name not in self.config["classes"] and (
                 not isinstance(class_name, str) or (class_name not in self.menu_entries and not class_name.startswith("fdc_"))
             ):
                 raise ValueError("请选择支持的菜品；无法辨认的食物不能自动计入")
             grams_value = item.get("grams")
             if type(grams_value) not in (int, float) or not 0 < grams_value <= MAX_GRAMS:
                 raise ValueError("请输入大于0且不超过5000克的可食部分重量")
-            result = estimate_calories(data, class_name, grams_value)
+            if packaged:
+                result, density = package_energy(class_name, item.get("package_label"), grams_value)
+                low_density = high_density = density
+            else:
+                result = estimate_calories(data, class_name, grams_value)
+                entry = data["entries"][class_name]
+                low_density = Decimal(str(entry["kcal_per_100g_low"]))
+                high_density = Decimal(str(entry["kcal_per_100g_high"]))
             results.append({"id": identifier, "region_ids": region_ids, **result})
             grams = Decimal(str(result["grams"]))
-            entry = data["entries"][class_name]
             total_grams += grams
-            low += Decimal(str(entry["kcal_per_100g_low"])) * grams / 100
-            high += Decimal(str(entry["kcal_per_100g_high"])) * grams / 100
+            low += low_density * grams / 100
+            high += high_density * grams / 100
         note = "仅合计已确认的条目。克数由你输入，同一份食物只计一次。未添加或完全遮挡的食物不会自动计入。各项热量上下界按参考能量密度换算后相加，合计在最后统一舍入。"
         if excluded:
             note = f"这是部分合计：已估算{len(results)}项，另{len(excluded)}项暂不估算，不能把未估算项当作零热量。" + note
         if not results:
             note = "尚无已估算条目，无法提供热量合计；未估算的食物不是零热量。"
-        range_kind = ("sum_of_reference_ranges" if any(item["range_kind"] == OBSERVED_SAMPLE_RANGE for item in results)
-                      else "sum_of_listed_reference_foods")
+        if any("package_label" in item for item in results):
+            range_kind = "sum_of_package_labels" if all("package_label" in item for item in results) else "sum_of_package_labels_and_references"
+        else:
+            range_kind = ("sum_of_reference_ranges" if any(item["range_kind"] == OBSERVED_SAMPLE_RANGE for item in results)
+                          else "sum_of_listed_reference_foods")
         return {"items": results, "excluded": excluded, "is_partial": bool(excluded),
                 "estimated_count": len(results), "excluded_count": len(excluded),
                 "grams": float(total_grams) if results else None,
@@ -452,6 +472,23 @@ class FoodApp:
             classes = classes + [food["id"] for food in document["open_food_catalog"]]
         return {"annotation": validate_annotation(document, classes,
                                                    image_bytes=image_bytes)}
+
+    def reconcile_plate_weight(self, payload):
+        from .meal_allocation import allocate_meal, read_model
+        try:
+            model = read_model() or {}
+        except (ValueError, OSError):
+            model = {}
+        validation = model.get("validation")
+        audit = validation.get("source_overlap_audit") if isinstance(validation, dict) else None
+        approved = (isinstance(audit, dict) and audit.get("method") == "dfood_plate_fragment_components_v1"
+                    and audit.get("component_disjoint") is True
+                    and re.fullmatch(r"[0-9a-f]{64}", str(audit.get("audit_sha256", ""))))
+        result = allocate_meal(payload.get("total_grams"), payload.get("items"),
+                               complete=payload.get("complete"), model=model if approved else {})
+        if not approved and not result["available"]:
+            result["reason"] = "逐菜统计分配正在复核数据来源。只剩一道未称菜时可用净重差值。"
+        return result
 
     def estimate_mass(self, payload):
         method = payload.get("model", "default")
@@ -741,6 +778,9 @@ def create_server(app, port=8780):
         "/": ("index.html", "text/html; charset=utf-8"),
         "/app.js": ("app.js", "text/javascript; charset=utf-8"),
         "/personal-portions.js": ("personal-portions.js", "text/javascript; charset=utf-8"),
+        "/piece-weights.js": ("piece-weights.js", "text/javascript; charset=utf-8"),
+        "/package-labels.js": ("package-labels.js", "text/javascript; charset=utf-8"),
+        "/plate-total.js": ("plate-total.js", "text/javascript; charset=utf-8"),
         "/app.css": ("app.css", "text/css; charset=utf-8"),
         "/meal-example.jpg": ("meal-example.jpg", "image/jpeg"),
         **app.portion_photo_assets,
@@ -785,7 +825,9 @@ def create_server(app, port=8780):
                 return self.reply(403, {"error": "Invalid local session"})
             route = urlsplit(self.path).path
             actions = {"/api/predict": app.predict, "/api/detect": app.detect, "/api/estimate": app.estimate,
+                       "/api/package-label-preview": app.preview_package_label,
                        "/api/estimate-meal": app.estimate_meal, "/api/estimate-mass": app.estimate_mass,
+                       "/api/reconcile-plate-weight": app.reconcile_plate_weight,
                        "/api/estimate-chinese-plate": app.estimate_chinese_plate,
                        "/api/lookup-regional-dish": app.lookup_regional_dish,
                        "/api/estimate-components": app.estimate_components,

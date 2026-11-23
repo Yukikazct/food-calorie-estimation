@@ -71,8 +71,15 @@ button:hover:enabled { background: #103e31; }
 .secondary:hover:enabled { background: #e9f1e9; }
 button:disabled { color: #58665d; border-color: #d4dbd1; background: #e3e8df; cursor: not-allowed; }
 .actions { display: flex; flex-wrap: wrap; gap: 4px 8px; }
-.chinese-menu-search, .scale-reading { margin: 12px 0; }
-.chinese-menu-search[open], .scale-reading[open] { padding: 12px; border: 1px solid var(--line); border-radius: 8px; }
+.chinese-menu-search, .scale-reading, .package-label, .piece-weights { margin: 12px 0; }
+.chinese-menu-search[open], .scale-reading[open], .package-label[open], .piece-weights[open] { padding: 12px; border: 1px solid var(--line); border-radius: 8px; }
+.package-label-fields { display: grid; align-items: end; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 8px; }
+.package-label-fields label { overflow-wrap: anywhere; }
+.package-label-portion { border-top: 1px solid var(--line); margin-top: 12px; }
+.package-label-status:empty { display: none; }
+.package-label-active, .package-label-source { overflow-wrap: anywhere; }
+.package-label-photo { margin: 12px 0; }
+.package-label-photo-status:empty { display: none; }
 .menu-results { display: grid; gap: 6px; padding: 0; margin: 0; list-style: none; }
 .menu-result { display: grid; width: 100%; margin: 0; padding: 8px 10px; text-align: left; }
 .menu-result span:empty { display: none; }
@@ -87,13 +94,17 @@ button:disabled { color: #58665d; border-color: #d4dbd1; background: #e3e8df; cu
 .matched-source-use { display: grid; text-align: left; padding: 6px 10px; }
 .matched-source-use span { font-weight: 400; }
 .scale-fields { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 145px), 1fr)); gap: 8px; }
-.scale-result:empty, .menu-preview:empty { display: none; }
-#plateScaleDialog {
+.scale-result:empty, .piece-result:empty, .menu-preview:empty { display: none; }
+#plateScaleDialog, #plateTotalDialog {
   width: min(32rem, calc(100% - 24px)); max-height: 90vh; padding: 20px;
   border: 1px solid var(--line); border-radius: 10px; color: var(--ink); background: var(--paper);
 }
-#plateScaleDialog::backdrop { background: #10251de0; }
-#plateScaleDialog h2 { margin-top: 0; }
+#plateScaleDialog::backdrop, #plateTotalDialog::backdrop { background: #10251de0; }
+#plateScaleDialog h2, #plateTotalDialog h2 { margin-top: 0; }
+.plate-total-dishes { display: grid; gap: 4px 8px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 150px), 1fr)); }
+.plate-total-dish label { overflow-wrap: anywhere; }
+.plate-total-results:empty, .plate-total-evidence:empty { display: none; }
+.plate-total-results { padding-left: 22px; overflow-wrap: anywhere; }
 .plate-scale-step { padding: 10px 0 4px; margin-top: 12px; border-top: 1px solid var(--line); }
 .plate-scale-net { margin: 6px 0; font-variant-numeric: tabular-nums; }
 #plateScaleSummary { white-space: pre-line; }
@@ -105,6 +116,14 @@ button:disabled { color: #58665d; border-color: #d4dbd1; background: #e3e8df; cu
 .personal-portion-card p { overflow-wrap: anywhere; }
 .personal-portion-card .actions { gap: 4px; }
 .personal-portion-card button { margin-top: 0; }
+.personal-portion-comparison { margin-bottom: 14px; }
+.personal-photo-pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin-top: 10px; }
+.personal-photo-pair figure { min-width: 0; margin: 0; }
+.personal-photo-pair img, .personal-photo-pair canvas {
+  display: block; width: 100%; height: auto; aspect-ratio: 1; object-fit: contain;
+  background: var(--quiet); border-radius: 6px;
+}
+.personal-photo-pair figcaption { margin-top: 4px; font-size: 13px; overflow-wrap: anywhere; }
 .personal-portion-fields { min-width: 0; margin: 12px 0 0; padding: 8px 10px 12px; border: 1px solid var(--line); border-radius: 6px; }
 #weightResearch, .region-audit { padding: 10px 0; margin: 12px 0; border-block: 1px solid var(--line); }
 #massCard, #multiControls, #componentMassCard { margin-top: 16px; }

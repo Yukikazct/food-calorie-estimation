@@ -22,4 +22,4 @@ foodlmm = ["sentencepiece==0.2.1", "mlx==0.29.3; sys_platform == 'darwin' and pl
 include = ["foodcal*"]
 
 [tool.setuptools.package-data]
-foodcal = ["static/*.html", "static/*.js", "static/*.css", "static/*.jpg", "static/portion-photos/*.json", "static/portion-photos/*.jpg"]
+foodcal = ["*.m", "static/*.html", "static/*.js", "static/*.css", "static/*.jpg", "static/portion-photos/*.json", "static/portion-photos/*.jpg"]

@@ -97,7 +97,9 @@
 <p class="muted">份量需由你填写。热量参考不同配方，实际食物的油量、酱料和原料会影响结果。</p></div>
 <div id="multiForm">
 <p class="muted">每份食物只计一次。请核对菜名，填写这一份的可食重量。</p>
-<button type="button" id="openPlateScale" class="secondary" aria-haspopup="dialog" disabled>用一台秤逐道称重</button>
+<div class="actions"><button type="button" id="openPlateScale" class="secondary" aria-haspopup="dialog" disabled>用一台秤逐道称重</button>
+<button type="button" id="openPlateTotal" class="secondary" aria-haspopup="dialog" disabled>已知整盘净重</button></div>
+<p id="plateTotalNotice" class="muted" role="status" hidden>菜品或称量已变更。依赖上次整盘净重的份量已清除，可重新核对。</p>
 <dialog id="plateScaleDialog" aria-labelledby="plateScaleTitle">
 <h2 id="plateScaleTitle">逐道称重</h2>
 <p class="muted">把同一只盘子放在秤上，每次只加或取一种食物，输入稳定后的克数。中途保持秤的零点不变。</p>
@@ -145,4 +147,4 @@
 <p id="annotationStatus" role="status" aria-live="polite"></p>
 </details>
 <p id="message" role="status" aria-live="polite"></p><p class="muted">模型给出的重量是估计值，照片不能确定实际重量；可填写实测克数校正。热量合计仅包含已核对且有营养来源的菜品。</p>
-</main><script src="/personal-portions.js"></script><script src="/app.js"></script></body></html>
+</main><script src="/personal-portions.js"></script><script src="/package-labels.js"></script><script src="/piece-weights.js"></script><script src="/plate-total.js"></script><script src="/app.js"></script></body></html>

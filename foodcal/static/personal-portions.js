@@ -98,7 +98,24 @@
     return error?.message || '无法访问本机存储，请重试。';
   }
 
-  window.personalPortionGuide = function personalPortionGuide({foodId, name, onApply, isBusy = () => false}) {
+  function drawMealPhoto(canvas, image, bounds) {
+    const width = image.naturalWidth, height = image.naturalHeight;
+    let x = 0, y = 0, w = width, h = height;
+    if (bounds) {
+      const [left, top, right, bottom] = bounds;
+      const marginX = (right-left) * .12, marginY = (bottom-top) * .12;
+      x = Math.max(0, Math.floor((left-marginX)*width));
+      y = Math.max(0, Math.floor((top-marginY)*height));
+      w = Math.max(1, Math.min(width, Math.ceil((right+marginX)*width)) - x);
+      h = Math.max(1, Math.min(height, Math.ceil((bottom+marginY)*height)) - y);
+    }
+    const ratio = Math.min(1, 550 / Math.max(w,h));
+    canvas.width = Math.max(1, Math.round(w*ratio));
+    canvas.height = Math.max(1, Math.round(h*ratio));
+    canvas.getContext('2d').drawImage(image, x, y, w, h, 0, 0, canvas.width, canvas.height);
+  }
+
+  window.personalPortionGuide = function personalPortionGuide({foodId, name, onApply, isBusy = () => false, getMealPhoto = () => null}) {
     if (!foodId || !name || typeof onApply !== 'function') throw Error('个人参考需要明确的营养条目。');
     const panel = element('details', 'personal-portions');
     panel.dataset.food = foodId;
@@ -108,6 +125,74 @@
     const fields = element('fieldset', 'personal-portion-fields');
     const status = element('p', 'muted personal-portion-status');
     status.setAttribute('role', 'status');
+    const comparison = element('div', 'personal-portion-comparison');
+    comparison.hidden = true;
+    const referenceLabel = element('label', '', '与本次照片并排对照');
+    const reference = element('select', 'personal-reference-select');
+    referenceLabel.append(reference);
+    const pair = element('div', 'personal-photo-pair');
+    const currentView = element('figure'), savedView = element('figure');
+    const current = element('canvas', 'personal-current-photo');
+    current.setAttribute('role', 'img');
+    const referencePhoto = element('img', 'personal-saved-photo');
+    const currentCaption = element('figcaption'), savedCaption = element('figcaption');
+    currentView.append(current, currentCaption); savedView.append(referencePhoto, savedCaption);
+    pair.append(currentView, savedView);
+    const comparisonActions = element('div', 'actions');
+    const toggleFull = element('button', 'secondary personal-view-full');
+    const applyCompared = element('button', 'secondary personal-compare-use');
+    toggleFull.type = applyCompared.type = 'button';
+    comparisonActions.append(toggleFull, applyCompared);
+    const comparisonBody = element('div');
+    comparisonBody.append(pair, element('p','muted','两张照片各自缩放。请结合餐具大小、食物厚度和铺开的范围核对。'), comparisonActions);
+    comparison.append(referenceLabel, comparisonBody);
+    let showWhole = false;
+    function updateComparison() {
+      const scene = getMealPhoto();
+      comparison.hidden = !scene || reference.options.length <= 1;
+      const record = reference.value && readRecord(reference.value);
+      comparisonBody.hidden = comparison.hidden || !record;
+      if (comparisonBody.hidden) {
+        referencePhoto.removeAttribute('src'); current.width = current.height = 1; return;
+      }
+      const crop = scene.bounds && !showWhole;
+      drawMealPhoto(current, scene.image, crop ? scene.bounds : null);
+      currentCaption.textContent = crop ? '本次照片 · 本菜区域' : scene.meal ? '本次照片 · 整餐' : '本次照片';
+      current.setAttribute('aria-label', currentCaption.textContent);
+      savedCaption.textContent = record.vessel + ' · 实称 ' + record.grams + ' 克';
+      referencePhoto.alt = name + '，' + savedCaption.textContent;
+      referencePhoto.src = record.photo;
+      toggleFull.hidden = !scene.bounds;
+      toggleFull.textContent = showWhole ? '查看本菜区域' : '查看整餐';
+      applyCompared.textContent = '采用 ' + record.grams + ' 克';
+    }
+    function changeComparison() {
+      try { updateComparison(); } catch (error) {
+        comparisonBody.hidden = true; status.textContent = storageMessage(error);
+      }
+    }
+    reference.addEventListener('change', () => { showWhole = false; changeComparison(); });
+    toggleFull.addEventListener('click', () => {
+      if (isBusy() || saving) return;
+      showWhole = !showWhole; changeComparison();
+    });
+    function applyPhoto(key, image) {
+      if (isBusy() || saving || !panel.isConnected) return;
+      try {
+        const record = readRecord(key);
+        if (!record || record.foodId !== foodId) {
+          render(); status.textContent = '这张参考已删除。'; return;
+        }
+        if (!image.complete || !image.naturalWidth || image.getAttribute('src') !== record.photo) {
+          status.textContent = '参考照片尚未载入，请稍后重试。'; return;
+        }
+        onApply(record.grams);
+        status.textContent = '已采用参考份量，可按本餐实际食用量修改。';
+      } catch (error) { status.textContent = storageMessage(error); }
+    }
+    applyCompared.addEventListener('click', () => {
+      if (reference.value && !comparisonBody.hidden && !comparison.hidden && getMealPhoto()) applyPhoto(reference.value, referencePhoto);
+    });
     function labeledInput(title, type, className) {
       const label = element('label', '', title);
       const input = element('input', className);
@@ -127,7 +212,7 @@
     fields.append(save); form.append(fields);
     panel.append(element('summary', '', '我的实称照片'),
       element('p', 'muted', name + '的参考照片仅保存在当前浏览器。请用相同餐具和相近视角对照食用量。'),
-      list, form, status);
+      comparison, list, form, status);
     let saving = false;
 
     function render() {
@@ -135,6 +220,12 @@
       try {
         const cards = keysWith(dishPrefix(foodId)).map(key => [key, readRecord(key)])
           .filter(([, record]) => record?.foodId === foodId).sort((a, b) => b[1].savedAt - a[1].savedAt);
+        const previous = reference.value;
+        const sorted = [...cards].sort((a,b) => a[1].vessel.localeCompare(b[1].vessel, 'zh-CN') || a[1].grams - b[1].grams);
+        reference.replaceChildren(new Option('选择实称照片', ''),
+          ...sorted.map(([key,r]) => new Option(r.vessel + ' · ' + r.grams + ' 克',key)));
+        reference.value = cards.some(([key]) => key === previous) ? previous : '';
+        updateComparison();
         for (const [key, record] of cards) {
           const card = element('article', 'personal-portion-card');
           const photo = element('img', 'personal-portion-image');
@@ -142,20 +233,7 @@
           photo.src = record.photo;
           const use = element('button', 'secondary personal-portion-use', '采用 ' + record.grams + ' 克');
           use.type = 'button';
-          use.addEventListener('click', () => {
-            if (isBusy() || saving || !panel.isConnected) return;
-            try {
-              const current = readRecord(key);
-              if (!current || current.foodId !== foodId) {
-                render(); status.textContent = '这张参考已删除。'; return;
-              }
-              if (!photo.complete || !photo.naturalWidth) {
-                status.textContent = '参考照片尚未载入，请稍后重试。'; return;
-              }
-              onApply(current.grams);
-              status.textContent = '已采用参考份量，可按本餐实际食用量修改。';
-            } catch (error) { status.textContent = storageMessage(error); }
-          });
+          use.addEventListener('click', () => applyPhoto(key, photo));
           const remove = element('button', 'secondary personal-portion-delete', '删除');
           remove.type = 'button';
           remove.setAttribute('aria-label', '删除' + photo.alt);
