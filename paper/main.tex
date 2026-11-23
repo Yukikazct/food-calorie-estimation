@@ -1,0 +1,315 @@
+\documentclass[conference]{IEEEtran}
+\IEEEoverridecommandlockouts
+\usepackage{cite}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsfonts}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning}
+\usepackage{url}
+\usepackage{xcolor}
+\usepackage[hidelinks]{hyperref}
+\emergencystretch=1em
+\hypersetup{pdftitle={Lightweight Food Recognition and Portion-Based Calorie Range Estimation via Transfer-Learned MobileNetV3},pdfauthor={Student Author}}
+
+\begin{document}
+
+\title{Lightweight Food Recognition and Portion-Based\\Calorie Range Estimation via Transfer-Learned MobileNetV3}
+
+\author{\IEEEauthorblockN{Student Author}
+\IEEEauthorblockA{Course Project: Neural Networks and Deep Learning\\
+Department of Computer Science\\
+Email: student@example.com}}
+
+\maketitle
+
+\begin{abstract}
+Image-based dietary assessment can reduce the effort of manual food logging, but a photograph alone does not reveal either the dish identity or its mass. We study a ten-class subset of Food-101 and ask how much transfer learning is actually needed for a small, deployable food classifier. Using a single fixed image split (6,000 training, 1,500 validation and 2,500 official test images), we compare three training policies under three training seeds: a frozen ImageNet backbone, fine-tuning of the final feature projection, and the same fine-tuning with color jitter. A MobileNetV3-Small model with 1.53M parameters reaches $91.29\%\pm0.27\%$ test accuracy and $0.9129\pm0.0029$ macro-F1 with a frozen backbone. Fine-tuning the final block gives $90.60\%\pm0.36\%$ and $0.9062\pm0.0032$; adding color jitter recovers $91.28\%\pm0.38\%$ and $0.9127\pm0.0038$. Thus, under a short 12-epoch budget, additional fine-tuning did not improve test accuracy, while color augmentation removed most of its cost. The deployed model, selected on validation data only, obtains $91.00\%$ accuracy and $0.9097$ macro-F1 on 2,500 held-out images. A synthetic one-to-three-dish multi-label probe reaches $0.639$ component F1 but only $0.165$ exact-plate accuracy, so it is a method check rather than canteen overlap accuracy. The network requires 55.5M Conv/Linear MACs at $224\times224$ and runs in 4.45\,ms per forward pass on an Apple M5 Pro GPU. Calories are not regressed from pixels: the user confirms a dish and enters an edible mass, and the system multiplies source-backed USDA per-100\,g values to return a range. We report per-class recall, systematic confusions, high-confidence failures, and the absence of a canteen cross-domain set as the main limitation.
+\end{abstract}
+
+\begin{IEEEkeywords}
+food recognition, transfer learning, MobileNetV3, Food-101, calorie estimation, lightweight neural networks
+\end{IEEEkeywords}
+
+\section{Introduction}
+\IEEEPARstart{C}{ampus} canteens present a recurrent dietary-logging problem: a meal contains several dishes, portion sizes vary, and manually looking up energy values is tedious. A photograph is a natural input, but it is an incomplete one. The image can suggest \emph{which} dish is present; it cannot reliably measure \emph{how much} of it is present. Systems that silently convert pixels into calories therefore hide two distinct error sources behind a single number.
+
+This project treats the problem as two coupled but separable components. A convolutional classifier maps an image to a probability distribution over ten dishes and displays the top-3 candidates. The user confirms or corrects the dish, enters the edible mass, and a deterministic lookup returns a calorie interval computed from published per-100\,g energy values. The learned component is evaluated as a classifier; the lookup component is evaluated by source provenance and arithmetic tests. Neither is presented as a measurement of an individual meal.
+
+The classification task itself is not trivial. Many foods share color and texture (fried rice, french fries and gyoza are all beige and oil-textured), plates often contain more than one item, and web-collected benchmark images differ from canteen photographs in lighting, containers and camera angle. At the same time, deployment on a laptop or a small server requires a compact model. We therefore ask a practical question: with a pretrained lightweight backbone and a small ten-class dataset, does fine-tuning more layers help, and does color augmentation help the fine-tuned variant?
+
+We answer this question with a controlled study rather than a single favorable run. The image split is generated once, audited by SHA-256, and held fixed across every experiment. Three conditions are trained for seeds 42, 43 and 44, giving nine runs on identical data, initialization and optimization settings. Model selection for deployment uses validation macro-F1 only; the official test set is opened after the selection is recorded. We report the test scores of all conditions, including the result that the frozen baseline is slightly better on average, instead of re-selecting a condition after seeing test data.
+
+The contributions are:
+\begin{itemize}
+\item a reproducible ten-class Food-101 protocol with 6,000/1,500/2,500 training/validation/test images, SHA-256 image grouping and a fixed split shared by all runs;
+\item a controlled comparison of frozen features, final-block fine-tuning and color augmentation, repeated over three training seeds with test data excluded from all tuning decisions;
+\item an efficiency characterization of the deployed model covering parameters, Conv/Linear MACs and measured latency, with explicit accounting boundaries;
+\item a transparent portion-based calorie pipeline that uses 34 USDA FoodData Central records and returns a reference range rather than a point prediction;
+\item a failure analysis that documents systematic confusions and high-confidence errors, and an explicit statement of what the benchmark does \emph{not} demonstrate;
+\item a synthetic mixed-plate multi-label probe that measures how many dishes a multi-label head can recover, and shows why geometric compositing is not a substitute for real overlap annotation.
+\end{itemize}
+
+\section{Related Work}
+\subsection{Food Recognition Benchmarks}
+Food-101 introduced 101 food categories with 101,000 images, 750 training and 250 test images per class, collected from a photo-sharing website \cite{bossard2014food}. It remains a standard closed-set benchmark and is the source of the data used here. ChineseFoodNet provides a large Chinese-dish alternative \cite{chen2017chinesefoodnet}, and surveys of food computing describe recognition, retrieval and dietary applications \cite{min2019food}. Benchmark accuracy on 101 classes is not directly comparable to accuracy on a ten-class subset: the chance level, the number of confusable categories and the class prior all differ, so we compare our conditions only with each other.
+
+\subsection{Lightweight Transfer Learning}
+MobileNetV3 was found by architecture search and combines depthwise separable convolutions, inverted residuals, squeeze-and-excitation and hard-swish activations \cite{howard2019searching}. Its small variant is attractive when inference runs on a CPU or an integrated GPU. EfficientNet provides a complementary scaling family \cite{tan2019efficientnet}, and residual networks remain strong generic backbones \cite{he2016deep}. Transfer from ImageNet \cite{deng2009imagenet} is the standard recipe when target data are limited \cite{zhuang2021comprehensive}. A common finding is that fine-tuning more parameters helps when the target domain is sufficiently different and enough labeled data are available; with small target sets, frozen features can be competitive or better. Our experiment is a direct test of that trade-off for a ten-class food problem.
+
+\subsection{Calorie Estimation}
+Im2Calories combined food recognition with volume estimation from a single image \cite{meyers2015im2calories}. Nutrition5k paired overhead RGB-D captures with weighed ingredients and nutrition labels, enabling data-driven mass and energy regression \cite{thames2021nutrition5k}. Both lines of work require additional sensing or dense annotations. In a canteen setting such instrumentation is usually unavailable, and a user can estimate the mass of a familiar portion more reliably than a monocular network can. We therefore keep mass as an explicit user input and restrict learning to dish classification. The calorie range is a lookup over documented reference foods, not a learned output; its uncertainty is recipe variability, not model confidence.
+
+\section{Dataset}
+\subsection{Source and Class Selection}
+Food-101 contains 101 classes, 750 training images and 250 test images per class \cite{bossard2014food}. We select ten classes that are plausible in a mixed campus canteen and are available in the official release: pizza, hamburger, french fries, hot dog, fried rice, gyoza, sushi, ice cream, waffles and spaghetti bolognese. This subset mixes Western fast food with several Asian staples, but it is not a representative sample of Chinese canteen food; the choice is a course-scale compromise, not a claim of domain coverage.
+
+Each class contributes its 750 official training images and 250 official test images. From the official training portion we hold out 150 images per class for validation, leaving 600 for training. Table~\ref{tab:split} summarizes the resulting 10,000-image protocol. The official test split is preserved exactly and is not used for early stopping, learning-rate selection or checkpoint choice.
+
+\begin{table}[t]
+\centering
+\caption{Fixed ten-class protocol derived from Food-101. Every class has the same counts; the official test split is untouched.}
+\label{tab:split}
+\footnotesize
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+Split & Per class & Total & Source \\
+\midrule
+Train & 600 & 6,000 & official train $-$ validation \\
+Validation & 150 & 1,500 & 20\% of official-train SHA groups \\
+Test & 250 & 2,500 & official test (unchanged) \\
+\midrule
+Total & 1,000 & 10,000 & \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Split Construction and Leakage Control}
+The split is generated once with a fixed data seed (42) and stored as a manifest with a SHA-256 digest for every image. Validation images are sampled by exact-image hash group, stratified by class, so two byte-identical training images can never be separated across the train/validation boundary. Before sampling, any official-training image whose SHA-256 matches an official test image is removed; no such exact duplicate was found in this subset. Ten thousand source images were re-hashed during independent verification. The manifest digest is \texttt{037472c1\ldots fd0f9d}, and it is recorded in every training protocol, so a run with different data cannot silently be pooled with these results.
+
+This procedure eliminates exact duplicates but not near-duplicates, mirrored copies or images of the same physical meal taken from different angles. Food-101 provides no capture-group metadata, so we do not claim that near-duplicate leakage is impossible. The limitation is stated rather than hidden.
+
+\subsection{Preprocessing}
+All images are EXIF-corrected, converted to RGB, resized with bilinear interpolation so that the shorter side is 256 pixels, and center-cropped to $224\times224$. Normalization uses the ImageNet mean and standard deviation. The same deterministic center crop is applied in training and evaluation. The only augmentation used in this study is color jitter, applied after cropping and before normalization; no random crop, horizontal flip, rotation or mixup is used. This keeps the augmentation comparison clean: conditions B and C differ only in photometric perturbation.
+
+\section{Method}
+\subsection{Problem Formulation}
+Let $x$ be a preprocessed image and $K=10$ the number of dishes. The network $f_\theta$ produces logits $z\in\mathbb{R}^{K}$ and a categorical distribution
+\begin{equation}
+p_k(x)=\frac{\exp(z_k)}{\sum_{j=1}^{K}\exp(z_j)},\qquad k=1,\dots,K .
+\end{equation}
+The interface displays the three classes with the largest $p_k$. The user then selects the dish $d$ and enters an edible mass $m$ in grams. For dish $d$, the nutrition table stores a low and a high energy density, $e_d^{\min}$ and $e_d^{\max}$, in kcal per 100\,g. The returned interval is
+\begin{equation}
+\hat{E}_d(m)=\left[\frac{m}{100}\,e_d^{\min},\;\frac{m}{100}\,e_d^{\max}\right].
+\label{eq:energy}
+\end{equation}
+No term in \eqref{eq:energy} is produced by the neural network. The classifier only proposes $d$; the mass is user-supplied; the bounds come from documented foods. This separation is deliberate: it prevents classification confidence from being misread as caloric precision.
+
+\subsection{Network and Transfer Strategies}
+We use torchvision's MobileNetV3-Small \cite{howard2019searching,marcel2010torchvision} initialized with the official ImageNet weights, loaded from a local file whose SHA-256 is recorded. The original 1,000-way classifier is replaced by a linear layer mapping the 1,024-dimensional penultimate representation to ten classes. The model has 1,528,106 parameters in total.
+
+Three conditions are compared (Table~\ref{tab:conditions}). In condition A, all feature parameters are frozen, including batch-normalization running statistics, and only the classifier is optimized (601,098 trainable parameters). In condition B, the final feature projection is also unfrozen: this is the $1\times1$ convolution mapping 96 to 576 channels together with its batch normalization (657,546 trainable parameters). Its batch-normalization statistics are updated in training mode, while all earlier feature blocks remain in evaluation mode. Condition C is identical to B except that color jitter with brightness, contrast and saturation factors of 0.2 and a hue factor of 0.02 is applied to training images.
+
+\begin{table}[t]
+\centering
+\caption{Controlled conditions. The data split, initialization, optimizer and schedule are identical; only the trainable scope and color augmentation change.}
+\label{tab:conditions}
+\footnotesize
+\begin{tabular}{@{}lcc@{}}
+\toprule
+Condition & Trainable params & Color jitter \\
+\midrule
+A: frozen backbone & 601,098 & no \\
+B: last-block tuning & 657,546 & no \\
+C: tuning + color & 657,546 & yes \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Optimization}
+The loss is standard cross-entropy. We use AdamW with decoupled weight decay $10^{-4}$ and two parameter groups: the classifier has learning rate $10^{-3}$ and the unfrozen projection has $10^{-4}$. The batch size is 32 and the maximum number of epochs is 12. After each epoch, validation macro-F1 is computed; the checkpoint with the earliest maximum is kept, and training stops when macro-F1 has not improved for four consecutive epochs. No learning-rate schedule is used. Random seeds are set for Python, NumPy and PyTorch, and the data loader uses a seeded generator. Seeds 42, 43 and 44 change only the training randomness: the manifest, split, initialization, hyperparameters and architecture are held fixed.
+
+For each seed, all three conditions are trained. Model selection for deployment is performed within seed 42 by comparing validation macro-F1 only, and the selected condition is written to a selection record before any test metric is read. Test evaluation then runs once for every fixed condition. The test scores of the non-selected conditions are reported for scientific completeness; they are not used to change the deployed model.
+
+\subsection{Calorie Lookup and Interface}
+The nutrition table contains ten entries backed by 34 USDA FoodData Central records (SR Legacy and FNDDS), using energy nutrient 1008 in kcal per 100\,g of edible portion \cite{usda_fdc}. Each entry stores the specific food descriptions, FDC identifiers, publication dates and source URLs; a separate cross-check retrieves four records through the food-detail endpoint and confirms the same energy values. For a class with several reference foods, $e^{\min}$ and $e^{\max}$ are the minimum and maximum over exactly those foods. The interval is therefore a recipe-variation range, not a population interval or a model confidence interval. For example, four hot-dog references span 271--296\,kcal/100\,g, so a 150\,g portion returns 406.5--444\,kcal. Where no close reference exists, the mapping is marked approximate: the gyoza entry uses a single fried dumpling/wonton composite and returns a point value rather than an invented range.
+
+A small local web application serves the page and a token-protected API, loads the available checkpoint locally, and displays top-3 probabilities, the confirmed dish, the mass input, the computed interval and links to the underlying records. If the checkpoint is absent, classification is disabled while manual dish selection and calorie lookup still work; the interface never substitutes ImageNet outputs for food predictions.
+
+\subsection{Automatic Multi-Food Extension}
+The application additionally supports photographs containing several visible foods. A publicly pretrained Grounding DINO Tiny detector \cite{liu2023grounding} proposes boxes using the ten supported category prompts. We use a pinned snapshot of the Apache-2.0 model release \cite{groundingdino_model}; the download script verifies its upstream file hashes and records provenance. This external detector is not trained on project box annotations and is separate from the nine classification experiments reported below.
+
+Each proposed region is cropped and passed to the existing MobileNet classifier for a second, local view of the category. Detection grounding scores and classifier softmax outputs are displayed separately: their scales are not calibrated or combined. When their leading categories disagree, the interface requires the user to choose the actual dish explicitly. Boxes can contain an occluding food; the user can redraw a visible region, remove a false candidate or add a missed item. These operations do not reconstruct fully hidden food.
+
+Visible regions and edible portions are represented separately. The user can associate multiple regions with one portion, and \eqref{eq:energy} is applied once per confirmed portion. Thus, three waffle regions assigned a total mass of 100\,g contribute 100\,g rather than 300\,g. Unrecognized or unsupported foods remain listed as unestimated items; the displayed calorie sum is explicitly partial, and an entirely unestimated meal has no numerical total. Changing membership or category invalidates the previous confirmation and total.
+
+Local correction records preserve the image hash, visible geometry, portion membership, original predictions and corrected labels. A separate annotation review checks region boundaries and omitted objects; confirmation of a dish and mass for nutrition is not treated as detection ground truth. This distinction supports future annotation and evaluation without turning unreviewed model proposals into training labels.
+
+\subsection{Synthetic Mixed-Plate Probe}
+To test whether a multi-label head can recover more than one dish without new box annotations, we compose plates from single-dish photographs. A training plate draws one, two or three distinct classes from the training split and places them on a $256\times256$ canvas. The first image covers the canvas; the others are either cut by a random two-way line or a three-sector partition with feathered borders, or overlaid as feathered elliptical blobs covering 14--34\% of the canvas width. Validation and test plates use the same recipe with source images from their own splits only; no source photograph crosses a split.
+
+We render 12,000 training plates (20\%, 50\% and 30\% with one, two and three dishes), 600 validation plates and 800 test plates, the latter containing only two or three dishes. The MobileNetV3-Small is initialized from the deployed checkpoint, its final block is tuned, and the ten-way softmax is replaced by ten independent sigmoid outputs trained with binary cross-entropy. At inference, the original and horizontally flipped images are both scored and the per-class maximum is kept. A single probability threshold is fitted on validation plates; per-class thresholds are reported only as a sensitivity check. The test plates are rendered once from the official test split when the benchmark is built, before any training, and are not read again until the checkpoint and thresholds are saved; no test image or plate influences training or threshold fitting.
+
+\section{Experiments}
+\subsection{Protocol and Metrics}
+All nine runs use the same manifest, the same ImageNet initialization file and the same optimization settings; only the condition and the training seed vary. Top-1 accuracy and macro-averaged F1 are computed from the 2,500-image official test split after training has finished. Validation metrics are used for checkpoint selection and early stopping. We report the mean and sample standard deviation over the three seeds. Because the number of seeds is small, we interpret differences of a few tenths of a point cautiously and show per-seed values together with the aggregate.
+
+Training and evaluation were performed on a MacBook Pro with an Apple M5 Pro, 24\,GB of unified memory and macOS 26.5.1, using PyTorch 2.8.0 and torchvision 0.23.0 on the MPS backend. The complete nine-run study took 1,511\,s of training time, with a mean of 168\,s and a range of 118--205\,s per run. These times cover training and validation only; they exclude data preparation, test evaluation and the benchmark.
+
+\subsection{Main Results}
+Table~\ref{tab:results} reports the aggregate results. The frozen backbone (A) achieves $91.29\%\pm0.27\%$ test accuracy and $0.9129\pm0.0029$ macro-F1. Final-block tuning (B) achieves $90.60\%\pm0.36\%$ and $0.9062\pm0.0032$. Adding color jitter to the same tuning scope (C) recovers $91.28\%\pm0.38\%$ and $0.9127\pm0.0038$. On validation, B is marginally ahead of A in seed 42, which is why B was selected for deployment, but over three seeds the validation means are close: $86.98\%$, $86.71\%$ and $86.96\%$ for A, B and C respectively.
+
+\begin{table}[t]
+\centering
+\caption{Test performance over three seeds (mean $\pm$ sample standard deviation, 2,500 images per run; accuracy in percent, F1 macro-averaged). Best mean in bold per metric.}
+\label{tab:results}
+\footnotesize
+\resizebox{\columnwidth}{!}{%
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+Cond. & Test acc. & Test F1 & Val acc. & Val F1 \\
+\midrule
+A: frozen & $\mathbf{91.29\pm0.27}$ & $\mathbf{0.9129\pm0.0029}$ & $\mathbf{86.98\pm0.23}$ & $\mathbf{0.8700\pm0.0023}$ \\
+B: last block & $90.60\pm0.36$ & $0.9062\pm0.0032$ & $86.71\pm0.50$ & $0.8669\pm0.0048$ \\
+C: B + color & $91.28\pm0.38$ & $0.9127\pm0.0038$ & $86.96\pm0.41$ & $0.8698\pm0.0041$ \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+The per-seed test accuracies are informative. For seed 42, A, B and C obtain 91.52\%, 91.00\% and 91.08\%; for seed 43, 91.36\%, 90.32\% and 91.72\%; for seed 44, 91.00\%, 90.48\% and 91.04\%. Condition B is below A in all three seeds, by 0.52, 1.04 and 0.52 points. Condition C is within 0.44 points of A in every seed and is the best condition in seed 43. The ordering is therefore consistent for B, while A and C are statistically indistinguishable at this sample size.
+
+Two observations follow. First, unfreezing the final projection did not help under this budget. The projection contains only 56,448 parameters, but its batch-normalization statistics are re-estimated on 6,000 food images, and the larger learning capacity may be spent on dataset-specific color and texture statistics that do not transfer to the test images. Second, color jitter removed the deficit almost exactly: C matches A on average and has a larger seed variance. A plausible reading is that photometric perturbation discourages the unfrozen block from latching onto illumination-specific shortcuts, but with three seeds this is a hypothesis, not a demonstrated mechanism.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{figures/controls.png}
+\caption{Test accuracy and macro-F1 for the three conditions, averaged over seeds 42--44; error bars show one sample standard deviation. The frozen and color-augmented conditions are effectively tied, while last-block tuning without augmentation is lower by about 0.7 accuracy points.}
+\label{fig:controls}
+\end{figure}
+
+Fig.~\ref{fig:controls} visualizes the comparison. The differences are small relative to the spread across seeds, which is itself a finding: on a ten-class problem with 6,000 training images, seed noise is comparable to the effect of unfreezing one block. A single-run comparison could easily have favored either condition. Reporting three seeds and all nine test scores is what makes the negative result for B credible.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{figures/curves_seed42.png}
+\caption{Seed-42 training curves for the three conditions: training accuracy, validation accuracy and validation macro-F1 by epoch. Validation macro-F1 peaks early and then flattens or declines, which is why the earliest best checkpoint is kept.}
+\label{fig:curves}
+\end{figure}
+
+Fig.~\ref{fig:curves} shows the seed-42 curves. Training accuracy rises quickly in all conditions, while validation macro-F1 peaks within the first few epochs and then fluctuates. The gap between training and validation accuracy widens after the peak, especially for B, consistent with the early-stopping rule doing real work rather than merely saving time. The curves also show that the 12-epoch ceiling was not the binding constraint for most runs; patience was.
+
+\subsection{Deployed Model and Per-Class Behaviour}
+The deployed checkpoint is condition B, seed 42. It was chosen by validation macro-F1 ($0.86957$ versus $0.86755$ for A and $0.86906$ for C) and the selection record explicitly marks \texttt{test\_used\_for\_selection=false}. On the 2,500 test images it obtains $91.00\%$ accuracy, $0.9097$ macro-F1 and 2,275 correct predictions. Its test accuracy is therefore 0.52 points below the seed-42 frozen run and 0.29 points below the three-seed frozen mean. This is the honest cost of selecting on validation with a small validation set; we keep the protocol rather than switching the deployed model after seeing test results.
+
+Per-class recall ranges from 0.848 to 0.964. Pizza (0.964), french fries (0.960) and spaghetti bolognese (0.952) are the easiest; hamburger and hot dog are the hardest at 0.848 each, followed by waffles (0.852). The confusion matrix in Fig.~\ref{fig:confusion} explains the pattern. The largest off-diagonal cells are hamburger$\rightarrow$french fries (14), hamburger$\rightarrow$hot dog (12), waffles$\rightarrow$ice cream (11), hot dog$\rightarrow$hamburger (10), waffles$\rightarrow$sushi (10), and the symmetric sushi$\leftrightarrow$gyoza pair (9 each). These are not random errors: they are visually adjacent categories, often sharing a plate, a beige-brown palette or a compact rounded shape.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{figures/confusion.png}
+\caption{Confusion matrix of the deployed model on the 2,500-image test split. Rows are true classes and columns are predictions. The dominant errors form semantically adjacent pairs rather than a diffuse background.}
+\label{fig:confusion}
+\end{figure}
+
+Fig.~\ref{fig:examples} shows the four highest-confidence correct predictions and the four highest-confidence errors. The errors are striking because the model is nearly certain: hot dog predicted as fried rice with probability 0.99997, waffles as ice cream with 0.99865, spaghetti bolognese as pizza with 0.99491 and hot dog as french fries with 0.99439. In these images the object is small, partially occluded or surrounded by a strong plate background, and the predicted class shares the dominant color. A confidence threshold would not catch them. This is a practical argument for showing top-3 candidates and requiring user confirmation, rather than accepting the top-1 label silently.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{figures/examples.png}
+\caption{Top row: four correct test predictions. Bottom row: the four highest-confidence errors. Each panel is labelled with the true class, the predicted class and the softmax probability. High confidence does not imply correctness.}
+\label{fig:examples}
+\end{figure}
+
+\subsection{Efficiency}
+Table~\ref{tab:efficiency} summarizes the deployed model's cost. The network has 1,528,106 parameters. Condition B has 657,546 trainable parameters during fine-tuning, of which 56,448 belong to the unfrozen final projection; condition A trains 601,098. The convolutional and linear layers perform 55,496,640 multiply-accumulate operations for one $224\times224$ image. This count includes Conv2d and Linear layers only: it excludes batch normalization, activations, pooling, biases and the softmax, and it treats one multiply-add as one MAC rather than two floating-point operations. The number is therefore a lower bound for the full forward pass, quoted with its boundary so that it is not compared naively with figures computed under a different convention.
+
+\begin{table}[t]
+\centering
+\caption{Deployed model complexity and measured latency on an Apple M5 Pro (MPS). Latency is the mean of 20 validation images after 5 warm-up rounds.}
+\label{tab:efficiency}
+\footnotesize
+\begin{tabular}{@{}lr@{}}
+\toprule
+Property & Value \\
+\midrule
+Total parameters & 1,528,106 \\
+Trainable, condition A & 601,098 \\
+Trainable, conditions B/C & 657,546 \\
+Conv + Linear MACs & 55,496,640 \\
+Pure forward, mean (ms) & 4.45 \\
+Pure forward, min--max (ms) & 3.62--5.14 \\
+Image to top-3, mean (ms) & 5.79 \\
+Image to top-3, min--max (ms) & 5.28--9.93 \\
+Peak MPS allocation (MB) & 19.0 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+On the MPS backend, a pure forward pass averages 4.45\,ms (range 3.62--5.14\,ms). The end-to-end path from an image file to top-3 JSON averages 5.79\,ms (range 5.28--9.93\,ms), including decoding, resizing, normalization and the Python call overhead. A snapshot of allocated MPS memory is 19.0\,MB. These measurements characterize this laptop, not a phone or an embedded board; they establish that the model is small enough for interactive use, not that it meets a particular deployment budget.
+
+\subsection{Calorie Outputs}
+The calorie component is deterministic and is tested separately from the classifier. For each of the ten classes, the table stores the reference food descriptions, FDC identifiers, source URLs and per-100\,g energy values. The range endpoints are the minimum and maximum over those references. A 150\,g pizza slice uses the documented pizza references; a 150\,g hot dog uses four references spanning 271--296\,kcal/100\,g and returns 406.5--444\,kcal. Gyoza has only one approximate composite reference (192\,kcal/100\,g) and is flagged as an approximation rather than given a fabricated uncertainty band.
+
+This design has a clear limitation: the interval describes variation among reference recipes, not the uncertainty for the specific meal in the photograph. A canteen portion may be more or less energy-dense than any USDA record. The interface states this and asks for the mass, because mass is the dominant unknown. The system never claims to infer weight from a single image, and the paper does not report a calorie error metric on real meals, because no weighed canteen meals were collected.
+
+\subsection{Synthetic Mixed-Plate Results}
+We count each (plate, dish) pair as one component. On the 800 synthetic test plates, the multi-label model obtains component precision $0.658$, recall $0.621$ and F1 $0.639$, with $0.165$ exact-set accuracy and a mean of $2.35$ predicted parts per plate. The 411 two-dish plates are easier (F1 $0.682$, exact $0.219$, mean $2.10$ parts) than the 389 three-dish plates (F1 $0.606$, exact $0.108$, mean $2.60$ parts). Per-class thresholds change F1 only to $0.640$. The dominant misses are hot dog (95 components), ice cream (93) and waffles (84); the dominant extra predictions are pizza (140), gyoza (103) and hamburger (101). These are the same visually adjacent categories that dominate the single-label confusion matrix, now appearing as both misses and false positives.
+
+The single-label softmax baseline, run on the same 800 plates, puts one true dish in its top-1 for $79.4\%$ of plates and covers all true dishes in its top-3 for $29.0\%$; because it emits exactly one class per plate, its exact-set accuracy is zero and its implied component F1 is $0.455$. The multi-label head therefore improves component F1 by $18.4$ points, but it still predicts the wrong set for most three-dish plates. On the 2,500 single-dish official test images, the multi-label model's sigmoid argmax reaches $91.12\%$ top-1 versus $91.00\%$ for the deployed softmax model, so the probe does not trade away single-dish accuracy.
+
+This experiment is a method check, not a canteen result. The plates are geometric composites of single-dish photographs; they contain no real canteen background, no human box or mask annotation and no natural occlusion. The gap between $0.639$ component F1 and $0.165$ exact-set accuracy shows that a multi-label head can recover some additional dishes, but that compositing alone does not create a reliable multi-dish recognizer. A real claim requires canteen photographs with reviewed regions.
+
+\section{Discussion}
+\subsection{Why Frozen Features Remain Competitive}
+The result is consistent with the transfer-learning literature: when the target set is small and the source task is generic, adapting all parameters can overfit \cite{zhuang2021comprehensive}. Here the target has 6,000 training images, the backbone was pretrained on 1.2M ImageNet images, and the ten food classes still share low-level color and texture statistics with natural images. Frozen features preserve the pretrained normalization statistics, whereas condition B re-estimates the final batch-normalization layer on food images. That layer has only 576 channels, but its statistics influence every downstream activation, and with 12 epochs there is little data to correct a bad early estimate.
+
+Color jitter changes the picture. If the unfrozen block were simply overfitting, stronger regularization should reduce training accuracy and leave test accuracy unchanged. Instead, C recovers the full test accuracy of A while training with the same capacity as B. One explanation is that photometric variation prevents the block from keying on illumination and white balance, which differ systematically between Food-101 training and test images. Another is that jitter acts as a mild regularizer that offsets the extra capacity. Our data cannot separate these explanations; doing so would require probing intermediate representations or a larger augmentation grid, which we leave to future work.
+
+The practical implication is modest but useful: for a course-scale food classifier, a frozen ImageNet backbone is a strong and cheap baseline, and unfreezing the last block should be paired with augmentation or a larger validation effort. We would not claim that fine-tuning is generally harmful. With more data, longer schedules or a domain gap such as canteen photographs, the additional capacity may well pay off.
+
+\subsection{Comparison with Prior Work}
+Direct numerical comparison with Food-101 papers is not meaningful here. Published results usually report 101-class accuracy, often with much larger training sets, longer schedules and test-time augmentation. Our ten-class subset has a different chance level and a different confusion structure, and we deliberately avoid test-time augmentation so that the reported number reflects a single deterministic forward pass. The relevant comparison is internal: the three conditions differ only in the variables named in Table~\ref{tab:conditions}.
+
+Relative to Im2Calories \cite{meyers2015im2calories} and Nutrition5k \cite{thames2021nutrition5k}, our system does not estimate volume, mass or energy from pixels. That is a deliberate reduction in scope. Those systems require depth, multi-view capture or weighed training data; a course project without such instrumentation cannot reproduce them credibly. By fixing the mass as a user input, we obtain a calorie interval whose provenance is auditable, at the cost of requiring one extra interaction. The classification component is then evaluated on its own terms, without a calorie error metric that would conflate recognition, portion and recipe errors.
+
+\subsection{Threats to Validity}
+\textbf{Data leakage.} The split prevents exact duplicates across train, validation and test by grouping on SHA-256. It does not prevent near-duplicates, crops of the same original photograph or images of the same meal from different angles; Food-101 does not expose capture-group identifiers. If such near-duplicates exist, all conditions benefit equally, so the comparison remains internally valid, but the absolute accuracy may be optimistic.
+
+\textbf{Class and domain coverage.} Ten classes are not a canteen. The subset over-represents Western fast food and contains only a few Asian staples. A deployed system would need many more dishes, and its accuracy on those dishes cannot be extrapolated from this study.
+
+\textbf{Multi-food extension.} Automatic localization has only development engineering checks on validation-source composites and a real development example. The latter was used while inspecting the detection threshold and is not an independent test. Food-101 supplies whole-image labels, not exhaustive box annotations, so source-category presence cannot establish detection precision, recall or AP. The external detector's pretraining corpus is also distinct from our controlled training protocol; its independence from Food-101 is not established. No new detection training, detection-accuracy result or canteen cross-domain result is claimed. The 91.00\% deployed accuracy remains a whole-image classification result. A separate synthetic mixed-plate probe is also not a canteen result: its plates are geometric composites of single-dish photographs, so its component F1 measures multi-label learnability under controlled composition, not real occlusion, background or human-reviewed region accuracy.
+
+\textbf{Seed count.} Three seeds give a rough estimate of run-to-run variance, not a precise confidence interval. The difference between A and B (0.69 points) is larger than the seed standard deviations, and B is worse in all three seeds, which strengthens the ordering. The difference between A and C (0.01 points) is far below the noise and should be read as a tie.
+
+\textbf{Selection noise.} The deployed model was chosen on 1,500 validation images. A validation difference of 0.002 macro-F1 is within noise, and the selected model indeed scores slightly below the frozen seed-42 run on test. This is expected behaviour for honest selection, not evidence that the selection rule is wrong.
+
+\textbf{Efficiency accounting.} The MAC count excludes normalization, activations, pooling and biases, and latency was measured on one laptop with the MPS backend. Neither number should be compared with a different convention or hardware without adjustment.
+
+\textbf{Nutrition mapping.} USDA records describe generic reference foods, not the specific recipe served in a canteen. The range captures variation among the listed references only; it is not a confidence interval and does not include portion or recipe uncertainty. Gyoza is explicitly approximate.
+
+\section{Reproducibility and Artifact Availability}
+The repository records the full pipeline: environment check, data preparation, training, repeated experiments, result summarization, independent verification, complexity benchmarking and a local web demo. The environment is Python 3.12.2 with PyTorch 2.8.0 and torchvision 0.23.0; a lock file pins the macOS dependencies. The preparation step downloads the official Food-101 archive, selects the ten classes, removes exact training duplicates of test images, derives validation by stratified SHA-256 groups and writes a manifest with a digest. The training entry point consumes that manifest and refuses to run if the digest does not match the recorded value. The synthetic mixed-plate benchmark, multi-label trainer and saved-prediction analysis are separate scripts; they write their own protocol, thresholds, test metrics and strata summary, and the test split is evaluated once after those choices are saved.
+
+Every run writes its configuration, per-epoch metrics, best-checkpoint path and test predictions. The nine-run summary is regenerated from those per-run files rather than typed by hand. An independent verification script re-reads the 18 prediction files (36,000 rows), recomputes accuracy and macro-F1, checks the confusion matrix against the predictions, re-hashes the 10,000 source images, and confirms that the selection record does not reference test metrics. The deployed checkpoint's SHA-256 is recorded, and the benchmark script reports parameters, MACs and latency with the conventions stated above.
+
+The web interface is a local server bound to 127.0.0.1 with a token-protected API. It loads the classifier locally and the optional detector on demand, disables classification when the checkpoint is missing, and keeps manual dish selection and calorie lookup available. The interface is a demonstration, not a public service: it has no authentication beyond the local token, no rate limiting and no claim of clinical validity.
+
+The extension includes local annotation validation and box-AP evaluation tools. Review records are bound to the actual image hash and EXIF-corrected dimensions; incomplete reviews and cross-split image or capture-group reuse are rejected. The AP tool uses documented box matching and 101-point interpolation over IoU thresholds 0.50--0.95, not the official COCO evaluator. These tools are evaluation infrastructure: without a fully reviewed real detection dataset, they provide no new empirical score. Real canteen photographs and their usage permission are still unavailable.
+
+The main artifact limits are the absence of a canteen dataset and the absence of a user study. We did not collect photographs in a real canteen, so cross-domain accuracy is unknown. We also did not measure whether users find the top-3 confirmation flow faster or more accurate than manual logging. Both are necessary before any claim of practical dietary benefit.
+
+\section{Conclusion}
+We presented a compact food-recognition and calorie-range system for ten Food-101 classes. A 1.53M-parameter MobileNetV3-Small, pretrained on ImageNet, reaches $91.29\%\pm0.27\%$ test accuracy with a frozen backbone over three seeds. Unfreezing the final projection lowers accuracy to $90.60\%\pm0.36\%$, and adding color jitter restores it to $91.28\%\pm0.38\%$. The deployed model, selected on validation only, obtains $91.00\%$ accuracy and $0.9097$ macro-F1 on 2,500 held-out images, with 55.5M Conv/Linear MACs and 4.45\,ms per forward pass on an Apple M5 Pro GPU.
+
+The negative fine-tuning result is the most transferable lesson: on a small ten-class food dataset, extra capacity is not automatically useful, and freezing a pretrained backbone avoids backbone gradient updates while still requiring classifier-head training. Color augmentation is a cheap way to make last-block tuning competitive, but with three seeds we can only call it a tie with the frozen baseline, not an improvement. Replacing the softmax with ten sigmoids and training on geometrically composed plates raises component F1 to $0.639$ on synthetic plates, but exact-set accuracy remains $0.165$; reliable multi-dish recognition still requires canteen images with reviewed regions.
+
+Calories are computed from a confirmed dish, a user-entered mass and 34 sourced USDA records. The system returns a range over reference recipes and explicitly declines to infer mass or exact energy from an image. The main open work is a canteen cross-domain evaluation with weighed portions, a broader dish vocabulary and a user study of the confirmation flow. Until then, the contribution is a reproducible, honestly evaluated lightweight classifier and a calorie interface whose uncertainty is visible rather than hidden in a single number.
+
+\section*{Acknowledgment}
+The author thanks the course staff for the project framework. Food-101 images were used under the terms of the original dataset release; nutrition values were derived from USDA FoodData Central public-domain records.
+
+\bibliographystyle{IEEEtran}
+\bibliography{references}
+
+\end{document}

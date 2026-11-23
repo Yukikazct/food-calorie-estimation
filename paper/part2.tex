@@ -1,0 +1,58 @@
+
+\section{Method}
+\subsection{Problem Formulation}
+Let $x$ be a preprocessed image and $K=10$ the number of dishes. The network $f_\theta$ produces logits $z\in\mathbb{R}^{K}$ and a categorical distribution
+\begin{equation}
+p_k(x)=\frac{\exp(z_k)}{\sum_{j=1}^{K}\exp(z_j)},\qquad k=1,\dots,K .
+\end{equation}
+The interface displays the three classes with the largest $p_k$. The user then selects the dish $d$ and enters an edible mass $m$ in grams. For dish $d$, the nutrition table stores a low and a high energy density, $e_d^{\min}$ and $e_d^{\max}$, in kcal per 100\,g. The returned interval is
+\begin{equation}
+\hat{E}_d(m)=\left[\frac{m}{100}\,e_d^{\min},\;\frac{m}{100}\,e_d^{\max}\right].
+\label{eq:energy}
+\end{equation}
+No term in \eqref{eq:energy} is produced by the neural network. The classifier only proposes $d$; the mass is user-supplied; the bounds come from documented foods. This separation is deliberate: it prevents classification confidence from being misread as caloric precision.
+
+\subsection{Network and Transfer Strategies}
+We use torchvision's MobileNetV3-Small \cite{howard2019searching,marcel2010torchvision} initialized with the official ImageNet weights, loaded from a local file whose SHA-256 is recorded. The original 1,000-way classifier is replaced by a linear layer mapping the 1,024-dimensional penultimate representation to ten classes. The model has 1,528,106 parameters in total.
+
+Three conditions are compared (Table~\ref{tab:conditions}). In condition A, all feature parameters are frozen, including batch-normalization running statistics, and only the classifier is optimized (601,098 trainable parameters). In condition B, the final feature projection is also unfrozen: this is the $1\times1$ convolution mapping 96 to 576 channels together with its batch normalization (657,546 trainable parameters). Its batch-normalization statistics are updated in training mode, while all earlier feature blocks remain in evaluation mode. Condition C is identical to B except that color jitter with brightness, contrast and saturation factors of 0.2 and a hue factor of 0.02 is applied to training images.
+
+\begin{table}[t]
+\centering
+\caption{Controlled conditions. The data split, initialization, optimizer and schedule are identical; only the trainable scope and color augmentation change.}
+\label{tab:conditions}
+\footnotesize
+\begin{tabular}{@{}lcc@{}}
+\toprule
+Condition & Trainable params & Color jitter \\
+\midrule
+A: frozen backbone & 601,098 & no \\
+B: last-block tuning & 657,546 & no \\
+C: tuning + color & 657,546 & yes \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Optimization}
+The loss is standard cross-entropy. We use AdamW with decoupled weight decay $10^{-4}$ and two parameter groups: the classifier has learning rate $10^{-3}$ and the unfrozen projection has $10^{-4}$. The batch size is 32 and the maximum number of epochs is 12. After each epoch, validation macro-F1 is computed; the checkpoint with the earliest maximum is kept, and training stops when macro-F1 has not improved for four consecutive epochs. No learning-rate schedule is used. Random seeds are set for Python, NumPy and PyTorch, and the data loader uses a seeded generator. Seeds 42, 43 and 44 change only the training randomness: the manifest, split, initialization, hyperparameters and architecture are held fixed.
+
+For each seed, all three conditions are trained. Model selection for deployment is performed within seed 42 by comparing validation macro-F1 only, and the selected condition is written to a selection record before any test metric is read. Test evaluation then runs once for every fixed condition. The test scores of the non-selected conditions are reported for scientific completeness; they are not used to change the deployed model.
+
+\subsection{Calorie Lookup and Interface}
+The nutrition table contains ten entries backed by 34 USDA FoodData Central records (SR Legacy and FNDDS), using energy nutrient 1008 in kcal per 100\,g of edible portion \cite{usda_fdc}. Each entry stores the specific food descriptions, FDC identifiers, publication dates and source URLs; a separate cross-check retrieves four records through the food-detail endpoint and confirms the same energy values. For a class with several reference foods, $e^{\min}$ and $e^{\max}$ are the minimum and maximum over exactly those foods. The interval is therefore a recipe-variation range, not a population interval or a model confidence interval. For example, four hot-dog references span 271--296\,kcal/100\,g, so a 150\,g portion returns 406.5--444\,kcal. Where no close reference exists, the mapping is marked approximate: the gyoza entry uses a single fried dumpling/wonton composite and returns a point value rather than an invented range.
+
+A small local web application serves the page and a token-protected API, loads the available checkpoint locally, and displays top-3 probabilities, the confirmed dish, the mass input, the computed interval and links to the underlying records. If the checkpoint is absent, classification is disabled while manual dish selection and calorie lookup still work; the interface never substitutes ImageNet outputs for food predictions.
+
+\subsection{Automatic Multi-Food Extension}
+The application additionally supports photographs containing several visible foods. A publicly pretrained Grounding DINO Tiny detector \cite{liu2023grounding} proposes boxes using the ten supported category prompts. We use a pinned snapshot of the Apache-2.0 model release \cite{groundingdino_model}; the download script verifies its upstream file hashes and records provenance. This external detector is not trained on project box annotations and is separate from the nine classification experiments reported below.
+
+Each proposed region is cropped and passed to the existing MobileNet classifier for a second, local view of the category. Detection grounding scores and classifier softmax outputs are displayed separately: their scales are not calibrated or combined. When their leading categories disagree, the interface requires the user to choose the actual dish explicitly. Boxes can contain an occluding food; the user can redraw a visible region, remove a false candidate or add a missed item. These operations do not reconstruct fully hidden food.
+
+Visible regions and edible portions are represented separately. The user can associate multiple regions with one portion, and \eqref{eq:energy} is applied once per confirmed portion. Thus, three waffle regions assigned a total mass of 100\,g contribute 100\,g rather than 300\,g. Unrecognized or unsupported foods remain listed as unestimated items; the displayed calorie sum is explicitly partial, and an entirely unestimated meal has no numerical total. Changing membership or category invalidates the previous confirmation and total.
+
+Local correction records preserve the image hash, visible geometry, portion membership, original predictions and corrected labels. A separate annotation review checks region boundaries and omitted objects; confirmation of a dish and mass for nutrition is not treated as detection ground truth. This distinction supports future annotation and evaluation without turning unreviewed model proposals into training labels.
+
+\subsection{Synthetic Mixed-Plate Probe}
+To test whether a multi-label head can recover more than one dish without new box annotations, we compose plates from single-dish photographs. A training plate draws one, two or three distinct classes from the training split and places them on a $256\times256$ canvas. The first image covers the canvas; the others are either cut by a random two-way line or a three-sector partition with feathered borders, or overlaid as feathered elliptical blobs covering 14--34\% of the canvas width. Validation and test plates use the same recipe with source images from their own splits only; no source photograph crosses a split.
+
+We render 12,000 training plates (20\%, 50\% and 30\% with one, two and three dishes), 600 validation plates and 800 test plates, the latter containing only two or three dishes. The MobileNetV3-Small is initialized from the deployed checkpoint, its final block is tuned, and the ten-way softmax is replaced by ten independent sigmoid outputs trained with binary cross-entropy. At inference, the original and horizontally flipped images are both scored and the per-class maximum is kept. A single probability threshold is fitted on validation plates; per-class thresholds are reported only as a sensitivity check. The test plates are rendered once from the official test split when the benchmark is built, before any training, and are not read again until the checkpoint and thresholds are saved; no test image or plate influences training or threshold fitting.
