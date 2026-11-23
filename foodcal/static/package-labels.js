@@ -28,6 +28,15 @@
     return control;
   }
 
+  function recordedLabel(item) {
+    if (!isId(item?.class_name)) return null;
+    const label = read(item.package_label);
+    if (!label || label.name !== item.name || !Number.isFinite(item.grams) || item.grams <= 0 || item.grams > 5000
+        || !Number.isFinite(item.kcal_low) || item.kcal_low < 0 || item.kcal_low !== item.kcal_high) return null;
+    const expected = label.energy / label.basis_grams * item.grams / (label.unit === 'kJ' ? 4.184 : 1);
+    return Math.abs(expected - item.kcal_low) <= 0.00500001 ? label : null;
+  }
+
   function diaryLabels(entries) {
     const byId = new Map(), signatures = new Map(), conflicts = new Set();
     for (let i = entries.length - 1; i >= 0; i--) {
@@ -38,11 +47,7 @@
         const signature = JSON.stringify(label);
         if (signatures.has(item.class_name) && signatures.get(item.class_name) !== signature) conflicts.add(item.class_name);
         signatures.set(item.class_name, signature);
-        // A package snapshot should reproduce the saved single-food energy to the nearest cent.
-        if (!Number.isFinite(item.grams) || item.grams <= 0 || item.grams > 5000 || !Number.isFinite(item.kcal_low)
-            || item.kcal_low < 0 || item.kcal_low !== item.kcal_high) continue;
-        const expected = label.energy / label.basis_grams * item.grams / (label.unit === 'kJ' ? 4.184 : 1);
-        if (Math.abs(expected - item.kcal_low) > 0.00500001) continue;
+        if (!recordedLabel(item)) continue;
         if (!byId.has(item.class_name)) byId.set(item.class_name, {id:item.class_name, signature, label});
       }
     }
@@ -58,6 +63,96 @@
       + (label.package_grams === null ? '未填包装净含量' : `每包 ${label.package_grams} 克`);
   }
 
+  function photoCrop(file, isBusy, onChange) {
+    const panel = node('details', 'package-label-crop');
+    panel.hidden = true;
+    const frame = node('div', 'package-label-crop-frame');
+    const image = node('img');
+    image.alt = '待识别的包装照片'; image.draggable = false;
+    const box = node('div', 'package-label-crop-box');
+    const restore = node('button', 'secondary package-label-crop-reset', '改用整张照片');
+    restore.type = 'button';
+    const status = node('p', 'muted package-label-crop-status');
+    status.setAttribute('role', 'status');
+    let crop = null, drag = null, previewURL = null;
+
+    function show(bounds) {
+      box.hidden = !bounds;
+      restore.hidden = !crop;
+      if (!bounds) return;
+      box.style.left = `${bounds[0] * 100}%`;
+      box.style.top = `${bounds[1] * 100}%`;
+      box.style.width = `${(bounds[2] - bounds[0]) * 100}%`;
+      box.style.height = `${(bounds[3] - bounds[1]) * 100}%`;
+    }
+
+    function point(event) {
+      const bounds = image.getBoundingClientRect();
+      const limit = value => Math.max(0, Math.min(1, value));
+      return [limit((event.clientX - bounds.left) / bounds.width),
+        limit((event.clientY - bounds.top) / bounds.height)];
+    }
+
+    function selection(start, end) {
+      return [Math.min(start[0], end[0]), Math.min(start[1], end[1]),
+        Math.max(start[0], end[0]), Math.max(start[1], end[1])];
+    }
+
+    frame.addEventListener('pointerdown', event => {
+      if (event.button !== 0 || drag || isBusy() || !image.naturalWidth) return;
+      drag = {id: event.pointerId, start: point(event)};
+      frame.setPointerCapture(event.pointerId);
+      show(selection(drag.start, drag.start));
+    });
+    frame.addEventListener('pointermove', event => {
+      if (drag?.id === event.pointerId) show(selection(drag.start, point(event)));
+    });
+    frame.addEventListener('pointerup', event => {
+      if (drag?.id !== event.pointerId) return;
+      const bounds = selection(drag.start, point(event));
+      drag = null;
+      const width = (bounds[2] - bounds[0]) * image.naturalWidth;
+      const height = (bounds[3] - bounds[1]) * image.naturalHeight;
+      if (width >= 20 && height >= 20) {
+        crop = bounds; status.textContent = '将读取框内区域。'; onChange();
+      } else {
+        status.textContent = '请框住完整的营养表。';
+      }
+      show(crop);
+    });
+    frame.addEventListener('pointercancel', () => { drag = null; show(crop); });
+    restore.addEventListener('click', () => {
+      crop = null; status.textContent = '将读取整张照片。'; show(crop); onChange();
+    });
+    file.addEventListener('change', () => {
+      const photo = file.files[0];
+      crop = null; drag = null; show(crop);
+      status.textContent = ''; panel.open = false; panel.hidden = true;
+      if (previewURL) URL.revokeObjectURL(previewURL);
+      previewURL = null;
+      image.removeAttribute('src');
+      if (!photo || photo.size > 8_000_000) return;
+      const url = URL.createObjectURL(photo);
+      previewURL = url;
+      const release = () => {
+        URL.revokeObjectURL(url);
+        if (previewURL === url) previewURL = null;
+      };
+      image.onload = () => {
+        release();
+        if (file.files[0] === photo) panel.hidden = false;
+      };
+      image.onerror = release;
+      image.src = url;
+    });
+    frame.append(image, box);
+    panel.append(node('summary', '', '圈选照片里的营养表'),
+      node('p', 'muted', '在照片上拖出一个框，包含营养栏标题和能量数值。'),
+      frame, status, restore);
+    show(crop);
+    return {panel, selection: () => crop};
+  }
+
   function photoReader(scanPhoto, panel, select, isBusy, fill) {
     const section = node('details', 'package-label-photo');
     const file = node('input', 'package-label-photo-file');
@@ -68,43 +163,69 @@
     const use = node('button', 'secondary package-label-photo-use', '把建议填入下面的输入栏');
     read.type = use.type = 'button';
     const status = node('p', 'muted package-label-photo-status'); status.setAttribute('role', 'status');
+    const columns = node('div', 'package-label-photo-columns');
+    const column = node('select', 'package-label-photo-column');
+    column.id = select.id + '-label-column';
+    const heading = node('label', '', '照片中要使用的营养栏'); heading.htmlFor = column.id;
+    columns.append(heading, column);
     let request, suggestion, dishId = select.value;
+    const hasEnergy = result => Number.isFinite(result.energy) && Number.isFinite(result.basis_grams)
+      && ['kcal', 'kJ'].includes(result.unit);
+    const options = () => suggestion?.energy_options || [];
+    const selected = () => column.value ? options()[Number(column.value)] : null;
+
+    function showEvidence() {
+      const option = selected() || suggestion;
+      const lines = [option?.recognized_energy, option?.recognized_basis, suggestion?.recognized_net];
+      status.textContent = [...new Set(lines.filter(Boolean))].join(' · ');
+      if (options().length && !selected()) status.textContent = '已识别到标签中的可用栏位。请选择与实际食物相符的一栏。';
+    }
+
     function refresh() {
       if (dishId !== select.value) {
         dishId = select.value;
         request?.abort(); request = null; suggestion = null; status.textContent = '';
       }
       read.disabled = isBusy() || Boolean(request) || !file.files.length;
-      use.hidden = !suggestion; use.disabled = isBusy() || !suggestion;
+      columns.hidden = !options().length;
+      column.disabled = isBusy();
+      use.hidden = !suggestion;
+      use.disabled = isBusy() || !suggestion || (options().length > 0 && !selected());
     }
     function reset() {
       request?.abort(); request = null; suggestion = null; status.textContent = ''; refresh();
     }
+    const crop = photoCrop(file, isBusy, reset);
     file.addEventListener('change', reset);
     section.addEventListener('toggle', () => { if (!section.open) reset(); });
     panel.addEventListener('toggle', () => { if (!panel.open) reset(); });
+    column.addEventListener('change', () => { showEvidence(); refresh(); });
     read.addEventListener('click', async () => {
       if (read.disabled) return;
-      const image = file.files[0], dish = select.value, controller = new AbortController();
+      const image = file.files[0], dish = select.value, bounds = crop.selection(), controller = new AbortController();
       request = controller; suggestion = null;
       const timer = setTimeout(() => controller.abort(), 65000);
       const current = () => request === controller && panel.isConnected && panel.open
-        && section.open && select.value === dish && file.files[0] === image;
+        && section.open && select.value === dish && file.files[0] === image && crop.selection() === bounds;
       status.textContent = '正在本机读取标签…';
       refresh();
       try {
-        const result = await scanPhoto(image, controller.signal);
+        const result = await scanPhoto(image, controller.signal, bounds);
         if (!current()) return;
-        const hasEnergy = Number.isFinite(result.energy) && Number.isFinite(result.basis_grams)
-          && ['kcal', 'kJ'].includes(result.unit);
         const hasNet = Number.isFinite(result.package_grams);
-        if (!hasEnergy && !hasNet) {
+        const choices = Array.isArray(result.energy_options) ? result.energy_options.filter(hasEnergy) : [];
+        if (!hasEnergy(result) && !hasNet && !choices.length) {
           status.textContent = '没读到唯一的能量与对应克数或净含量。可以直接照录包装。';
           return;
         }
-        suggestion = result;
-        const lines = [result.recognized_energy, result.recognized_basis, result.recognized_net];
-        status.textContent = [...new Set(lines.filter(Boolean))].join(' · ');
+        suggestion = {...result, energy_options: choices};
+        const names = {serving: '每份', package: '每包'};
+        column.replaceChildren(new Option('请选择营养栏', ''), ...choices.map((choice, index) => {
+          const unit = choice.unit === 'kJ' ? '千焦' : '千卡';
+          const prefix = choice.column === 'grams' ? '' : (names[choice.column] || '标签栏') + ' · ';
+          return new Option(`${prefix}${formatted.format(choice.basis_grams)} 克含 ${formatted.format(choice.energy)} ${unit}`, String(index));
+        }));
+        showEvidence();
       } catch (error) {
         if (current()) status.textContent = controller.signal.aborted ? '读取超时，可重新尝试或手动填写。' : error.message;
       } finally {
@@ -114,12 +235,12 @@
     });
     use.addEventListener('click', () => {
       if (use.disabled) return;
-      fill(suggestion);
+      fill({...suggestion, ...selected()});
       suggestion = null;
       status.textContent = '建议已填入。请逐项对照手上这份包装，再使用标签。';
       refresh();
     });
-    section.append(node('summary', '', '从包装照片读取标签'), label, file, read, status, use);
+    section.append(node('summary', '', '从包装照片读取标签'), label, file, crop.panel, read, columns, status, use);
     refresh();
     return {section, refresh};
   }
@@ -304,5 +425,5 @@
     return panel;
   }
 
-  window.foodPackageLabels = {isId, read, description, productSpec, create};
+  window.foodPackageLabels = {isId, read, recordedLabel, diaryLabels, description, productSpec, create};
 })();

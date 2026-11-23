@@ -43,7 +43,7 @@ def main():
         from .detection import FoodDetector
         from .chinese import ChineseFoodClassifier
         from .chinese_plate import ChinesePlateEstimator
-        from .nutrition import chinese_menu_entries
+        from .nutrition import RECIPE_INGREDIENTS_PATH, chinese_menu_entries, load_nutrition
         from .regional_lookup import RegionalLookup
         from .open_food import OpenFoodRecognizer
         from .fpb import FPBFoodWeightEstimator
@@ -65,6 +65,7 @@ def main():
                   "chinese_model_assets_exist": ChineseFoodClassifier().available,
                   "chinese_dish_class_count": len(ChineseFoodClassifier().classes),
                   "chinese_nutrition_references": len(menu),
+                  "recipe_ingredient_references": len(load_nutrition(RECIPE_INGREDIENTS_PATH)["entries"]),
                   "published_serving_weights": sum("serving" in entry and not entry["serving"].get("method") for entry in menu.values()),
                   "derived_piece_weights": sum(entry.get("serving", {}).get("method") == "energy_ratio" for entry in menu.values()),
                   "regional_lookup_vocabulary": RegionalLookup().info()["names"],

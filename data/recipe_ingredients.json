@@ -1,0 +1,1703 @@
+{
+  "schema_version": 1,
+  "unit": "kcal_per_100g",
+  "source_releases": {
+    "hk_cfs": {
+      "url": "https://www.cfs.gov.hk/resources/Nutrient%20profiles_FRL.xlsx",
+      "sha256": "75c77d304a3d2199a1bac3326e9e0458e798f5519e569f4422556b3104ec475d"
+    },
+    "usda_fdc": {
+      "url": "https://fdc.nal.usda.gov/fdc-datasets/FoodData_Central_sr_legacy_food_csv_2018-04.zip",
+      "sha256": "b80817294b8850530aaedf2e515c02593b1824f763a0ff356e5c2081643e6fd0"
+    },
+    "usda_ars": {
+      "url": "https://www.ars.usda.gov/ARSUserFiles/80400525/Data/SR-Legacy/SR-Leg_ASC.zip",
+      "sha256": "79705f75a7306d0910ad16dd4d66a5caf602dad528b99b77c7a510bfaf3d6e14"
+    }
+  },
+  "entries": {
+    "ingredient_cfs_peanut_oil": {
+      "name_zh": "花生油",
+      "status": "verified_reference",
+      "category": "食用油脂",
+      "source_label": "香港食物安全中心",
+      "search_names": [
+        "花生油",
+        "食用油",
+        "Peanut oil"
+      ],
+      "kcal_per_100g_low": 900.0,
+      "kcal_per_100g_high": 900.0,
+      "source_urls": [
+        "https://www.cfs.gov.hk/resources/Nutrient%20profiles_FRL.xlsx"
+      ],
+      "references": [
+        {
+          "description": "香港食物安全中心 · 花生油，简表 E88，每 100 克 900 千卡",
+          "source_description": "Peanut oil",
+          "source_name_zh": "花生油",
+          "source_name_zh_hant": "花生油",
+          "source_sheet": "简",
+          "source_row": 88,
+          "energy_cell": "E88",
+          "source_code": "C",
+          "nutrient_unit": "KCAL",
+          "basis_grams": 100,
+          "kcal_per_100g": 900.0,
+          "url": "https://www.cfs.gov.hk/resources/Nutrient%20profiles_FRL.xlsx"
+        }
+      ],
+      "note": "使用香港食物安全中心每 100 克可食部分参考值，请按实际加入并食用的克数填写。"
+    },
+    "ingredient_cfs_corn_oil": {
+      "name_zh": "玉米油（粟米油）",
+      "status": "verified_reference",
+      "category": "食用油脂",
+      "source_label": "香港食物安全中心",
+      "search_names": [
+        "玉米油（粟米油）",
+        "粟米油",
+        "玉米胚芽油",
+        "Corn oil"
+      ],
+      "kcal_per_100g_low": 900.0,
+      "kcal_per_100g_high": 900.0,
+      "source_urls": [
+        "https://www.cfs.gov.hk/resources/Nutrient%20profiles_FRL.xlsx"
+      ],
+      "references": [
+        {
+          "description": "香港食物安全中心 · 粟米油，简表 E89，每 100 克 900 千卡",
+          "source_description": "Corn oil",
+          "source_name_zh": "粟米油",
+          "source_name_zh_hant": "粟米油",
+          "source_sheet": "简",
+          "source_row": 89,
+          "energy_cell": "E89",
+          "source_code": "C",
+          "nutrient_unit": "KCAL",
+          "basis_grams": 100,
+          "kcal_per_100g": 900.0,
+          "url": "https://www.cfs.gov.hk/resources/Nutrient%20profiles_FRL.xlsx"
+        }
+      ],
+      "note": "使用香港食物安全中心每 100 克可食部分参考值，请按实际加入并食用的克数填写。"
+    },
+    "ingredient_cfs_canola_oil": {
+      "name_zh": "低芥酸菜籽油（芥花籽油）",
+      "status": "verified_reference",
+      "category": "食用油脂",
+      "source_label": "香港食物安全中心",
+      "search_names": [
+        "低芥酸菜籽油（芥花籽油）",
+        "芥花籽油",
+        "菜籽油",
+        "Canola oil"
+      ],
+      "kcal_per_100g_low": 900.0,
+      "kcal_per_100g_high": 900.0,
+      "source_urls": [
+        "https://www.cfs.gov.hk/resources/Nutrient%20profiles_FRL.xlsx"
+      ],
+      "references": [
+        {
+          "description": "香港食物安全中心 · 芥花籽油，简表 E90，每 100 克 900 千卡",
+          "source_description": "Canola oil",
+          "source_name_zh": "芥花籽油",
+          "source_name_zh_hant": "芥花籽油",
+          "source_sheet": "简",
+          "source_row": 90,
+          "energy_cell": "E90",
+          "source_code": "C",
+          "nutrient_unit": "KCAL",
+          "basis_grams": 100,
+          "kcal_per_100g": 900.0,
+          "url": "https://www.cfs.gov.hk/resources/Nutrient%20profiles_FRL.xlsx"
+        }
+      ],
+      "note": "使用香港食物安全中心每 100 克可食部分参考值，请按实际加入并食用的克数填写。"
+    },
+    "ingredient_cfs_olive_oil": {
+      "name_zh": "橄榄油",
+      "status": "verified_reference",
+      "category": "食用油脂",
+      "source_label": "香港食物安全中心",
+      "search_names": [
+        "橄榄油",
+        "橄欖油",
+        "食用油",
+        "Olive oil"
+      ],
+      "kcal_per_100g_low": 900.0,
+      "kcal_per_100g_high": 900.0,
+      "source_urls": [
+        "https://www.cfs.gov.hk/resources/Nutrient%20profiles_FRL.xlsx"
+      ],
+      "references": [
+        {
+          "description": "香港食物安全中心 · 橄榄油，简表 E91，每 100 克 900 千卡",
+          "source_description": "Olive oil",
+          "source_name_zh": "橄榄油",
+          "source_name_zh_hant": "橄欖油",
+          "source_sheet": "简",
+          "source_row": 91,
+          "energy_cell": "E91",
+          "source_code": "C",
+          "nutrient_unit": "KCAL",
+          "basis_grams": 100,
+          "kcal_per_100g": 900.0,
+          "url": "https://www.cfs.gov.hk/resources/Nutrient%20profiles_FRL.xlsx"
+        }
+      ],
+      "note": "使用香港食物安全中心每 100 克可食部分参考值，请按实际加入并食用的克数填写。"
+    },
+    "ingredient_cfs_butter": {
+      "name_zh": "黄油（乳制牛油）",
+      "status": "verified_reference",
+      "category": "食用油脂",
+      "source_label": "香港食物安全中心",
+      "search_names": [
+        "黄油（乳制牛油）",
+        "牛油",
+        "奶油块",
+        "Butter"
+      ],
+      "kcal_per_100g_low": 740.0,
+      "kcal_per_100g_high": 740.0,
+      "source_urls": [
+        "https://www.cfs.gov.hk/resources/Nutrient%20profiles_FRL.xlsx"
+      ],
+      "references": [
+        {
+          "description": "香港食物安全中心 · 牛油，简表 E92，每 100 克 740 千卡",
+          "source_description": "Butter",
+          "source_name_zh": "牛油",
+          "source_name_zh_hant": "牛油",
+          "source_sheet": "简",
+          "source_row": 92,
+          "energy_cell": "E92",
+          "source_code": "C",
+          "nutrient_unit": "KCAL",
+          "basis_grams": 100,
+          "kcal_per_100g": 740.0,
+          "url": "https://www.cfs.gov.hk/resources/Nutrient%20profiles_FRL.xlsx"
+        }
+      ],
+      "note": "使用香港食物安全中心每 100 克可食部分参考值，请按实际加入并食用的克数填写。"
+    },
+    "ingredient_cfs_lard": {
+      "name_zh": "猪油",
+      "status": "verified_reference",
+      "category": "食用油脂",
+      "source_label": "香港食物安全中心",
+      "search_names": [
+        "猪油",
+        "豬油",
+        "猪脂",
+        "Lard"
+      ],
+      "kcal_per_100g_low": 900.0,
+      "kcal_per_100g_high": 900.0,
+      "source_urls": [
+        "https://www.cfs.gov.hk/resources/Nutrient%20profiles_FRL.xlsx"
+      ],
+      "references": [
+        {
+          "description": "香港食物安全中心 · 猪油，简表 E96，每 100 克 900 千卡",
+          "source_description": "Lard",
+          "source_name_zh": "猪油",
+          "source_name_zh_hant": "豬油",
+          "source_sheet": "简",
+          "source_row": 96,
+          "energy_cell": "E96",
+          "source_code": "C",
+          "nutrient_unit": "KCAL",
+          "basis_grams": 100,
+          "kcal_per_100g": 900.0,
+          "url": "https://www.cfs.gov.hk/resources/Nutrient%20profiles_FRL.xlsx"
+        }
+      ],
+      "note": "使用香港食物安全中心每 100 克可食部分参考值，请按实际加入并食用的克数填写。"
+    },
+    "ingredient_cfs_sweet_soy_sauce": {
+      "name_zh": "甜酱油（甜豉油）",
+      "status": "verified_reference",
+      "category": "糖与调味品",
+      "source_label": "香港食物安全中心",
+      "search_names": [
+        "甜酱油（甜豉油）",
+        "甜豉油",
+        "甜酱油",
+        "Soy sauce (sweetened)"
+      ],
+      "kcal_per_100g_low": 42.0,
+      "kcal_per_100g_high": 42.0,
+      "source_urls": [
+        "https://www.cfs.gov.hk/resources/Nutrient%20profiles_FRL.xlsx"
+      ],
+      "references": [
+        {
+          "description": "香港食物安全中心 · 甜豉油，简表 E81，每 100 克 42 千卡",
+          "source_description": "Soy sauce (sweetened)",
+          "source_name_zh": "甜豉油",
+          "source_name_zh_hant": "甜豉油",
+          "source_sheet": "简",
+          "source_row": 81,
+          "energy_cell": "E81",
+          "source_code": "C",
+          "nutrient_unit": "KCAL",
+          "basis_grams": 100,
+          "kcal_per_100g": 42.0,
+          "url": "https://www.cfs.gov.hk/resources/Nutrient%20profiles_FRL.xlsx"
+        }
+      ],
+      "note": "使用香港食物安全中心每 100 克可食部分参考值，请按实际加入并食用的克数填写。"
+    },
+    "ingredient_cfs_oyster_sauce": {
+      "name_zh": "蚝油",
+      "status": "verified_reference",
+      "category": "糖与调味品",
+      "source_label": "香港食物安全中心",
+      "search_names": [
+        "蚝油",
+        "蠔油",
+        "Oyster sauce"
+      ],
+      "kcal_per_100g_low": 83.0,
+      "kcal_per_100g_high": 83.0,
+      "source_urls": [
+        "https://www.cfs.gov.hk/resources/Nutrient%20profiles_FRL.xlsx"
+      ],
+      "references": [
+        {
+          "description": "香港食物安全中心 · 蚝油，简表 E83，每 100 克 83 千卡",
+          "source_description": "Oyster sauce",
+          "source_name_zh": "蚝油",
+          "source_name_zh_hant": "蠔油",
+          "source_sheet": "简",
+          "source_row": 83,
+          "energy_cell": "E83",
+          "source_code": "C",
+          "nutrient_unit": "KCAL",
+          "basis_grams": 100,
+          "kcal_per_100g": 83.0,
+          "url": "https://www.cfs.gov.hk/resources/Nutrient%20profiles_FRL.xlsx"
+        }
+      ],
+      "note": "使用香港食物安全中心每 100 克可食部分参考值，请按实际加入并食用的克数填写。"
+    },
+    "ingredient_cfs_boiled_choy_sum": {
+      "name_zh": "菜心（水煮，不加油）",
+      "status": "verified_reference",
+      "category": "蔬菜与菌菇",
+      "source_label": "香港食物安全中心",
+      "search_names": [
+        "菜心（水煮，不加油）",
+        "灼菜心(不加油)",
+        "白灼菜心",
+        "Boiled flowering white cabbage (without oil)"
+      ],
+      "kcal_per_100g_low": 13.0,
+      "kcal_per_100g_high": 13.0,
+      "source_urls": [
+        "https://www.cfs.gov.hk/resources/Nutrient%20profiles_FRL.xlsx"
+      ],
+      "references": [
+        {
+          "description": "香港食物安全中心 · 灼菜心(不加油)，简表 E722，每 100 克 13 千卡",
+          "source_description": "Boiled flowering white cabbage (without oil)",
+          "source_name_zh": "灼菜心(不加油)",
+          "source_name_zh_hant": "灼菜心(不加油)",
+          "source_sheet": "简",
+          "source_row": 722,
+          "energy_cell": "E722",
+          "source_code": "C",
+          "nutrient_unit": "KCAL",
+          "basis_grams": 100,
+          "kcal_per_100g": 13.0,
+          "url": "https://www.cfs.gov.hk/resources/Nutrient%20profiles_FRL.xlsx"
+        }
+      ],
+      "note": "使用香港食物安全中心每 100 克可食部分参考值，请按实际加入并食用的克数填写。"
+    },
+    "ingredient_cfs_steamed_hairy_melon": {
+      "name_zh": "节瓜（蒸熟）",
+      "status": "verified_reference",
+      "category": "蔬菜与菌菇",
+      "source_label": "香港食物安全中心",
+      "search_names": [
+        "节瓜（蒸熟）",
+        "蒸节瓜",
+        "蒸節瓜",
+        "毛瓜",
+        "Steamed hairy melon"
+      ],
+      "kcal_per_100g_low": 16.0,
+      "kcal_per_100g_high": 16.0,
+      "source_urls": [
+        "https://www.cfs.gov.hk/resources/Nutrient%20profiles_FRL.xlsx"
+      ],
+      "references": [
+        {
+          "description": "香港食物安全中心 · 蒸节瓜，简表 E743，每 100 克 16 千卡",
+          "source_description": "Steamed hairy melon",
+          "source_name_zh": "蒸节瓜",
+          "source_name_zh_hant": "蒸節瓜",
+          "source_sheet": "简",
+          "source_row": 743,
+          "energy_cell": "E743",
+          "source_code": "C",
+          "nutrient_unit": "KCAL",
+          "basis_grams": 100,
+          "kcal_per_100g": 16.0,
+          "url": "https://www.cfs.gov.hk/resources/Nutrient%20profiles_FRL.xlsx"
+        }
+      ],
+      "note": "使用香港食物安全中心每 100 克可食部分参考值，请按实际加入并食用的克数填写。"
+    },
+    "ingredient_fdc_169655": {
+      "name_zh": "白砂糖（颗粒状）",
+      "status": "verified_reference",
+      "category": "糖与调味品",
+      "source_label": "USDA FoodData Central",
+      "search_names": [
+        "白砂糖（颗粒状）",
+        "白糖",
+        "Sugars, granulated"
+      ],
+      "kcal_per_100g_low": 387.0,
+      "kcal_per_100g_high": 387.0,
+      "source_urls": [
+        "https://fdc.nal.usda.gov/fdc-datasets/FoodData_Central_sr_legacy_food_csv_2018-04.zip"
+      ],
+      "references": [
+        {
+          "description": "USDA SR Legacy · FDC 169655 · Sugars, granulated，每 100 克 387 千卡",
+          "source_description": "Sugars, granulated",
+          "fdc_id": 169655,
+          "ndb_number": "19335",
+          "data_type": "SR Legacy",
+          "published_date": "2019-04-01",
+          "nutrient_id": 1008,
+          "energy_record_id": 1459268,
+          "nutrient_unit": "KCAL",
+          "basis_grams": 100,
+          "kcal_per_100g": 387.0,
+          "url": "https://fdc.nal.usda.gov/fdc-datasets/FoodData_Central_sr_legacy_food_csv_2018-04.zip"
+        }
+      ],
+      "note": "请称可食部分，并选择与称重时生熟和加工状态一致的食材。"
+    },
+    "ingredient_fdc_168833": {
+      "name_zh": "褐砂糖（美式红糖）",
+      "status": "verified_reference",
+      "category": "糖与调味品",
+      "source_label": "USDA FoodData Central",
+      "search_names": [
+        "褐砂糖（美式红糖）",
+        "红糖",
+        "Sugars, brown"
+      ],
+      "kcal_per_100g_low": 380.0,
+      "kcal_per_100g_high": 380.0,
+      "source_urls": [
+        "https://fdc.nal.usda.gov/fdc-datasets/FoodData_Central_sr_legacy_food_csv_2018-04.zip"
+      ],
+      "references": [
+        {
+          "description": "USDA SR Legacy · FDC 168833 · Sugars, brown，每 100 克 380 千卡",
+          "source_description": "Sugars, brown",
+          "fdc_id": 168833,
+          "ndb_number": "19334",
+          "data_type": "SR Legacy",
+          "published_date": "2019-04-01",
+          "nutrient_id": 1008,
+          "energy_record_id": 1392400,
+          "nutrient_unit": "KCAL",
+          "basis_grams": 100,
+          "kcal_per_100g": 380.0,
+          "url": "https://fdc.nal.usda.gov/fdc-datasets/FoodData_Central_sr_legacy_food_csv_2018-04.zip"
+        }
+      ],
+      "note": "请称可食部分，并选择与称重时生熟和加工状态一致的食材。"
+    },
+    "ingredient_fdc_169761": {
+      "name_zh": "通用白面粉（未强化，干粉）",
+      "status": "verified_reference",
+      "category": "面粉与淀粉",
+      "source_label": "USDA FoodData Central",
+      "search_names": [
+        "通用白面粉（未强化，干粉）",
+        "小麦粉",
+        "中筋面粉",
+        "Wheat flour, white, all-purpose, unenriched"
+      ],
+      "kcal_per_100g_low": 364.0,
+      "kcal_per_100g_high": 364.0,
+      "source_urls": [
+        "https://fdc.nal.usda.gov/fdc-datasets/FoodData_Central_sr_legacy_food_csv_2018-04.zip"
+      ],
+      "references": [
+        {
+          "description": "USDA SR Legacy · FDC 169761 · Wheat flour, white, all-purpose, unenriched，每 100 克 364 千卡",
+          "source_description": "Wheat flour, white, all-purpose, unenriched",
+          "fdc_id": 169761,
+          "ndb_number": "20481",
+          "data_type": "SR Legacy",
+          "published_date": "2019-04-01",
+          "nutrient_id": 1008,
+          "energy_record_id": 1467652,
+          "nutrient_unit": "KCAL",
+          "basis_grams": 100,
+          "kcal_per_100g": 364.0,
+          "url": "https://fdc.nal.usda.gov/fdc-datasets/FoodData_Central_sr_legacy_food_csv_2018-04.zip"
+        }
+      ],
+      "note": "请称可食部分，并选择与称重时生熟和加工状态一致的食材。"
+    },
+    "ingredient_fdc_168893": {
+      "name_zh": "全麦面粉（干粉）",
+      "status": "verified_reference",
+      "category": "面粉与淀粉",
+      "source_label": "USDA FoodData Central",
+      "search_names": [
+        "全麦面粉（干粉）",
+        "全麦粉",
+        "Wheat flour, whole-grain (Includes foods for USDA's Food Distribution Program)"
+      ],
+      "kcal_per_100g_low": 340.0,
+      "kcal_per_100g_high": 340.0,
+      "source_urls": [
+        "https://fdc.nal.usda.gov/fdc-datasets/FoodData_Central_sr_legacy_food_csv_2018-04.zip"
+      ],
+      "references": [
+        {
+          "description": "USDA SR Legacy · FDC 168893 · Wheat flour, whole-grain (Includes foods for USDA's Food Distribution Program)，每 100 克 340 千卡",
+          "source_description": "Wheat flour, whole-grain (Includes foods for USDA's Food Distribution Program)",
+          "fdc_id": 168893,
+          "ndb_number": "20080",
+          "data_type": "SR Legacy",
+          "published_date": "2019-04-01",
+          "nutrient_id": 1008,
+          "energy_record_id": 1396951,
+          "nutrient_unit": "KCAL",
+          "basis_grams": 100,
+          "kcal_per_100g": 340.0,
+          "url": "https://fdc.nal.usda.gov/fdc-datasets/FoodData_Central_sr_legacy_food_csv_2018-04.zip"
+        }
+      ],
+      "note": "请称可食部分，并选择与称重时生熟和加工状态一致的食材。"
+    },
+    "ingredient_fdc_169698": {
+      "name_zh": "玉米淀粉（干粉）",
+      "status": "verified_reference",
+      "category": "面粉与淀粉",
+      "source_label": "USDA FoodData Central",
+      "search_names": [
+        "玉米淀粉（干粉）",
+        "粟粉",
+        "生粉",
+        "Cornstarch"
+      ],
+      "kcal_per_100g_low": 381.0,
+      "kcal_per_100g_high": 381.0,
+      "source_urls": [
+        "https://fdc.nal.usda.gov/fdc-datasets/FoodData_Central_sr_legacy_food_csv_2018-04.zip"
+      ],
+      "references": [
+        {
+          "description": "USDA SR Legacy · FDC 169698 · Cornstarch，每 100 克 381 千卡",
+          "source_description": "Cornstarch",
+          "fdc_id": 169698,
+          "ndb_number": "20027",
+          "data_type": "SR Legacy",
+          "published_date": "2019-04-01",
+          "nutrient_id": 1008,
+          "energy_record_id": 1462321,
+          "nutrient_unit": "KCAL",
+          "basis_grams": 100,
+          "kcal_per_100g": 381.0,
+          "url": "https://fdc.nal.usda.gov/fdc-datasets/FoodData_Central_sr_legacy_food_csv_2018-04.zip"
+        }
+      ],
+      "note": "请称可食部分，并选择与称重时生熟和加工状态一致的食材。"
+    },
+    "ingredient_fdc_169756": {
+      "name_zh": "长粒白米（生米，未强化）",
+      "status": "verified_reference",
+      "category": "米与面",
+      "source_label": "USDA FoodData Central",
+      "search_names": [
+        "长粒白米（生米，未强化）",
+        "大米",
+        "生大米",
+        "白米",
+        "Rice, white, long-grain, regular, raw, unenriched"
+      ],
+      "kcal_per_100g_low": 365.0,
+      "kcal_per_100g_high": 365.0,
+      "source_urls": [
+        "https://fdc.nal.usda.gov/fdc-datasets/FoodData_Central_sr_legacy_food_csv_2018-04.zip"
+      ],
+      "references": [
+        {
+          "description": "USDA SR Legacy · FDC 169756 · Rice, white, long-grain, regular, raw, unenriched，每 100 克 365 千卡",
+          "source_description": "Rice, white, long-grain, regular, raw, unenriched",
+          "fdc_id": 169756,
+          "ndb_number": "20444",
+          "data_type": "SR Legacy",
+          "published_date": "2019-04-01",
+          "nutrient_id": 1008,
+          "energy_record_id": 1467262,
+          "nutrient_unit": "KCAL",
+          "basis_grams": 100,
+          "kcal_per_100g": 365.0,
+          "url": "https://fdc.nal.usda.gov/fdc-datasets/FoodData_Central_sr_legacy_food_csv_2018-04.zip"
+        }
+      ],
+      "note": "请称可食部分，并选择与称重时生熟和加工状态一致的食材。"
+    },
+    "ingredient_fdc_169757": {
+      "name_zh": "长粒白米饭（煮熟，无盐，未强化）",
+      "status": "verified_reference",
+      "category": "米与面",
+      "source_label": "USDA FoodData Central",
+      "search_names": [
+        "长粒白米饭（煮熟，无盐，未强化）",
+        "米饭",
+        "熟白米饭",
+        "Rice, white, long-grain, regular, unenriched, cooked without salt"
+      ],
+      "kcal_per_100g_low": 130.0,
+      "kcal_per_100g_high": 130.0,
+      "source_urls": [
+        "https://fdc.nal.usda.gov/fdc-datasets/FoodData_Central_sr_legacy_food_csv_2018-04.zip"
+      ],
+      "references": [
+        {
+          "description": "USDA SR Legacy · FDC 169757 · Rice, white, long-grain, regular, unenriched, cooked without salt，每 100 克 130 千卡",
+          "source_description": "Rice, white, long-grain, regular, unenriched, cooked without salt",
+          "fdc_id": 169757,
+          "ndb_number": "20445",
+          "data_type": "SR Legacy",
+          "published_date": "2019-04-01",
+          "nutrient_id": 1008,
+          "energy_record_id": 1467323,
+          "nutrient_unit": "KCAL",
+          "basis_grams": 100,
+          "kcal_per_100g": 130.0,
+          "url": "https://fdc.nal.usda.gov/fdc-datasets/FoodData_Central_sr_legacy_food_csv_2018-04.zip"
+        }
+      ],
+      "note": "请称可食部分，并选择与称重时生熟和加工状态一致的食材。"
+    },
+    "ingredient_fdc_169703": {
+      "name_zh": "长粒糙米（生米）",
+      "status": "verified_reference",
+      "category": "米与面",
+      "source_label": "USDA FoodData Central",
+      "search_names": [
+        "长粒糙米（生米）",
+        "生糙米",
+        "Rice, brown, long-grain, raw (Includes foods for USDA's Food Distribution Program)"
+      ],
+      "kcal_per_100g_low": 367.0,
+      "kcal_per_100g_high": 367.0,
+      "source_urls": [
+        "https://fdc.nal.usda.gov/fdc-datasets/FoodData_Central_sr_legacy_food_csv_2018-04.zip"
+      ],
+      "references": [
+        {
+          "description": "USDA SR Legacy · FDC 169703 · Rice, brown, long-grain, raw (Includes foods for USDA's Food Distribution Program)，每 100 克 367 千卡",
+          "source_description": "Rice, brown, long-grain, raw (Includes foods for USDA's Food Distribution Program)",
+          "fdc_id": 169703,
+          "ndb_number": "20036",
+          "data_type": "SR Legacy",
+          "published_date": "2019-04-01",
+          "nutrient_id": 1008,
+          "energy_record_id": 1462699,
+          "nutrient_unit": "KCAL",
+          "basis_grams": 100,
+          "kcal_per_100g": 367.0,
+          "url": "https://fdc.nal.usda.gov/fdc-datasets/FoodData_Central_sr_legacy_food_csv_2018-04.zip"
+        }
+      ],
+      "note": "请称可食部分，并选择与称重时生熟和加工状态一致的食材。"
+    },
+    "ingredient_fdc_169704": {
+      "name_zh": "长粒糙米饭（煮熟）",
+      "status": "verified_reference",
+      "category": "米与面",
+      "source_label": "USDA FoodData Central",
+      "search_names": [
+        "长粒糙米饭（煮熟）",
+        "熟糙米饭",
+        "Rice, brown, long-grain, cooked (Includes foods for USDA's Food Distribution Program)"
+      ],
+      "kcal_per_100g_low": 123.0,
+      "kcal_per_100g_high": 123.0,
+      "source_urls": [
+        "https://fdc.nal.usda.gov/fdc-datasets/FoodData_Central_sr_legacy_food_csv_2018-04.zip"
+      ],
+      "references": [
+        {
+          "description": "USDA SR Legacy · FDC 169704 · Rice, brown, long-grain, cooked (Includes foods for USDA's Food Distribution Program)，每 100 克 123 千卡",
+          "source_description": "Rice, brown, long-grain, cooked (Includes foods for USDA's Food Distribution Program)",
+          "fdc_id": 169704,
+          "ndb_number": "20037",
+          "data_type": "SR Legacy",
+          "published_date": "2019-04-01",
+          "nutrient_id": 1008,
+          "energy_record_id": 1462903,
+          "nutrient_unit": "KCAL",
+          "basis_grams": 100,
+          "kcal_per_100g": 123.0,
+          "url": "https://fdc.nal.usda.gov/fdc-datasets/FoodData_Central_sr_legacy_food_csv_2018-04.zip"
+        }
+      ],
+      "note": "请称可食部分，并选择与称重时生熟和加工状态一致的食材。"
+    },
+    "ingredient_fdc_169755": {
+      "name_zh": "鸡蛋面（干面，未强化）",
+      "status": "verified_reference",
+      "category": "米与面",
+      "source_label": "USDA FoodData Central",
+      "search_names": [
+        "鸡蛋面（干面，未强化）",
+        "干面条",
+        "Noodles, egg, dry, unenriched"
+      ],
+      "kcal_per_100g_low": 384.0,
+      "kcal_per_100g_high": 384.0,
+      "source_urls": [
+        "https://fdc.nal.usda.gov/fdc-datasets/FoodData_Central_sr_legacy_food_csv_2018-04.zip"
+      ],
+      "references": [
+        {
+          "description": "USDA SR Legacy · FDC 169755 · Noodles, egg, dry, unenriched，每 100 克 384 千卡",
+          "source_description": "Noodles, egg, dry, unenriched",
+          "fdc_id": 169755,
+          "ndb_number": "20409",
+          "data_type": "SR Legacy",
+          "published_date": "2019-04-01",
+          "nutrient_id": 1008,
+          "energy_record_id": 1467113,
+          "nutrient_unit": "KCAL",
+          "basis_grams": 100,
+          "kcal_per_100g": 384.0,
+          "url": "https://fdc.nal.usda.gov/fdc-datasets/FoodData_Central_sr_legacy_food_csv_2018-04.zip"
+        }
+      ],
+      "note": "请称可食部分，并选择与称重时生熟和加工状态一致的食材。"
+    },
+    "ingredient_fdc_168926": {
+      "name_zh": "鸡蛋面（煮熟，无添加盐，未强化）",
+      "status": "verified_reference",
+      "category": "米与面",
+      "source_label": "USDA FoodData Central",
+      "search_names": [
+        "鸡蛋面（煮熟，无添加盐，未强化）",
+        "熟面条",
+        "Noodles, egg, unenriched, cooked, without added salt"
+      ],
+      "kcal_per_100g_low": 138.0,
+      "kcal_per_100g_high": 138.0,
+      "source_urls": [
+        "https://fdc.nal.usda.gov/fdc-datasets/FoodData_Central_sr_legacy_food_csv_2018-04.zip"
+      ],
+      "references": [
+        {
+          "description": "USDA SR Legacy · FDC 168926 · Noodles, egg, unenriched, cooked, without added salt，每 100 克 138 千卡",
+          "source_description": "Noodles, egg, unenriched, cooked, without added salt",
+          "fdc_id": 168926,
+          "ndb_number": "20410",
+          "data_type": "SR Legacy",
+          "published_date": "2019-04-01",
+          "nutrient_id": 1008,
+          "energy_record_id": 1399517,
+          "nutrient_unit": "KCAL",
+          "basis_grams": 100,
+          "kcal_per_100g": 138.0,
+          "url": "https://fdc.nal.usda.gov/fdc-datasets/FoodData_Central_sr_legacy_food_csv_2018-04.zip"
+        }
+      ],
+      "note": "请称可食部分，并选择与称重时生熟和加工状态一致的食材。"
+    },
+    "ingredient_fdc_169742": {
+      "name_zh": "米粉（干米线）",
+      "status": "verified_reference",
+      "category": "米与面",
+      "source_label": "USDA FoodData Central",
+      "search_names": [
+        "米粉（干米线）",
+        "干米粉",
+        "米线",
+        "Rice noodles, dry"
+      ],
+      "kcal_per_100g_low": 364.0,
+      "kcal_per_100g_high": 364.0,
+      "source_urls": [
+        "https://fdc.nal.usda.gov/fdc-datasets/FoodData_Central_sr_legacy_food_csv_2018-04.zip"
+      ],
+      "references": [
+        {
+          "description": "USDA SR Legacy · FDC 169742 · Rice noodles, dry，每 100 克 364 千卡",
+          "source_description": "Rice noodles, dry",
+          "fdc_id": 169742,
+          "ndb_number": "20133",
+          "data_type": "SR Legacy",
+          "published_date": "2019-04-01",
+          "nutrient_id": 1008,
+          "energy_record_id": 1466046,
+          "nutrient_unit": "KCAL",
+          "basis_grams": 100,
+          "kcal_per_100g": 364.0,
+          "url": "https://fdc.nal.usda.gov/fdc-datasets/FoodData_Central_sr_legacy_food_csv_2018-04.zip"
+        }
+      ],
+      "note": "请称可食部分，并选择与称重时生熟和加工状态一致的食材。"
+    },
+    "ingredient_fdc_168914": {
+      "name_zh": "米粉（煮熟米线）",
+      "status": "verified_reference",
+      "category": "米与面",
+      "source_label": "USDA FoodData Central",
+      "search_names": [
+        "米粉（煮熟米线）",
+        "熟米粉",
+        "米线",
+        "Rice noodles, cooked"
+      ],
+      "kcal_per_100g_low": 108.0,
+      "kcal_per_100g_high": 108.0,
+      "source_urls": [
+        "https://fdc.nal.usda.gov/fdc-datasets/FoodData_Central_sr_legacy_food_csv_2018-04.zip"
+      ],
+      "references": [
+        {
+          "description": "USDA SR Legacy · FDC 168914 · Rice noodles, cooked，每 100 克 108 千卡",
+          "source_description": "Rice noodles, cooked",
+          "fdc_id": 168914,
+          "ndb_number": "20134",
+          "data_type": "SR Legacy",
+          "published_date": "2019-04-01",
+          "nutrient_id": 1008,
+          "energy_record_id": 1398664,
+          "nutrient_unit": "KCAL",
+          "basis_grams": 100,
+          "kcal_per_100g": 108.0,
+          "url": "https://fdc.nal.usda.gov/fdc-datasets/FoodData_Central_sr_legacy_food_csv_2018-04.zip"
+        }
+      ],
+      "note": "请称可食部分，并选择与称重时生熟和加工状态一致的食材。"
+    },
+    "ingredient_fdc_168927": {
+      "name_zh": "意大利面（干面，未强化）",
+      "status": "verified_reference",
+      "category": "米与面",
+      "source_label": "USDA FoodData Central",
+      "search_names": [
+        "意大利面（干面，未强化）",
+        "干意面",
+        "Pasta, dry, unenriched"
+      ],
+      "kcal_per_100g_low": 371.0,
+      "kcal_per_100g_high": 371.0,
+      "source_urls": [
+        "https://fdc.nal.usda.gov/fdc-datasets/FoodData_Central_sr_legacy_food_csv_2018-04.zip"
+      ],
+      "references": [
+        {
+          "description": "USDA SR Legacy · FDC 168927 · Pasta, dry, unenriched，每 100 克 371 千卡",
+          "source_description": "Pasta, dry, unenriched",
+          "fdc_id": 168927,
+          "ndb_number": "20420",
+          "data_type": "SR Legacy",
+          "published_date": "2019-04-01",
+          "nutrient_id": 1008,
+          "energy_record_id": 1399677,
+          "nutrient_unit": "KCAL",
+          "basis_grams": 100,
+          "kcal_per_100g": 371.0,
+          "url": "https://fdc.nal.usda.gov/fdc-datasets/FoodData_Central_sr_legacy_food_csv_2018-04.zip"
+        }
+      ],
+      "note": "请称可食部分，并选择与称重时生熟和加工状态一致的食材。"
+    },
+    "ingredient_fdc_168928": {
+      "name_zh": "意大利面（煮熟，无添加盐，未强化）",
+      "status": "verified_reference",
+      "category": "米与面",
+      "source_label": "USDA FoodData Central",
+      "search_names": [
+        "意大利面（煮熟，无添加盐，未强化）",
+        "熟意面",
+        "Pasta, cooked, unenriched, without added salt"
+      ],
+      "kcal_per_100g_low": 158.0,
+      "kcal_per_100g_high": 158.0,
+      "source_urls": [
+        "https://fdc.nal.usda.gov/fdc-datasets/FoodData_Central_sr_legacy_food_csv_2018-04.zip"
+      ],
+      "references": [
+        {
+          "description": "USDA SR Legacy · FDC 168928 · Pasta, cooked, unenriched, without added salt，每 100 克 158 千卡",
+          "source_description": "Pasta, cooked, unenriched, without added salt",
+          "fdc_id": 168928,
+          "ndb_number": "20421",
+          "data_type": "SR Legacy",
+          "published_date": "2019-04-01",
+          "nutrient_id": 1008,
+          "energy_record_id": 1399757,
+          "nutrient_unit": "KCAL",
+          "basis_grams": 100,
+          "kcal_per_100g": 158.0,
+          "url": "https://fdc.nal.usda.gov/fdc-datasets/FoodData_Central_sr_legacy_food_csv_2018-04.zip"
+        }
+      ],
+      "note": "请称可食部分，并选择与称重时生熟和加工状态一致的食材。"
+    },
+    "ingredient_fdc_171287": {
+      "name_zh": "鸡蛋（生，全蛋去壳）",
+      "status": "verified_reference",
+      "category": "蛋与豆制品",
+      "source_label": "USDA FoodData Central",
+      "search_names": [
+        "鸡蛋（生，全蛋去壳）",
+        "鸡蛋液",
+        "生鸡蛋",
+        "Egg, whole, raw, fresh"
+      ],
+      "kcal_per_100g_low": 143.0,
+      "kcal_per_100g_high": 143.0,
+      "source_urls": [
+        "https://fdc.nal.usda.gov/fdc-datasets/FoodData_Central_sr_legacy_food_csv_2018-04.zip"
+      ],
+      "references": [
+        {
+          "description": "USDA SR Legacy · FDC 171287 · Egg, whole, raw, fresh，每 100 克 143 千卡",
+          "source_description": "Egg, whole, raw, fresh",
+          "fdc_id": 171287,
+          "ndb_number": "01123",
+          "data_type": "SR Legacy",
+          "published_date": "2019-04-01",
+          "nutrient_id": 1008,
+          "energy_record_id": 1597626,
+          "nutrient_unit": "KCAL",
+          "basis_grams": 100,
+          "kcal_per_100g": 143.0,
+          "url": "https://fdc.nal.usda.gov/fdc-datasets/FoodData_Central_sr_legacy_food_csv_2018-04.zip"
+        }
+      ],
+      "note": "请称可食部分，并选择与称重时生熟和加工状态一致的食材。"
+    },
+    "ingredient_fdc_173424": {
+      "name_zh": "鸡蛋（水煮全熟，去壳）",
+      "status": "verified_reference",
+      "category": "蛋与豆制品",
+      "source_label": "USDA FoodData Central",
+      "search_names": [
+        "鸡蛋（水煮全熟，去壳）",
+        "水煮蛋",
+        "熟鸡蛋",
+        "Egg, whole, cooked, hard-boiled"
+      ],
+      "kcal_per_100g_low": 155.0,
+      "kcal_per_100g_high": 155.0,
+      "source_urls": [
+        "https://fdc.nal.usda.gov/fdc-datasets/FoodData_Central_sr_legacy_food_csv_2018-04.zip"
+      ],
+      "references": [
+        {
+          "description": "USDA SR Legacy · FDC 173424 · Egg, whole, cooked, hard-boiled，每 100 克 155 千卡",
+          "source_description": "Egg, whole, cooked, hard-boiled",
+          "fdc_id": 173424,
+          "ndb_number": "01129",
+          "data_type": "SR Legacy",
+          "published_date": "2019-04-01",
+          "nutrient_id": 1008,
+          "energy_record_id": 1777847,
+          "nutrient_unit": "KCAL",
+          "basis_grams": 100,
+          "kcal_per_100g": 155.0,
+          "url": "https://fdc.nal.usda.gov/fdc-datasets/FoodData_Central_sr_legacy_food_csv_2018-04.zip"
+        }
+      ],
+      "note": "请称可食部分，并选择与称重时生熟和加工状态一致的食材。"
+    },
+    "ingredient_fdc_172183": {
+      "name_zh": "鸡蛋清（生）",
+      "status": "verified_reference",
+      "category": "蛋与豆制品",
+      "source_label": "USDA FoodData Central",
+      "search_names": [
+        "鸡蛋清（生）",
+        "蛋白",
+        "蛋清",
+        "Egg, white, raw, fresh"
+      ],
+      "kcal_per_100g_low": 52.0,
+      "kcal_per_100g_high": 52.0,
+      "source_urls": [
+        "https://fdc.nal.usda.gov/fdc-datasets/FoodData_Central_sr_legacy_food_csv_2018-04.zip"
+      ],
+      "references": [
+        {
+          "description": "USDA SR Legacy · FDC 172183 · Egg, white, raw, fresh，每 100 克 52 千卡",
+          "source_description": "Egg, white, raw, fresh",
+          "fdc_id": 172183,
+          "ndb_number": "01124",
+          "data_type": "SR Legacy",
+          "published_date": "2019-04-01",
+          "nutrient_id": 1008,
+          "energy_record_id": 1674704,
+          "nutrient_unit": "KCAL",
+          "basis_grams": 100,
+          "kcal_per_100g": 52.0,
+          "url": "https://fdc.nal.usda.gov/fdc-datasets/FoodData_Central_sr_legacy_food_csv_2018-04.zip"
+        }
+      ],
+      "note": "请称可食部分，并选择与称重时生熟和加工状态一致的食材。"
+    },
+    "ingredient_fdc_172475": {
+      "name_zh": "硬豆腐（未烹调，硫酸钙点制）",
+      "status": "verified_reference",
+      "category": "蛋与豆制品",
+      "source_label": "USDA FoodData Central",
+      "search_names": [
+        "硬豆腐（未烹调，硫酸钙点制）",
+        "石膏豆腐",
+        "硬豆腐",
+        "Tofu, raw, firm, prepared with calcium sulfate"
+      ],
+      "kcal_per_100g_low": 144.0,
+      "kcal_per_100g_high": 144.0,
+      "source_urls": [
+        "https://fdc.nal.usda.gov/fdc-datasets/FoodData_Central_sr_legacy_food_csv_2018-04.zip"
+      ],
+      "references": [
+        {
+          "description": "USDA SR Legacy · FDC 172475 · Tofu, raw, firm, prepared with calcium sulfate，每 100 克 144 千卡",
+          "source_description": "Tofu, raw, firm, prepared with calcium sulfate",
+          "fdc_id": 172475,
+          "ndb_number": "16426",
+          "data_type": "SR Legacy",
+          "published_date": "2019-04-01",
+          "nutrient_id": 1008,
+          "energy_record_id": 1698051,
+          "nutrient_unit": "KCAL",
+          "basis_grams": 100,
+          "kcal_per_100g": 144.0,
+          "url": "https://fdc.nal.usda.gov/fdc-datasets/FoodData_Central_sr_legacy_food_csv_2018-04.zip"
+        }
+      ],
+      "note": "请称可食部分，并选择与称重时生熟和加工状态一致的食材。"
+    },
+    "ingredient_fdc_172476": {
+      "name_zh": "普通豆腐（未烹调，硫酸钙点制）",
+      "status": "verified_reference",
+      "category": "蛋与豆制品",
+      "source_label": "USDA FoodData Central",
+      "search_names": [
+        "普通豆腐（未烹调，硫酸钙点制）",
+        "石膏豆腐",
+        "Tofu, raw, regular, prepared with calcium sulfate"
+      ],
+      "kcal_per_100g_low": 76.0,
+      "kcal_per_100g_high": 76.0,
+      "source_urls": [
+        "https://fdc.nal.usda.gov/fdc-datasets/FoodData_Central_sr_legacy_food_csv_2018-04.zip"
+      ],
+      "references": [
+        {
+          "description": "USDA SR Legacy · FDC 172476 · Tofu, raw, regular, prepared with calcium sulfate，每 100 克 76 千卡",
+          "source_description": "Tofu, raw, regular, prepared with calcium sulfate",
+          "fdc_id": 172476,
+          "ndb_number": "16427",
+          "data_type": "SR Legacy",
+          "published_date": "2019-04-01",
+          "nutrient_id": 1008,
+          "energy_record_id": 1698163,
+          "nutrient_unit": "KCAL",
+          "basis_grams": 100,
+          "kcal_per_100g": 76.0,
+          "url": "https://fdc.nal.usda.gov/fdc-datasets/FoodData_Central_sr_legacy_food_csv_2018-04.zip"
+        }
+      ],
+      "note": "请称可食部分，并选择与称重时生熟和加工状态一致的食材。"
+    },
+    "ingredient_fdc_171077": {
+      "name_zh": "鸡胸肉（生，去皮去骨）",
+      "status": "verified_reference",
+      "category": "禽肉与肉类",
+      "source_label": "USDA FoodData Central",
+      "search_names": [
+        "鸡胸肉（生，去皮去骨）",
+        "鸡脯肉",
+        "生鸡胸",
+        "Chicken, broiler or fryers, breast, skinless, boneless, meat only, raw"
+      ],
+      "kcal_per_100g_low": 120.0,
+      "kcal_per_100g_high": 120.0,
+      "source_urls": [
+        "https://fdc.nal.usda.gov/fdc-datasets/FoodData_Central_sr_legacy_food_csv_2018-04.zip"
+      ],
+      "references": [
+        {
+          "description": "USDA SR Legacy · FDC 171077 · Chicken, broiler or fryers, breast, skinless, boneless, meat only, raw，每 100 克 120 千卡",
+          "source_description": "Chicken, broiler or fryers, breast, skinless, boneless, meat only, raw",
+          "fdc_id": 171077,
+          "ndb_number": "05062",
+          "data_type": "SR Legacy",
+          "published_date": "2019-04-01",
+          "nutrient_id": 1008,
+          "energy_record_id": 1578066,
+          "nutrient_unit": "KCAL",
+          "basis_grams": 100,
+          "kcal_per_100g": 120.0,
+          "url": "https://fdc.nal.usda.gov/fdc-datasets/FoodData_Central_sr_legacy_food_csv_2018-04.zip"
+        }
+      ],
+      "note": "请称可食部分，并选择与称重时生熟和加工状态一致的食材。"
+    },
+    "ingredient_fdc_171477": {
+      "name_zh": "鸡胸肉（烤熟，仅肉）",
+      "status": "verified_reference",
+      "category": "禽肉与肉类",
+      "source_label": "USDA FoodData Central",
+      "search_names": [
+        "鸡胸肉（烤熟，仅肉）",
+        "烤鸡胸",
+        "熟鸡胸",
+        "Chicken, broilers or fryers, breast, meat only, cooked, roasted"
+      ],
+      "kcal_per_100g_low": 165.0,
+      "kcal_per_100g_high": 165.0,
+      "source_urls": [
+        "https://fdc.nal.usda.gov/fdc-datasets/FoodData_Central_sr_legacy_food_csv_2018-04.zip"
+      ],
+      "references": [
+        {
+          "description": "USDA SR Legacy · FDC 171477 · Chicken, broilers or fryers, breast, meat only, cooked, roasted，每 100 克 165 千卡",
+          "source_description": "Chicken, broilers or fryers, breast, meat only, cooked, roasted",
+          "fdc_id": 171477,
+          "ndb_number": "05064",
+          "data_type": "SR Legacy",
+          "published_date": "2019-04-01",
+          "nutrient_id": 1008,
+          "energy_record_id": 1613020,
+          "nutrient_unit": "KCAL",
+          "basis_grams": 100,
+          "kcal_per_100g": 165.0,
+          "url": "https://fdc.nal.usda.gov/fdc-datasets/FoodData_Central_sr_legacy_food_csv_2018-04.zip"
+        }
+      ],
+      "note": "请称可食部分，并选择与称重时生熟和加工状态一致的食材。"
+    },
+    "ingredient_fdc_168249": {
+      "name_zh": "猪里脊（生，仅瘦肉）",
+      "status": "verified_reference",
+      "category": "禽肉与肉类",
+      "source_label": "USDA FoodData Central",
+      "search_names": [
+        "猪里脊（生，仅瘦肉）",
+        "猪柳",
+        "猪里脊肉",
+        "Pork, fresh, loin, tenderloin, separable lean only, raw"
+      ],
+      "kcal_per_100g_low": 109.0,
+      "kcal_per_100g_high": 109.0,
+      "source_urls": [
+        "https://fdc.nal.usda.gov/fdc-datasets/FoodData_Central_sr_legacy_food_csv_2018-04.zip"
+      ],
+      "references": [
+        {
+          "description": "USDA SR Legacy · FDC 168249 · Pork, fresh, loin, tenderloin, separable lean only, raw，每 100 克 109 千卡",
+          "source_description": "Pork, fresh, loin, tenderloin, separable lean only, raw",
+          "fdc_id": 168249,
+          "ndb_number": "10060",
+          "data_type": "SR Legacy",
+          "published_date": "2019-04-01",
+          "nutrient_id": 1008,
+          "energy_record_id": 1342518,
+          "nutrient_unit": "KCAL",
+          "basis_grams": 100,
+          "kcal_per_100g": 109.0,
+          "url": "https://fdc.nal.usda.gov/fdc-datasets/FoodData_Central_sr_legacy_food_csv_2018-04.zip"
+        }
+      ],
+      "note": "请称可食部分，并选择与称重时生熟和加工状态一致的食材。"
+    },
+    "ingredient_fdc_168250": {
+      "name_zh": "猪里脊（烤熟，仅瘦肉）",
+      "status": "verified_reference",
+      "category": "禽肉与肉类",
+      "source_label": "USDA FoodData Central",
+      "search_names": [
+        "猪里脊（烤熟，仅瘦肉）",
+        "烤猪里脊",
+        "Pork, fresh, loin, tenderloin, separable lean only, cooked, roasted"
+      ],
+      "kcal_per_100g_low": 143.0,
+      "kcal_per_100g_high": 143.0,
+      "source_urls": [
+        "https://fdc.nal.usda.gov/fdc-datasets/FoodData_Central_sr_legacy_food_csv_2018-04.zip"
+      ],
+      "references": [
+        {
+          "description": "USDA SR Legacy · FDC 168250 · Pork, fresh, loin, tenderloin, separable lean only, cooked, roasted，每 100 克 143 千卡",
+          "source_description": "Pork, fresh, loin, tenderloin, separable lean only, cooked, roasted",
+          "fdc_id": 168250,
+          "ndb_number": "10061",
+          "data_type": "SR Legacy",
+          "published_date": "2019-04-01",
+          "nutrient_id": 1008,
+          "energy_record_id": 1342638,
+          "nutrient_unit": "KCAL",
+          "basis_grams": 100,
+          "kcal_per_100g": 143.0,
+          "url": "https://fdc.nal.usda.gov/fdc-datasets/FoodData_Central_sr_legacy_food_csv_2018-04.zip"
+        }
+      ],
+      "note": "请称可食部分，并选择与称重时生熟和加工状态一致的食材。"
+    },
+    "ingredient_fdc_174030": {
+      "name_zh": "牛肉末（生，90% 瘦肉）",
+      "status": "verified_reference",
+      "category": "禽肉与肉类",
+      "source_label": "USDA FoodData Central",
+      "search_names": [
+        "牛肉末（生，90% 瘦肉）",
+        "牛肉馅",
+        "碎牛肉",
+        "Beef, ground, 90% lean meat / 10% fat, raw"
+      ],
+      "kcal_per_100g_low": 176.0,
+      "kcal_per_100g_high": 176.0,
+      "source_urls": [
+        "https://fdc.nal.usda.gov/fdc-datasets/FoodData_Central_sr_legacy_food_csv_2018-04.zip"
+      ],
+      "references": [
+        {
+          "description": "USDA SR Legacy · FDC 174030 · Beef, ground, 90% lean meat / 10% fat, raw，每 100 克 176 千卡",
+          "source_description": "Beef, ground, 90% lean meat / 10% fat, raw",
+          "fdc_id": 174030,
+          "ndb_number": "23562",
+          "data_type": "SR Legacy",
+          "published_date": "2019-04-01",
+          "nutrient_id": 1008,
+          "energy_record_id": 1825870,
+          "nutrient_unit": "KCAL",
+          "basis_grams": 100,
+          "kcal_per_100g": 176.0,
+          "url": "https://fdc.nal.usda.gov/fdc-datasets/FoodData_Central_sr_legacy_food_csv_2018-04.zip"
+        }
+      ],
+      "note": "请称可食部分，并选择与称重时生熟和加工状态一致的食材。"
+    },
+    "ingredient_fdc_171794": {
+      "name_zh": "牛肉末（锅炒熟，90% 瘦肉）",
+      "status": "verified_reference",
+      "category": "禽肉与肉类",
+      "source_label": "USDA FoodData Central",
+      "search_names": [
+        "牛肉末（锅炒熟，90% 瘦肉）",
+        "炒牛肉末",
+        "Beef, ground, 90% lean meat / 10% fat, crumbles, cooked, pan-browned"
+      ],
+      "kcal_per_100g_low": 230.0,
+      "kcal_per_100g_high": 230.0,
+      "source_urls": [
+        "https://fdc.nal.usda.gov/fdc-datasets/FoodData_Central_sr_legacy_food_csv_2018-04.zip"
+      ],
+      "references": [
+        {
+          "description": "USDA SR Legacy · FDC 171794 · Beef, ground, 90% lean meat / 10% fat, crumbles, cooked, pan-browned，每 100 克 230 千卡",
+          "source_description": "Beef, ground, 90% lean meat / 10% fat, crumbles, cooked, pan-browned",
+          "fdc_id": 171794,
+          "ndb_number": "23565",
+          "data_type": "SR Legacy",
+          "published_date": "2019-04-01",
+          "nutrient_id": 1008,
+          "energy_record_id": 1641169,
+          "nutrient_unit": "KCAL",
+          "basis_grams": 100,
+          "kcal_per_100g": 230.0,
+          "url": "https://fdc.nal.usda.gov/fdc-datasets/FoodData_Central_sr_legacy_food_csv_2018-04.zip"
+        }
+      ],
+      "note": "请称可食部分，并选择与称重时生熟和加工状态一致的食材。"
+    },
+    "ingredient_fdc_174210": {
+      "name_zh": "虾仁（生，混合品种）",
+      "status": "verified_reference",
+      "category": "鱼虾",
+      "source_label": "USDA FoodData Central",
+      "search_names": [
+        "虾仁（生，混合品种）",
+        "生虾",
+        "鲜虾",
+        "Crustaceans, shrimp, mixed species, raw (may contain additives to retain moisture)"
+      ],
+      "kcal_per_100g_low": 71.0,
+      "kcal_per_100g_high": 71.0,
+      "source_urls": [
+        "https://fdc.nal.usda.gov/fdc-datasets/FoodData_Central_sr_legacy_food_csv_2018-04.zip"
+      ],
+      "references": [
+        {
+          "description": "USDA SR Legacy · FDC 174210 · Crustaceans, shrimp, mixed species, raw (may contain additives to retain moisture)，每 100 克 71 千卡",
+          "source_description": "Crustaceans, shrimp, mixed species, raw (may contain additives to retain moisture)",
+          "fdc_id": 174210,
+          "ndb_number": "15149",
+          "data_type": "SR Legacy",
+          "published_date": "2019-04-01",
+          "nutrient_id": 1008,
+          "energy_record_id": 1840425,
+          "nutrient_unit": "KCAL",
+          "basis_grams": 100,
+          "kcal_per_100g": 71.0,
+          "url": "https://fdc.nal.usda.gov/fdc-datasets/FoodData_Central_sr_legacy_food_csv_2018-04.zip"
+        }
+      ],
+      "note": "请称可食部分，并选择与称重时生熟和加工状态一致的食材。"
+    },
+    "ingredient_fdc_171971": {
+      "name_zh": "虾仁（湿热烹熟，混合品种）",
+      "status": "verified_reference",
+      "category": "鱼虾",
+      "source_label": "USDA FoodData Central",
+      "search_names": [
+        "虾仁（湿热烹熟，混合品种）",
+        "熟虾",
+        "Crustaceans, shrimp, mixed species, cooked, moist heat (may contain additives to retain moisture)"
+      ],
+      "kcal_per_100g_low": 119.0,
+      "kcal_per_100g_high": 119.0,
+      "source_urls": [
+        "https://fdc.nal.usda.gov/fdc-datasets/FoodData_Central_sr_legacy_food_csv_2018-04.zip"
+      ],
+      "references": [
+        {
+          "description": "USDA SR Legacy · FDC 171971 · Crustaceans, shrimp, mixed species, cooked, moist heat (may contain additives to retain moisture)，每 100 克 119 千卡",
+          "source_description": "Crustaceans, shrimp, mixed species, cooked, moist heat (may contain additives to retain moisture)",
+          "fdc_id": 171971,
+          "ndb_number": "15151",
+          "data_type": "SR Legacy",
+          "published_date": "2019-04-01",
+          "nutrient_id": 1008,
+          "energy_record_id": 1654752,
+          "nutrient_unit": "KCAL",
+          "basis_grams": 100,
+          "kcal_per_100g": 119.0,
+          "url": "https://fdc.nal.usda.gov/fdc-datasets/FoodData_Central_sr_legacy_food_csv_2018-04.zip"
+        }
+      ],
+      "note": "请称可食部分，并选择与称重时生熟和加工状态一致的食材。"
+    },
+    "ingredient_fdc_170457": {
+      "name_zh": "番茄（生，成熟红番茄）",
+      "status": "verified_reference",
+      "category": "蔬菜与菌菇",
+      "source_label": "USDA FoodData Central",
+      "search_names": [
+        "番茄（生，成熟红番茄）",
+        "西红柿",
+        "Tomatoes, red, ripe, raw, year round average"
+      ],
+      "kcal_per_100g_low": 18.0,
+      "kcal_per_100g_high": 18.0,
+      "source_urls": [
+        "https://fdc.nal.usda.gov/fdc-datasets/FoodData_Central_sr_legacy_food_csv_2018-04.zip"
+      ],
+      "references": [
+        {
+          "description": "USDA SR Legacy · FDC 170457 · Tomatoes, red, ripe, raw, year round average，每 100 克 18 千卡",
+          "source_description": "Tomatoes, red, ripe, raw, year round average",
+          "fdc_id": 170457,
+          "ndb_number": "11529",
+          "data_type": "SR Legacy",
+          "published_date": "2019-04-01",
+          "nutrient_id": 1008,
+          "energy_record_id": 1525334,
+          "nutrient_unit": "KCAL",
+          "basis_grams": 100,
+          "kcal_per_100g": 18.0,
+          "url": "https://fdc.nal.usda.gov/fdc-datasets/FoodData_Central_sr_legacy_food_csv_2018-04.zip"
+        }
+      ],
+      "note": "请称可食部分，并选择与称重时生熟和加工状态一致的食材。"
+    },
+    "ingredient_fdc_170379": {
+      "name_zh": "西兰花（生）",
+      "status": "verified_reference",
+      "category": "蔬菜与菌菇",
+      "source_label": "USDA FoodData Central",
+      "search_names": [
+        "西兰花（生）",
+        "花椰菜",
+        "青花菜",
+        "Broccoli, raw"
+      ],
+      "kcal_per_100g_low": 34.0,
+      "kcal_per_100g_high": 34.0,
+      "source_urls": [
+        "https://fdc.nal.usda.gov/fdc-datasets/FoodData_Central_sr_legacy_food_csv_2018-04.zip"
+      ],
+      "references": [
+        {
+          "description": "USDA SR Legacy · FDC 170379 · Broccoli, raw，每 100 克 34 千卡",
+          "source_description": "Broccoli, raw",
+          "fdc_id": 170379,
+          "ndb_number": "11090",
+          "data_type": "SR Legacy",
+          "published_date": "2019-04-01",
+          "nutrient_id": 1008,
+          "energy_record_id": 1518809,
+          "nutrient_unit": "KCAL",
+          "basis_grams": 100,
+          "kcal_per_100g": 34.0,
+          "url": "https://fdc.nal.usda.gov/fdc-datasets/FoodData_Central_sr_legacy_food_csv_2018-04.zip"
+        }
+      ],
+      "note": "请称可食部分，并选择与称重时生熟和加工状态一致的食材。"
+    },
+    "ingredient_fdc_170393": {
+      "name_zh": "胡萝卜（生）",
+      "status": "verified_reference",
+      "category": "蔬菜与菌菇",
+      "source_label": "USDA FoodData Central",
+      "search_names": [
+        "胡萝卜（生）",
+        "红萝卜",
+        "Carrots, raw"
+      ],
+      "kcal_per_100g_low": 41.0,
+      "kcal_per_100g_high": 41.0,
+      "source_urls": [
+        "https://fdc.nal.usda.gov/fdc-datasets/FoodData_Central_sr_legacy_food_csv_2018-04.zip"
+      ],
+      "references": [
+        {
+          "description": "USDA SR Legacy · FDC 170393 · Carrots, raw，每 100 克 41 千卡",
+          "source_description": "Carrots, raw",
+          "fdc_id": 170393,
+          "ndb_number": "11124",
+          "data_type": "SR Legacy",
+          "published_date": "2019-04-01",
+          "nutrient_id": 1008,
+          "energy_record_id": 1519996,
+          "nutrient_unit": "KCAL",
+          "basis_grams": 100,
+          "kcal_per_100g": 41.0,
+          "url": "https://fdc.nal.usda.gov/fdc-datasets/FoodData_Central_sr_legacy_food_csv_2018-04.zip"
+        }
+      ],
+      "note": "请称可食部分，并选择与称重时生熟和加工状态一致的食材。"
+    },
+    "ingredient_fdc_170000": {
+      "name_zh": "洋葱（生）",
+      "status": "verified_reference",
+      "category": "蔬菜与菌菇",
+      "source_label": "USDA FoodData Central",
+      "search_names": [
+        "洋葱（生）",
+        "圆葱",
+        "Onions, raw"
+      ],
+      "kcal_per_100g_low": 40.0,
+      "kcal_per_100g_high": 40.0,
+      "source_urls": [
+        "https://fdc.nal.usda.gov/fdc-datasets/FoodData_Central_sr_legacy_food_csv_2018-04.zip"
+      ],
+      "references": [
+        {
+          "description": "USDA SR Legacy · FDC 170000 · Onions, raw，每 100 克 40 千卡",
+          "source_description": "Onions, raw",
+          "fdc_id": 170000,
+          "ndb_number": "11282",
+          "data_type": "SR Legacy",
+          "published_date": "2019-04-01",
+          "nutrient_id": 1008,
+          "energy_record_id": 1486615,
+          "nutrient_unit": "KCAL",
+          "basis_grams": 100,
+          "kcal_per_100g": 40.0,
+          "url": "https://fdc.nal.usda.gov/fdc-datasets/FoodData_Central_sr_legacy_food_csv_2018-04.zip"
+        }
+      ],
+      "note": "请称可食部分，并选择与称重时生熟和加工状态一致的食材。"
+    },
+    "ingredient_fdc_170427": {
+      "name_zh": "绿甜椒（生）",
+      "status": "verified_reference",
+      "category": "蔬菜与菌菇",
+      "source_label": "USDA FoodData Central",
+      "search_names": [
+        "绿甜椒（生）",
+        "青椒",
+        "甜椒",
+        "Peppers, sweet, green, raw"
+      ],
+      "kcal_per_100g_low": 20.0,
+      "kcal_per_100g_high": 20.0,
+      "source_urls": [
+        "https://fdc.nal.usda.gov/fdc-datasets/FoodData_Central_sr_legacy_food_csv_2018-04.zip"
+      ],
+      "references": [
+        {
+          "description": "USDA SR Legacy · FDC 170427 · Peppers, sweet, green, raw，每 100 克 20 千卡",
+          "source_description": "Peppers, sweet, green, raw",
+          "fdc_id": 170427,
+          "ndb_number": "11333",
+          "data_type": "SR Legacy",
+          "published_date": "2019-04-01",
+          "nutrient_id": 1008,
+          "energy_record_id": 1522939,
+          "nutrient_unit": "KCAL",
+          "basis_grams": 100,
+          "kcal_per_100g": 20.0,
+          "url": "https://fdc.nal.usda.gov/fdc-datasets/FoodData_Central_sr_legacy_food_csv_2018-04.zip"
+        }
+      ],
+      "note": "请称可食部分，并选择与称重时生熟和加工状态一致的食材。"
+    },
+    "ingredient_fdc_169230": {
+      "name_zh": "大蒜（生）",
+      "status": "verified_reference",
+      "category": "蔬菜与菌菇",
+      "source_label": "USDA FoodData Central",
+      "search_names": [
+        "大蒜（生）",
+        "蒜头",
+        "蒜瓣",
+        "Garlic, raw"
+      ],
+      "kcal_per_100g_low": 149.0,
+      "kcal_per_100g_high": 149.0,
+      "source_urls": [
+        "https://fdc.nal.usda.gov/fdc-datasets/FoodData_Central_sr_legacy_food_csv_2018-04.zip"
+      ],
+      "references": [
+        {
+          "description": "USDA SR Legacy · FDC 169230 · Garlic, raw，每 100 克 149 千卡",
+          "source_description": "Garlic, raw",
+          "fdc_id": 169230,
+          "ndb_number": "11215",
+          "data_type": "SR Legacy",
+          "published_date": "2019-04-01",
+          "nutrient_id": 1008,
+          "energy_record_id": 1425626,
+          "nutrient_unit": "KCAL",
+          "basis_grams": 100,
+          "kcal_per_100g": 149.0,
+          "url": "https://fdc.nal.usda.gov/fdc-datasets/FoodData_Central_sr_legacy_food_csv_2018-04.zip"
+        }
+      ],
+      "note": "请称可食部分，并选择与称重时生熟和加工状态一致的食材。"
+    },
+    "ingredient_fdc_169231": {
+      "name_zh": "生姜（生）",
+      "status": "verified_reference",
+      "category": "蔬菜与菌菇",
+      "source_label": "USDA FoodData Central",
+      "search_names": [
+        "生姜（生）",
+        "姜",
+        "姜根",
+        "Ginger root, raw"
+      ],
+      "kcal_per_100g_low": 80.0,
+      "kcal_per_100g_high": 80.0,
+      "source_urls": [
+        "https://fdc.nal.usda.gov/fdc-datasets/FoodData_Central_sr_legacy_food_csv_2018-04.zip"
+      ],
+      "references": [
+        {
+          "description": "USDA SR Legacy · FDC 169231 · Ginger root, raw，每 100 克 80 千卡",
+          "source_description": "Ginger root, raw",
+          "fdc_id": 169231,
+          "ndb_number": "11216",
+          "data_type": "SR Legacy",
+          "published_date": "2019-04-01",
+          "nutrient_id": 1008,
+          "energy_record_id": 1425755,
+          "nutrient_unit": "KCAL",
+          "basis_grams": 100,
+          "kcal_per_100g": 80.0,
+          "url": "https://fdc.nal.usda.gov/fdc-datasets/FoodData_Central_sr_legacy_food_csv_2018-04.zip"
+        }
+      ],
+      "note": "请称可食部分，并选择与称重时生熟和加工状态一致的食材。"
+    },
+    "ingredient_fdc_169251": {
+      "name_zh": "白蘑菇（生）",
+      "status": "verified_reference",
+      "category": "蔬菜与菌菇",
+      "source_label": "USDA FoodData Central",
+      "search_names": [
+        "白蘑菇（生）",
+        "口蘑",
+        "洋菇",
+        "Mushrooms, white, raw"
+      ],
+      "kcal_per_100g_low": 22.0,
+      "kcal_per_100g_high": 22.0,
+      "source_urls": [
+        "https://fdc.nal.usda.gov/fdc-datasets/FoodData_Central_sr_legacy_food_csv_2018-04.zip"
+      ],
+      "references": [
+        {
+          "description": "USDA SR Legacy · FDC 169251 · Mushrooms, white, raw，每 100 克 22 千卡",
+          "source_description": "Mushrooms, white, raw",
+          "fdc_id": 169251,
+          "ndb_number": "11260",
+          "data_type": "SR Legacy",
+          "published_date": "2019-04-01",
+          "nutrient_id": 1008,
+          "energy_record_id": 1427429,
+          "nutrient_unit": "KCAL",
+          "basis_grams": 100,
+          "kcal_per_100g": 22.0,
+          "url": "https://fdc.nal.usda.gov/fdc-datasets/FoodData_Central_sr_legacy_food_csv_2018-04.zip"
+        }
+      ],
+      "note": "请称可食部分，并选择与称重时生熟和加工状态一致的食材。"
+    },
+    "ingredient_fdc_170026": {
+      "name_zh": "马铃薯（生，带皮）",
+      "status": "verified_reference",
+      "category": "蔬菜与菌菇",
+      "source_label": "USDA FoodData Central",
+      "search_names": [
+        "马铃薯（生，带皮）",
+        "土豆",
+        "洋芋",
+        "Potatoes, flesh and skin, raw"
+      ],
+      "kcal_per_100g_low": 77.0,
+      "kcal_per_100g_high": 77.0,
+      "source_urls": [
+        "https://fdc.nal.usda.gov/fdc-datasets/FoodData_Central_sr_legacy_food_csv_2018-04.zip"
+      ],
+      "references": [
+        {
+          "description": "USDA SR Legacy · FDC 170026 · Potatoes, flesh and skin, raw，每 100 克 77 千卡",
+          "source_description": "Potatoes, flesh and skin, raw",
+          "fdc_id": 170026,
+          "ndb_number": "11352",
+          "data_type": "SR Legacy",
+          "published_date": "2019-04-01",
+          "nutrient_id": 1008,
+          "energy_record_id": 1488814,
+          "nutrient_unit": "KCAL",
+          "basis_grams": 100,
+          "kcal_per_100g": 77.0,
+          "url": "https://fdc.nal.usda.gov/fdc-datasets/FoodData_Central_sr_legacy_food_csv_2018-04.zip"
+        }
+      ],
+      "note": "请称可食部分，并选择与称重时生熟和加工状态一致的食材。"
+    },
+    "ingredient_fdc_170438": {
+      "name_zh": "马铃薯（带皮水煮后取肉，无盐）",
+      "status": "verified_reference",
+      "category": "蔬菜与菌菇",
+      "source_label": "USDA FoodData Central",
+      "search_names": [
+        "马铃薯（带皮水煮后取肉，无盐）",
+        "熟土豆",
+        "Potatoes, boiled, cooked in skin, flesh, without salt"
+      ],
+      "kcal_per_100g_low": 87.0,
+      "kcal_per_100g_high": 87.0,
+      "source_urls": [
+        "https://fdc.nal.usda.gov/fdc-datasets/FoodData_Central_sr_legacy_food_csv_2018-04.zip"
+      ],
+      "references": [
+        {
+          "description": "USDA SR Legacy · FDC 170438 · Potatoes, boiled, cooked in skin, flesh, without salt，每 100 克 87 千卡",
+          "source_description": "Potatoes, boiled, cooked in skin, flesh, without salt",
+          "fdc_id": 170438,
+          "ndb_number": "11365",
+          "data_type": "SR Legacy",
+          "published_date": "2019-04-01",
+          "nutrient_id": 1008,
+          "energy_record_id": 1523837,
+          "nutrient_unit": "KCAL",
+          "basis_grams": 100,
+          "kcal_per_100g": 87.0,
+          "url": "https://fdc.nal.usda.gov/fdc-datasets/FoodData_Central_sr_legacy_food_csv_2018-04.zip"
+        }
+      ],
+      "note": "请称可食部分，并选择与称重时生熟和加工状态一致的食材。"
+    },
+    "ingredient_fdc_168462": {
+      "name_zh": "菠菜（生）",
+      "status": "verified_reference",
+      "category": "蔬菜与菌菇",
+      "source_label": "USDA FoodData Central",
+      "search_names": [
+        "菠菜（生）",
+        "菠菜叶",
+        "Spinach, raw"
+      ],
+      "kcal_per_100g_low": 23.0,
+      "kcal_per_100g_high": 23.0,
+      "source_urls": [
+        "https://fdc.nal.usda.gov/fdc-datasets/FoodData_Central_sr_legacy_food_csv_2018-04.zip"
+      ],
+      "references": [
+        {
+          "description": "USDA SR Legacy · FDC 168462 · Spinach, raw，每 100 克 23 千卡",
+          "source_description": "Spinach, raw",
+          "fdc_id": 168462,
+          "ndb_number": "11457",
+          "data_type": "SR Legacy",
+          "published_date": "2019-04-01",
+          "nutrient_id": 1008,
+          "energy_record_id": 1362529,
+          "nutrient_unit": "KCAL",
+          "basis_grams": 100,
+          "kcal_per_100g": 23.0,
+          "url": "https://fdc.nal.usda.gov/fdc-datasets/FoodData_Central_sr_legacy_food_csv_2018-04.zip"
+        }
+      ],
+      "note": "请称可食部分，并选择与称重时生熟和加工状态一致的食材。"
+    },
+    "ingredient_fdc_169975": {
+      "name_zh": "卷心菜（生）",
+      "status": "verified_reference",
+      "category": "蔬菜与菌菇",
+      "source_label": "USDA FoodData Central",
+      "search_names": [
+        "卷心菜（生）",
+        "圆白菜",
+        "包菜",
+        "甘蓝",
+        "Cabbage, raw"
+      ],
+      "kcal_per_100g_low": 25.0,
+      "kcal_per_100g_high": 25.0,
+      "source_urls": [
+        "https://fdc.nal.usda.gov/fdc-datasets/FoodData_Central_sr_legacy_food_csv_2018-04.zip"
+      ],
+      "references": [
+        {
+          "description": "USDA SR Legacy · FDC 169975 · Cabbage, raw，每 100 克 25 千卡",
+          "source_description": "Cabbage, raw",
+          "fdc_id": 169975,
+          "ndb_number": "11109",
+          "data_type": "SR Legacy",
+          "published_date": "2019-04-01",
+          "nutrient_id": 1008,
+          "energy_record_id": 1484446,
+          "nutrient_unit": "KCAL",
+          "basis_grams": 100,
+          "kcal_per_100g": 25.0,
+          "url": "https://fdc.nal.usda.gov/fdc-datasets/FoodData_Central_sr_legacy_food_csv_2018-04.zip"
+        }
+      ],
+      "note": "请称可食部分，并选择与称重时生熟和加工状态一致的食材。"
+    }
+  }
+}

@@ -237,6 +237,29 @@ class MealEstimateTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             self.app.estimate_meal({"items": [{**self.items[0], "status": "unexpected"}]})
 
+    def test_not_eaten_is_separate_from_unknown_and_cannot_carry_positive_intake(self):
+        skipped = {"id": "left-on-plate", "region_ids": ["untouched"], "status": "excluded", "reason": "not_eaten"}
+        pending = {"id": "waiting", "status": "excluded", "reason": "pending_weighing"}
+        ordinary = self.app.estimate_meal({"items": [self.items[0]]})
+        result = self.app.estimate_meal({"items": [self.items[0], skipped]})
+        self.assertEqual(result["not_eaten"], [{**skipped, "grams": 0}])
+        self.assertEqual(result["not_eaten_count"], 1)
+        self.assertFalse(result["is_partial"])
+        self.assertEqual(result["excluded_count"], 0)
+        for key in ("items", "grams", "kcal_low", "kcal_high"):
+            self.assertEqual(result[key], ordinary[key])
+        partial = self.app.estimate_meal({"items": [self.items[0], skipped, pending]})
+        self.assertTrue(partial["is_partial"])
+        self.assertEqual(partial["not_eaten_count"], partial["excluded_count"])
+        empty = self.app.estimate_meal({"items": [skipped]})
+        self.assertFalse(empty["is_partial"])
+        self.assertIsNone(empty["grams"])
+        self.assertIsNone(empty["kcal_low"])
+        self.assertIn("没有食用记录", empty["note"])
+        for invalid in (1, -2, True, "0"):
+            with self.subTest(grams=invalid), self.assertRaises(ValueError):
+                self.app.estimate_meal({"items": [{**skipped, "grams": invalid}]})
+
     def test_local_meal_endpoint_and_invalid_region_requests(self):
         app = protocol_app()
         server = create_server(app, 0)

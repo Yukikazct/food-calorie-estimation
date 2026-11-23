@@ -27,7 +27,10 @@ const plateDerivedMethods = new Set(['net_difference', 'conditional_menu']);
 const portionMethodLabels = new Map([
   ['history_portion','上次记录的份量参考'],
   ['piece_weight','自称样本按件换算'],
+  ['recipe_servings','配方等份换算'],
   ['entered','手动填写'], ['manual_edit','手动修正'], ['scale_net','秤读数差值'],
+  ['leftover_difference','餐前与餐后净重差值'],
+  ['draft_portion','称量草稿中原填的克数'],
   ['package_net','包装净含量换算'],
   ['plate_measured','本盘逐菜实称'], ['net_difference','整盘实称净重差值'],
   ['conditional_menu','按整盘净重与同菜样本估计'],
@@ -37,10 +40,16 @@ const portionMethodLabels = new Map([
 ]);
 const singlePortion = {};
 const packageLabels = new Map();
+const recipes = new Map();
+const RECIPE_BOOK_KEY = 'foodcal_recipes_v1';
+const LEFTOVER_DRAFT_KEY = 'foodcal_leftover_draft_v1';
+const recipeId = id => typeof id === 'string' && /^recipe_[0-9a-f]{32}$/.test(id);
 const multi = () => $('mode').value === 'multi';
 const profile = () => $('recognitionProfile').value;
 const catalog = () => [...(info?.classes || []), ...(info?.chinese_classes || []), ...openFoodCatalog];
 const chineseMenu = () => info?.chinese_reference_foods || [];
+const ingredientMenu = () => info?.recipe_ingredient_foods || [];
+const searchableMenu = () => [...chineseMenu(), ...ingredientMenu()];
 const usdaMenu = () => info?.usda_reference_foods || [];
 const usdaEntry = id => usdaMenu().find(food => food.id === id);
 const profileClasses = () => profile() === 'open_food' ? openFoodCatalog : profile() === 'chinese' ? (info?.chinese_classes || []) : (info?.classes || []);
@@ -50,8 +59,8 @@ const detectorReady = () => profile() === 'open_food' ? recognizerReady()
   : profile() === 'chinese' ? (info?.chinese_recognizer?.detector_ready || info?.chinese_recognizer?.detector_retryable) : (info?.detector_ready || info?.detector_retryable);
 const massReady = () => Boolean(info?.mass_model?.ready || info?.mass_model?.retryable);
 const componentsReady = () => Boolean(info?.component_mass_model?.ready || info?.component_mass_model?.retryable);
-const menuEntry = id => chineseMenu().find(food => food.id === id);
-const foodEntry = id => menuEntry(id) || usdaEntry(id) || packagedFood(id) || catalog().find(food => food.id === id);
+const menuEntry = id => chineseMenu().find(food => food.id === id) || ingredientMenu().find(food => food.id === id);
+const foodEntry = id => menuEntry(id) || usdaEntry(id) || packagedFood(id) || recipeFood(id) || catalog().find(food => food.id === id);
 function packagedFood(id) {
   const label = packageLabels.get(id);
   return label ? {id, name: label.name, nutrition_ready: true} : null;
@@ -65,11 +74,11 @@ function appendPackageOption(select, id) {
 function packagePanel(select, target) {
   return window.foodPackageLabels?.create({
     select, target, getLabel: id => packageLabels.get(id), isBusy: () => busy || !info, readDiary:readMealLog,
-    scanPhoto: info?.package_label_photo_ready ? async (photo, signal) => {
+    scanPhoto: info?.package_label_photo_ready ? async (photo, signal, crop) => {
       const image = await encodedImage(photo);
       signal.throwIfAborted();
       const response = await fetch('/api/package-label-preview', {method: 'POST', signal,
-        headers: {'Content-Type': 'application/json', 'X-Food-Token': info.token}, body: JSON.stringify({image})});
+        headers: {'Content-Type': 'application/json', 'X-Food-Token': info.token}, body: JSON.stringify({image, crop})});
       const result = await response.json();
       if (!response.ok) throw Error(result.error || '未能读取包装照片。');
       return result;
@@ -83,8 +92,178 @@ function packagePanel(select, target) {
     },
   }) ?? element('span');
 }
-function packageInput(id, label = packageLabels.get(id)) {
-  return window.foodPackageLabels?.isId(id) && label ? {package_label: label} : {};
+function recipeFood(id) {
+  const recipe = recipes.get(id);
+  return recipe ? {id, name: recipe.name, nutrition_ready: true} : null;
+}
+function recipeSpec(recipe, detailed = false) {
+  const weights = detailed ? String : value => gramReading.format(value);
+  const chosen = detailed ? recipe.ingredients : recipe.ingredients.slice(0, 2);
+  const sample = chosen.map(ingredient => {
+    const label = ingredient.package_label;
+    const spec = detailed && label ? '（' + window.foodPackageLabels.productSpec(label) + '）' : '';
+    return (label?.name || foodName(ingredient.class_name)) + ' ' + weights(ingredient.grams) + ' 克' + spec;
+  });
+  const more = recipe.ingredients.length > sample.length ? `等 ${recipe.ingredients.length} 项` : '';
+  return `成品 ${weights(recipe.yield_grams)} 克 · ${sample.join('、')}${more}`;
+}
+function portionFoodName(id) {
+  const recipe = recipes.get(id);
+  if (recipe) {
+    const summary = recipeSpec(recipe);
+    const similar = [...recipes].filter(([otherId, other]) => otherId !== id && other.name === recipe.name && recipeSpec(other) === summary);
+    const description = similar.length ? recipeSpec(recipe, true) : summary;
+    const suffix = similar.some(([, other]) => recipeSpec(other, true) === description) ? ' · 配方 ' + id.slice(-6) : '';
+    return recipe.name + ' · ' + description + suffix;
+  }
+  const label = packageLabels.get(id);
+  return label ? label.name + ' · ' + window.foodPackageLabels.productSpec(label) : foodName(id);
+}
+function appendRecipeOption(select, id) {
+  const food = recipeFood(id);
+  if (food && ![...select.options].some(option => option.value === id)) {
+    select.add(new Option(portionFoodName(id), id));
+  }
+}
+function recipeFoodLibrary() {
+  return [
+    ...ingredientMenu(),
+    ...(info?.classes || []).filter(food => food.nutrition_ready).map(food => ({...food, source_label:'USDA 参考配方范围'})),
+    ...usdaMenu().map(food => ({...food, source_label:'USDA FoodData Central'})),
+    ...chineseMenu(),
+  ];
+}
+function readRecipe(recipe) {
+  if (!recipe || typeof recipe.name !== 'string'
+      || !recipe.name.trim() || [...recipe.name].length > 80 || /\p{C}/u.test(recipe.name)
+      || !Number.isFinite(recipe.yield_grams) || recipe.yield_grams <= 0 || recipe.yield_grams > 50000
+      || !Array.isArray(recipe.ingredients) || recipe.ingredients.length < 1 || recipe.ingredients.length > 20) return null;
+  const allowed = new Set(recipeFoodLibrary().map(food => food.id));
+  const used = new Set();
+  const ingredients = [];
+  for (const ingredient of recipe.ingredients) {
+    const id = ingredient?.class_name;
+    const label = window.foodPackageLabels.isId(id) && window.foodPackageLabels.read(ingredient.package_label);
+    if ((!allowed.has(id) && !label) || used.has(id) || !Number.isFinite(ingredient.grams)
+        || ingredient.grams <= 0 || ingredient.grams > 5000) return null;
+    used.add(id);
+    ingredients.push({class_name:id, ...(label ? {package_label:label} : {}), grams:ingredient.grams});
+  }
+  return {name:recipe.name.trim(), yield_grams:recipe.yield_grams, ingredients};
+}
+function savedRecipe(item) {
+  if (!recipeId(item?.class_name) || item.recipe?.name !== item.name) return null;
+  return readRecipe(item.recipe);
+}
+function readRecipeBook() {
+  const records = JSON.parse(localStorage.getItem(RECIPE_BOOK_KEY) || '[]');
+  if (!Array.isArray(records)) throw Error('保存的配方目录无法读取。');
+  return records;
+}
+function listSavedRecipes() {
+  return readRecipeBook().slice().reverse().flatMap(record => {
+    const recipe = recipeId(record?.id) && readRecipe(record.recipe);
+    return recipe ? [{id:record.id, recipe}] : [];
+  });
+}
+function refreshRecipePanels() {
+  for (const panel of document.querySelectorAll('.recipe-builder')) panel.dispatchEvent(new Event('recipecontrols'));
+}
+function changeRecipeBook(mutate, signal) {
+  const update = () => {
+    signal?.throwIfAborted();
+    const records = readRecipeBook();
+    const {entries, value} = mutate(records);
+    if (entries) {
+      try { localStorage.setItem(RECIPE_BOOK_KEY, JSON.stringify(entries)); }
+      catch { throw Error('浏览器无法保存自制配方，请检查本机存储空间。'); }
+      refreshRecipePanels();
+    }
+    return value;
+  };
+  return navigator.locks ? navigator.locks.request(RECIPE_BOOK_KEY, signal ? {signal} : {}, update) : update();
+}
+function selectRecipe(select, target, id, recipe) {
+  recipes.set(id, recipe);
+  appendRecipeOption(select, id);
+  for (const option of document.querySelectorAll('#food option, .item-food option')) {
+    if (recipes.has(option.value)) option.text = portionFoodName(option.value);
+  }
+  if (select.value !== id && target.value) {
+    target.value = '';
+    target.dispatchEvent(new Event('input', {bubbles:true}));
+  }
+  select.value = id;
+  select.dispatchEvent(new Event('change', {bubbles:true}));
+  message('自制配方已选用，请填写本次食用克数。');
+}
+function recipeOptions(selected) {
+  const labels = new Map();
+  const add = (id, label) => {
+    if (!labels.has(id) && label) labels.set(id, {id, name:label.name, package_label:label,
+      source_label:'包装标签 · ' + window.foodPackageLabels.productSpec(label)});
+  };
+  const addFromRecipe = recipe => {
+    for (const {class_name, package_label} of recipe?.ingredients || []) add(class_name, package_label);
+  };
+  addFromRecipe(recipes.get(selected));
+  for (const [id, label] of packageLabels) add(id, label);
+  const entries = readMealLog();
+  for (const {id, label} of window.foodPackageLabels.diaryLabels(entries)) add(id, label);
+  try { for (const {recipe} of listSavedRecipes()) addFromRecipe(recipe); }
+  catch { /* The saved recipes panel reports storage errors. */ }
+  return [...recipeFoodLibrary(), ...labels.values()];
+}
+function recipePanel(select, target) {
+  return window.recipeBuilder?.({
+    selectId: select.id, foods: () => recipeOptions(select.value), getRecipe: () => recipes.get(select.value),
+    isBusy: () => busy || !info, describeRecipe:recipeSpec,
+    listSaved: listSavedRecipes,
+    async onSelectSaved(id) {
+      const saved = listSavedRecipes().find(record => record.id === id);
+      if (busy || !select.isConnected || !saved) throw Error('配方已被移除或当前暂不可用。');
+      selectRecipe(select, target, id, saved.recipe);
+    },
+    async onRemoveSaved(id) {
+      if (busy || !select.isConnected || !recipeId(id)) return;
+      await changeRecipeBook(records => ({entries:records.filter(record => record?.id !== id)}));
+    },
+    async onUse(recipe) {
+      const current = recipes.get(select.value);
+      const candidateId = current && JSON.stringify(current) === JSON.stringify(recipe) ? select.value
+        : 'recipe_' + crypto.randomUUID().replaceAll('-', '');
+      const operation = beginOperation('正在核对配方食材和成品净重…');
+      try {
+        const result = await post('/api/estimate', {class_name:candidateId, grams:Math.min(1, recipe.yield_grams), recipe}, operation);
+        if (!currentOperation(operation) || !select.isConnected) throw Error('配方核对已取消，请重试。');
+        const verified = readRecipe(result.recipe);
+        if (result.class_name !== candidateId || !verified) throw Error('没有收到可采用的配方，请重试。');
+        const signature = JSON.stringify(verified);
+        const id = await changeRecipeBook(records => {
+          if (!currentOperation(operation) || !select.isConnected) throw Error('配方核对已取消，请重试。');
+          const existing = records.find(record => recipeId(record?.id) && JSON.stringify(readRecipe(record.recipe)) === signature);
+          if (existing) return {value:existing.id};
+          return {entries:[...records, {id:candidateId, recipe:verified}], value:candidateId};
+        }, operation.controller.signal);
+        if (!currentOperation(operation) || !select.isConnected) throw Error('配方已保存，可从我的配方选用。');
+        selectRecipe(select, target, id, verified);
+      } catch (error) {
+        if (currentOperation(operation)) message(error.message, true);
+        throw error;
+      } finally { finishOperation(operation); }
+    },
+  }) ?? document.createDocumentFragment();
+}
+function nutritionInput(id, saved) {
+  if (window.foodPackageLabels?.isId(id)) {
+    const label = saved ? saved.package_label : packageLabels.get(id);
+    return label ? {package_label: label} : {};
+  }
+  if (recipeId(id)) {
+    const recipe = saved ? savedRecipe(saved) : recipes.get(id);
+    return recipe ? {recipe} : {};
+  }
+  return {};
 }
 function namedReferences(names) {
   return chineseMenu().filter(food => names.has(food.name) || names.has(food.name.replace(/（香港参考）$/, ''))
@@ -215,10 +394,11 @@ function refreshControls() {
   $('addManualItem').disabled = busy || !info || items.length >= MAX_ITEMS;
   $('openPlateScale').disabled = busy || !items.some(canWeighItem);
   plateTotal?.refresh();
+  plateLeftovers?.refresh();
+  refreshLeftoverDraft();
   $('estimateMeal').disabled = busy || !items.length || !info || draft.length > 0 || !!editingId;
-  $('saveMeal').disabled = busy || savingMealModes.has('multi') || !lastMealEstimate;
-  $('saveSingleMeal').disabled = busy || savingMealModes.has('single') || !lastSingleEstimate;
-  for (const button of $('mealLogList').querySelectorAll('.meal-log-reuse, .meal-log-edit')) button.disabled = busy || !info;
+  refreshMealSaveButtons();
+  for (const button of $('mealLogList').querySelectorAll('.meal-log-reuse, .meal-log-edit, .meal-log-retime')) button.disabled = busy || !info;
   $('mergeItems').disabled = busy || selectedGroups.size < 2 || draft.length > 0 || !!editingId;
   $('cancelRequest').hidden = !busy;
   $('cancelRequest').disabled = !activeOperation;
@@ -229,9 +409,12 @@ function refreshControls() {
   for (const control of $('mealItems').querySelectorAll('input, select, button')) control.disabled = busy;
   for (const control of $('singleMenu').querySelectorAll('input, select, button')) control.disabled = busy;
   for (const button of document.querySelectorAll('.apply-serving')) button.disabled = busy || !button.dataset.grams;
+  for (const button of document.querySelectorAll('.weighed-history-use')) button.disabled = busy;
   for (const helper of document.querySelectorAll('.scale-reading')) helper.dispatchEvent(new Event('scalecontrols'));
   for (const helper of document.querySelectorAll('.piece-weights')) helper.dispatchEvent(new Event('piececontrols'));
+  for (const helper of document.querySelectorAll('.recipe-servings')) helper.dispatchEvent(new Event('recipeservingscontrols'));
   for (const helper of document.querySelectorAll('.package-label')) helper.dispatchEvent(new Event('packagelabelcontrols'));
+  refreshRecipePanels();
   if (!busy) {
     for (const row of $('mealItems').children) {
       const item = items.find(item => item.id === row.dataset.id);
@@ -355,12 +538,14 @@ function populateSingleClasses() {
   const previousUsda = usdaEntry(old);
   if (previousUsda) $('food').add(activeUsdaOption(previousUsda));
   appendPackageOption($('food'), old);
+  appendRecipeOption($('food'), old);
   $('food').value = [...$('food').options].some(option => option.value === old) ? old : '';
   if (profile() !== 'food101' && chineseMenu().length) {
     $('singleMenu').append(menuSearch($('food'), $('grams'), () => imagePredictions));
   }
   $('singleMenu').append(usdaServingChoices($('food'), $('grams')));
   $('singleMenu').append(packagePanel($('food'), $('grams')));
+  $('singleMenu').append(recipePanel($('food'), $('grams')));
   syncPersonalPortion($('singlePersonal'), $('food'), $('grams'));
 }
 
@@ -402,18 +587,44 @@ function servingApplyButton(select, target, className) {
   return button;
 }
 
+function servingMatchesFood(state, id) {
+  return !state.servingFood || state.servingFood === id
+    || (state.portionMethod === 'serving' && id === usdaEntry(state.servingFood)?.base_class_name);
+}
+
 function trackServingSource(select, grams, state) {
   grams.addEventListener('input', event => {
+    plateLeftovers?.forget(state);
+    delete state.leftoverWeights;
     state.servingFood = event.detail?.servingFood || '';
     state.portionMethod = grams.value ? event.detail?.portionMethod || 'entered' : '';
+    state.weighedHistoryKey = event.detail?.weighedHistoryKey || '';
     state.pieceWeight = state.portionMethod === 'piece_weight' ? event.detail.pieceWeight : null;
+    if (state.recipeServings && state.portionMethod !== 'recipe_servings') {
+      (grams.closest('.meal-item') || $('singleForm'))?.querySelector('.recipe-servings')
+        ?.dispatchEvent(new Event('recipeservingsclear'));
+    }
+    state.recipeServings = state.portionMethod === 'recipe_servings' ? event.detail?.recipeServings : null;
   });
   select.addEventListener('change', () => {
-    if (!state.servingFood || select.value === state.servingFood) return;
-    if (state.portionMethod === 'serving' && select.value === usdaEntry(state.servingFood)?.base_class_name) return;
+    plateLeftovers?.forget(state);
+    if (servingMatchesFood(state, select.value)) return;
     grams.value = '';
     grams.dispatchEvent(new Event('input', {bubbles: true}));
   });
+}
+
+function matchesWeighedNutrition(id, record) {
+  if (window.foodPackageLabels.isId(id)) {
+    return JSON.stringify(window.foodPackageLabels.recordedLabel(record)) === JSON.stringify(packageLabels.get(id));
+  }
+  if (recipeId(id)) return JSON.stringify(savedRecipe(record)) === JSON.stringify(recipes.get(id));
+  return true;
+}
+
+function recipePartsFor(portion, id, grams, recipe = recipes.get(id)) {
+  return portion?.portionMethod === 'recipe_servings' && portion.servingFood === id && recipe
+    && window.recipeServings?.grams(portion.recipeServings, recipe) === grams ? portion.recipeServings : null;
 }
 
 function syncPersonalPortion(slot, select, target, item) {
@@ -422,6 +633,38 @@ function syncPersonalPortion(slot, select, target, item) {
   slot.dataset.food = id; slot.replaceChildren(); slot.hidden = !id;
   if (!id) return;
   const inactive = () => busy || !slot.isConnected || select.value !== id || target.hidden;
+  const state = item || singlePortion;
+  const recipe = recipes.get(id);
+  if (recipe && window.recipeServings) slot.append(window.recipeServings.guide({
+    targetId:target.id, recipe, isBusy:() => busy,
+    previous:state.portionMethod === 'recipe_servings' && state.servingFood === id ? state.recipeServings : null,
+    onApply(record, grams) {
+      if (inactive()) return;
+      target.value = String(grams);
+      target.dispatchEvent(new CustomEvent('input', {bubbles:true,
+        detail:{servingFood:id, portionMethod:'recipe_servings', recipeServings:record}}));
+      target.focus();
+    },
+  }));
+  if (window.weighedHistory) slot.append(window.weighedHistory.guide({
+    foodId:id, name:foodName(id), readDiary:readMealLog, isBusy:() => busy,
+    getCutoff:() => $('mealTimeMode').value === 'custom' ? recordingTime.cutoff() : undefined,
+    matchesNutrition: record => matchesWeighedNutrition(id, record),
+    getApplied: () => state.servingFood === id && state.portionMethod === 'history_portion' && state.weighedHistoryKey,
+    onApply(record) {
+      if (inactive()) return;
+      target.value = String(record.grams);
+      target.dispatchEvent(new CustomEvent('input', {bubbles:true,
+        detail:{servingFood:id, portionMethod:'history_portion', weighedHistoryKey:record.key}}));
+      target.focus();
+      message('已填入' + foodName(id) + '上次实称的份量，请核对本餐的实际食用量。');
+    },
+    onExpired() {
+      target.value = '';
+      target.dispatchEvent(new Event('input', {bubbles:true}));
+      message('所引用的实称记录已变更，或不早于本餐时间，请重新核对份量。');
+    },
+  }));
   slot.append(window.personalPortionGuide({
     foodId:id, name:foodName(id), isBusy:inactive,
     getMealPhoto() {
@@ -581,13 +824,13 @@ function menuSearch(select, target, predictions) {
   const field = element('input', 'menu-query');
   field.id = select.id + '-menu'; field.maxLength = 80;
   const label = element('label', '', '参考菜名'); label.htmlFor = field.id;
-  field.placeholder = '例如：米饭、虾饺、皮蛋瘦肉粥';
+  field.placeholder = '例如：米饭、虾饺、鸡蛋';
   const match = menuEntry(select.value);
   if (match) field.value = match.name;
   const category = element('select','menu-category');
   category.id = select.id + '-menu-category';
   category.append(new Option('全部类别',''));
-  const categories = new Set(chineseMenu().map(food => food.category).filter(Boolean));
+  const categories = new Set(searchableMenu().map(food => food.category).filter(Boolean));
   for (const title of categories) category.append(new Option(title,title));
   category.hidden = !categories.size;
   const categoryLabel = element('label','','类别'); categoryLabel.htmlFor = category.id;
@@ -667,7 +910,7 @@ function menuSearch(select, target, predictions) {
   select.addEventListener('change', updateSample);
   if (select === $('food')) singleMenuUpdate = updateSample;
   updateSample();
-  const queryIndex = chineseMenu().map(food => ({food, name:searchKey(food.name),
+  const queryIndex = searchableMenu().map(food => ({food, name:searchKey(food.name),
     other:(food.search_names || []).map(searchKey)}));
   const updateMatches = () => {
     const input = field.value.trim(), query = searchKey(input);
@@ -748,18 +991,18 @@ function menuSearch(select, target, predictions) {
   details.addEventListener('platecandidates', showCandidates);
   use.addEventListener('click', () => {
     if (busy) return;
-    const picked = chineseMenu().find(food => food.name === field.value.trim());
+    const picked = searchableMenu().find(food => food.name === field.value.trim());
     if (!picked) { feedback.textContent = '请从列表中选择与实际做法相符的菜品。'; return; }
     adoptReference(picked);
   });
-  details.append(element('summary', '', '查找有营养来源的中餐'), label, field, suggestions,
+  details.append(element('summary', '', '查找有营养来源的菜品和食材'), label, field, suggestions,
     categoryLabel, category, searchCount, matches, more, use, feedback);
   const content = document.createDocumentFragment();
   content.append(exactChoices, details, preview, sample, serving, photos.panel);
   return content;
 }
 
-function scaleReading(target) {
+function scaleReading(select, target) {
   const details = element('details','scale-reading');
   const mode = element('select','scale-mode');
   mode.id = target.id + '-scale-mode';
@@ -789,7 +1032,7 @@ function scaleReading(target) {
   const update = () => {
     const net = netWeight();
     mode.disabled = gross.input.disabled = base.input.disabled = busy;
-    use.disabled = busy || net === null;
+    use.disabled = busy || net === null || !select.value || select.value === '__excluded__';
     result.textContent = net !== null ? `可食重量 ${gramReading.format(net)} 克`
       : gross.input.value && base.input.value ? '请核对读数，差值需大于 0 克且不超过 5000 克。' : '';
   };
@@ -807,9 +1050,9 @@ function scaleReading(target) {
   });
   use.addEventListener('click', () => {
     const grams = netWeight();
-    if (busy || grams === null || target.disabled || target.hidden) return;
+    if (busy || grams === null || target.disabled || target.hidden || !select.value || select.value === '__excluded__') return;
     target.value = String(grams);
-    target.dispatchEvent(new CustomEvent('input',{bubbles:true, detail:{portionMethod:'scale_net'}}));
+    target.dispatchEvent(new CustomEvent('input',{bubbles:true, detail:{servingFood:select.value, portionMethod:'scale_net'}}));
     details.open = false;
     target.focus();
   });
@@ -821,7 +1064,7 @@ const plateScaleDialog = $('plateScaleDialog');
 let plateScaleRevision = 0;
 
 function canWeighItem(item) {
-  return Boolean(item.className && (nutritionReady(item.className) || item.className.startsWith('open_food_')));
+  return !notEaten(item) && Boolean(item.className && (nutritionReady(item.className) || item.className.startsWith('open_food_')));
 }
 
 function scaleHundredths(input) {
@@ -836,7 +1079,7 @@ function appendPlateScaleStep() {
   dish.id = 'plate-scale-dish-' + n; reading.id = 'plate-scale-reading-' + n;
   dish.add(new Option('选择本次称的菜品', ''));
   items.forEach((item, i) => {
-    if (canWeighItem(item)) dish.add(new Option(`菜品 ${i + 1} · ${foodName(item.className)}${item.status === 'excluded' ? '（暂不计热量）' : ''}`, item.id));
+    if (canWeighItem(item)) dish.add(new Option(`菜品 ${i + 1} · ${portionFoodName(item.className)}${item.status === 'excluded' ? '（暂不计热量）' : ''}`, item.id));
   });
   reading.type = 'number'; reading.min = '0'; reading.step = 'any'; reading.inputMode = 'decimal';
   for (const [control, title] of [[dish, `第 ${n} 次称哪道菜`], [reading, '操作后秤读数（克）']]) {
@@ -878,7 +1121,7 @@ function previewPlateScale() {
   } else if (valid && totals.size) {
     const lines = [...totals].map(([item, weight]) => {
       const old = item.grams && Number(item.grams) !== weight / 100 ? `（原填 ${item.grams} 克）` : '';
-      return `菜品 ${items.indexOf(item) + 1} · ${foodName(item.className)}　${gramReading.format(weight / 100)} 克${old}`;
+      return `菜品 ${items.indexOf(item) + 1} · ${portionFoodName(item.className)}　${gramReading.format(weight / 100)} 克${old}`;
     });
     summary.textContent = '将填入以下实称份量：\n' + lines.join('\n');
   } else summary.textContent = '选好菜品并填入前后两次读数，即可核对份量。';
@@ -911,7 +1154,7 @@ $('plateScaleApply').addEventListener('click', () => {
   const totals = previewPlateScale();
   if (!totals) return;
   for (const [item, weight] of totals) {
-    item.grams = String(weight / 100); item.servingFood = ''; item.portionMethod = 'plate_scale'; item.confirmed = false;
+    item.grams = String(weight / 100); item.servingFood = item.className; item.portionMethod = 'plate_scale'; item.confirmed = false;
   }
   plateScaleDialog.close(); changed(); renderItems(); drawRegions();
   message(`已填入 ${totals.size} 道菜的实称份量。请逐项核对后再合计热量。`);
@@ -919,9 +1162,9 @@ $('plateScaleApply').addEventListener('click', () => {
 
 const plateTotal = window.plateTotalGuide?.({
   launcher: $('openPlateTotal'),
-  readOnly: () => busy || !info || !multi() || draft.length > 0 || Boolean(editingId),
+  readOnly: () => busy || !info || !multi() || draft.length > 0 || Boolean(editingId) || items.some(notEaten),
   draft: () => ({version: revision, rows: items.map(item => ({
-    id: item.id, className: item.className, name: foodName(item.className),
+    id: item.id, className: item.className, name: portionFoodName(item.className),
     grams: item.grams, method: item.portionMethod,
   }))}),
   async reconcile(payload, signal) {
@@ -940,6 +1183,7 @@ const plateTotal = window.plateTotalGuide?.({
       if (!alreadyWeighed) {
         item.portionMethod = row.method === 'weighed' ? 'plate_measured' : row.method;
         delete item.pieceWeight;
+        delete item.recipeServings;
       }
       item.grams = String(row.grams);
       item.servingFood = item.className;
@@ -952,6 +1196,138 @@ const plateTotal = window.plateTotalGuide?.({
     changed(); renderItems(); drawRegions();
     message('已填入核对后的克数，请逐项确认菜品和份量。');
   },
+});
+
+function notEaten(item) { return item.status === 'excluded' && item.reason === 'not_eaten'; }
+
+function leftoverReadings(item) {
+  if (item?.portionMethod !== 'leftover_difference' || !item.leftoverWeights) return null;
+  return window.plateLeftovers?.consumed(item.leftoverWeights) === Number(item.grams) ? item.leftoverWeights : null;
+}
+
+const plateLeftovers = window.plateLeftovers?.create({
+  launcher: $('openPlateLeftovers'),
+  readOnly: () => busy || !info || !multi() || draft.length > 0 || Boolean(editingId),
+  draft: () => ({version: revision, rows: items.map(item => ({
+    key: item, id: item.id, className: item.className, name: portionFoodName(item.className),
+    grams: item.grams, method: item.portionMethod, readings: leftoverReadings(item),
+    notEaten: notEaten(item), excluded: item.status === 'excluded',
+    eligible: (item.status !== 'excluded' || notEaten(item)) && nutritionReady(item.className),
+  }))}),
+  onHold(count) {
+    message(count ? `已暂存 ${count} 道菜的读数。餐后在本页再次打开“餐前减餐后”即可继续。` : '已清空本页暂存的读数。');
+  },
+  persist: saveLeftoverDraft,
+  apply(updates) {
+    for (const update of updates) {
+      const item = items.find(row => row.id === update.id);
+      item.grams = update.grams > 0 ? String(update.grams) : '';
+      item.status = update.grams > 0 ? 'included' : 'excluded';
+      item.reason = update.grams > 0 ? '' : 'not_eaten';
+      if (notEaten(item)) selectedGroups.delete(item.id);
+      item.servingFood = item.className;
+      item.portionMethod = 'leftover_difference';
+      item.leftoverWeights = update.readings;
+      delete item.pieceWeight;
+      item.confirmed = false;
+    }
+    changed(); renderItems(); drawRegions();
+    const hasZero = updates.some(row => row.grams === 0);
+    message(hasZero ? '零克菜品已标为未食用。确认已吃菜品后即可合计。'
+      : '已填入实际食用克数，请确认更改过的菜品和份量。');
+  },
+});
+
+function readLeftoverDraft() {
+  try {
+    const saved = JSON.parse(localStorage.getItem(LEFTOVER_DRAFT_KEY));
+    if (saved?.version !== 1 || typeof saved.id !== 'string' || !Array.isArray(saved.rows)
+        || saved.rows.length < 2 || saved.rows.length > MAX_ITEMS) return null;
+    if (!saved.rows.every(row => row && typeof row.class_name === 'string'
+        && typeof row.name === 'string' && row.name.length <= 160
+        && ['included', 'excluded'].includes(row.status) && typeof row.reason === 'string' && row.reason.length <= 200
+        && (row.grams === null || (Number.isFinite(row.grams) && row.grams > 0 && row.grams <= 5000))
+        && (!row.readings || window.plateLeftovers?.validSavedReadings(row.readings)))) return null;
+    return saved.rows.some(row => row.readings?.before != null || row.readings?.after != null) ? saved : null;
+  } catch { return null; }
+}
+function refreshLeftoverDraft() {
+  const existing = readLeftoverDraft();
+  $('savedPlateLeftovers').hidden = !existing;
+  $('resumePlateLeftovers').disabled = busy || !info;
+  $('removePlateLeftovers').disabled = busy;
+}
+function changeLeftoverDraft(before, update, signal) {
+  const changed = () => {
+    signal?.throwIfAborted();
+    if (readLeftoverDraft()?.id !== before?.id) throw Error('另一标签页刚更新了称量草稿，请重新操作。');
+    update();
+    refreshLeftoverDraft();
+  };
+  return navigator.locks ? navigator.locks.request(LEFTOVER_DRAFT_KEY, signal ? {signal} : {}, changed) : changed();
+}
+async function saveLeftoverDraft(pairs, signal) {
+  const before = readLeftoverDraft(), version = revision;
+  if (before && !window.confirm('替换上次保存的称量草稿？')) return false;
+  const readings = new Map(pairs.map(({id, before, after}) => [id, {before, after}]));
+  const rows = items.map(item => {
+    const grams = Number(item.grams);
+    return {class_name:item.className, name:foodName(item.className), status:item.status, reason:item.reason,
+      grams:grams > 0 && grams <= 5000 ? grams : null, readings:readings.get(item.id) || null,
+      ...nutritionInput(item.className)};
+  });
+  const source = {version:1, id:crypto.randomUUID(), rows};
+  await changeLeftoverDraft(before, () => {
+    if (version !== revision || !multi()) throw Error('菜品列表已变更，请重新核对称量草稿。');
+    try { localStorage.setItem(LEFTOVER_DRAFT_KEY, JSON.stringify(source)); }
+    catch { throw Error('浏览器无法保存称量草稿，请检查本机存储空间。'); }
+  }, signal);
+  if (!signal.aborted) message('称量草稿已存到本机。重开网页后可从混盘继续填写。');
+  return true;
+}
+$('resumePlateLeftovers').addEventListener('click', () => {
+  const saved = readLeftoverDraft();
+  if (!plateLeftovers || !info || busy || !saved) return;
+  const rows = saved.rows.map(row => {
+    const label = window.foodPackageLabels.isId(row.class_name) && window.foodPackageLabels.read(row.package_label);
+    const recipe = savedRecipe(row);
+    const custom = row.class_name.startsWith('open_food_') && !nutritionReady(row.class_name);
+    const available = !row.class_name || label || recipe || custom || foodEntry(row.class_name);
+    return {row, label, recipe, custom, available};
+  });
+  if (rows.some(({row, label, recipe, available}) => !available || ((row.readings?.before != null || row.readings?.after != null)
+      && !(label || recipe || nutritionReady(row.class_name))))) {
+    message('草稿的营养来源已变化，暂时无法恢复。', true); return;
+  }
+  const names = rows.filter(entry => entry.custom)
+    .map(({row}) => ({id:row.class_name, name:row.name, nutrition_ready:false}));
+  let restoredNames;
+  try { restoredNames = mergedOpenCatalog(names, true); }
+  catch { message('草稿中的菜名资料已损坏。', true); return; }
+  if (!prepareNewMeal('继续称量会替换当前照片和菜品。要载入已保存的草稿吗？')) return;
+  if (restoredNames.length) { openFoodCatalog = restoredNames; populateSingleClasses(); }
+  const pairs = [];
+  items = rows.map(({row, label, recipe}) => {
+    const className = row.class_name;
+    if (label) packageLabels.set(className, label);
+    if (recipe) recipes.set(className, recipe);
+    const item = makeItem(newItemId(), [], className);
+    item.status = row.status; item.reason = row.reason;
+    if (row.grams !== null && !notEaten(item)) { item.grams = String(row.grams); item.portionMethod = 'draft_portion'; }
+    if (row.readings) pairs.push({id:item.id, ...row.readings});
+    return item;
+  });
+  changed(); renderItems(); drawRegions();
+  plateLeftovers.restore(pairs);
+  message('已载入菜名、旧克数和称量读数。补齐读数后可计算本次实吃量。');
+});
+$('removePlateLeftovers').addEventListener('click', async () => {
+  const saved = readLeftoverDraft();
+  if (busy || !saved || !window.confirm('移除保存的称量草稿？')) return;
+  try {
+    await changeLeftoverDraft(saved, () => localStorage.removeItem(LEFTOVER_DRAFT_KEY));
+    message('已移除保存的称量草稿。');
+  } catch (error) { message(error.message, true); }
 });
 
 function foodOption(food) {
@@ -1006,23 +1382,59 @@ async function encodedImage(selectedFile) {
 function kcal(result) {
   return (result.kcal_low === result.kcal_high ? result.kcal_low.toFixed(1) : result.kcal_low.toFixed(1) + '–' + result.kcal_high.toFixed(1)) + ' 千卡';
 }
-const localDateKey = date => date.getFullYear() + '-' + String(date.getMonth() + 1).padStart(2, '0') + '-' + String(date.getDate()).padStart(2, '0');
+const localDateKey = date => window.mealTiming.localMinute(date).slice(0, 10);
+const recordingTime = window.mealTiming.create(userChange => {
+  if (userChange) for (const saved of savedMealDrafts.values()) saved.justSaved = null;
+  window.weighedHistory?.refresh(readMealLog());
+  refreshMealSaveButtons();
+});
+const logTimeEditor = window.mealTiming.editor({
+  changeLog:changeMealLog, report:mealLogStatus,
+  onSaved(date) {
+    mealLogDate = date;
+    renderMealLog();
+    mealLogStatus('进餐时间和餐别已保存，当前显示 ' + date + ' 的记录。');
+  },
+});
+function refreshMealSave(mode, estimate, button, note) {
+  const saved = savedMealDrafts.get(mode);
+  const today = localDateKey(new Date());
+  const duplicate = estimate && saved?.key === estimate.draftKey &&
+    ((recordingTime.defaultTime() && saved.justSaved === estimate)
+      || saved.occurrences.some(item => recordingTime.matchesOccurrence(item, today)));
+  button.disabled = busy || savingMealModes.has(mode) || !estimate || duplicate;
+  const suffix = '当前份量已保存到饮食记录。';
+  if (duplicate && !note.textContent.endsWith(suffix)) note.textContent += suffix;
+  if (!duplicate && note.textContent.endsWith(suffix)) note.textContent = note.textContent.slice(0, -suffix.length);
+}
+function refreshMealSaveButtons() {
+  refreshMealSave('multi', lastMealEstimate, $('saveMeal'), $('mealNote'));
+  refreshMealSave('single', lastSingleEstimate, $('saveSingleMeal'), $('note'));
+}
 function mealLogKcal(low, high) {
   return (low === high ? low.toFixed(1) : low.toFixed(1) + '–' + high.toFixed(1)) + ' 千卡';
+}
+function recentMeals(entries) {
+  if (entries.length <= 200) return entries;
+  const newest = entries.map((entry, index) => ({index, time:Date.parse(entry.at)}))
+    .sort((a, b) => b.time - a.time || b.index - a.index).slice(0, 200);
+  const keep = new Set(newest.map(item => item.index));
+  return entries.filter((entry, index) => keep.has(index));
 }
 function readMealLog() {
   try {
     const entries = JSON.parse(localStorage.getItem(MEAL_LOG_KEY) || '[]');
     if (!Array.isArray(entries)) return [];
-    return entries.filter(entry => entry && typeof entry.id === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(entry.date)
+    return recentMeals(entries.filter(entry => entry && typeof entry.id === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(entry.date)
       && typeof entry.at === 'string' && Number.isFinite(Date.parse(entry.at))
       && Number.isFinite(entry.kcal_low) && Number.isFinite(entry.kcal_high)
       && 0 <= entry.kcal_low && entry.kcal_low <= entry.kcal_high
-      && Array.isArray(entry.items)).slice(-200);
+      && Array.isArray(entry.items)));
   } catch { return []; }
 }
 function writeMealLog(entries) {
-  localStorage.setItem(MEAL_LOG_KEY, JSON.stringify(entries.slice(-200)));
+  localStorage.setItem(MEAL_LOG_KEY, JSON.stringify(entries));
+  window.weighedHistory?.refresh(readMealLog());
 }
 function changeMealLog(mutate) {
   const update = () => {
@@ -1031,18 +1443,44 @@ function changeMealLog(mutate) {
   };
   return navigator.locks ? navigator.locks.request(MEAL_LOG_KEY, update) : update();
 }
+function portionIdentity(portion) {
+  const method = portion.portionMethod || '';
+  const evidence = {
+    history_portion: portion.weighedHistoryKey,
+    leftover_difference: leftoverReadings(portion),
+    piece_weight: portion.pieceWeight,
+    recipe_servings: portion.recipeServings,
+  };
+  return [method, evidence[method] ?? null];
+}
 function mealLogEstimate(result, key, excludedCount = 0) {
   const estimates = result.items ?? [result];
   if (!estimates.length) return null;
   return {
     draftKey: key, kcal_low: result.kcal_low, kcal_high: result.kcal_high, grams: result.grams,
     partial: Boolean(result.is_partial), excluded_count: excludedCount,
-    items: estimates.map(({id, class_name, name_zh, grams, kcal_low, kcal_high, package_label}) => {
+    ...(result.not_eaten?.length ? {not_eaten: result.not_eaten.map(({id}) => {
+      const index = items.findIndex(item => item.id === id);
+      const item = items[index];
+      return {class_name: item.className || null, name: item.className ? foodName(item.className) : `菜品 ${index + 1}`, grams: 0,
+        ...(leftoverReadings(item) ? {portion_method:'leftover_difference', leftover_weights:{...item.leftoverWeights}} : {})};
+    })} : {}),
+    weighedHistoryKeys: estimates.flatMap(({id, class_name}) => {
+      const portion = result.items ? items.find(item => item.id === id) : singlePortion;
+      return portion?.portionMethod === 'history_portion' && portion.weighedHistoryKey
+        ? [{id: class_name, key: portion.weighedHistoryKey}] : [];
+    }),
+    items: estimates.map(({id, class_name, name_zh, grams, kcal_low, kcal_high, package_label, recipe}) => {
       const portion = result.items ? items.find(item => item.id === id) : singlePortion;
       const method = portion?.portionMethod;
+      const parts = recipePartsFor(portion, class_name, grams, recipe);
       return {class_name, name:name_zh, grams, kcal_low, kcal_high,
         ...(package_label ? {package_label} : {}),
-        ...(portionMethodLabels.has(method) ? {portion_method:method} : {}),
+        ...(recipe ? {recipe} : {}),
+        ...(portionMethodLabels.has(method) ? {portion_method:method === 'recipe_servings' && !parts ? 'entered' : method} : {}),
+        ...(parts ? {recipe_servings:{...parts}} : {}),
+        ...(method === 'leftover_difference' && leftoverReadings(portion)
+          ? {leftover_weights:{...portion.leftoverWeights}} : {}),
         ...(method === 'piece_weight' && window.pieceWeights?.grams(portion.pieceWeight) === grams
           ? {piece_weight:{...portion.pieceWeight}} : {})};
     }),
@@ -1051,8 +1489,14 @@ function mealLogEstimate(result, key, excludedCount = 0) {
 function renderMealLog() {
   const today = localDateKey(new Date());
   const stored = readMealLog();
+  const byId = new Map(stored.map(entry => [entry.id, entry]));
   for (const [mode, saved] of savedMealDrafts) {
-    if (!stored.some(entry => entry.id === saved.id)) savedMealDrafts.delete(mode);
+    saved.occurrences = saved.occurrences.filter(item => byId.has(item.id));
+    for (const item of saved.occurrences) {
+      const entry = byId.get(item.id);
+      item.minute = window.mealTiming.recordedMinute(entry); item.type = entry.meal_type || '';
+    }
+    if (!saved.occurrences.length) savedMealDrafts.delete(mode);
   }
   const dates = [...new Set([today, ...stored.map(entry => entry.date)])].sort().reverse();
   if (!dates.includes(mealLogDate) || mealLogDate === today) mealLogDate = '';
@@ -1061,6 +1505,7 @@ function renderMealLog() {
   select.replaceChildren(...dates.map(day => new Option(day === today ? '今天 · ' + day : day, day)));
   select.value = date;
   const entries = stored.filter(entry => entry.date === date);
+  logTimeEditor.reconcile(entries);
   if (mealLogEdit) {
     const current = entries.find(entry => entry.id === mealLogEdit.entry.id);
     if (JSON.stringify(current) !== mealLogEdit.snapshot) {
@@ -1076,10 +1521,12 @@ function renderMealLog() {
       + (partial ? `其中 ${partial} 餐仍有未估算的食物。` : '')
     : '这一天尚未保存记录。';
   $('clearMealLog').hidden = date !== today || !entries.length;
-  $('mealLogList').replaceChildren(...entries.slice().reverse().map(entry => {
+  const chronological = entries.slice().reverse().sort((a, b) => Date.parse(b.at) - Date.parse(a.at));
+  $('mealLogList').replaceChildren(...chronological.map(entry => {
     const row = element('li', 'meal-log-entry');
-    const time = new Date(entry.at).toLocaleTimeString('zh-CN', {hour: '2-digit', minute: '2-digit'});
-    const head = element('strong', '', time + ' · ' + (entry.partial ? '部分 ' : '') + mealLogKcal(entry.kcal_low, entry.kcal_high));
+    const time = window.mealTiming.recordedMinute(entry).slice(11);
+    const heading = [time, window.mealTiming.typeLabel(entry.meal_type), (entry.partial ? '部分 ' : '') + mealLogKcal(entry.kcal_low, entry.kcal_high)];
+    const head = element('strong', '', heading.filter(Boolean).join(' · '));
     const actions = element('div', 'actions meal-log-actions');
     const reuse = element('button', 'secondary meal-log-reuse', '复用到新一餐');
     reuse.type = 'button'; reuse.dataset.id = entry.id; reuse.disabled = busy || !info;
@@ -1093,7 +1540,10 @@ function renderMealLog() {
       edit.setAttribute('aria-label', `修改 ${time} 的餐食份量`);
       actions.append(edit);
     }
-    actions.append(reuse);
+    const retime = element('button', 'secondary meal-log-retime', '修改时间和餐别');
+    retime.type = 'button'; retime.dataset.id = entry.id; retime.disabled = busy;
+    retime.setAttribute('aria-label', '修改 ' + time + ' 的进餐时间和餐别');
+    actions.append(retime, reuse);
     if (info && reusableMealItems(entry).some(item => item.grams !== null)) {
       const portions = element('button', 'secondary meal-log-reuse', '带入上次份量');
       portions.type = 'button'; portions.dataset.id = entry.id; portions.dataset.portions = 'true';
@@ -1106,11 +1556,31 @@ function renderMealLog() {
       if (typeof item?.name !== 'string') continue;
       const weight = Number.isFinite(item.grams) ? ` · ${gramReading.format(item.grams)} 克` : '';
       const subtotal = entry.items.length > 1 && editableLogItem(item) ? ' · ' + mealLogKcal(item.kcal_low, item.kcal_high) : '';
-      const origin = item.portion_method === 'piece_weight' && Number.isFinite(item.grams) && window.pieceWeights?.grams(item.piece_weight) === item.grams
+      let origin = item.portion_method === 'piece_weight' && Number.isFinite(item.grams) && window.pieceWeights?.grams(item.piece_weight) === item.grams
         ? window.pieceWeights.describe(item.piece_weight) : portionMethodLabels.get(item.portion_method);
+      if (item.portion_method === 'recipe_servings') {
+        origin = Number.isFinite(item.grams) && window.recipeServings?.grams(item.recipe_servings, item.recipe) === item.grams
+          ? '配方等份换算（' + window.recipeServings.describe(item.recipe_servings) + '）' : '';
+      }
+      const readings = item.portion_method === 'leftover_difference' && Number.isFinite(item.grams)
+        && window.plateLeftovers?.consumed(item.leftover_weights) === item.grams
+        ? '（' + window.plateLeftovers.description(item.leftover_weights) + '）' : '';
       const label = window.foodPackageLabels?.isId(item.class_name) && window.foodPackageLabels.read(item.package_label);
-      const source = label ? ' · ' + window.foodPackageLabels.description(label, false) : '';
-      foods.append(element('li', '', item.name + weight + subtotal + (origin ? ' · ' + origin : '') + source));
+      const recipe = item.recipe && savedRecipe(item);
+      const source = label ? ' · ' + window.foodPackageLabels.description(label, false) : recipe ? ' · ' + recipeSpec(recipe) : '';
+      const line = element('li', '', item.name + weight + subtotal + (origin ? ' · ' + origin : '') + readings + source);
+      if (recipe && recipe.ingredients.length > 2) {
+        const details = element('details');
+        details.append(element('summary', '', '查看全部配方用量'), element('p', 'muted', recipeSpec(recipe, true)));
+        line.append(details);
+      }
+      foods.append(line);
+    }
+    for (const item of Array.isArray(entry.not_eaten) ? entry.not_eaten : []) {
+      if (item?.grams !== 0 || typeof item.name !== 'string') continue;
+      const readings = item.portion_method === 'leftover_difference' && window.plateLeftovers?.consumed(item.leftover_weights) === 0
+        ? ' · 餐前与餐后净重差值（' + window.plateLeftovers.description(item.leftover_weights) + '）' : '';
+      foods.append(element('li', '', item.name + ' · 未食用（0 克）' + readings));
     }
     const pending = entry.partial
       ? (entry.excluded_count > 0 ? `（另有 ${entry.excluded_count} 份未估算）` : '（有食物未估算）') : '';
@@ -1122,16 +1592,19 @@ function renderMealLog() {
     if (info && !editable) row.append(element('p', 'muted', '这餐缺少可复核的原始营养条目，保留已记录份量。'));
     return row;
   }));
+  refreshMealSaveButtons();
 }
 function editableLogItem(item) {
-  const sourceReady = window.foodPackageLabels?.isId(item?.class_name)
-    ? Boolean(window.foodPackageLabels.read(item.package_label)) : nutritionReady(item?.class_name);
+  const id = item?.class_name;
+  const sourceReady = recipeId(id) ? Boolean(savedRecipe(item))
+    : window.foodPackageLabels?.isId(id) ? Boolean(window.foodPackageLabels.read(item.package_label)) : nutritionReady(id);
   return typeof item?.class_name === 'string' && sourceReady
     && Number.isFinite(item.grams) && item.grams > 0 && item.grams <= 5000
     && Number.isFinite(item.kcal_low) && Number.isFinite(item.kcal_high)
     && item.kcal_low >= 0 && item.kcal_low <= item.kcal_high;
 }
 function closeMealLogEdit() {
+  logTimeEditor.close();
   mealLogEdit?.controller?.abort();
   mealLogEdit = null;
   $('mealLogEdit').hidden = true;
@@ -1168,7 +1641,7 @@ async function saveMealLogEdit(event) {
   try {
     const knownItems = entry.items.flatMap((item, i) => editableLogItem(item)
       ? [{id: 'row-' + i, class_name: item.class_name, grams: i === index ? grams : item.grams, confirmed: true,
-        ...packageInput(item.class_name, item.package_label)}] : []);
+        ...nutritionInput(item.class_name, item)}] : []);
     const response = await fetch('/api/estimate-meal', {method: 'POST', signal: controller.signal,
       headers: {'Content-Type': 'application/json', 'X-Food-Token': info.token}, body: JSON.stringify({items: knownItems})});
     const result = await response.json();
@@ -1183,6 +1656,8 @@ async function saveMealLogEdit(event) {
     if (weightChanged) {
       replacement.portion_method = 'manual_edit';
       delete replacement.piece_weight;
+      delete replacement.recipe_servings;
+      delete replacement.leftover_weights;
       delete replacement.original_portion_method;
     }
     const updated = {...entry, items: entry.items.map((item, i) => {
@@ -1227,13 +1702,16 @@ async function saveMealLogEdit(event) {
   }
 }
 function reusableMealItems(entry) {
-  const available = [...catalog(), ...chineseMenu()].filter(food => food.nutrition_ready);
+  const available = [...catalog(), ...searchableMenu()].filter(food => food.nutrition_ready);
   return entry.items.slice(0, MAX_ITEMS).flatMap(item => {
     if (!item || typeof item.name !== 'string') return [];
-    let className = item.class_name, label = null;
+    let className = item.class_name, label = null, recipe = null;
     if (window.foodPackageLabels?.isId(item.class_name)) {
       label = window.foodPackageLabels.read(item.package_label);
       if (!label) return [];
+    } else if (recipeId(className)) {
+      recipe = savedRecipe(item);
+      if (!recipe) return [];
     } else if (typeof className === 'string') {
       if (!nutritionReady(className)) return [];
     } else {
@@ -1242,26 +1720,32 @@ function reusableMealItems(entry) {
       className = matches[0].id;
     }
     const grams = Number.isFinite(item.grams) && item.grams > 0 && item.grams <= 5000 ? item.grams : null;
-    return [{className, label, grams}];
+    return [{className, label, recipe, grams}];
   });
 }
-function reuseMeal(entry, withPortions) {
-  const reusable = reusableMealItems(entry);
-  if (!reusable.length) return mealLogStatus('这餐没有可对应到当前营养来源的菜品。', true);
+function prepareNewMeal(question) {
   const hasSingleDraft = Boolean($('food').value || $('grams').value);
   const currentMode = multi() ? 'multi' : 'single';
   const hasCurrentDraft = multi() ? items.length > 0 : hasSingleDraft;
   const hasOtherDraft = multi() ? hasSingleDraft : items.length > 0;
   const hasUnsavedDraft = hasCurrentDraft && savedMealDrafts.get(currentMode)?.revision !== revision;
-  if ((file || hasOtherDraft || hasUnsavedDraft)
-      && !window.confirm('复用会替换当前照片和待核对菜品。要开始新一餐吗？')) return;
-  for (const {className, label} of reusable) if (label) packageLabels.set(className, label);
+  if ((file || hasOtherDraft || hasUnsavedDraft) && !window.confirm(question)) return false;
   const photo = $('photo');
   photo.value = '';
   photo.dispatchEvent(new Event('change'));
   if (!multi()) {
     $('mode').value = 'multi';
     $('mode').dispatchEvent(new Event('change'));
+  }
+  return true;
+}
+function reuseMeal(entry, withPortions) {
+  const reusable = reusableMealItems(entry);
+  if (!reusable.length) return mealLogStatus('这餐没有可对应到当前营养来源的菜品。', true);
+  if (!prepareNewMeal('复用会替换当前照片和待核对菜品。要开始新一餐吗？')) return;
+  for (const {className, label, recipe} of reusable) {
+    if (label) packageLabels.set(className, label);
+    if (recipe) recipes.set(className, recipe);
   }
   items = reusable.map(({className, grams}) => {
     const item = makeItem(newItemId(), [], className);
@@ -1287,6 +1771,12 @@ function nutritionNote(result) {
     return `标签换算为 ${gramReading.format(result.kcal_per_100g_low)} 千卡/100 克。` + result.note;
   }
   const energy = referenceEnergy(result);
+  if (result.recipe) {
+    const batch = kcal({kcal_low:result.recipe_batch_kcal_low, kcal_high:result.recipe_batch_kcal_high});
+    const density = kcal({kcal_low:result.kcal_per_100g_low, kcal_high:result.kcal_per_100g_high});
+    return `整锅成品 ${gramReading.format(result.recipe.yield_grams)} 克，${batch}。`
+      + `每 100 克 ${density}。` + result.note;
+  }
   return (energy ? `参考热量密度 ${energy}。` : '')
     + (result.note || '基于公开营养参考值，配方不同会有差异。');
 }
@@ -1306,6 +1796,13 @@ function addSources(container, result) {
   };
   const references = result.references || [];
   for (const reference of references) append(reference.url, reference.description);
+  for (const ingredient of result.recipe_ingredients || []) {
+    container.append(element('p', 'muted recipe-source', `${ingredient.name_zh} · ${gramReading.format(ingredient.grams)} 克 · ${kcal(ingredient)}`));
+    if (ingredient.package_label) {
+      container.append(element('p', 'muted package-label-source', window.foodPackageLabels.description(ingredient.package_label, false)));
+    }
+    for (const reference of ingredient.references || []) append(reference.url, reference.description);
+  }
   for (const url of result.sources || []) {
     if (!cited.has(url)) append(url, references.length ? '补充出处' : '营养数据来源');
   }
@@ -1504,6 +2001,11 @@ function renderItems() {
   $('mealEmpty').hidden = items.length > 0;
   selectedGroups = new Set([...selectedGroups].filter(id => items.some(item => item.id === id)));
   items.forEach((item, index) => {
+    if (!servingMatchesFood(item, item.className)) {
+      item.grams = ''; item.servingFood = ''; item.portionMethod = ''; item.confirmed = false;
+      delete item.weighedHistoryKey; delete item.leftoverWeights; delete item.pieceWeight; delete item.recipeServings;
+      plateLeftovers?.forget(item);
+    }
     const row = element('article', 'meal-item');
     row.dataset.id = item.id; row.style.borderLeftColor = colors[index % colors.length];
     const heading = element('div', 'item-heading');
@@ -1594,6 +2096,7 @@ function renderItems() {
     const selectedUsda = usdaEntry(item.className);
     if (selectedUsda) select.add(activeUsdaOption(selectedUsda));
     appendPackageOption(select, item.className);
+    appendRecipeOption(select, item.className);
     select.add(new Option('不支持 / 无法确认，暂不估算', '__excluded__'));
     select.value = item.status === 'excluded' && !item.className ? '__excluded__' : item.className;
     const deferLabel = element('label', 'item-confirm-label item-defer-label');
@@ -1601,13 +2104,13 @@ function renderItems() {
     deferLabel.append(defer, element('span', '', '本次暂不计入热量'));
     const reasonLabel = element('label', 'item-reason-label', '暂不估算的原因'); reasonLabel.htmlFor = item.id + '-reason';
     const reason = element('select', 'item-exclusion-reason'); reason.id = reasonLabel.htmlFor;
-    for (const [value, text] of [['', '请选择原因'], ['pending_weighing', '待称重或核对份量'],
+    for (const [value, text] of [['', '请选择原因'], ['pending_weighing', '待称重或核对份量'], ['not_eaten', '实际未食用（0 克）'],
       ['unsupported', '不在当前支持类别中'], ['uncertain', '遮挡或模糊，无法确认类别'], ['other', '其他原因，暂不估算']]) reason.add(new Option(text, value));
     if (item.reason && ![...reason.options].some(option => option.value === item.reason)) reason.add(new Option(item.reason, item.reason));
     const gramsLabel = element('label', 'item-grams-label'); gramsLabel.htmlFor = item.id + '-grams';
     const grams = element('input', 'item-grams'); grams.id = gramsLabel.htmlFor; grams.type = 'number'; grams.min = '0'; grams.max = '5000'; grams.step = 'any'; grams.value = item.grams;
     trackServingSource(select, grams, item);
-    const scale = scaleReading(grams);
+    const scale = scaleReading(select, grams);
     const pieces = window.pieceWeights?.guide(select, grams, item, () => busy, readMealLog) || document.createDocumentFragment();
     const personal = element('div');
     const confirmLabel = element('label', 'item-confirm-label item-nutrition-confirm');
@@ -1623,21 +2126,30 @@ function renderItems() {
       const optionalWeight = profile() === 'open_food' && unavailable;
       deferLabel.hidden = !item.className || (unavailable && !deferred);
       defer.checked = deferred;
+      deferLabel.lastElementChild.textContent = notEaten(item) ? '未食用（0 克），取消勾选可恢复计入' : '本次暂不计入热量';
       gramsLabel.textContent = deferred ? '可食份量（克，暂不计入）'
         : optionalWeight ? '校正重量（克，可选）' : '这一整份食物的可食份量（克）';
       grams.placeholder = optionalWeight ? '可留空；填写实际称量值以校正' : '这一份的总克数，只填一次';
       pendingNutrition.hidden = excluded || !unavailable;
       reasonLabel.hidden = reason.hidden = !excluded; reason.value = item.reason;
-      gramsLabel.hidden = grams.hidden = (excluded && !deferred) || (unavailable && !item.className.startsWith('open_food_'));
+      gramsLabel.hidden = grams.hidden = notEaten(item) || (excluded && !deferred) || (unavailable && !item.className.startsWith('open_food_'));
       scale.hidden = grams.hidden;
+      pieces.hidden = grams.hidden;
       syncPersonalPortion(personal, select, grams, item);
       usdaServingRefresh.get(select)?.();
       confirmLabel.hidden = excluded || unavailable;
       refreshMass(); refreshReview(row, item); refreshControls();
     };
+    const clearSkippedWeight = () => {
+      item.grams = ''; grams.value = ''; item.servingFood = ''; item.portionMethod = '';
+      delete item.leftoverWeights; delete item.pieceWeight; delete item.recipeServings;
+      item.confirmed = false; confirm.checked = false;
+    };
     select.addEventListener('change', () => {
       const unknown = select.value === '__excluded__';
-      const deferred = item.status === 'excluded' && Boolean(item.className && select.value) && !unknown;
+      const wasSkipped = notEaten(item);
+      if (wasSkipped) clearSkippedWeight();
+      const deferred = item.status === 'excluded' && !wasSkipped && Boolean(item.className && select.value) && !unknown;
       item.status = unknown || deferred ? 'excluded' : 'included';
       item.className = unknown ? '' : select.value;
       if (!deferred) item.reason = '';
@@ -1646,17 +2158,29 @@ function renderItems() {
       for (const checkbox of row.querySelectorAll('.region-reviewed')) checkbox.checked = false;
       if (unknown) { item.grams = ''; grams.value = ''; selectedGroups.delete(item.id); mergeChoice.checked = false; }
       scale.dispatchEvent(new Event('scaleclear'));
-      changed(); showStatus();
+      changed(); if (wasSkipped) renderItems(); else showStatus();
     });
     defer.addEventListener('change', () => {
+      const wasSkipped = notEaten(item);
+      if (wasSkipped) clearSkippedWeight();
       item.status = defer.checked ? 'excluded' : 'included';
       item.reason = defer.checked ? 'pending_weighing' : '';
       item.confirmed = false; confirm.checked = false;
       if (defer.checked) { selectedGroups.delete(item.id); mergeChoice.checked = false; }
-      changed(); showStatus();
+      changed(); if (wasSkipped) renderItems(); else showStatus();
     });
-    reason.addEventListener('change', () => { item.reason = reason.value; changed(); });
-    grams.addEventListener('input', () => { item.grams = grams.value; item.confirmed = false; confirm.checked = false; changed(); });
+    reason.addEventListener('change', () => {
+      const wasSkipped = notEaten(item);
+      item.reason = reason.value;
+      if (wasSkipped || notEaten(item)) clearSkippedWeight();
+      changed(); renderItems();
+    });
+    grams.addEventListener('input', () => {
+      const restore = notEaten(item) && grams.valueAsNumber > 0;
+      if (restore) { item.status = 'included'; item.reason = ''; }
+      item.grams = grams.value; item.confirmed = false; confirm.checked = false;
+      changed(); if (restore) showStatus();
+    });
     confirm.addEventListener('change', () => {
       if (!item.classReviewed && reviewReasons(item).length) { confirm.checked = false; return message('请先主动选择实际菜品，完成识别分歧复核。', true); }
       item.confirmed = confirm.checked; changed();
@@ -1665,6 +2189,7 @@ function renderItems() {
     row.append(usdaServingChoices(select, grams));
     if ((profile() !== 'food101' || selectedMenu) && chineseMenu().length) row.append(menuSearch(select, grams, () => regionsOf(item).flatMap(region => region.predictions || [])));
     row.append(packagePanel(select, grams));
+    row.append(recipePanel(select, grams));
     if (profile() === 'open_food') {
       const editor = element('details', 'name-editor');
       const field = element('input', 'custom-name');
@@ -1697,6 +2222,13 @@ function renderItems() {
       row.append(editor);
     }
     row.append(deferLabel, reasonLabel, reason, gramsLabel, grams, scale, pieces, personal, confirmLabel);
+    const readings = leftoverReadings(item);
+    if (readings) {
+      const caption = window.plateLeftovers.description(readings) + (notEaten(item) ? ' · 未食用（0 克）' : '');
+      const note = element('p', 'muted leftover-portion-note', caption);
+      grams.after(note);
+      grams.addEventListener('input', () => note.remove(), {once:true});
+    }
     if (item.portionMethod === 'history_portion') {
       const hint = element('p', 'muted history-portion-hint', '上次记录的份量，请核对本次食用量。');
       hint.id = grams.id + '-history';
@@ -2196,7 +2728,7 @@ $('recognizeRegions').addEventListener('click', async () => {
 });
 for (const id of ['food', 'grams']) $(id).addEventListener(id === 'grams' ? 'input' : 'change', changed);
 trackServingSource($('food'), $('grams'), singlePortion);
-const singleScale = scaleReading($('grams'));
+const singleScale = scaleReading($('food'), $('grams'));
 const singlePieceGuide = window.pieceWeights?.guide($('food'), $('grams'), singlePortion, () => busy, readMealLog) || document.createDocumentFragment();
 $('grams').after(singleScale, singlePieceGuide);
 $('food').addEventListener('change', () => {
@@ -2204,6 +2736,7 @@ $('food').addEventListener('change', () => {
   syncPersonalPortion($('singlePersonal'), $('food'), $('grams'));
   usdaServingRefresh.get($('food'))?.();
   $('singleMenu').querySelector('.package-label')?.dispatchEvent(new Event('packagelabelcontrols'));
+  $('singleMenu').querySelector('.recipe-builder')?.dispatchEvent(new Event('recipecontrols'));
 });
 $('estimate').addEventListener('click', async () => {
   if (busy) return;
@@ -2215,13 +2748,12 @@ $('estimate').addEventListener('click', async () => {
     const grams = Number($('grams').value);
     if (!$('grams').value.trim() || !Number.isFinite(grams) || grams <= 0) throw Error('请输入有效克数');
     if (grams > 5000) throw Error('份量不能超过5000克');
-    const result = await post('/api/estimate', {class_name: name, grams, ...packageInput(name)}, operation);
+    const payload = {class_name: name, grams, ...nutritionInput(name)};
+    const result = await post('/api/estimate', payload, operation);
     if (!currentOperation(operation)) return;
     $('result').textContent = kcal(result); $('note').textContent = nutritionNote(result);
-    const draftKey = JSON.stringify([uploadGeneration, name, grams]);
-    const alreadySaved = savedMealDrafts.get('single')?.key === draftKey;
-    if (alreadySaved) $('note').textContent += '当前份量已保存到饮食记录。';
-    else lastSingleEstimate = mealLogEstimate(result, draftKey);
+    const draftKey = JSON.stringify([uploadGeneration, payload, portionIdentity(singlePortion)]);
+    lastSingleEstimate = mealLogEstimate(result, draftKey);
     addSources($('sources'), result); message('已按输入份量计算。');
   } catch (error) { if (currentOperation(operation)) message(error.message, true); }
   finally { finishOperation(operation); }
@@ -2243,7 +2775,7 @@ $('estimateMeal').addEventListener('click', async () => {
       if (!item.grams.trim() || !Number.isFinite(grams) || grams <= 0) throw Error(`请为菜品 ${index + 1} 输入有效克数`);
       if (grams > 5000) throw Error(`菜品 ${index + 1} 的份量不能超过5000克`);
       if (!item.confirmed) throw Error(`请核对菜品 ${index + 1} 的类别和份量并勾选确认`);
-      return {id: item.id, region_ids, class_name: item.className, grams, confirmed: true, ...packageInput(item.className)};
+      return {id: item.id, region_ids, class_name: item.className, grams, confirmed: true, ...nutritionInput(item.className)};
     });
     const result = await post('/api/estimate-meal', {items: payload}, operation);
     if (!currentOperation(operation)) return;
@@ -2257,42 +2789,88 @@ $('estimateMeal').addEventListener('click', async () => {
       const row = [...$('mealItems').children].find(row => row.dataset.id === excluded.id);
       if (row) row.querySelector('.item-subtotal').textContent = '暂不估算；此项未计入热量，不能视为零热量。';
     }
+    for (const skipped of result.not_eaten || []) {
+      const row = [...$('mealItems').children].find(row => row.dataset.id === skipped.id);
+      if (row) row.querySelector('.item-subtotal').textContent = '未食用（0 克）。';
+    }
     const excludedCount = result.excluded_count ?? result.excluded?.length ?? 0;
-    $('mealResult').textContent = result.items.length ? (result.is_partial ? '部分合计 ' : '合计 ') + kcal(result) : '暂无可估算的菜品';
-    $('mealNote').textContent = `已估算 ${result.items.length} 份，另 ${excludedCount} 份未估算。`
-      + (result.items.length ? `已估算份量共 ${result.grams} 克。` : '未知项的重量和热量尚未确定。') + (result.note || '');
-    const draftKey = JSON.stringify([uploadGeneration, payload]);
-    const alreadySaved = savedMealDrafts.get('multi')?.key === draftKey;
-    lastMealEstimate = alreadySaved ? null : mealLogEstimate(result, draftKey, excludedCount);
-    $('saveMeal').disabled = !lastMealEstimate;
-    if (alreadySaved) $('mealNote').textContent += '当前份量已保存到饮食记录。';
-    message(excludedCount ? '这是部分记录，未估算食物仍保留在列表中，不能把本结果当成整餐热量。' : '已合计列表中所有确认的份量，未添加的食物不在合计内。');
+    const skippedCount = result.not_eaten?.length || 0;
+    const noneEaten = !result.items.length && !excludedCount && skippedCount > 0;
+    $('mealResult').textContent = result.items.length ? (result.is_partial ? '部分合计 ' : '合计 ') + kcal(result)
+      : noneEaten ? '本餐没有食用记录' : '暂无可估算的菜品';
+    const counts = `已估算 ${result.items.length} 份，另 ${excludedCount} 份未估算。` + (skippedCount ? `明确未食用 ${skippedCount} 份。` : '');
+    $('mealNote').textContent = counts + (result.items.length ? `已估算份量共 ${result.grams} 克。` : '')
+      + (result.note || '');
+    const portions = items.map(item => (item.status === 'included' || notEaten(item)) ? portionIdentity(item) : null);
+    const draftKey = JSON.stringify([uploadGeneration, payload, portions]);
+    lastMealEstimate = mealLogEstimate(result, draftKey, excludedCount);
+    message(noneEaten ? '所列菜品均未食用，无需保存空餐。' : excludedCount
+      ? '这是部分记录，未估算食物仍保留在列表中，不能把本结果当成整餐热量。'
+      : '已合计列表中所有确认的份量，未添加的食物不在合计内。');
   } catch (error) { if (currentOperation(operation)) message(error.message, true); }
   finally { finishOperation(operation); }
 });
 async function saveCurrentMeal(mode) {
   const current = mode === 'single' ? lastSingleEstimate : lastMealEstimate;
   if (busy || !current || savingMealModes.has(mode)) return;
-  const {draftKey, ...estimate} = current;
+  const {draftKey, weighedHistoryKeys, ...estimate} = current;
   const now = new Date();
+  let timing;
+  try { timing = recordingTime.read(now); }
+  catch (error) { message(error.message, true); return; }
+  const timingKey = recordingTime.signature();
+  const historyCutoff = $('mealTimeMode').value === 'custom' ? Date.parse(timing.at) : undefined;
   const id = crypto.randomUUID();
-  const record = {id, at: now.toISOString(), date: localDateKey(now), ...estimate};
+  const record = {id, ...timing, ...estimate};
   const savingRevision = revision;
   const button = mode === 'single' ? $('saveSingleMeal') : $('saveMeal');
   if (button.disabled) return;
   savingMealModes.add(mode);
   button.disabled = true;
-  try { await changeMealLog(entries => [...entries, record]); }
-  catch { message('浏览器无法写入本机存储，本餐未保存；请检查隐私或存储设置。', true); return; }
+  let rejection = '';
+  let retentionNotice = '';
+  try {
+    await changeMealLog(entries => {
+      const latest = mode === 'single' ? lastSingleEstimate : lastMealEstimate;
+      if (weighedHistoryKeys.some(({id, key}) => !window.weighedHistory.contains(entries, id, key,
+        row => matchesWeighedNutrition(id, row), historyCutoff))) {
+        rejection = '引用的实称记录已删除或修改，本餐未保存。请重新核对份量。';
+        return;
+      }
+      if (latest !== current || revision !== savingRevision) {
+        rejection = '当前菜品或份量已变更，本餐未保存。请重新估算。';
+        return;
+      }
+      if (recordingTime.signature() !== timingKey) {
+        rejection = '记录时间或餐别已变更，请确认后重新保存。';
+        return;
+      }
+      const retained = recentMeals([...entries, record]);
+      if (!retained.includes(record)) {
+        rejection = '本机已保留 200 餐，这餐早于最早一条。可以先删除一条旧记录，再保存本餐。';
+        return;
+      }
+      if (retained.length === entries.length) {
+        const kept = new Set(retained);
+        const dropped = entries.find(entry => !kept.has(entry));
+        retentionNotice = '已保留实际进餐时间最近的 200 餐，最早的 ' + window.mealTiming.recordedMinute(dropped).replace('T', ' ') + ' 已移出记录。';
+      }
+      return retained;
+    });
+  } catch { message('浏览器无法写入本机存储，本餐未保存；请检查隐私或存储设置。', true); return; }
   finally { savingMealModes.delete(mode); refreshControls(); }
-  savedMealDrafts.set(mode, {id, key: draftKey, revision: savingRevision});
-  mealLogDate = ''; $('mealLog').open = true;
-  if (mode === 'single' && lastSingleEstimate === current) lastSingleEstimate = null;
-  if (mode === 'multi' && lastMealEstimate === current) lastMealEstimate = null;
+  if (rejection) { message(rejection, true); return; }
+  const saved = savedMealDrafts.get(mode);
+  const occurrences = saved?.key === draftKey ? saved.occurrences : [];
+  savedMealDrafts.set(mode, {key:draftKey, revision:savingRevision, justSaved:current,
+    occurrences:[...occurrences, {id, minute:window.mealTiming.recordedMinute(record), type:record.meal_type || ''}]});
+  mealLogDate = record.date; $('mealLog').open = true;
+  if (recordingTime.signature() === timingKey) recordingTime.reset();
   refreshControls();
   renderMealLog();
-  mealLogStatus('已保存到今日饮食记录。');
-  message('已保存到本机今日记录。');
+  const day = record.date === localDateKey(new Date()) ? '今日' : record.date;
+  mealLogStatus(`已保存到${day}饮食记录。` + retentionNotice);
+  message(`已保存到本机${day}记录。` + retentionNotice);
 }
 $('saveMeal').addEventListener('click', () => saveCurrentMeal('multi'));
 $('saveSingleMeal').addEventListener('click', () => saveCurrentMeal('single'));
@@ -2312,14 +2890,20 @@ $('mealLogEditItem').addEventListener('change', () => {
 $('mealLogEditCancel').addEventListener('click', () => { closeMealLogEdit(); mealLogStatus('已取消修改。'); });
 $('mealLogEdit').addEventListener('submit', saveMealLogEdit);
 window.addEventListener('storage', event => {
-  if (event.key === MEAL_LOG_KEY || event.key === null) renderMealLog();
+  if (event.key === MEAL_LOG_KEY || event.key === null) {
+    window.weighedHistory?.refresh(readMealLog());
+    renderMealLog();
+  }
+  if (event.key === RECIPE_BOOK_KEY || event.key === null) refreshRecipePanels();
+  if (event.key === LEFTOVER_DRAFT_KEY || event.key === null) refreshLeftoverDraft();
 });
 $('mealLogList').addEventListener('click', async event => {
-  const button = event.target.closest('.meal-log-delete, .meal-log-reuse, .meal-log-edit');
+  const button = event.target.closest('.meal-log-delete, .meal-log-reuse, .meal-log-edit, .meal-log-retime');
   if (!button || busy) return;
   const entries = readMealLog();
   const selected = entries.find(entry => entry.id === button.dataset.id);
   if (!selected) { renderMealLog(); return; }
+  if (button.matches('.meal-log-retime')) { closeMealLogEdit(); logTimeEditor.start(selected); return; }
   if (button.matches('.meal-log-edit')) { startMealLogEdit(selected); return; }
   if (button.matches('.meal-log-reuse')) {
     if (info) reuseMeal(selected, button.dataset.portions === 'true');
@@ -2352,10 +2936,10 @@ async function annotationDocument(selectedFile) {
   const sha256 = [...new Uint8Array(hash)].map(byte => byte.toString(16).padStart(2, '0')).join('');
   const complete = $('annotationComplete').checked;
   const open = profile() === 'open_food' || items.some(item => item.className.startsWith('open_food_'));
-  const packaged = item => packageLabels.has(item.className);
-  const annotatedClass = item => packaged(item) ? null : usdaEntry(item.className)?.base_class_name || item.className || null;
-  if (complete && items.some(item => packaged(item) && regionsOf(item).some(region => !region.ignore))) {
-    throw Error('包装条目属于饮食记录。导出完整分类标注时，请为对应区域选择分类类别，或明确勾选忽略并填写原因。');
+  const diaryFood = item => packageLabels.has(item.className) || recipeId(item.className) || item.className.startsWith('ingredient_');
+  const annotatedClass = item => diaryFood(item) ? null : usdaEntry(item.className)?.base_class_name || item.className || null;
+  if (complete && items.some(item => diaryFood(item) && regionsOf(item).some(region => !region.ignore))) {
+    throw Error('营养条目未对应分类类别。导出完整分类标注时，请为对应区域选择分类类别，或明确勾选忽略并填写原因。');
   }
   return {schema_version: 1, catalog_version: open ? 'open_food_v1' : items.some(item => item.className.startsWith('chinese_')) || profile() === 'chinese' ? 'chinese_food_v1' : 'food101_10_v1',
     ...(open ? {open_food_catalog: structuredClone(openFoodCatalog)} : {}),
@@ -2372,11 +2956,11 @@ async function annotationDocument(selectedFile) {
         detected_class: region.detectedClass || null, predictions: region.rechecked ? [] : region.predictions || []},
       ...(open && region.rechecked ? {crop_review: {polygon: region.polygon,
         predictions: region.predictions, uncertain_names: region.uncertainNames}} : {})}))),
-    portions: items.filter(item => !packaged(item) || regionsOf(item).length).map(item => ({id: item.id, class_name: annotatedClass(item),
+    portions: items.filter(item => !diaryFood(item) || regionsOf(item).length).map(item => ({id: item.id, class_name: annotatedClass(item),
       region_ids: regionsOf(item).map(region => region.id), grams: item.grams.trim() ? Number(item.grams) : null,
-      nutrition_confirmed: Boolean(item.confirmed && !packaged(item) && !usdaEntry(item.className)),
-      status: packaged(item) ? 'excluded' : item.status || 'included',
-      reason: packaged(item) ? '包装条目不属于图像分类范围' : item.reason || ''})),
+      nutrition_confirmed: Boolean(item.confirmed && !diaryFood(item) && !usdaEntry(item.className)),
+      status: diaryFood(item) ? 'excluded' : item.status || 'included',
+      reason: diaryFood(item) ? '自录营养条目不属于图像分类范围' : item.reason || ''})),
     model_metadata: lastDetectionMetadata || {}, notes: $('annotationNotes').value};
 }
 $('exportAnnotation').addEventListener('click', async () => {
@@ -2429,7 +3013,7 @@ $('annotationFile').addEventListener('change', async event => {
         original: manualOriginal && !region.original.polygon ? {...region.original, polygon: region.polygon} : region.original || {},
         occlusion: region.occlusion, reviewed: region.reviewed,
         ignore: region.ignore, ignoreReason: region.ignore_reason || ''}; });
-      return {...makeItem(portion.id, regions, portion.class_name || ''), grams: portion.grams == null ? '' : String(portion.grams),
+      return {...makeItem(portion.id, regions, portion.class_name || ''), grams: portion.grams == null || notEaten(portion) ? '' : String(portion.grams),
         status: portion.status, reason: portion.reason || '', classReviewed: Boolean(portion.class_name), confirmed: false};
     });
     openFoodCatalog = nextCatalog;

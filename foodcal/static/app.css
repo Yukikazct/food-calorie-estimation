@@ -71,8 +71,11 @@ button:hover:enabled { background: #103e31; }
 .secondary:hover:enabled { background: #e9f1e9; }
 button:disabled { color: #58665d; border-color: #d4dbd1; background: #e3e8df; cursor: not-allowed; }
 .actions { display: flex; flex-wrap: wrap; gap: 4px 8px; }
-.chinese-menu-search, .scale-reading, .package-label, .piece-weights { margin: 12px 0; }
-.chinese-menu-search[open], .scale-reading[open], .package-label[open], .piece-weights[open] { padding: 12px; border: 1px solid var(--line); border-radius: 8px; }
+.chinese-menu-search, .scale-reading, .package-label, .piece-weights, .recipe-builder { margin: 12px 0; }
+.chinese-menu-search[open], .scale-reading[open], .package-label[open], .piece-weights[open], .recipe-builder[open] { padding: 12px; border: 1px solid var(--line); border-radius: 8px; }
+.recipe-builder fieldset { min-width: 0; margin: 10px 0; padding: 10px; border: 1px solid var(--line); border-radius: 8px; }
+.recipe-status:empty, .recipe-saved-detail:empty { display: none; }
+.recipe-source { margin: 8px 0 2px; }
 .package-label-fields { display: grid; align-items: end; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 8px; }
 .package-label-fields label { overflow-wrap: anywhere; }
 .package-label-portion { border-top: 1px solid var(--line); margin-top: 12px; }
@@ -80,6 +83,11 @@ button:disabled { color: #58665d; border-color: #d4dbd1; background: #e3e8df; cu
 .package-label-active, .package-label-source { overflow-wrap: anywhere; }
 .package-label-photo { margin: 12px 0; }
 .package-label-photo-status:empty { display: none; }
+.package-label-crop { margin: 10px 0; }
+.package-label-crop-frame { position: relative; width: fit-content; max-width: 100%; margin: 0 auto; overflow: hidden; touch-action: none; }
+.package-label-crop-frame img { display: block; max-width: 100%; max-height: 340px; width: auto; height: auto; }
+.package-label-crop-box { position: absolute; border: 2px solid #0b6b50; box-shadow: 0 0 0 640px #11231b4a; pointer-events: none; }
+.package-label-crop-status:empty { display: none; }
 .menu-results { display: grid; gap: 6px; padding: 0; margin: 0; list-style: none; }
 .menu-result { display: grid; width: 100%; margin: 0; padding: 8px 10px; text-align: left; }
 .menu-result span:empty { display: none; }
@@ -95,12 +103,20 @@ button:disabled { color: #58665d; border-color: #d4dbd1; background: #e3e8df; cu
 .matched-source-use span { font-weight: 400; }
 .scale-fields { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 145px), 1fr)); gap: 8px; }
 .scale-result:empty, .piece-result:empty, .menu-preview:empty { display: none; }
-#plateScaleDialog, #plateTotalDialog {
+#plateScaleDialog, #plateTotalDialog, #plateLeftoversDialog {
   width: min(32rem, calc(100% - 24px)); max-height: 90vh; padding: 20px;
   border: 1px solid var(--line); border-radius: 10px; color: var(--ink); background: var(--paper);
 }
-#plateScaleDialog::backdrop, #plateTotalDialog::backdrop { background: #10251de0; }
-#plateScaleDialog h2, #plateTotalDialog h2 { margin-top: 0; }
+#plateScaleDialog::backdrop, #plateTotalDialog::backdrop, #plateLeftoversDialog::backdrop { background: #10251de0; }
+#plateScaleDialog h2, #plateTotalDialog h2, #plateLeftoversDialog h2 { margin-top: 0; }
+.plate-leftover-row { min-width: 0; margin: 10px 0; padding: 6px 10px; border: 1px solid var(--line); border-radius: 6px; }
+.plate-leftover-row legend { padding: 0 4px; font-weight: 600; overflow-wrap: anywhere; }
+.plate-leftover-row .scale-fields { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.plate-leftover-row .leftover-row-result { margin: 6px 0 2px; }
+@media (min-height: 600px) {
+  #plateLeftoversDialog[open] { display: flex; flex-direction: column; }
+  #plateLeftoversDialog .plate-leftover-rows { min-height: 0; overflow-y: auto; }
+}
 .plate-total-dishes { display: grid; gap: 4px 8px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 150px), 1fr)); }
 .plate-total-dish label { overflow-wrap: anywhere; }
 .plate-total-results:empty, .plate-total-evidence:empty { display: none; }
@@ -166,13 +182,17 @@ button:disabled { color: #58665d; border-color: #d4dbd1; background: #e3e8df; cu
 .meal-log-list { display: grid; gap: 8px; padding: 0; margin: 10px 0 0; list-style: none; }
 .meal-log-entry { padding: 10px 12px; border: 1px solid var(--line); border-radius: 8px; background: #fffefa; }
 .meal-log-toolbar { display: flex; flex-wrap: wrap; align-items: end; gap: 6px 12px; }
+.meal-timing { margin: 14px 0; }
+.meal-timing summary { cursor: pointer; }
+#mealTimingSummary { margin-left: 6px; font-weight: 400; }
 .meal-log-toolbar label { margin: 0; }
 .meal-log-toolbar button { margin: 0; }
 .meal-log-actions { margin-top: 6px; }
 .meal-log-actions button { margin: 0; padding: 6px 10px; font-size: 14px; }
 .meal-log-foods { list-style: none; margin: 4px 0; padding: 0; font-size: 14px; }
-#mealLogEdit { margin: 10px 0; padding: 12px; border: 1px solid var(--line); border-radius: 8px; }
-#mealLogEdit h3 { margin-top: 0; }
+#mealLogEdit, #mealLogRetime { margin: 10px 0; padding: 12px; border: 1px solid var(--line); border-radius: 8px; }
+#mealLogEdit h3, #mealLogRetime h3 { margin-top: 0; }
+#mealLogRetime input { min-width: 0; }
 .meal-log-entry p { margin: 4px 0 0; font-size: 14px; }
 #message:not(:empty) { padding: 10px 14px; border-left: 3px solid var(--green); background: var(--quiet); }
 [hidden] { display: none !important; }

@@ -16,6 +16,7 @@ MAX_GRAMS = 5000.0
 CHINESE_MENU_PATH = Path(__file__).resolve().parents[1] / "data/chinese_portion_menu.json"
 CFS_MENU_PATH = CHINESE_MENU_PATH.with_name("cfs_prepared_foods.json")
 USDA_PORTIONS_PATH = CHINESE_MENU_PATH.with_name("nutrition_sources") / "usda_portions.json"
+RECIPE_INGREDIENTS_PATH = CHINESE_MENU_PATH.with_name("recipe_ingredients.json")
 CFS_SOURCE = "https://www.cfs.gov.hk/resources/Nutrient%20profiles_FRL.xlsx"
 CFS_SERVING_SOURCE = "https://www.cfs.gov.hk/tc_chi/programme/programme_rafs/files/congee_rice_and_noodles_c.pdf"
 CFS_DIM_SUM_SOURCE = "https://www.cfs.gov.hk/english/programme/programme_rafs/files/20070227_ra_dim_sum_pdf_full_e.pdf"

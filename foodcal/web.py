@@ -14,6 +14,7 @@ from urllib.parse import urlsplit
 from .data import file_hash, load_config
 from .label_photo import available as label_photo_available
 from .packaged import is_packaged_food, package_energy
+from .recipe import is_recipe_food, recipe_energy
 from .regions import MAX_REGIONS, MAX_VERTICES, isolate_region, region_name_candidates, overlap_warnings, validate_id, validate_regions
 from .runtime import implementation_hash, instance_identity
 
@@ -57,8 +58,9 @@ class FoodApp:
                  detector=None, detector_device="cpu", chinese_classifier=None, mass_estimator=None, dpf_estimator=None,
                  component_estimator=None, open_recognizer=None, instance_mass_estimator=None, chinese_plate_estimator=None):
         self.config = load_config(config)
-        from .nutrition import chinese_menu_entries
+        from .nutrition import RECIPE_INGREDIENTS_PATH, chinese_menu_entries, load_nutrition
         self.menu_entries = chinese_menu_entries()
+        self.ingredient_entries = load_nutrition(RECIPE_INGREDIENTS_PATH)["entries"]
         self.portion_photo_guides, self.portion_photo_assets = portion_photo_routes()
         if chinese_plate_estimator is None:
             from .chinese_plate import ChinesePlateEstimator
@@ -293,6 +295,12 @@ class FoodApp:
                                              "kcal_per_100g_high": entry["kcal_per_100g_high"],
                                              **({"serving": entry["serving"]} if "serving" in entry else {})}
                                            for key, entry in self.menu_entries.items()],
+                "recipe_ingredient_foods": [{"id": key, "name": entry["name_zh"], "nutrition_ready": True,
+                                            "category": "常用食材", "source_label": entry["source_label"],
+                                            "search_names": entry.get("search_names", []),
+                                            "kcal_per_100g_low": entry["kcal_per_100g_low"],
+                                            "kcal_per_100g_high": entry["kcal_per_100g_high"]}
+                                           for key, entry in self.ingredient_entries.items()],
                 "regional_dish_lookup": self.regional_lookup.info(),
                 "data_preparation": download,
                 "model_message": "菜品模型已就绪" if self.model is not None else (self.load_error or "菜品模型尚未训练；可以先手选菜品，按输入份量估算热量。")}
@@ -303,11 +311,12 @@ class FoodApp:
         variants = usda_reference_entries(data["entries"])
         data["entries"].update(self.menu_entries)
         data["entries"].update(variants)
+        data["entries"].update(self.ingredient_entries)
         return data
 
     def preview_package_label(self, payload):
-        from .label_photo import read_package_photo
-        return read_package_photo(self._decode_image(payload))
+        from .label_photo import crop_label_photo, read_package_photo
+        return read_package_photo(crop_label_photo(self._decode_image(payload), payload.get("crop")))
 
     def estimate(self, payload):
         from .nutrition import MAX_GRAMS, estimate_calories
@@ -315,8 +324,13 @@ class FoodApp:
         if is_packaged_food(name):
             result, _ = package_energy(name, payload.get("package_label"), payload.get("grams"))
             return result
+        if is_recipe_food(name):
+            result, _ = recipe_energy(self._estimate_data(), name, payload.get("recipe"), payload.get("grams"))
+            return result
         if name not in self.config["classes"] and (
-            not isinstance(name, str) or (name not in self.menu_entries and not name.startswith("fdc_"))
+            not isinstance(name, str) or (
+                name not in self.menu_entries and name not in self.ingredient_entries and not name.startswith("fdc_")
+            )
         ):
             if isinstance(payload.get("class_name"), str) and payload["class_name"].startswith("open_food_"):
                 raise ValueError("该开放菜品营养来源尚待核验，保留菜名与重量估计，暂不计算热量。")
@@ -337,7 +351,7 @@ class FoodApp:
         if not isinstance(items, list) or not 1 <= len(items) <= MAX_REGIONS:
             raise ValueError(f"请提供1至{MAX_REGIONS}项菜品")
         data = self._estimate_data()
-        results, excluded, ids, assigned_regions = [], [], set(), set()
+        results, excluded, not_eaten, ids, assigned_regions = [], [], [], set(), set()
         total_grams = low = high = Decimal(0)
         for item in items:
             if not isinstance(item, dict):
@@ -362,44 +376,61 @@ class FoodApp:
                 reason = item.get("reason")
                 if not isinstance(reason, str) or not 1 <= len(reason.strip()) <= 200:
                     raise ValueError("请说明暂不估算的原因（1至200字符）")
-                excluded.append({"id": identifier, "region_ids": region_ids,
-                                 "status": "excluded", "reason": reason.strip()})
+                row = {"id": identifier, "region_ids": region_ids, "status": "excluded", "reason": reason.strip()}
+                if row["reason"] == "not_eaten":
+                    grams = item.get("grams")
+                    if grams is not None and (type(grams) not in (int, float) or grams != 0):
+                        raise ValueError("未食用项的实际食用克数应为零")
+                    not_eaten.append({**row, "grams": 0})
+                else:
+                    excluded.append(row)
                 continue
             if item.get("confirmed") is not True:
                 raise ValueError("请逐项确认菜品与克数后再合计热量")
             class_name = item.get("class_name")
             packaged = is_packaged_food(class_name)
-            if not packaged and class_name not in self.config["classes"] and (
-                not isinstance(class_name, str) or (class_name not in self.menu_entries and not class_name.startswith("fdc_"))
+            homemade = is_recipe_food(class_name)
+            if not (packaged or homemade) and class_name not in self.config["classes"] and (
+                not isinstance(class_name, str) or (
+                    class_name not in self.menu_entries and class_name not in self.ingredient_entries
+                    and not class_name.startswith("fdc_")
+                )
             ):
                 raise ValueError("请选择支持的菜品；无法辨认的食物不能自动计入")
             grams_value = item.get("grams")
             if type(grams_value) not in (int, float) or not 0 < grams_value <= MAX_GRAMS:
                 raise ValueError("请输入大于0且不超过5000克的可食部分重量")
+            grams = Decimal(str(grams_value))
             if packaged:
                 result, density = package_energy(class_name, item.get("package_label"), grams_value)
-                low_density = high_density = density
+                portion_low = portion_high = density * grams / 100
+            elif homemade:
+                result, (portion_low, portion_high) = recipe_energy(data, class_name, item.get("recipe"), grams_value)
             else:
                 result = estimate_calories(data, class_name, grams_value)
                 entry = data["entries"][class_name]
-                low_density = Decimal(str(entry["kcal_per_100g_low"]))
-                high_density = Decimal(str(entry["kcal_per_100g_high"]))
+                portion_low = Decimal(str(entry["kcal_per_100g_low"])) * grams / 100
+                portion_high = Decimal(str(entry["kcal_per_100g_high"])) * grams / 100
             results.append({"id": identifier, "region_ids": region_ids, **result})
-            grams = Decimal(str(result["grams"]))
             total_grams += grams
-            low += low_density * grams / 100
-            high += high_density * grams / 100
+            low += portion_low
+            high += portion_high
         note = "仅合计已确认的条目。克数由你输入，同一份食物只计一次。未添加或完全遮挡的食物不会自动计入。各项热量上下界按参考能量密度换算后相加，合计在最后统一舍入。"
         if excluded:
             note = f"这是部分合计：已估算{len(results)}项，另{len(excluded)}项暂不估算，不能把未估算项当作零热量。" + note
-        if not results:
+        if not results and excluded:
             note = "尚无已估算条目，无法提供热量合计；未估算的食物不是零热量。"
-        if any("package_label" in item for item in results):
+        elif not results:
+            note = "所列菜品均已标记为未食用，本餐没有食用记录。"
+        if any("recipe" in item for item in results):
+            range_kind = "sum_of_recipes" if all("recipe" in item for item in results) else "sum_with_recipes"
+        elif any("package_label" in item for item in results):
             range_kind = "sum_of_package_labels" if all("package_label" in item for item in results) else "sum_of_package_labels_and_references"
         else:
             range_kind = ("sum_of_reference_ranges" if any(item["range_kind"] == OBSERVED_SAMPLE_RANGE for item in results)
                           else "sum_of_listed_reference_foods")
-        return {"items": results, "excluded": excluded, "is_partial": bool(excluded),
+        return {"items": results, "excluded": excluded, "not_eaten": not_eaten, "not_eaten_count": len(not_eaten),
+                "is_partial": bool(excluded),
                 "estimated_count": len(results), "excluded_count": len(excluded),
                 "grams": float(total_grams) if results else None,
                 "kcal_low": float(low.quantize(Decimal("0.01"))) if results else None,
@@ -778,9 +809,13 @@ def create_server(app, port=8780):
         "/": ("index.html", "text/html; charset=utf-8"),
         "/app.js": ("app.js", "text/javascript; charset=utf-8"),
         "/personal-portions.js": ("personal-portions.js", "text/javascript; charset=utf-8"),
+        "/weighed-history.js": ("weighed-history.js", "text/javascript; charset=utf-8"),
         "/piece-weights.js": ("piece-weights.js", "text/javascript; charset=utf-8"),
         "/package-labels.js": ("package-labels.js", "text/javascript; charset=utf-8"),
+        "/recipe-builder.js": ("recipe-builder.js", "text/javascript; charset=utf-8"),
         "/plate-total.js": ("plate-total.js", "text/javascript; charset=utf-8"),
+        "/plate-leftovers.js": ("plate-leftovers.js", "text/javascript; charset=utf-8"),
+        "/meal-timing.js": ("meal-timing.js", "text/javascript; charset=utf-8"),
         "/app.css": ("app.css", "text/css; charset=utf-8"),
         "/meal-example.jpg": ("meal-example.jpg", "image/jpeg"),
         **app.portion_photo_assets,

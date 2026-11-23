@@ -74,6 +74,7 @@ def instance_identity(config, checkpoint, requested_device, *, implementation_sh
             "taiwan_brand_foods": "data/taiwan_brand_foods.json",
             "omnifood_recipe_foods": "data/omnifood_recipe_foods.json",
             "usda_chinese_foods": "data/usda_chinese_foods.json",
+            "recipe_ingredients": "data/recipe_ingredients.json",
             "regional_menu": "data/regional_dishes.json",
             "regional_model": "models/regional-menu/config.json",
             "regional_gallery_model": "models/regional-menu-v2/config.json",

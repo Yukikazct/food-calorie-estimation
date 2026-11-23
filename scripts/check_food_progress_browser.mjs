@@ -117,6 +117,7 @@ try {
  const currentDocument = await call('DOM.getDocument');
  const currentPhoto = await call('DOM.querySelector', {nodeId: currentDocument.root.nodeId, selector: '#photo'});
  await call('DOM.setFileInputFiles', {nodeId: currentPhoto.nodeId, files: [resolve('foodcal/static/meal-example.jpg')]});
+ await until("document.querySelector('#uploadStatus').textContent.startsWith('已载入 meal-example.jpg')");
  assert.equal(await ev("document.querySelector('#mealResult').textContent"), '');
  assert((await snapshot()).every(row => row.grams === '' && !row.confirmed));
  evidence.checks.push('changing_photo_clears_partial_total_and_prior_grams');

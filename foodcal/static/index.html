@@ -98,7 +98,12 @@
 <div id="multiForm">
 <p class="muted">每份食物只计一次。请核对菜名，填写这一份的可食重量。</p>
 <div class="actions"><button type="button" id="openPlateScale" class="secondary" aria-haspopup="dialog" disabled>用一台秤逐道称重</button>
-<button type="button" id="openPlateTotal" class="secondary" aria-haspopup="dialog" disabled>已知整盘净重</button></div>
+<button type="button" id="openPlateTotal" class="secondary" aria-haspopup="dialog" disabled>已知整盘净重</button>
+<button type="button" id="openPlateLeftovers" class="secondary" aria-haspopup="dialog" disabled>餐前减餐后</button></div>
+<div id="savedPlateLeftovers" class="actions" hidden>
+<button type="button" id="resumePlateLeftovers" class="secondary">继续已保存的称量</button>
+<button type="button" id="removePlateLeftovers" class="secondary">移除称量草稿</button>
+</div>
 <p id="plateTotalNotice" class="muted" role="status" hidden>菜品或称量已变更。依赖上次整盘净重的份量已清除，可重新核对。</p>
 <dialog id="plateScaleDialog" aria-labelledby="plateScaleTitle">
 <h2 id="plateScaleTitle">逐道称重</h2>
@@ -115,11 +120,29 @@
 
 <div class="actions"><button id="addManualItem" class="secondary">手动添加菜品</button><button id="estimateMeal" disabled>合计已确认菜品热量</button><button id="saveMeal" class="secondary" disabled>保存这一餐</button></div>
 <p id="mealResult" class="result" aria-live="polite"></p><p id="mealNote" class="muted"></p></div>
+<details id="mealTiming" class="meal-timing"><summary>记录时间和餐别 <span id="mealTimingSummary" class="muted">当前时间</span></summary>
+<div class="scale-fields">
+<div><label for="mealTimeMode">进餐时间</label><select id="mealTimeMode">
+<option value="now">保存时的当前时间</option><option value="custom">选择实际进餐时间</option></select></div>
+<div><label for="mealType">餐别</label><select id="mealType">
+<option value="">未指定</option><option value="breakfast">早餐</option><option value="lunch">午餐</option>
+<option value="dinner">晚餐</option><option value="snack">加餐</option></select></div></div>
+<div id="mealTimeCustom" hidden><label for="mealOccurredAt">实际进餐日期和时间</label>
+<input id="mealOccurredAt" type="datetime-local" step="60"></div>
+<p id="mealTimingError" class="error" role="alert" hidden></p></details>
 <details id="mealLog"><summary>饮食记录</summary>
 <p class="muted">记录保存在当前浏览器，最多保留最近 200 餐。</p>
 <div class="meal-log-toolbar"><div><label for="mealLogDate">查看日期</label><select id="mealLogDate"></select></div>
 <button id="clearMealLog" class="secondary" hidden>清除今日记录</button></div>
 <p id="mealLogSummary" class="muted" aria-live="polite"></p><p id="mealLogStatus" class="muted" role="status"></p>
+<form id="mealLogRetime" hidden novalidate aria-labelledby="mealLogRetimeTitle">
+<h3 id="mealLogRetimeTitle">修改进餐时间和餐别</h3>
+<div class="scale-fields">
+<div><label for="mealLogRetimeAt">实际进餐日期和时间</label><input id="mealLogRetimeAt" type="datetime-local" step="60" required></div>
+<div><label for="mealLogRetimeType">餐别</label><select id="mealLogRetimeType"></select></div></div>
+<div class="actions"><button type="submit" id="mealLogRetimeSave">保存时间和餐别</button>
+<button type="button" id="mealLogRetimeCancel" class="secondary">取消修改</button></div>
+</form>
 <form id="mealLogEdit" hidden aria-labelledby="mealLogEditTitle">
 <h3 id="mealLogEditTitle">修改已记录份量</h3>
 <label for="mealLogEditItem">要修改的菜品</label><select id="mealLogEditItem"></select>
@@ -147,4 +170,4 @@
 <p id="annotationStatus" role="status" aria-live="polite"></p>
 </details>
 <p id="message" role="status" aria-live="polite"></p><p class="muted">模型给出的重量是估计值，照片不能确定实际重量；可填写实测克数校正。热量合计仅包含已核对且有营养来源的菜品。</p>
-</main><script src="/personal-portions.js"></script><script src="/package-labels.js"></script><script src="/piece-weights.js"></script><script src="/plate-total.js"></script><script src="/app.js"></script></body></html>
+</main><script src="/personal-portions.js"></script><script src="/weighed-history.js"></script><script src="/package-labels.js"></script><script src="/recipe-builder.js"></script><script src="/piece-weights.js"></script><script src="/plate-total.js"></script><script src="/plate-leftovers.js"></script><script src="/meal-timing.js"></script><script src="/app.js"></script></body></html>

@@ -156,7 +156,8 @@ try {
   assert((await evaluate("document.querySelector('#singleMenu .serving-result').textContent")).includes('260 克'));
   assert.equal(await evaluate("document.querySelector('#singleMenu .serving-reference [data-count=\"0.5\"]').textContent"),'半杯');
   assert((await evaluate("document.querySelector('#singleMenu .serving-reference a').href")).includes('Sugar_and_energy_in_tea_based_beverages.pdf#page=36'));
-  assert.equal(await evaluate("document.querySelector('#grams').value"),'201.5');
+  assert.equal(await evaluate("document.querySelector('#grams').value"),'');
+  checks.push('switching_food_clears_the_previous_foods_scale_reading');
   await choose('#grams','250','input'); await click('#estimate');
   await until("document.querySelector('#result').textContent === '145.0–235.0 千卡'");
   const teaSources = await evaluate("Array.from(document.querySelectorAll('#sources a'), a => ({label:a.textContent,url:a.href}))");

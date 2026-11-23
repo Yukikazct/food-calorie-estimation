@@ -18,6 +18,78 @@ from foodcal.web import FoodApp, create_server
 
 
 class FoodWebTests(unittest.TestCase):
+    def test_recipe_rounds_the_same_portion_consistently_in_a_meal(self):
+        app = FoodApp(checkpoint="models/nonexistent-recipe-test.pt")
+        payload = {"class_name": "recipe_" + "2" * 32, "grams": 135, "recipe": {
+            "name": "白粥", "yield_grams": 216,
+            "ingredients": [{"class_name": "dfood_000", "grams": 25}],
+        }}
+        self.assertEqual(app.estimate(payload)["kcal_low"], 18.12)
+        meal = app.estimate_meal({"items": [{**payload, "id": "one", "confirmed": True}]})
+        self.assertEqual(meal["kcal_low"], 18.12)
+
+    def test_recipe_preserves_packaged_ingredient_label_and_unrounded_energy(self):
+        app = FoodApp(checkpoint="models/nonexistent-recipe-test.pt")
+        label_id = "label_" + "3" * 32
+        recipe_id = "recipe_" + "3" * 32
+        label = {"name": "FDA 示例椒盐卷饼", "unit": "kcal", "energy": 110, "basis_grams": 28}
+        recipe = {"name": "米饭配脆片", "yield_grams": 200, "ingredients": [
+            {"class_name": "dfood_000", "grams": 100},
+            {"class_name": label_id, "grams": 10, "package_label": label},
+        ]}
+        payload = {"class_name": recipe_id, "recipe": recipe, "grams": 100, "confirmed": True}
+        result = app.estimate(payload)
+        self.assertEqual(result["kcal_low"], 77.64)
+        self.assertEqual(result["recipe_batch_kcal_low"], 155.29)
+        self.assertEqual(result["recipe"]["ingredients"][1]["package_label"], {**label, "package_grams": None})
+        self.assertEqual(result["recipe_ingredients"][1]["kcal_low"], 39.29)
+        self.assertNotIn("sources", result["recipe_ingredients"][1])
+        meal = app.estimate_meal({"items": [{**payload, "id": "one"}, {**payload, "id": "two"}]})
+        self.assertEqual(meal["kcal_low"], 155.29)
+        recipe["ingredients"][1].pop("package_label")
+        with self.assertRaisesRegex(ValueError, "包装上的营养标签"):
+            app.estimate(payload)
+
+    def test_recipe_estimate_uses_cooked_yield_and_retains_references(self):
+        app = FoodApp(checkpoint="models/nonexistent-recipe-test.pt")
+        recipe_id = "recipe_" + "8" * 32
+        recipe = {"name": " 米饭肉丸 ", "yield_grams": 240, "ingredients": [
+            {"class_name": "dfood_000", "grams": 150},
+            {"class_name": "dfood_039", "grams": 80},
+        ]}
+        payload = {"class_name": recipe_id, "recipe": recipe, "grams": 120}
+        result = app.estimate(payload)
+        self.assertEqual(result["recipe"]["name"], "米饭肉丸")
+        self.assertEqual(result["recipe_batch_kcal_low"], 381.39)
+        self.assertEqual(result["kcal_low"], 190.70)
+        self.assertEqual(result["kcal_high"], 190.70)
+        self.assertEqual([row["class_name"] for row in result["recipe_ingredients"]], ["dfood_000", "dfood_039"])
+        self.assertTrue(all(row["references"][0]["url"] in result["sources"] for row in result["recipe_ingredients"]))
+
+        half = {**payload, "id": "half", "confirmed": True}
+        mixed = app.estimate_meal({"items": [half, {**half, "id": "another-half"},
+            {"id": "rice", "class_name": "dfood_000", "grams": 1, "confirmed": True}]})
+        self.assertEqual(mixed["grams"], 241)
+        self.assertEqual(mixed["kcal_low"], 382.55)
+        self.assertEqual(mixed["kcal_high"], 382.55)
+
+    def test_recipe_rejects_invalid_yield_ingredients_and_portions(self):
+        app = FoodApp(checkpoint="models/nonexistent-recipe-test.pt")
+        recipe_id = "recipe_" + "1" * 32
+        base = {"name": "自制米饭", "yield_grams": 100, "ingredients": [{"class_name": "dfood_000", "grams": 95}]}
+        cases = [
+            ({**base, "yield_grams": 0}, 5, "成品可食净重"),
+            ({**base, "yield_grams": 1}, 1, "超过 1000"),
+            ({**base, "ingredients": [{"class_name": "made_up", "grams": 2}]}, 5, "没有可用营养条目"),
+            ({**base, "ingredients": [{"class_name": recipe_id, "grams": 2}]}, 5, "营养参考"),
+            ({**base, "ingredients": base["ingredients"] * 2}, 5, "合并"),
+            ({**base, "ingredients": [{**base["ingredients"][0], "grams": True}]}, 5, "有限数值"),
+            (base, 101, "食用重量不能超过"),
+        ]
+        for recipe, grams, reason in cases:
+            with self.subTest(reason=reason), self.assertRaisesRegex(ValueError, reason):
+                app.estimate({"class_name": recipe_id, "recipe": recipe, "grams": grams})
+
     def test_different_model_routes_share_cold_start_lock(self):
         first_entered, finish_first, second_entered = (threading.Event() for _ in range(3))
         app = MagicMock()
@@ -135,6 +207,7 @@ class FoodWebTests(unittest.TestCase):
                 info = json.load(response)
             self.assertEqual(info["app"], "food-calorie")
             for path, content_type in (("/", "text/html"), ("/app.js", "text/javascript"), ("/personal-portions.js", "text/javascript"),
+                                       ("/weighed-history.js", "text/javascript"),
                                        ("/app.css", "text/css"), ("/meal-example.jpg", "image/jpeg")):
                 with urllib.request.urlopen(url + path) as response:
                     self.assertEqual(response.status, 200)
