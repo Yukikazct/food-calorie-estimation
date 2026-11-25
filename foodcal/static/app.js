@@ -22,6 +22,7 @@ const savedMealDrafts = new Map();
 const savingMealModes = new Set();
 let mealLogDate = '';
 let mealLogEdit = null;
+let pendingMealLogImport = null;
 const MEAL_LOG_KEY = 'foodcal_meals_v1';
 const plateDerivedMethods = new Set(['net_difference', 'conditional_menu']);
 const portionMethodLabels = new Map([
@@ -1521,6 +1522,8 @@ function renderMealLog() {
       + (partial ? `其中 ${partial} 餐仍有未估算的食物。` : '')
     : '这一天尚未保存记录。';
   $('clearMealLog').hidden = date !== today || !entries.length;
+  $('exportMealLog').disabled = !stored.length;
+  renderMealLogWeek(stored);
   const chronological = entries.slice().reverse().sort((a, b) => Date.parse(b.at) - Date.parse(a.at));
   $('mealLogList').replaceChildren(...chronological.map(entry => {
     const row = element('li', 'meal-log-entry');
@@ -1593,6 +1596,33 @@ function renderMealLog() {
     return row;
   }));
   refreshMealSaveButtons();
+}
+function renderMealLogWeek(entries) {
+  const summary = window.mealLogBackup.week(entries);
+  const summaryNode = $('mealLogWeekSummary');
+  const list = $('mealLogWeekList');
+  if (!summary.meals) {
+    summaryNode.textContent = '最近 7 天还没有保存记录。';
+    list.replaceChildren();
+    return;
+  }
+  summaryNode.textContent = `最近 7 天有 ${summary.recorded} 天记录、共 ${summary.meals} 餐，合计 `
+    + `${mealLogKcal(summary.kcal_low, summary.kcal_high)}。`
+    + (summary.partial ? `其中 ${summary.partial} 餐仍有未估算的食物。` : '');
+  const peak = Math.max(...summary.days.map(day => day.kcal_high), 1);
+  list.replaceChildren(...summary.days.map(day => {
+    const row = element('li', day.meals ? '' : 'empty');
+    const label = element('span', 'meal-log-week-day', `${day.label} 周${day.weekday}`);
+    const bar = element('span', 'meal-log-week-bar');
+    bar.setAttribute('aria-hidden', 'true');
+    const fill = element('span');
+    fill.style.width = `${Math.round(1000 * day.kcal_high / peak) / 10}%`;
+    bar.append(fill);
+    const detail = element('span', 'meal-log-week-kcal',
+      day.meals ? `${day.meals} 餐 · ${mealLogKcal(day.kcal_low, day.kcal_high)}` : '无记录');
+    row.append(label, bar, detail);
+    return row;
+  }));
 }
 function editableLogItem(item) {
   const id = item?.class_name;
@@ -2912,6 +2942,69 @@ $('mealLogList').addEventListener('click', async event => {
   try { await changeMealLog(latest => latest.filter(entry => entry.id !== selected.id)); }
   catch { mealLogStatus('浏览器无法更新本机存储，记录未删除。', true); return; }
   renderMealLog(); mealLogStatus('已删除这餐记录。');
+});
+$('exportMealLog').addEventListener('click', () => {
+  const entries = readMealLog();
+  if (!entries.length) { mealLogStatus('还没有可导出的记录。', true); return; }
+  const blob = new Blob([JSON.stringify(window.mealLogBackup.payload(entries), null, 2)], {type:'application/json'});
+  const url = URL.createObjectURL(blob);
+  const link = document.createElement('a');
+  link.href = url;
+  link.download = 'foodcal-meals-' + localDateKey(new Date()) + '.json';
+  document.body.append(link);
+  link.click();
+  link.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 0);
+  mealLogStatus(`已导出 ${entries.length} 餐到备份文件。`);
+});
+$('importMealLog').addEventListener('click', () => $('mealLogBackupFile').click());
+$('mealLogBackupFile').addEventListener('change', async event => {
+  const file = event.target.files?.[0];
+  event.target.value = '';
+  if (!file) return;
+  if (file.size > window.mealLogBackup.MAX_FILE_BYTES) {
+    mealLogStatus('备份文件超过 2 MB，无法导入。', true); return;
+  }
+  let parsed;
+  try { parsed = window.mealLogBackup.parse(await file.text()); }
+  catch { mealLogStatus('备份文件无法读取。', true); return; }
+  if (parsed.error) { mealLogStatus(parsed.error, true); return; }
+  const preview = window.mealLogBackup.merge(readMealLog(), parsed.entries);
+  if (!preview.added.length) {
+    mealLogStatus(preview.overflow
+      ? `本机已保存 ${window.mealLogBackup.MAX_ENTRIES} 餐，达到上限；请先清理旧记录再导入。`
+      : preview.duplicates
+        ? `备份中的 ${preview.duplicates} 餐都已在本机记录中，无需重复导入。`
+        : '备份中没有可新增的记录。');
+    return;
+  }
+  pendingMealLogImport = parsed.entries;
+  $('mealLogImportSummary').textContent = `备份含 ${parsed.entries.length} 餐，可新增 ${preview.added.length} 餐`
+    + (preview.duplicates ? `，跳过 ${preview.duplicates} 餐本机已有的记录` : '')
+    + (preview.overflow ? `，另有 ${preview.overflow} 餐超出 200 餐上限` : '') + '。';
+  $('mealLogImportPreview').hidden = false;
+  mealLogStatus('请确认导入内容。');
+});
+$('mealLogImportCancel').addEventListener('click', () => {
+  pendingMealLogImport = null;
+  $('mealLogImportPreview').hidden = true;
+  mealLogStatus('已取消导入。');
+});
+$('mealLogImportConfirm').addEventListener('click', async () => {
+  if (!pendingMealLogImport || busy) return;
+  let outcome;
+  try {
+    await changeMealLog(latest => {
+      outcome = window.mealLogBackup.merge(latest, pendingMealLogImport);
+      return outcome.entries;
+    });
+  } catch { mealLogStatus('浏览器无法写入本机存储，记录未导入。', true); return; }
+  pendingMealLogImport = null;
+  $('mealLogImportPreview').hidden = true;
+  renderMealLog();
+  mealLogStatus(`已导入 ${outcome.added.length} 餐`
+    + (outcome.duplicates ? `，跳过 ${outcome.duplicates} 餐本机已有的记录` : '')
+    + (outcome.overflow ? `，另有 ${outcome.overflow} 餐超出 200 餐上限未导入` : '') + '。');
 });
 $('clearMealLog').addEventListener('click', async () => {
   const today = localDateKey(new Date());

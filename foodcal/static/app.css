@@ -194,6 +194,21 @@ button:disabled { color: #58665d; border-color: #d4dbd1; background: #e3e8df; cu
 #mealLogEdit h3, #mealLogRetime h3 { margin-top: 0; }
 #mealLogRetime input { min-width: 0; }
 .meal-log-entry p { margin: 4px 0 0; font-size: 14px; }
+#mealLogImportPreview { margin: 10px 0; padding: 12px; border: 1px solid var(--line); border-radius: 8px; background: var(--quiet); }
+#mealLogImportPreview p { margin: 0 0 8px; }
+#mealLogImportPreview .actions { margin-top: 0; }
+#mealLogWeek { margin: 10px 0 4px; }
+#mealLogWeekSummary { margin: 6px 0; }
+.meal-log-week { display: grid; gap: 6px; padding: 0; margin: 8px 0 0; list-style: none; }
+.meal-log-week li { display: grid; grid-template-columns: 92px minmax(60px, 1fr) auto; align-items: center; gap: 10px; font-size: 14px; }
+.meal-log-week li.empty { color: var(--muted); }
+.meal-log-week-bar { height: 8px; overflow: hidden; border-radius: 4px; background: #e3e8df; }
+.meal-log-week-bar span { display: block; height: 100%; min-width: 2px; background: var(--green); }
+.meal-log-week-kcal { white-space: nowrap; }
+@media (max-width: 520px) {
+  .meal-log-week li { grid-template-columns: 82px 1fr; }
+  .meal-log-week-kcal { grid-column: 1 / -1; padding-left: 92px; }
+}
 #message:not(:empty) { padding: 10px 14px; border-left: 3px solid var(--green); background: var(--quiet); }
 [hidden] { display: none !important; }
 @media (max-width: 740px) {

@@ -816,6 +816,7 @@ def create_server(app, port=8780):
         "/plate-total.js": ("plate-total.js", "text/javascript; charset=utf-8"),
         "/plate-leftovers.js": ("plate-leftovers.js", "text/javascript; charset=utf-8"),
         "/meal-timing.js": ("meal-timing.js", "text/javascript; charset=utf-8"),
+        "/meal-log-backup.js": ("meal-log-backup.js", "text/javascript; charset=utf-8"),
         "/app.css": ("app.css", "text/css; charset=utf-8"),
         "/meal-example.jpg": ("meal-example.jpg", "image/jpeg"),
         **app.portion_photo_assets,

@@ -133,8 +133,19 @@
 <details id="mealLog"><summary>饮食记录</summary>
 <p class="muted">记录保存在当前浏览器，最多保留最近 200 餐。</p>
 <div class="meal-log-toolbar"><div><label for="mealLogDate">查看日期</label><select id="mealLogDate"></select></div>
+<button type="button" id="exportMealLog" class="secondary">导出备份</button>
+<button type="button" id="importMealLog" class="secondary">导入备份</button>
+<input type="file" id="mealLogBackupFile" accept="application/json,.json" hidden>
 <button id="clearMealLog" class="secondary" hidden>清除今日记录</button></div>
+<p class="muted">导出文件包含本机全部饮食记录，可复制到另一浏览器导入；导入只新增记录，不会上传或覆盖已有记录。</p>
+<div id="mealLogImportPreview" hidden>
+<p id="mealLogImportSummary"></p>
+<div class="actions"><button type="button" id="mealLogImportConfirm">确认导入</button>
+<button type="button" id="mealLogImportCancel" class="secondary">取消</button></div></div>
 <p id="mealLogSummary" class="muted" aria-live="polite"></p><p id="mealLogStatus" class="muted" role="status"></p>
+<details id="mealLogWeek"><summary>最近 7 天回顾</summary>
+<p id="mealLogWeekSummary" class="muted"></p>
+<ol id="mealLogWeekList" class="meal-log-week"></ol></details>
 <form id="mealLogRetime" hidden novalidate aria-labelledby="mealLogRetimeTitle">
 <h3 id="mealLogRetimeTitle">修改进餐时间和餐别</h3>
 <div class="scale-fields">
@@ -170,4 +181,4 @@
 <p id="annotationStatus" role="status" aria-live="polite"></p>
 </details>
 <p id="message" role="status" aria-live="polite"></p><p class="muted">模型给出的重量是估计值，照片不能确定实际重量；可填写实测克数校正。热量合计仅包含已核对且有营养来源的菜品。</p>
-</main><script src="/personal-portions.js"></script><script src="/weighed-history.js"></script><script src="/package-labels.js"></script><script src="/recipe-builder.js"></script><script src="/piece-weights.js"></script><script src="/plate-total.js"></script><script src="/plate-leftovers.js"></script><script src="/meal-timing.js"></script><script src="/app.js"></script></body></html>
+</main><script src="/personal-portions.js"></script><script src="/weighed-history.js"></script><script src="/package-labels.js"></script><script src="/recipe-builder.js"></script><script src="/piece-weights.js"></script><script src="/plate-total.js"></script><script src="/plate-leftovers.js"></script><script src="/meal-timing.js"></script><script src="/meal-log-backup.js"></script><script src="/app.js"></script></body></html>
