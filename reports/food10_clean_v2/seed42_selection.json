@@ -1,0 +1,12 @@
+{
+  "condition": "B_last_block",
+  "basis": "validation_macro_f1",
+  "score": 0.8712263285784061,
+  "test_used_for_selection": false,
+  "checkpoint_sha256": "54e559223b94fb5d18d1cd6524e8f624e33e5239fe7d88ad0ae5c06824db3a1e",
+  "validation_scores": {
+    "A_frozen": 0.8690531229004227,
+    "B_last_block": 0.8712263285784061,
+    "C_last_block_color": 0.8704606057191147
+  }
+}

@@ -1,0 +1,66 @@
+{
+  "policy": "First four correct by sample ID, then four errors by descending top-1 softmax score, ties by sample ID",
+  "scope": "Diagnostic examples selected after the frozen-model official test; this selection is not an accuracy estimate",
+  "predictions": "runs/food10_clean_v2/seed42/B_last_block_test/predictions.csv",
+  "image_figure": "runs/food10_clean_v2/figures/examples.png",
+  "checkpoint_sha256": "54e559223b94fb5d18d1cd6524e8f624e33e5239fe7d88ad0ae5c06824db3a1e",
+  "manifest_sha256": "fea28a7bf3bfde552f7649847686f3d417c1ec48a6c349563315c82625ff0b11",
+  "examples": [
+    {
+      "sample_id": "french_fries/1008163",
+      "reference": "french_fries",
+      "prediction": "french_fries",
+      "top1_softmax_score": 0.9999793767929077,
+      "image_sha256": "491b36bc8f95a8c7e729ed4cf3ca72d974acbadb0441e9fb392d3dfd0e668115"
+    },
+    {
+      "sample_id": "french_fries/1033213",
+      "reference": "french_fries",
+      "prediction": "french_fries",
+      "top1_softmax_score": 0.9916187524795532,
+      "image_sha256": "98be226fa55bdc9f0b453b95da6a56ffc4bec9360d9c4e625a2ddf9adee7e82c"
+    },
+    {
+      "sample_id": "french_fries/10500",
+      "reference": "french_fries",
+      "prediction": "french_fries",
+      "top1_softmax_score": 0.841449499130249,
+      "image_sha256": "749e04ce88390c7f6820060424542aa2e29bd85aeaabfe7e286eab5008c5a2f0"
+    },
+    {
+      "sample_id": "french_fries/1060646",
+      "reference": "french_fries",
+      "prediction": "french_fries",
+      "top1_softmax_score": 0.9973746538162231,
+      "image_sha256": "2c68c3937d3742f5d321906c3d580d731990ac9b5ee17b2f2d51611b16f09426"
+    },
+    {
+      "sample_id": "hot_dog/1376194",
+      "reference": "hot_dog",
+      "prediction": "fried_rice",
+      "top1_softmax_score": 0.9998325109481812,
+      "image_sha256": "91735e33cdeda383c6cb8bf81f3047815f82ba6be3310d6f8418a5abf55dc962"
+    },
+    {
+      "sample_id": "gyoza/2302720",
+      "reference": "gyoza",
+      "prediction": "hot_dog",
+      "top1_softmax_score": 0.9976378679275513,
+      "image_sha256": "3ec58eee2ff74fc592557a0c18c4d15cd1831791b40bc45a6b0c6bd460fc1d63"
+    },
+    {
+      "sample_id": "hamburger/642418",
+      "reference": "hamburger",
+      "prediction": "hot_dog",
+      "top1_softmax_score": 0.9934741854667664,
+      "image_sha256": "afa631d4e82624ced66532a53a5011ca6ba659a7f4151592c5a7549c5b6d3a6b"
+    },
+    {
+      "sample_id": "hot_dog/3454972",
+      "reference": "hot_dog",
+      "prediction": "ice_cream",
+      "top1_softmax_score": 0.9919995665550232,
+      "image_sha256": "2130f9bad18e3366713e5de9ef9a4cc3173f83d72278110ccbb51888eb865ca0"
+    }
+  ]
+}

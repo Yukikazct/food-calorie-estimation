@@ -43,6 +43,9 @@ def main():
         from .detection import FoodDetector
         from .chinese import ChineseFoodClassifier
         from .chinese_plate import ChinesePlateEstimator
+        from .named_portion import NamedPortionReference
+        from .ingredient_photo_portion import IngredientPhotoPortion
+        from .ingredient_retrieval_portion import IngredientRetrievalPortion
         from .nutrition import RECIPE_INGREDIENTS_PATH, chinese_menu_entries, load_nutrition
         from .regional_lookup import RegionalLookup
         from .open_food import OpenFoodRecognizer
@@ -56,6 +59,9 @@ def main():
         pretrained = Path(config["model"]["pretrained_weights"])
         menu = chinese_menu_entries()
         plate = ChinesePlateEstimator()
+        similar_portions = NamedPortionReference().info()
+        ingredient_portions = IngredientPhotoPortion().info()
+        ingredient_retrieval = IngredientRetrievalPortion().info()
         result = {"project": "food-calorie", "python": platform.python_version(), "python_executable": sys.executable,
                   "torch": torch.__version__, "torchvision": torchvision.__version__,
                   "mps_available": torch.backends.mps.is_available(), "cuda_available": torch.cuda.is_available(),
@@ -69,6 +75,12 @@ def main():
                   "published_serving_weights": sum("serving" in entry and not entry["serving"].get("method") for entry in menu.values()),
                   "derived_piece_weights": sum(entry.get("serving", {}).get("method") == "energy_ratio" for entry in menu.values()),
                   "regional_lookup_vocabulary": RegionalLookup().info()["names"],
+                  "named_portion_reference_ready": similar_portions["ready"],
+                  "named_portion_reference_food_count": len(similar_portions["foods"]),
+                  "ingredient_photo_portion_ready": ingredient_portions["ready"],
+                  "ingredient_photo_portion_food_count": len(ingredient_portions["foods"]),
+                  "ingredient_retrieval_portion_ready": ingredient_retrieval["ready"],
+                  "ingredient_retrieval_portion_food_count": len(ingredient_retrieval["foods"]),
                   "chinese_plate_tasks": plate.info()["tasks"],
                   "chinese_plate_named_mass_count": len((plate.config or {}).get("portion_radii", {})),
                   "open_food_assets_exist": OpenFoodRecognizer().available,

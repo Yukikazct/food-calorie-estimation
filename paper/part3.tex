@@ -1,16 +1,16 @@
 
 \section{Experiments}
 \subsection{Protocol and Metrics}
-All nine runs use the same manifest, the same ImageNet initialization file and the same optimization settings; only the condition and the training seed vary. Top-1 accuracy and macro-averaged F1 are computed from the 2,500-image official test split after training has finished. Validation metrics are used for checkpoint selection and early stopping. We report the mean and sample standard deviation over the three seeds. Because the number of seeds is small, we interpret differences of a few tenths of a point cautiously and show per-seed values together with the aggregate.
+All nine runs use the same reviewed manifest, ImageNet initialization and optimization settings. Top-1 accuracy is the proportion of correct predictions, and macro-F1 averages class-level F1 with equal weights. We compute both metrics on the 2,500-image official test split after each seed's training and selection finish. We report per-seed accuracy along with means and sample standard deviations across the three seeds.
 
-Training and evaluation were performed on a MacBook Pro with an Apple M5 Pro, 24\,GB of unified memory and macOS 26.5.1, using PyTorch 2.8.0 and torchvision 0.23.0 on the MPS backend. The complete nine-run study took 1,511\,s of training time, with a mean of 168\,s and a range of 118--205\,s per run. These times cover training and validation only; they exclude data preparation, test evaluation and the benchmark.
+Training and evaluation ran on a MacBook Pro with an Apple M5 Pro, 24\,GB of unified memory and macOS 26.5.1 using PyTorch 2.8.0 and torchvision 0.23.0 with the MPS backend. The nine runs took 1,515.1\,s in total, with a mean of 168\,s and a range of 142--207\,s per run. This time covers training and validation.
 
 \subsection{Main Results}
-Table~\ref{tab:results} reports the aggregate results. The frozen backbone (A) achieves $91.29\%\pm0.27\%$ test accuracy and $0.9129\pm0.0029$ macro-F1. Final-block tuning (B) achieves $90.60\%\pm0.36\%$ and $0.9062\pm0.0032$. Adding color jitter to the same tuning scope (C) recovers $91.28\%\pm0.38\%$ and $0.9127\pm0.0038$. On validation, B is marginally ahead of A in seed 42, which is why B was selected for deployment, but over three seeds the validation means are close: $86.98\%$, $86.71\%$ and $86.96\%$ for A, B and C respectively.
+Table~\ref{tab:results} reports the aggregate results. Final-block tuning (B) improves mean test accuracy by 0.36 percentage points over the frozen backbone (A), and raises mean macro-F1 from 0.9097 to 0.9134. Adding color jitter (C) yields a similar mean to B on test and the highest mean validation macro-F1 across the three seeds.
 
 \begin{table}[t]
 \centering
-\caption{Test performance over three seeds (mean $\pm$ sample standard deviation, 2,500 images per run; accuracy in percent, F1 macro-averaged). Best mean in bold per metric.}
+\caption{Validation and test performance over three seeds (mean $\pm$ sample standard deviation). Accuracy is given in percent, and F1 is macro-averaged. Bold denotes the highest mean.}
 \label{tab:results}
 \footnotesize
 \resizebox{\columnwidth}{!}{%
@@ -19,55 +19,53 @@ Table~\ref{tab:results} reports the aggregate results. The frozen backbone (A) a
 \toprule
 Cond. & Test acc. & Test F1 & Val acc. & Val F1 \\
 \midrule
-A: frozen & $\mathbf{91.29\pm0.27}$ & $\mathbf{0.9129\pm0.0029}$ & $\mathbf{86.98\pm0.23}$ & $\mathbf{0.8700\pm0.0023}$ \\
-B: last block & $90.60\pm0.36$ & $0.9062\pm0.0032$ & $86.71\pm0.50$ & $0.8669\pm0.0048$ \\
-C: B + color & $91.28\pm0.38$ & $0.9127\pm0.0038$ & $86.96\pm0.41$ & $0.8698\pm0.0041$ \\
+A: frozen & $90.99\pm0.38$ & $0.9097\pm0.0037$ & $86.69\pm0.17$ & $0.8671\pm0.0018$ \\
+B: last block & $\mathbf{91.35}\pm0.22$ & $\mathbf{0.9134}\pm0.0021$ & $86.96\pm0.15$ & $0.8695\pm0.0016$ \\
+C: B + color & $91.32\pm0.33$ & $0.9132\pm0.0036$ & $\mathbf{87.20}\pm0.42$ & $\mathbf{0.8722}\pm0.0041$ \\
 \bottomrule
 \end{tabular}}
 \end{table}
 
-The per-seed test accuracies are informative. For seed 42, A, B and C obtain 91.52\%, 91.00\% and 91.08\%; for seed 43, 91.36\%, 90.32\% and 91.72\%; for seed 44, 91.00\%, 90.48\% and 91.04\%. Condition B is below A in all three seeds, by 0.52, 1.04 and 0.52 points. Condition C is within 0.44 points of A in every seed and is the best condition in seed 43. The ordering is therefore consistent for B, while A and C are statistically indistinguishable at this sample size.
-
-Two observations follow. First, unfreezing the final projection did not help under this budget. The projection contains only 56,448 parameters, but its batch-normalization statistics are re-estimated on 6,000 food images, and the larger learning capacity may be spent on dataset-specific color and texture statistics that do not transfer to the test images. Second, color jitter removed the deficit almost exactly: C matches A on average and has a larger seed variance. A plausible reading is that photometric perturbation discourages the unfrozen block from latching onto illumination-specific shortcuts, but with three seeds this is a hypothesis, not a demonstrated mechanism.
+For seed 42, A, B and C obtain 91.12\%, 91.36\% and 91.04\% test accuracy. The corresponding values are 91.28\%, 91.56\% and 91.68\% for seed 43, and 90.56\%, 91.12\% and 91.24\% for seed 44. B exceeds A by 0.24, 0.28 and 0.56 percentage points, respectively. C trails B by 0.32 points on seed 42 and leads it by 0.12 points on each of the other seeds.
 
 \begin{figure}[t]
 \centering
 \includegraphics[width=\columnwidth]{figures/controls.png}
-\caption{Test accuracy and macro-F1 for the three conditions, averaged over seeds 42--44; error bars show one sample standard deviation. The frozen and color-augmented conditions are effectively tied, while last-block tuning without augmentation is lower by about 0.7 accuracy points.}
+\caption{Test accuracy and macro-F1 over seeds 42--44 for the frozen backbone (A), last-block tuning (B), and tuning with color jitter (C). Error bars show one sample standard deviation.}
 \label{fig:controls}
 \end{figure}
 
-Fig.~\ref{fig:controls} visualizes the comparison. The differences are small relative to the spread across seeds, which is itself a finding: on a ten-class problem with 6,000 training images, seed noise is comparable to the effect of unfreezing one block. A single-run comparison could easily have favored either condition. Reporting three seeds and all nine test scores is what makes the negative result for B credible.
+The spread across seeds in Fig.~\ref{fig:controls} is comparable to the gain from fine-tuning. The 0.03-point mean difference between B and C, together with the change in ordering across seeds, gives little evidence of a consistent benefit from this color-jitter setting.
 
-\begin{figure}[t]
+\begin{figure*}[t]
 \centering
-\includegraphics[width=\columnwidth]{figures/curves_seed42.png}
-\caption{Seed-42 training curves for the three conditions: training accuracy, validation accuracy and validation macro-F1 by epoch. Validation macro-F1 peaks early and then flattens or declines, which is why the earliest best checkpoint is kept.}
+\includegraphics[width=\textwidth]{figures/curves_seed42.png}
+\caption{Training accuracy, validation accuracy and validation macro-F1 by epoch for all three conditions in seed 42.}
 \label{fig:curves}
-\end{figure}
+\end{figure*}
 
-Fig.~\ref{fig:curves} shows the seed-42 curves. Training accuracy rises quickly in all conditions, while validation macro-F1 peaks within the first few epochs and then fluctuates. The gap between training and validation accuracy widens after the peak, especially for B, consistent with the early-stopping rule doing real work rather than merely saving time. The curves also show that the 12-epoch ceiling was not the binding constraint for most runs; patience was.
+In Fig.~\ref{fig:curves}, validation macro-F1 reaches its maximum at epoch 5 for A and epoch 6 for B and C. Training accuracy keeps rising after these checkpoints while validation performance fluctuates. The four-epoch patience rule stops the seed-42 runs at epochs 9, 10 and 10, respectively.
 
 \subsection{Deployed Model and Per-Class Behaviour}
-The deployed checkpoint is condition B, seed 42. It was chosen by validation macro-F1 ($0.86957$ versus $0.86755$ for A and $0.86906$ for C) and the selection record explicitly marks \texttt{test\_used\_for\_selection=false}. On the 2,500 test images it obtains $91.00\%$ accuracy, $0.9097$ macro-F1 and 2,275 correct predictions. Its test accuracy is therefore 0.52 points below the seed-42 frozen run and 0.29 points below the three-seed frozen mean. This is the honest cost of selecting on validation with a small validation set; we keep the protocol rather than switching the deployed model after seeing test results.
+The deployed checkpoint uses condition B in seed 42. It was chosen by validation macro-F1 (0.87123, compared with 0.86905 for A and 0.87046 for C). On the 2,500 test images it obtains 91.36\% accuracy, 0.9133 macro-F1 and 2,284 correct predictions. The validation rule independently chose C in seeds 43 and 44.
 
-Per-class recall ranges from 0.848 to 0.964. Pizza (0.964), french fries (0.960) and spaghetti bolognese (0.952) are the easiest; hamburger and hot dog are the hardest at 0.848 each, followed by waffles (0.852). The confusion matrix in Fig.~\ref{fig:confusion} explains the pattern. The largest off-diagonal cells are hamburger$\rightarrow$french fries (14), hamburger$\rightarrow$hot dog (12), waffles$\rightarrow$ice cream (11), hot dog$\rightarrow$hamburger (10), waffles$\rightarrow$sushi (10), and the symmetric sushi$\leftrightarrow$gyoza pair (9 each). These are not random errors: they are visually adjacent categories, often sharing a plate, a beige-brown palette or a compact rounded shape.
+Per-class recall ranges from 0.832 to 0.968. Pizza (0.968), french fries (0.964) and spaghetti bolognese (0.960) have the highest recall. Hamburger (0.832), hot dog (0.848) and ice cream (0.876) have the lowest. In Fig.~\ref{fig:confusion}, the largest errors are hamburger predicted as french fries or hot dog (16 each), and hot dog predicted as french fries (10) or hamburger (9). The labels include foods that can occur together or share visual features.
 
 \begin{figure}[t]
 \centering
 \includegraphics[width=\columnwidth]{figures/confusion.png}
-\caption{Confusion matrix of the deployed model on the 2,500-image test split. Rows are true classes and columns are predictions. The dominant errors form semantically adjacent pairs rather than a diffuse background.}
+\caption{Confusion matrix of the deployed model on the 2,500 official test images. Rows are reference classes, and columns are predicted classes.}
 \label{fig:confusion}
 \end{figure}
 
-Fig.~\ref{fig:examples} shows the four highest-confidence correct predictions and the four highest-confidence errors. The errors are striking because the model is nearly certain: hot dog predicted as fried rice with probability 0.99997, waffles as ice cream with 0.99865, spaghetti bolognese as pizza with 0.99491 and hot dog as french fries with 0.99439. In these images the object is small, partially occluded or surrounded by a strong plate background, and the predicted class shares the dominant color. A confidence threshold would not catch them. This is a practical argument for showing top-3 candidates and requiring user confirmation, rather than accepting the top-1 label silently.
+Fig.~\ref{fig:examples} shows correct predictions and the highest-confidence errors. The latter are hot dog predicted as fried rice (0.99983), gyoza as hot dog (0.99764), hamburger as hot dog (0.99347) and hot dog as ice cream (0.99200). The first image contains a hot dog partly covered by rice. These examples illustrate why the interface asks users to confirm the dish even when the top candidate has a high softmax score.
 
-\begin{figure}[t]
+\begin{figure*}[t]
 \centering
-\includegraphics[width=\columnwidth]{figures/examples.png}
-\caption{Top row: four correct test predictions. Bottom row: the four highest-confidence errors. Each panel is labelled with the true class, the predicted class and the softmax probability. High confidence does not imply correctness.}
+\includegraphics[width=\textwidth]{figures/examples.png}
+\caption{Top row, first four correct test predictions ordered by sample ID. Bottom row, four highest-confidence errors. Each panel labels the reference, prediction and softmax score.}
 \label{fig:examples}
-\end{figure}
+\end{figure*}
 
 \subsection{Efficiency}
 Table~\ref{tab:efficiency} summarizes the deployed model's cost. The network has 1,528,106 parameters. Condition B has 657,546 trainable parameters during fine-tuning, of which 56,448 belong to the unfrozen final projection; condition A trains 601,098. The convolutional and linear layers perform 55,496,640 multiply-accumulate operations for one $224\times224$ image. This count includes Conv2d and Linear layers only: it excludes batch normalization, activations, pooling, biases and the softmax, and it treats one multiply-add as one MAC rather than two floating-point operations. The number is therefore a lower bound for the full forward pass, quoted with its boundary so that it is not compared naively with figures computed under a different convention.
@@ -85,25 +83,24 @@ Total parameters & 1,528,106 \\
 Trainable, condition A & 601,098 \\
 Trainable, conditions B/C & 657,546 \\
 Conv + Linear MACs & 55,496,640 \\
-Pure forward, mean (ms) & 4.45 \\
-Pure forward, min--max (ms) & 3.62--5.14 \\
-Image to top-3, mean (ms) & 5.79 \\
-Image to top-3, min--max (ms) & 5.28--9.93 \\
-Peak MPS allocation (MB) & 19.0 \\
+Pure forward, mean (ms) & 4.15 \\
+Pure forward, min--max (ms) & 3.82--4.62 \\
+Image to top-3, mean (ms) & 6.70 \\
+Image to top-3, min--max (ms) & 5.66--13.19 \\
 \bottomrule
 \end{tabular}
 \end{table}
 
-On the MPS backend, a pure forward pass averages 4.45\,ms (range 3.62--5.14\,ms). The end-to-end path from an image file to top-3 JSON averages 5.79\,ms (range 5.28--9.93\,ms), including decoding, resizing, normalization and the Python call overhead. A snapshot of allocated MPS memory is 19.0\,MB. These measurements characterize this laptop, not a phone or an embedded board; they establish that the model is small enough for interactive use, not that it meets a particular deployment budget.
+Pure forward timing uses synchronized MPS calls on preloaded batch-one tensors. Image-to-top-3 timing includes file decoding, preprocessing, device transfer, forward pass, softmax and CPU top-3 extraction. Both timings exclude HTTP, browser rendering and cold startup.
 
 \subsection{Calorie Outputs}
 The calorie component is deterministic and is tested separately from the classifier. For each of the ten classes, the table stores the reference food descriptions, FDC identifiers, source URLs and per-100\,g energy values. The range endpoints are the minimum and maximum over those references. A 150\,g pizza slice uses the documented pizza references; a 150\,g hot dog uses four references spanning 271--296\,kcal/100\,g and returns 406.5--444\,kcal. Gyoza has only one approximate composite reference (192\,kcal/100\,g) and is flagged as an approximation rather than given a fabricated uncertainty band.
 
-This design has a clear limitation: the interval describes variation among reference recipes, not the uncertainty for the specific meal in the photograph. A canteen portion may be more or less energy-dense than any USDA record. The interface states this and asks for the mass, because mass is the dominant unknown. The system never claims to infer weight from a single image, and the paper does not report a calorie error metric on real meals, because no weighed canteen meals were collected.
+The interval describes variation among the selected reference recipes, and a canteen portion may be more or less energy-dense than those records. In the ten-class workflow, mass comes from the user. We collected no weighed canteen meals for a calorie-error evaluation.
 
 \subsection{Synthetic Mixed-Plate Results}
-We count each (plate, dish) pair as one component. On the 800 synthetic test plates, the multi-label model obtains component precision $0.658$, recall $0.621$ and F1 $0.639$, with $0.165$ exact-set accuracy and a mean of $2.35$ predicted parts per plate. The 411 two-dish plates are easier (F1 $0.682$, exact $0.219$, mean $2.10$ parts) than the 389 three-dish plates (F1 $0.606$, exact $0.108$, mean $2.60$ parts). Per-class thresholds change F1 only to $0.640$. The dominant misses are hot dog (95 components), ice cream (93) and waffles (84); the dominant extra predictions are pizza (140), gyoza (103) and hamburger (101). These are the same visually adjacent categories that dominate the single-label confusion matrix, now appearing as both misses and false positives.
+Each (plate, dish) pair counts as one component. On the original 800 synthetic test plates, the multi-label model achieved component precision $0.658$, recall $0.621$ and F1 $0.639$, with $0.165$ exact-set accuracy. The 411 two-dish plates had F1 $0.682$ and exact-set accuracy $0.219$, compared with $0.606$ and $0.108$ for the 389 three-dish plates. Per-class thresholds gave F1 $0.640$.
 
-The single-label softmax baseline, run on the same 800 plates, puts one true dish in its top-1 for $79.4\%$ of plates and covers all true dishes in its top-3 for $29.0\%$; because it emits exactly one class per plate, its exact-set accuracy is zero and its implied component F1 is $0.455$. The multi-label head therefore improves component F1 by $18.4$ points, but it still predicts the wrong set for most three-dish plates. On the 2,500 single-dish official test images, the multi-label model's sigmoid argmax reaches $91.12\%$ top-1 versus $91.00\%$ for the deployed softmax model, so the probe does not trade away single-dish accuracy.
+The earlier single-label baseline put a true dish first for 79.4\% of the same plates and covered all reference dishes in its top three for 29.0\%. Evaluated as one predicted class per plate, it had component F1 $0.455$ and zero exact-set accuracy. The multi-label model recovered more components under this protocol, while exact sets remained difficult.
 
-This experiment is a method check, not a canteen result. The plates are geometric composites of single-dish photographs; they contain no real canteen background, no human box or mask annotation and no natural occlusion. The gap between $0.639$ component F1 and $0.165$ exact-set accuracy shows that a multi-label head can recover some additional dishes, but that compositing alone does not create a reliable multi-dish recognizer. A real claim requires canteen photographs with reviewed regions.
+The composites lack natural canteen backgrounds, human-reviewed regions and physical occlusion. The original manifest includes same-source pairs identified in the later audit. The figures describe the original synthetic benchmark and may be affected by overlap among source photographs.

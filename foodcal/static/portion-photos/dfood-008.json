@@ -1,0 +1,73 @@
+{
+  "class_name": "dfood_008",
+  "name": "地瓜叶",
+  "source_label": "DFood-TJ V3 · Jin 等",
+  "source_url": "https://doi.org/10.57760/sciencedb.28012",
+  "license": "CC0-1.0",
+  "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "preparation_method": "reviewed_mixed_plate_v1",
+  "selection_hint": "彩色轮廓标出实称菜品，灰色为同盘其他食物。各图拍摄距离和角度不同。点选接近的份量，再按实际食用量修改克数。",
+  "preparation": "原图按自动餐盘框等比缩放到同一画布。保留已核对食物的原图颜色和位置，同盘其他食物淡化。",
+  "photos": [
+    {
+      "grams": 90.0,
+      "url": "/portion-photos/dfood-008-90.jpg",
+      "alt": "混合餐盘中彩色轮廓内的地瓜叶，原始实称 90 克",
+      "source_image_id": "000012",
+      "source_image_sha256": "02d221719337a25cbbdd93aba6d14ac4bb52192bcab15f309d334e1789fcebd5",
+      "source_mask_sha256": "dd9f4cba4579ef07648cf59f15db612a903954243e7b05364f934e5bb0250b1f",
+      "source_native_mask_index": 2,
+      "source_workbook_row": 31,
+      "source_weight_cell": "F31",
+      "source_role": "train",
+      "retained_native_fraction": 1.0,
+      "plate_crop_xyxy": [
+        190,
+        39,
+        1162,
+        1006
+      ],
+      "sha256": "8497f850ba37f0535cba1b361356087b0e2bc8fe583ef077d17bb8a4a2415c05"
+    },
+    {
+      "grams": 101.0,
+      "url": "/portion-photos/dfood-008-101.jpg",
+      "alt": "混合餐盘中彩色轮廓内的地瓜叶，原始实称 101 克",
+      "source_image_id": "000094",
+      "source_image_sha256": "3c0a77de5bac492d03320bf9439c51789231b65a244b3f58bbf42f465453bf2a",
+      "source_mask_sha256": "9d3a532515008cc55285cc5e8254de276d46896380f03c15d43274788287b397",
+      "source_native_mask_index": 3,
+      "source_workbook_row": 328,
+      "source_weight_cell": "F328",
+      "source_role": "train",
+      "retained_native_fraction": 1.0,
+      "plate_crop_xyxy": [
+        116,
+        36,
+        669,
+        321
+      ],
+      "sha256": "38758d603054e207e753254557bc7aadf3bc028679445c07eca731f5b6da48c8"
+    },
+    {
+      "grams": 122.0,
+      "url": "/portion-photos/dfood-008-122.jpg",
+      "alt": "混合餐盘中彩色轮廓内的地瓜叶，原始实称 122 克",
+      "source_image_id": "000662",
+      "source_image_sha256": "d64657edadd90f315482fe3d9f794f12ec0a38635ce17ec297bd824e7b0480e2",
+      "source_mask_sha256": "78b3f90eb98aba620c4dce75134f6047f0c439c632263087064cb75b868d49cd",
+      "source_native_mask_index": 3,
+      "source_workbook_row": 2568,
+      "source_weight_cell": "F2568",
+      "source_role": "train",
+      "retained_native_fraction": 1.0,
+      "plate_crop_xyxy": [
+        68,
+        83,
+        1434,
+        904
+      ],
+      "sha256": "19ef74c713417ca65f23e3311bd8f346a218156b5d3b6cb1d3fe6602776437a7"
+    }
+  ]
+}

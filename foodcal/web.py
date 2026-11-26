@@ -12,9 +12,13 @@ import threading
 from urllib.parse import urlsplit
 
 from .data import file_hash, load_config
+from .fused_portion import FusedPortionEstimator, upload_key
+from .ingredient_photo_portion import IngredientPhotoPortion
+from .ingredient_retrieval_portion import IngredientRetrievalPortion
 from .label_photo import available as label_photo_available
 from .packaged import is_packaged_food, package_energy
 from .recipe import is_recipe_food, recipe_energy
+from .region_bag_preview import RegionBagPreview
 from .regions import MAX_REGIONS, MAX_VERTICES, isolate_region, region_name_candidates, overlap_warnings, validate_id, validate_regions
 from .runtime import implementation_hash, instance_identity
 
@@ -56,16 +60,24 @@ def portion_photo_routes():
 class FoodApp:
     def __init__(self, config="configs/default.json", checkpoint="models/food10/best.pt", device="auto", *,
                  detector=None, detector_device="cpu", chinese_classifier=None, mass_estimator=None, dpf_estimator=None,
-                 component_estimator=None, open_recognizer=None, instance_mass_estimator=None, chinese_plate_estimator=None):
+                 component_estimator=None, open_recognizer=None, instance_mass_estimator=None, chinese_plate_estimator=None,
+                 named_portion_reference=None, fused_portion_estimator=None):
         self.config = load_config(config)
         from .nutrition import RECIPE_INGREDIENTS_PATH, chinese_menu_entries, load_nutrition
         self.menu_entries = chinese_menu_entries()
+        self.region_bag_preview = RegionBagPreview()
         self.ingredient_entries = load_nutrition(RECIPE_INGREDIENTS_PATH)["entries"]
+        self.ingredient_photo_portion = IngredientPhotoPortion()
+        self.ingredient_retrieval_portion = IngredientRetrievalPortion()
         self.portion_photo_guides, self.portion_photo_assets = portion_photo_routes()
         if chinese_plate_estimator is None:
             from .chinese_plate import ChinesePlateEstimator
             chinese_plate_estimator = ChinesePlateEstimator(device=device)
         self.chinese_plate_estimator = chinese_plate_estimator
+        if named_portion_reference is None:
+            from .named_portion import NamedPortionReference
+            named_portion_reference = NamedPortionReference()
+        self.named_portion_reference = named_portion_reference
         from .regional_lookup import RegionalLookup
         self.regional_lookup = RegionalLookup(device=device)
         self.checkpoint = Path(checkpoint)
@@ -92,6 +104,7 @@ class FoodApp:
         self.component_estimator = component_estimator
         self.open_recognizer = open_recognizer
         self.instance_mass_estimator = instance_mass_estimator
+        self.fused_portion_estimator = fused_portion_estimator if fused_portion_estimator is not None else FusedPortionEstimator()
         effective_detector_device = getattr(detector, "device", None)
         self.instance["effective_detector_device"] = (str(effective_detector_device)
                                                       if effective_detector_device is not None else None)
@@ -244,6 +257,7 @@ class FoodApp:
                          "retryable": bool(instance_model.available and instance_state == "failed"),
                          "state": instance_state, "error": instance_model.load_error,
                          "metadata": instance_model.metadata, "target_scope": "food_instance",
+                         "fused_portion_available": self.fused_portion_estimator.available,
                          "message": "逐菜重量仅在菜名和位置同时匹配时显示；模型尚未通过常见中餐称重验证。"}
         return {"app": "food-calorie", "model_ready": self.model is not None,
                 "instance": dict(self.instance),
@@ -270,6 +284,10 @@ class FoodApp:
                 "dpf_mass_model": {"available": self.dpf_estimator.available, "state": self.dpf_estimator.state,
                                    "metadata": self.dpf_estimator.metadata},
                 "chinese_plate_model": self.chinese_plate_estimator.info(),
+                "region_bag_preview": self.region_bag_preview.info(),
+                "named_portion_reference": self.named_portion_reference.info(),
+                "ingredient_photo_portion": self.ingredient_photo_portion.info(),
+                "ingredient_retrieval_portion": self.ingredient_retrieval_portion.info(),
                 "open_food_recognizer": open_info,
                 "instance_mass_model": instance_info,
                 "component_mass_model": component_info,
@@ -504,6 +522,12 @@ class FoodApp:
         return {"annotation": validate_annotation(document, classes,
                                                    image_bytes=image_bytes)}
 
+    def validate_weighed_photo(self, payload):
+        """Validate scale readings tied to the submitted photo without storing either."""
+        from .weighed_photo import validate_weighed_photo
+        image = base64.b64decode(payload["image"], validate=True)
+        return {"record": validate_weighed_photo(payload["record"], self._estimate_data()["entries"], image)}
+
     def reconcile_plate_weight(self, payload):
         from .meal_allocation import allocate_meal, read_model
         try:
@@ -538,9 +562,33 @@ class FoodApp:
             raise RuntimeError("重量模型返回无效结果，未填入任何菜品份量。")
         return result
 
+    def lookup_named_portion(self, payload):
+        return self.named_portion_reference.predict(self._decode_image(payload), payload.get("class_name"))
+
+    def estimate_ingredient_portion(self, payload):
+        return self.ingredient_photo_portion.predict(self._decode_image(payload), payload.get("class_name"))
+
+    def estimate_ingredient_retrieval_portion(self, payload):
+        return self.ingredient_retrieval_portion.predict(self._decode_image(payload), payload.get("class_name"))
+
     def estimate_chinese_plate(self, payload):
         image = self._decode_image(payload)
         return self.chinese_plate_estimator.predict(image)
+
+    def preview_plate_dishes(self, payload):
+        include_review = payload.get("include_review", False)
+        if type(include_review) is not bool:
+            raise ValueError("核查选项需要布尔值。")
+        image = self._decode_image(payload)
+        if include_review:
+            return self.region_bag_preview.predict(image, include_review=True)
+        return self.region_bag_preview.predict(image)
+
+    def compare_fused_portion(self, payload):
+        image = self._decode_image(payload)
+        return self.fused_portion_estimator.predict(
+            image, upload_key(payload["image"]), payload.get("match_key"), payload.get("region_id"),
+            payload.get("class_name"), self._estimate_data()["entries"])
 
     def lookup_regional_dish(self, payload):
         return self.regional_lookup.predict(self._decode_image(payload))
@@ -693,12 +741,16 @@ class FoodApp:
         output = self._recognize_open(image)
         foods = output["foods"]
         masses, warnings = [None] * len(foods), []
+        match_photo = None
         weight_model = self._instance_mass_model()
         weight_state = "not_installed"
         if foods and weight_model.available:
             try:
                 weights = weight_model.predict(image)
                 masses = associate_masses(foods, weights)
+                if (self.fused_portion_estimator.available and any(masses) and not output["selection"]["truncated"]
+                        and not weights.get("selection", {}).get("truncated", False)):
+                    match_photo = upload_key(payload["image"])
                 warnings.extend(weights.get("warnings", []))
                 weight_state = "ready"
             except (RuntimeError, ValueError, OSError):
@@ -712,6 +764,8 @@ class FoodApp:
                             "detected_name": food["name_zh"], "predictions": [prediction],
                             "needs_review": True, "review_reason": "open_food_requires_confirmation",
                             "mass_estimate": mass})
+            if mass and match_photo is not None:
+                regions[-1]["fused_match_key"] = self.fused_portion_estimator.remember(match_photo, food["id"], mass)
         note = "已在本机识别可见食物，请核对菜名与边框。逐菜重量只有菜名和位置同时匹配时才显示，估计值需要核对。"
         return {"profile": "open_food", "regions": regions, "catalog": output["catalog"],
                 "image_predictions": [{"class_name": row["id"], "name_zh": row["name"]} for row in output["catalog"]],
@@ -803,6 +857,9 @@ def create_server(app, port=8780):
     inference_routes = {
         "/api/predict", "/api/detect", "/api/estimate-mass",
         "/api/estimate-chinese-plate", "/api/lookup-regional-dish", "/api/estimate-components",
+        "/api/named-portion-reference", "/api/ingredient-photo-portion", "/api/ingredient-retrieval-portion",
+        "/api/preview-plate-dishes",
+        "/api/compare-fused-portion",
     }
 
     assets = {
@@ -865,9 +922,15 @@ def create_server(app, port=8780):
                        "/api/estimate-meal": app.estimate_meal, "/api/estimate-mass": app.estimate_mass,
                        "/api/reconcile-plate-weight": app.reconcile_plate_weight,
                        "/api/estimate-chinese-plate": app.estimate_chinese_plate,
+                       "/api/named-portion-reference": app.lookup_named_portion,
+                       "/api/ingredient-photo-portion": app.estimate_ingredient_portion,
+                       "/api/ingredient-retrieval-portion": app.estimate_ingredient_retrieval_portion,
+                       "/api/preview-plate-dishes": app.preview_plate_dishes,
+                       "/api/compare-fused-portion": app.compare_fused_portion,
                        "/api/lookup-regional-dish": app.lookup_regional_dish,
                        "/api/estimate-components": app.estimate_components,
-                       "/api/annotations/validate": app.validate_annotations}
+                       "/api/annotations/validate": app.validate_annotations,
+                       "/api/weighed-photo/validate": app.validate_weighed_photo}
             if route not in actions:
                 return self.reply(404, {"error": "Not found"})
             try:

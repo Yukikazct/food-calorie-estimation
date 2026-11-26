@@ -1,0 +1,73 @@
+{
+  "class_name": "dfood_038",
+  "name": "炒花菜",
+  "source_label": "DFood-TJ V3 · Jin 等",
+  "source_url": "https://doi.org/10.57760/sciencedb.28012",
+  "license": "CC0-1.0",
+  "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "preparation_method": "reviewed_mixed_plate_v1",
+  "selection_hint": "彩色轮廓标出实称菜品，灰色为同盘其他食物。各图拍摄距离和角度不同。点选接近的份量，再按实际食用量修改克数。",
+  "preparation": "原图按自动餐盘框等比缩放到同一画布。保留已核对食物的原图颜色和位置，同盘其他食物淡化。",
+  "photos": [
+    {
+      "grams": 78.0,
+      "url": "/portion-photos/dfood-038-78.jpg",
+      "alt": "混合餐盘中彩色轮廓内的炒花菜，原始实称 78 克",
+      "source_image_id": "000085",
+      "source_image_sha256": "6eb4092354b35fd20ba1a26c3c4600473aeefc58aa99e525daeed3cd10d0e9fc",
+      "source_mask_sha256": "79820dee5f760dec8f5d708f85228d37ef166adb108712ecf0f2750ada74ecf4",
+      "source_native_mask_index": 2,
+      "source_workbook_row": 290,
+      "source_weight_cell": "F290",
+      "source_role": "train",
+      "retained_native_fraction": 0.995842983550092,
+      "plate_crop_xyxy": [
+        212,
+        23,
+        667,
+        337
+      ],
+      "sha256": "3f5f343a4609d2ffe07e28712ac6f23b8ff8a4f8d77ac205fb78f2bcdc64457e"
+    },
+    {
+      "grams": 113.0,
+      "url": "/portion-photos/dfood-038-113.jpg",
+      "alt": "混合餐盘中彩色轮廓内的炒花菜，原始实称 113 克",
+      "source_image_id": "000270",
+      "source_image_sha256": "2b509a1fe873b77e50bfb81c5073232699e2bee3d58fe808be0645126f1508b8",
+      "source_mask_sha256": "25f09776e56d615b62d23e23abac0b33d07f198bb8e19c2b4f99f8f96533aef7",
+      "source_native_mask_index": 4,
+      "source_workbook_row": 1018,
+      "source_weight_cell": "F1018",
+      "source_role": "train",
+      "retained_native_fraction": 0.9750181554103122,
+      "plate_crop_xyxy": [
+        221,
+        8,
+        566,
+        360
+      ],
+      "sha256": "e0f0a1cdbb05a10df47b8909bb957917d8e09b885b9496991eef9e3eb1c4f67b"
+    },
+    {
+      "grams": 144.0,
+      "url": "/portion-photos/dfood-038-144.jpg",
+      "alt": "混合餐盘中彩色轮廓内的炒花菜，原始实称 144 克",
+      "source_image_id": "000573",
+      "source_image_sha256": "24681d5ed0b96506bc6cdc938ff8c919ce406c6110f6a41fc8be6d519de2d205",
+      "source_mask_sha256": "8ece6d1d05c0bbb5cfbad377824c9fcc2374a5562f10fec9609be892e4dbb879",
+      "source_native_mask_index": 2,
+      "source_workbook_row": 2213,
+      "source_weight_cell": "F2213",
+      "source_role": "train",
+      "retained_native_fraction": 1.0,
+      "plate_crop_xyxy": [
+        242,
+        1,
+        616,
+        366
+      ],
+      "sha256": "2938877ecdede0878e7b7861c70c2622c11c0456483b0c4efe64cc143f3cde1e"
+    }
+  ]
+}

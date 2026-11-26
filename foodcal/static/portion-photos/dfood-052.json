@@ -1,0 +1,73 @@
+{
+  "class_name": "dfood_052",
+  "name": "木耳炒肉丝",
+  "source_label": "DFood-TJ V3 · Jin 等",
+  "source_url": "https://doi.org/10.57760/sciencedb.28012",
+  "license": "CC0-1.0",
+  "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "preparation_method": "reviewed_mixed_plate_v1",
+  "selection_hint": "彩色轮廓标出实称菜品，灰色为同盘其他食物。各图拍摄距离和角度不同。点选接近的份量，再按实际食用量修改克数。",
+  "preparation": "原图按自动餐盘框等比缩放到同一画布。保留已核对食物的原图颜色和位置，同盘其他食物淡化。",
+  "photos": [
+    {
+      "grams": 107.0,
+      "url": "/portion-photos/dfood-052-107.jpg",
+      "alt": "混合餐盘中彩色轮廓内的木耳炒肉丝，原始实称 107 克",
+      "source_image_id": "000222",
+      "source_image_sha256": "792a2700da2b1b15d25dcebdb0b24385b7df3d878874490a5db8c28f6b1856ed",
+      "source_mask_sha256": "f1e3b6dcc0450e5cc12d5fe0aa6f861b63cd1012f268243c26ecfbbd94dfb4ef",
+      "source_native_mask_index": 4,
+      "source_workbook_row": 825,
+      "source_weight_cell": "F825",
+      "source_role": "train",
+      "retained_native_fraction": 1.0,
+      "plate_crop_xyxy": [
+        155,
+        0,
+        495,
+        366
+      ],
+      "sha256": "641c8e7233bda3aebe091b941bc9fe11e14c9c632bf692ad607d1fc454ca992e"
+    },
+    {
+      "grams": 133.0,
+      "url": "/portion-photos/dfood-052-133.jpg",
+      "alt": "混合餐盘中彩色轮廓内的木耳炒肉丝，原始实称 133 克",
+      "source_image_id": "000759",
+      "source_image_sha256": "45ba52e14606a2f5130dd3420ac27e8c1ec62b1c80dd7efb11805f9a5e0145ab",
+      "source_mask_sha256": "aad68d2c4a7c8c95605a7d33d7d13c214dd8de0a0db77046d11724d629db4e5b",
+      "source_native_mask_index": 4,
+      "source_workbook_row": 2953,
+      "source_weight_cell": "F2953",
+      "source_role": "train",
+      "retained_native_fraction": 1.0,
+      "plate_crop_xyxy": [
+        205,
+        4,
+        689,
+        317
+      ],
+      "sha256": "e27913e9f5ec6813d2982cd552169cae3a35453590f2fdef7f0803b922ae58b7"
+    },
+    {
+      "grams": 152.0,
+      "url": "/portion-photos/dfood-052-152.jpg",
+      "alt": "混合餐盘中彩色轮廓内的木耳炒肉丝，原始实称 152 克",
+      "source_image_id": "000693",
+      "source_image_sha256": "118d5c28b249a1f10fb8b7e4f6d56faff28dbd39dd0dbed7b64f1de0c3893823",
+      "source_mask_sha256": "f467d5576611dc52910295e2693f3683b3aa7537ffbb2e523688147a7ce6dc09",
+      "source_native_mask_index": 4,
+      "source_workbook_row": 2690,
+      "source_weight_cell": "F2690",
+      "source_role": "train",
+      "retained_native_fraction": 0.9992348358375069,
+      "plate_crop_xyxy": [
+        210,
+        9,
+        541,
+        360
+      ],
+      "sha256": "ad942fbab5abd3fdb371ff09a9f234e51c3c6628e2c939aa9245773dbd938d60"
+    }
+  ]
+}

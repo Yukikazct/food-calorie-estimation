@@ -1,0 +1,53 @@
+{
+  "class_name": "dfood_057",
+  "name": "番茄烩肉片",
+  "source_label": "DFood-TJ V3 · Jin 等",
+  "source_url": "https://doi.org/10.57760/sciencedb.28012",
+  "license": "CC0-1.0",
+  "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "preparation_method": "reviewed_mixed_plate_v1",
+  "selection_hint": "彩色轮廓标出实称菜品，灰色为同盘其他食物。各图拍摄距离和角度不同。点选接近的份量，再按实际食用量修改克数。",
+  "preparation": "原图按自动餐盘框等比缩放到同一画布。保留已核对食物的原图颜色和位置，同盘其他食物淡化。",
+  "photos": [
+    {
+      "grams": 111.0,
+      "url": "/portion-photos/dfood-057-111.jpg",
+      "alt": "混合餐盘中彩色轮廓内的番茄烩肉片，原始实称 111 克",
+      "source_image_id": "000406",
+      "source_image_sha256": "28fc4a2b846a75dff6485c9100f3e0b406f41325e8fd61ad9f73255c0c25da61",
+      "source_mask_sha256": "2f45df01caedf2d154ed7d811b858c71cc6f6dfed4134485e2b46418e0175b02",
+      "source_native_mask_index": 4,
+      "source_workbook_row": 1551,
+      "source_weight_cell": "F1551",
+      "source_role": "train",
+      "retained_native_fraction": 1.0,
+      "plate_crop_xyxy": [
+        312,
+        78,
+        1284,
+        1057
+      ],
+      "sha256": "54d3a8edfa1c7939d7192fecb5d5818e1370e96a37a8aad4cd429cd78192ccd9"
+    },
+    {
+      "grams": 143.0,
+      "url": "/portion-photos/dfood-057-143.jpg",
+      "alt": "混合餐盘中彩色轮廓内的番茄烩肉片，原始实称 143 克",
+      "source_image_id": "000710",
+      "source_image_sha256": "cadba8fbcd018fc8a49304de7f35bbab23f08471b5793acd3edf8467ad4e2b4f",
+      "source_mask_sha256": "54b6f76976089151c7b7f896aedbed7de8834a3fc775d62832b8be0a6536a5f5",
+      "source_native_mask_index": 3,
+      "source_workbook_row": 2757,
+      "source_weight_cell": "F2757",
+      "source_role": "train",
+      "retained_native_fraction": 1.0,
+      "plate_crop_xyxy": [
+        17,
+        82,
+        1371,
+        951
+      ],
+      "sha256": "f7bd462c4953ab7b2e7533fd48fef824993b9cceaf95c8edee249880b58c1a27"
+    }
+  ]
+}

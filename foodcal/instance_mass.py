@@ -61,7 +61,7 @@ def associate_masses(foods, result):
     for i, food in enumerate(foods):
         name = unicodedata.normalize("NFKC", food["name_zh"]).strip()
         for j, row in enumerate(rows):
-            if name not in ALIASES.get(row["source_class"], ()) or row["grams_estimate"] is None:
+            if name not in ALIASES.get(row["source_class"], ()):
                 continue
             iou = box_iou(food["bbox"], row["bbox"])
             if iou >= MIN_MATCH_IOU:
@@ -71,6 +71,8 @@ def associate_masses(foods, result):
         if sum(a == i for a, _, _ in candidates) != 1 or sum(b == j for _, b, _ in candidates) != 1:
             continue
         row = rows[j]
+        if row.get("grams_estimate") is None:
+            continue
         note = "菜名与位置同时匹配的逐项模型估计，未经中餐称重验证；请按实际称重核对。"
         if row["source_class"] == "rice":
             note = "在 DFood-TJ 的 47 份实称米饭校准餐中，模型仅给出 1 次提示，该次低估约 70 克。请按本餐称重核对。"

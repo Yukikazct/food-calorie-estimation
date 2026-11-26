@@ -1,0 +1,73 @@
+{
+  "class_name": "dfood_036",
+  "name": "白萝卜烧肉",
+  "source_label": "DFood-TJ V3 · Jin 等",
+  "source_url": "https://doi.org/10.57760/sciencedb.28012",
+  "license": "CC0-1.0",
+  "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "preparation_method": "reviewed_mixed_plate_v1",
+  "selection_hint": "彩色轮廓标出实称菜品，灰色为同盘其他食物。各图拍摄距离和角度不同。点选接近的份量，再按实际食用量修改克数。",
+  "preparation": "原图按自动餐盘框等比缩放到同一画布。保留已核对食物的原图颜色和位置，同盘其他食物淡化。",
+  "photos": [
+    {
+      "grams": 135.0,
+      "url": "/portion-photos/dfood-036-135.jpg",
+      "alt": "混合餐盘中彩色轮廓内的白萝卜烧肉，原始实称 135 克",
+      "source_image_id": "000200",
+      "source_image_sha256": "db67a56b97031c9dff38a47c4a8b5cdbe27c192a6ef51ab2f9c2d6d6e0538f36",
+      "source_mask_sha256": "9fd0847d808e776bf4c61b51b302b2a3c62d15f7b871961ab08882cdc214d675",
+      "source_native_mask_index": 4,
+      "source_workbook_row": 742,
+      "source_weight_cell": "F742",
+      "source_role": "train",
+      "retained_native_fraction": 1.0,
+      "plate_crop_xyxy": [
+        181,
+        19,
+        529,
+        368
+      ],
+      "sha256": "0bff59f844333abd1bd53a5c19dcdfb52309f192d6516fe4f3c33eedf74ce51a"
+    },
+    {
+      "grams": 147.0,
+      "url": "/portion-photos/dfood-036-147.jpg",
+      "alt": "混合餐盘中彩色轮廓内的白萝卜烧肉，原始实称 147 克",
+      "source_image_id": "000072",
+      "source_image_sha256": "e04adeefacd2d5bb4eedc072f9a14af4c811baf5c74203c4115680064095b00c",
+      "source_mask_sha256": "555aa6758bf8f685d59085698a5a88385e9dbe8147a735b7cb5985d616014433",
+      "source_native_mask_index": 3,
+      "source_workbook_row": 238,
+      "source_weight_cell": "F238",
+      "source_role": "train",
+      "retained_native_fraction": 1.0,
+      "plate_crop_xyxy": [
+        17,
+        58,
+        1399,
+        1024
+      ],
+      "sha256": "a5a16beb49115be891931992a0afe5e9563ddd1926b73d785e0026508c47e998"
+    },
+    {
+      "grams": 157.0,
+      "url": "/portion-photos/dfood-036-157.jpg",
+      "alt": "混合餐盘中彩色轮廓内的白萝卜烧肉，原始实称 157 克",
+      "source_image_id": "000105",
+      "source_image_sha256": "0eb06eefe8bf1aa511893ddce9ef6d139e13dda76feba42bc32e45b3eab38aae",
+      "source_mask_sha256": "54e23423aa5403b115afce664586de4c3e096900b63c66b091e5e086a93204e8",
+      "source_native_mask_index": 2,
+      "source_workbook_row": 368,
+      "source_weight_cell": "F368",
+      "source_role": "train",
+      "retained_native_fraction": 1.0,
+      "plate_crop_xyxy": [
+        212,
+        0,
+        605,
+        365
+      ],
+      "sha256": "6957214b14537486cad6649967ddaaa1681fb1635bd79a3c191a21f891848e6a"
+    }
+  ]
+}

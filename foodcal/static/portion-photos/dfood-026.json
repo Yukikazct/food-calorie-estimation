@@ -1,0 +1,73 @@
+{
+  "class_name": "dfood_026",
+  "name": "肉糜茄子",
+  "source_label": "DFood-TJ V3 · Jin 等",
+  "source_url": "https://doi.org/10.57760/sciencedb.28012",
+  "license": "CC0-1.0",
+  "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "preparation_method": "reviewed_mixed_plate_v1",
+  "selection_hint": "彩色轮廓标出实称菜品，灰色为同盘其他食物。各图拍摄距离和角度不同。点选接近的份量，再按实际食用量修改克数。",
+  "preparation": "原图按自动餐盘框等比缩放到同一画布。保留已核对食物的原图颜色和位置，同盘其他食物淡化。",
+  "photos": [
+    {
+      "grams": 103.0,
+      "url": "/portion-photos/dfood-026-103.jpg",
+      "alt": "混合餐盘中彩色轮廓内的肉糜茄子，原始实称 103 克",
+      "source_image_id": "000214",
+      "source_image_sha256": "1767a7f9b92e41152c14f45ed872a666e77c049d5c59bcdabe3f5382813c9705",
+      "source_mask_sha256": "817aabc1c20b09d3cc75f76bd25fffd232a71f8d59701170522b78e10ea14f14",
+      "source_native_mask_index": 3,
+      "source_workbook_row": 794,
+      "source_weight_cell": "F794",
+      "source_role": "train",
+      "retained_native_fraction": 1.0,
+      "plate_crop_xyxy": [
+        248,
+        8,
+        602,
+        356
+      ],
+      "sha256": "026c365f292e426868fc6e095a20ef0baa124f0448330ee6da3f3779f931fe70"
+    },
+    {
+      "grams": 117.0,
+      "url": "/portion-photos/dfood-026-117.jpg",
+      "alt": "混合餐盘中彩色轮廓内的肉糜茄子，原始实称 117 克",
+      "source_image_id": "000752",
+      "source_image_sha256": "24262e09b9ccc7210dd5425a4d6a39844357b9d10432c995c7484d809bb7b44c",
+      "source_mask_sha256": "b27a3bda9db7407454beac5c458e9ef4de23582bdb8d46520fe7f146dd1d34d5",
+      "source_native_mask_index": 3,
+      "source_workbook_row": 2926,
+      "source_weight_cell": "F2926",
+      "source_role": "train",
+      "retained_native_fraction": 1.0,
+      "plate_crop_xyxy": [
+        121,
+        3,
+        1115,
+        990
+      ],
+      "sha256": "4167a3eda9958aa4b0754f269e8828754713b3c24aac33de9df0a7bb4e80d34e"
+    },
+    {
+      "grams": 134.0,
+      "url": "/portion-photos/dfood-026-134.jpg",
+      "alt": "混合餐盘中彩色轮廓内的肉糜茄子，原始实称 134 克",
+      "source_image_id": "000123",
+      "source_image_sha256": "519bbd356d5766c98406d8fe08ad7801269ab014d473eee86e93df95c86fbd2d",
+      "source_mask_sha256": "801d03b2a1db78c630024f123a141f1c2fcd1ec3cbb7f2f2472e26dcd7626494",
+      "source_native_mask_index": 3,
+      "source_workbook_row": 437,
+      "source_weight_cell": "F437",
+      "source_role": "train",
+      "retained_native_fraction": 1.0,
+      "plate_crop_xyxy": [
+        264,
+        20,
+        602,
+        362
+      ],
+      "sha256": "b0e82d47dbb1e0c407d9d4f707e314e89bacfd66bd773e8ecf73c28df275e4f5"
+    }
+  ]
+}

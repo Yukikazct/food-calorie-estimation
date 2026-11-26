@@ -1,0 +1,73 @@
+{
+  "class_name": "dfood_044",
+  "name": "青椒肉片",
+  "source_label": "DFood-TJ V3 · Jin 等",
+  "source_url": "https://doi.org/10.57760/sciencedb.28012",
+  "license": "CC0-1.0",
+  "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "preparation_method": "reviewed_mixed_plate_v1",
+  "selection_hint": "彩色轮廓标出实称菜品，灰色为同盘其他食物。各图拍摄距离和角度不同。点选接近的份量，再按实际食用量修改克数。",
+  "preparation": "原图按自动餐盘框等比缩放到同一画布。保留已核对食物的原图颜色和位置，同盘其他食物淡化。",
+  "photos": [
+    {
+      "grams": 104.0,
+      "url": "/portion-photos/dfood-044-104.jpg",
+      "alt": "混合餐盘中彩色轮廓内的青椒肉片，原始实称 104 克",
+      "source_image_id": "000119",
+      "source_image_sha256": "2b98d222080874473f1b5696b0856fb68a6ebd1ab1788661caf05f5ebb04875b",
+      "source_mask_sha256": "3d9ab95fb02e76b4332d6c7cb0ef49046de59c10b547343e21d33010455619d4",
+      "source_native_mask_index": 4,
+      "source_workbook_row": 423,
+      "source_weight_cell": "F423",
+      "source_role": "train",
+      "retained_native_fraction": 0.9868100909207325,
+      "plate_crop_xyxy": [
+        181,
+        0,
+        522,
+        369
+      ],
+      "sha256": "189835990540530a8a344343c464b8519cdd60ddf7f48ee5749364c1abb4caa4"
+    },
+    {
+      "grams": 117.0,
+      "url": "/portion-photos/dfood-044-117.jpg",
+      "alt": "混合餐盘中彩色轮廓内的青椒肉片，原始实称 117 克",
+      "source_image_id": "000165",
+      "source_image_sha256": "89cca4740640d23cf0ace45763e2a5c12ec5e415a06164cc15a9702628c42b35",
+      "source_mask_sha256": "5baa7413dae87387203489802063bca17c06fb4a4111765cd4d2c6fdd00e949b",
+      "source_native_mask_index": 4,
+      "source_workbook_row": 603,
+      "source_weight_cell": "F603",
+      "source_role": "train",
+      "retained_native_fraction": 1.0,
+      "plate_crop_xyxy": [
+        211,
+        0,
+        586,
+        354
+      ],
+      "sha256": "d4987be1ab54dc46952723643cbed2c46cae2a183b8fabe34239dd4dc86bdb83"
+    },
+    {
+      "grams": 144.0,
+      "url": "/portion-photos/dfood-044-144.jpg",
+      "alt": "混合餐盘中彩色轮廓内的青椒肉片，原始实称 144 克",
+      "source_image_id": "000504",
+      "source_image_sha256": "d05483ec17c2937724f503ffb8019a014f0e130fac92d1c5f2218b9e377ae6e8",
+      "source_mask_sha256": "0c85101c461639435e762f3ed39da531f7181195b036cbf974257120f0e1863b",
+      "source_native_mask_index": 3,
+      "source_workbook_row": 1938,
+      "source_weight_cell": "F1938",
+      "source_role": "train",
+      "retained_native_fraction": 1.0,
+      "plate_crop_xyxy": [
+        266,
+        37,
+        647,
+        306
+      ],
+      "sha256": "070870abfbc6a74c6ac84a7a9ea3bb3e1c737c5ffb39f7f012d18cdf13d6f087"
+    }
+  ]
+}

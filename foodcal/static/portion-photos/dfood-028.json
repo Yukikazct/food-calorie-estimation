@@ -1,0 +1,73 @@
+{
+  "class_name": "dfood_028",
+  "name": "胡萝卜烩小排",
+  "source_label": "DFood-TJ V3 · Jin 等",
+  "source_url": "https://doi.org/10.57760/sciencedb.28012",
+  "license": "CC0-1.0",
+  "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "preparation_method": "reviewed_mixed_plate_v1",
+  "selection_hint": "彩色轮廓标出实称菜品，灰色为同盘其他食物。各图拍摄距离和角度不同。点选接近的份量，再按实际食用量修改克数。",
+  "preparation": "原图按自动餐盘框等比缩放到同一画布。保留已核对食物的原图颜色和位置，同盘其他食物淡化。",
+  "photos": [
+    {
+      "grams": 132.0,
+      "url": "/portion-photos/dfood-028-132.jpg",
+      "alt": "混合餐盘中彩色轮廓内的胡萝卜烩小排，原始实称 132 克",
+      "source_image_id": "000147",
+      "source_image_sha256": "b6886542d2f640d84b071ecf9bb70f7d6591b40351fa23a26f00510bf0164d30",
+      "source_mask_sha256": "e7dd50563c7b085dc429af98dd5529af9c58b90fc1284a2be18a9c43f193d845",
+      "source_native_mask_index": 4,
+      "source_workbook_row": 532,
+      "source_weight_cell": "F532",
+      "source_role": "train",
+      "retained_native_fraction": 1.0,
+      "plate_crop_xyxy": [
+        227,
+        8,
+        594,
+        362
+      ],
+      "sha256": "4f8b8a094bb6ccf371891d3859eb0323c329f8edaf2e217b0514a2ca6eb7ff65"
+    },
+    {
+      "grams": 148.0,
+      "url": "/portion-photos/dfood-028-148.jpg",
+      "alt": "混合餐盘中彩色轮廓内的胡萝卜烩小排，原始实称 148 克",
+      "source_image_id": "000189",
+      "source_image_sha256": "c84693e60c018d433e63480c9a7fcd85b628e6ca99c39fd033da4093c1279288",
+      "source_mask_sha256": "67c5eb006c3c8e4ca1eac91bf73664293ac925977ea81aa4ed9982b59abae89a",
+      "source_native_mask_index": 3,
+      "source_workbook_row": 696,
+      "source_weight_cell": "F696",
+      "source_role": "train",
+      "retained_native_fraction": 1.0,
+      "plate_crop_xyxy": [
+        173,
+        15,
+        681,
+        348
+      ],
+      "sha256": "716e7bc91d9c768512b437f83f8e3eac82e22d68212e74f7b6aa82b54f3417fb"
+    },
+    {
+      "grams": 158.0,
+      "url": "/portion-photos/dfood-028-158.jpg",
+      "alt": "混合餐盘中彩色轮廓内的胡萝卜烩小排，原始实称 158 克",
+      "source_image_id": "000256",
+      "source_image_sha256": "594199c567bf8b72e3f7d1bc0f2db542d26728c1de67f8b82e32e69158fb0a55",
+      "source_mask_sha256": "e82545a4b3ffda653b8484886330b77fb2168e6fffcacac7219d6c3ca1e0cfd3",
+      "source_native_mask_index": 4,
+      "source_workbook_row": 962,
+      "source_weight_cell": "F962",
+      "source_role": "train",
+      "retained_native_fraction": 1.0,
+      "plate_crop_xyxy": [
+        252,
+        18,
+        572,
+        363
+      ],
+      "sha256": "e5a515d3093b68519e039eec1f9f6df77fc1d4fdd4fc713924737bfb3a682686"
+    }
+  ]
+}

@@ -25,7 +25,7 @@ Email: student@example.com}}
 \maketitle
 
 \begin{abstract}
-Image-based dietary assessment can reduce the effort of manual food logging, but a photograph alone does not reveal either the dish identity or its mass. We study a ten-class subset of Food-101 and ask how much transfer learning is actually needed for a small, deployable food classifier. Using a single fixed image split (6,000 training, 1,500 validation and 2,500 official test images), we compare three training policies under three training seeds: a frozen ImageNet backbone, fine-tuning of the final feature projection, and the same fine-tuning with color jitter. A MobileNetV3-Small model with 1.53M parameters reaches $91.29\%\pm0.27\%$ test accuracy and $0.9129\pm0.0029$ macro-F1 with a frozen backbone. Fine-tuning the final block gives $90.60\%\pm0.36\%$ and $0.9062\pm0.0032$; adding color jitter recovers $91.28\%\pm0.38\%$ and $0.9127\pm0.0038$. Thus, under a short 12-epoch budget, additional fine-tuning did not improve test accuracy, while color augmentation removed most of its cost. The deployed model, selected on validation data only, obtains $91.00\%$ accuracy and $0.9097$ macro-F1 on 2,500 held-out images. A synthetic one-to-three-dish multi-label probe reaches $0.639$ component F1 but only $0.165$ exact-plate accuracy, so it is a method check rather than canteen overlap accuracy. The network requires 55.5M Conv/Linear MACs at $224\times224$ and runs in 4.45\,ms per forward pass on an Apple M5 Pro GPU. Calories are not regressed from pixels: the user confirms a dish and enters an edible mass, and the system multiplies source-backed USDA per-100\,g values to return a range. We report per-class recall, systematic confusions, high-confidence failures, and the absence of a canteen cross-domain set as the main limitation.
+We study transfer learning for ten Food-101 classes and use the resulting classifier to support portion-based calorie estimation. After removing six reviewed training images with same-source counterparts in validation or test, the fixed dataset contains 5,994 training, 1,500 validation and 2,500 official test images. Across three training seeds, MobileNetV3-Small achieves $90.99\%\pm0.38\%$ test accuracy with a frozen ImageNet backbone, $91.35\%\pm0.22\%$ after fine-tuning the final feature projection, and $91.32\%\pm0.33\%$ with the same fine-tuning and color jitter. Mean test macro-F1 is 0.9097, 0.9134 and 0.9132, respectively. Fine-tuning improved accuracy modestly across the evaluated seeds, while the effect of color jitter varied by seed. The validation-selected model attains $91.36\%$ accuracy and $0.9133$ macro-F1 on the official test set. The network has 1.53M parameters, uses 55.5M Conv/Linear MACs at $224\times224$ and averages 4.15\,ms per forward pass on an Apple M5 Pro GPU. Users confirm a dish and enter its edible mass; the application computes a calorie range from USDA reference values per 100\,g. Per-class recall and diagnostic examples show where the classifier makes confident errors. Performance on actual canteen photographs remains unmeasured.
 \end{abstract}
 
 \begin{IEEEkeywords}
@@ -39,16 +39,16 @@ This project treats the problem as two coupled but separable components. A convo
 
 The classification task itself is not trivial. Many foods share color and texture (fried rice, french fries and gyoza are all beige and oil-textured), plates often contain more than one item, and web-collected benchmark images differ from canteen photographs in lighting, containers and camera angle. At the same time, deployment on a laptop or a small server requires a compact model. We therefore ask a practical question: with a pretrained lightweight backbone and a small ten-class dataset, does fine-tuning more layers help, and does color augmentation help the fine-tuned variant?
 
-We answer this question with a controlled study rather than a single favorable run. The image split is generated once, audited by SHA-256, and held fixed across every experiment. Three conditions are trained for seeds 42, 43 and 44, giving nine runs on identical data, initialization and optimization settings. Model selection for deployment uses validation macro-F1 only; the official test set is opened after the selection is recorded. We report the test scores of all conditions, including the result that the frozen baseline is slightly better on average, instead of re-selecting a condition after seeing test data.
+We hold the reviewed image split fixed across the nine classification runs. Three conditions are trained for seeds 42, 43 and 44 using identical data, initialization and optimization settings. Selection for deployment uses validation macro-F1 in seed 42, with the selection recorded before scoring that seed's official test set. We report the test scores of all conditions to show how the two controlled comparisons vary across seeds.
 
 The contributions are:
 \begin{itemize}
-\item a reproducible ten-class Food-101 protocol with 6,000/1,500/2,500 training/validation/test images, SHA-256 image grouping and a fixed split shared by all runs;
+\item a reproducible ten-class Food-101 protocol with 5,994/1,500/2,500 training/validation/test images and a documented review of cross-split image duplicates;
 \item a controlled comparison of frozen features, final-block fine-tuning and color augmentation, repeated over three training seeds with test data excluded from all tuning decisions;
 \item an efficiency characterization of the deployed model covering parameters, Conv/Linear MACs and measured latency, with explicit accounting boundaries;
 \item a transparent portion-based calorie pipeline that uses 34 USDA FoodData Central records and returns a reference range rather than a point prediction;
-\item a failure analysis that documents systematic confusions and high-confidence errors, and an explicit statement of what the benchmark does \emph{not} demonstrate;
-\item a synthetic mixed-plate multi-label probe that measures how many dishes a multi-label head can recover, and shows why geometric compositing is not a substitute for real overlap annotation.
+\item a failure analysis that documents recurring class confusions and high-confidence errors;
+\item an exploratory multi-label probe on synthetic mixed plates from the earlier dataset version.
 \end{itemize}
 
 \section{Related Work}
@@ -59,36 +59,36 @@ Food-101 introduced 101 food categories with 101,000 images, 750 training and 25
 MobileNetV3 was found by architecture search and combines depthwise separable convolutions, inverted residuals, squeeze-and-excitation and hard-swish activations \cite{howard2019searching}. Its small variant is attractive when inference runs on a CPU or an integrated GPU. EfficientNet provides a complementary scaling family \cite{tan2019efficientnet}, and residual networks remain strong generic backbones \cite{he2016deep}. Transfer from ImageNet \cite{deng2009imagenet} is the standard recipe when target data are limited \cite{zhuang2021comprehensive}. A common finding is that fine-tuning more parameters helps when the target domain is sufficiently different and enough labeled data are available; with small target sets, frozen features can be competitive or better. Our experiment is a direct test of that trade-off for a ten-class food problem.
 
 \subsection{Calorie Estimation}
-Im2Calories combined food recognition with volume estimation from a single image \cite{meyers2015im2calories}. Nutrition5k paired overhead RGB-D captures with weighed ingredients and nutrition labels, enabling data-driven mass and energy regression \cite{thames2021nutrition5k}. Both lines of work require additional sensing or dense annotations. In a canteen setting such instrumentation is usually unavailable, and a user can estimate the mass of a familiar portion more reliably than a monocular network can. We therefore keep mass as an explicit user input and restrict learning to dish classification. The calorie range is a lookup over documented reference foods, not a learned output; its uncertainty is recipe variability, not model confidence.
+Im2Calories combined food recognition with volume estimation from a single image \cite{meyers2015im2calories}. Nutrition5k paired overhead RGB-D captures with weighed ingredients and nutrition labels, enabling data-driven mass and energy regression \cite{thames2021nutrition5k}. The ten-class workflow in this paper uses a classifier for dish recognition and takes mass as an explicit user input. Its calorie range describes the variation among documented reference foods.
 
 \section{Dataset}
 \subsection{Source and Class Selection}
 Food-101 contains 101 classes, 750 training images and 250 test images per class \cite{bossard2014food}. We select ten classes that are plausible in a mixed campus canteen and are available in the official release: pizza, hamburger, french fries, hot dog, fried rice, gyoza, sushi, ice cream, waffles and spaghetti bolognese. This subset mixes Western fast food with several Asian staples, but it is not a representative sample of Chinese canteen food; the choice is a course-scale compromise, not a claim of domain coverage.
 
-Each class contributes its 750 official training images and 250 official test images. From the official training portion we hold out 150 images per class for validation, leaving 600 for training. Table~\ref{tab:split} summarizes the resulting 10,000-image protocol. The official test split is preserved exactly and is not used for early stopping, learning-rate selection or checkpoint choice.
+Each class contributes 750 official training images and 250 official test images to the initial subset. We hold out 150 official training images per class for validation and remove six training images identified during the cross-split audit. Pizza and fried rice each retain 599 training images, hot dog and waffles each retain 598, and the other six classes retain 600 each. Table~\ref{tab:split} shows the final counts. The official test membership is preserved, with checkpoint selection and early stopping based on validation.
 
 \begin{table}[t]
 \centering
-\caption{Fixed ten-class protocol derived from Food-101. Every class has the same counts; the official test split is untouched.}
+\caption{Fixed ten-class Food-101 split after the exclusion of six training images.}
 \label{tab:split}
 \footnotesize
 \begin{tabular}{@{}lrrr@{}}
 \toprule
 Split & Per class & Total & Source \\
 \midrule
-Train & 600 & 6,000 & official train $-$ validation \\
-Validation & 150 & 1,500 & 20\% of official-train SHA groups \\
+Train & 598--600 & 5,994 & official train, reviewed \\
+Validation & 150 & 1,500 & official train, held out \\
 Test & 250 & 2,500 & official test (unchanged) \\
 \midrule
-Total & 1,000 & 10,000 & \\
+Total & 998--1,000 & 9,994 & \\
 \bottomrule
 \end{tabular}
 \end{table}
 
 \subsection{Split Construction and Leakage Control}
-The split is generated once with a fixed data seed (42) and stored as a manifest with a SHA-256 digest for every image. Validation images are sampled by exact-image hash group, stratified by class, so two byte-identical training images can never be separated across the train/validation boundary. Before sampling, any official-training image whose SHA-256 matches an official test image is removed; no such exact duplicate was found in this subset. Ten thousand source images were re-hashed during independent verification. The manifest digest is \texttt{037472c1\ldots fd0f9d}, and it is recorded in every training protocol, so a run with different data cannot silently be pooled with these results.
+We stratify validation by class and group byte-identical files by SHA-256 using split seed 42. The initial file-hash check could miss re-encoded copies and crops. An audit used EXIF-corrected RGB pixels, perceptual image hashes and local feature matches to review candidate pairs across splits. We excluded the training member of six reviewed pairs, including one with identical decoded pixels and one crop supported by 394 spatially consistent feature matches. Four other pairs were treated conservatively as same-source based on visual similarity and image matching. Validation and test membership were retained. Independent verification checked all 9,994 retained image hashes and official test membership. Every run records the manifest digest \texttt{fea28a7b\ldots ff0b11}.
 
-This procedure eliminates exact duplicates but not near-duplicates, mirrored copies or images of the same physical meal taken from different angles. Food-101 provides no capture-group metadata, so we do not claim that near-duplicate leakage is impossible. The limitation is stated rather than hidden.
+Food-101 provides no capture-group metadata. Unreviewed variants or different views of the same physical meal can therefore remain across splits.
 
 \subsection{Preprocessing}
 All images are EXIF-corrected, converted to RGB, resized with bilinear interpolation so that the shorter side is 256 pixels, and center-cropped to $224\times224$. Normalization uses the ImageNet mean and standard deviation. The same deterministic center crop is applied in training and evaluation. The only augmentation used in this study is color jitter, applied after cropping and before normalization; no random crop, horizontal flip, rotation or mixup is used. This keeps the augmentation comparison clean: conditions B and C differ only in photometric perturbation.

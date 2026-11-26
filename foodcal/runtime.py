@@ -86,6 +86,14 @@ def instance_identity(config, checkpoint, requested_device, *, implementation_sh
             "chinese_plate_total": "models/chinese-plate/total.safetensors",
             "chinese_plate_portion": "models/chinese-plate/portion.safetensors",
             "chinese_plate_presence": "models/chinese-plate/presence.safetensors",
+            "named_portion_gallery": "models/named-portion-reference/gallery.npz",
+            "ingredient_photo_config": "models/ingredient-photo-portion/config.json",
+            "ingredient_photo_head": "models/ingredient-photo-portion/head.pt",
+            "ingredient_retrieval_model": "models/ingredient-retrieval-portion/estimator.npz",
+            "region_bag_preview": "runs/dfood_region_bag_cli_v1/model.json",
+            "set_prediction_model": "runs/dfood_set_prediction_v1/model.json",
+            "set_prediction_weights": "runs/dfood_set_prediction_v1/head.safetensors",
+            "set_prediction_adapter": "scripts/predict_dfood_web_preview.py",
             "chinese_plate_total_correction": "models/chinese-plate/total_correction.json",
             "chinese_plate_portion_correction": "models/chinese-plate/portion_correction.json",
             "chinese_weights": "models/chinese-food-resnet50/model.safetensors",
@@ -100,6 +108,7 @@ def instance_identity(config, checkpoint, requested_device, *, implementation_sh
             "open_food_weights": "models/chinese-vlm-qwen3-2b/model.safetensors",
             "open_food_provenance": "models/chinese-vlm-qwen3-2b/provenance.json",
             "fpb_weights": "models/fpb-food-weight/model.safetensors",
+            "fpb_context_mass": "runs/context_mass_v2/best.pt",
             "fpb_config": "models/fpb-food-weight/config.json",
             "fpb_provenance": "models/fpb-food-weight/provenance.json"}.items()}
         from .open_food import ASSETS

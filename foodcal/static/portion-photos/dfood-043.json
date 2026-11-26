@@ -1,0 +1,73 @@
+{
+  "class_name": "dfood_043",
+  "name": "青椒塞肉",
+  "source_label": "DFood-TJ V3 · Jin 等",
+  "source_url": "https://doi.org/10.57760/sciencedb.28012",
+  "license": "CC0-1.0",
+  "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "preparation_method": "reviewed_mixed_plate_v1",
+  "selection_hint": "彩色轮廓标出实称菜品，灰色为同盘其他食物。各图拍摄距离和角度不同。点选接近的份量，再按实际食用量修改克数。",
+  "preparation": "原图按自动餐盘框等比缩放到同一画布。保留已核对食物的原图颜色和位置，同盘其他食物淡化。",
+  "photos": [
+    {
+      "grams": 84.0,
+      "url": "/portion-photos/dfood-043-84.jpg",
+      "alt": "混合餐盘中彩色轮廓内的青椒塞肉，原始实称 84 克",
+      "source_image_id": "000129",
+      "source_image_sha256": "a0b2888b659305abf61aea6319f8f2dd4d78be00ce41afd85b4267bda8a58485",
+      "source_mask_sha256": "5b238034215958323bdb4e5917962500d90870bdf929477c9979d6eaccbc61c7",
+      "source_native_mask_index": 3,
+      "source_workbook_row": 462,
+      "source_weight_cell": "F462",
+      "source_role": "train",
+      "retained_native_fraction": 1.0,
+      "plate_crop_xyxy": [
+        185,
+        0,
+        558,
+        357
+      ],
+      "sha256": "47b3ea27d066e6860985fff440ae2f8269dd8369e83290527dd7ad5f4b532518"
+    },
+    {
+      "grams": 101.0,
+      "url": "/portion-photos/dfood-043-101.jpg",
+      "alt": "混合餐盘中彩色轮廓内的青椒塞肉，原始实称 101 克",
+      "source_image_id": "000039",
+      "source_image_sha256": "fc94fa5cdf46065e841dfe953119a1ae8745a9f41a4f44103310a941ef276587",
+      "source_mask_sha256": "550f7d8fa00f49f7c0bdc4e3755a50c696a7b52385214d89773cbac981ee33e5",
+      "source_native_mask_index": 4,
+      "source_workbook_row": 110,
+      "source_weight_cell": "F110",
+      "source_role": "train",
+      "retained_native_fraction": 1.0,
+      "plate_crop_xyxy": [
+        179,
+        10,
+        646,
+        358
+      ],
+      "sha256": "426839bc6b31d765718dcab447df3a3c775903471c9acc85fd97a2b19f6beabd"
+    },
+    {
+      "grams": 115.0,
+      "url": "/portion-photos/dfood-043-115.jpg",
+      "alt": "混合餐盘中彩色轮廓内的青椒塞肉，原始实称 115 克",
+      "source_image_id": "000755",
+      "source_image_sha256": "3068c3f3bb2d090cfda86f92927c6e8539fc8f0f50c0f6ba47c56249a3b20ff4",
+      "source_mask_sha256": "12447a6dbeb40803ef15d4d3e3a0a51daf1cfe17c690c53eeb1d814ed15185ee",
+      "source_native_mask_index": 4,
+      "source_workbook_row": 2937,
+      "source_weight_cell": "F2937",
+      "source_role": "train",
+      "retained_native_fraction": 0.9749622926093514,
+      "plate_crop_xyxy": [
+        138,
+        16,
+        690,
+        378
+      ],
+      "sha256": "80cee336ea3ffb00608ddd4a1439110a28e44e49f30d231872c7ba289112417e"
+    }
+  ]
+}

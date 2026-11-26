@@ -13,7 +13,7 @@ pdflatex -interaction=nonstopmode -halt-on-error main.tex
 pdflatex -interaction=nonstopmode -halt-on-error main.tex
 ```
 
-The result is `main.pdf` (9 pages after the synthetic mixed-plate probe added on 2026-11-17). The final build has no undefined references or overfull boxes. The class file `IEEEtran.cls` and bibliography style `IEEEtran.bst` are kept in this directory so the build does not depend on a system TeX Live installation of IEEEtran.
+The current `main.pdf` is eight pages. Edit the four `part*.tex` files and regenerate `main.tex` before compiling. The repository includes `IEEEtran.cls` and `IEEEtran.bst` for consistent formatting.
 
 ## Contents
 
@@ -22,12 +22,12 @@ The result is `main.pdf` (9 pages after the synthetic mixed-plate probe added on
 - `part3.tex`: experiments, results, deployed model, efficiency, calorie outputs, synthetic mixed-plate results.
 - `part4.tex`: discussion, threats to validity, reproducibility, conclusion, bibliography.
 - `references.bib`: cited works.
-- `figures/`: copies of the result figures from `reports/food10/figures/` and `reports/build/`.
+- `figures/`: curves, controlled comparisons, confusion matrix and diagnostic examples for the second reviewed Food-101 split (`clean_v2`). The supporting results are in `reports/food10_clean_v2/`.
 
 ## Before Submission
 
-The author name, department/affiliation and email in `part1.tex` remain placeholders because the actual details have not been supplied. Replace them before submission; do not infer an identity. All experimental numbers in the paper come from `reports/food10/results.csv`, `reports/food10/summary.json`, `reports/food10/deployment_benchmark.json`, the per-run files under `runs/`, and the mixed-plate artifacts under `runs/plate_multilabel_v1/`; they were not typed from memory.
+Replace the author name, department or affiliation, email and PDF author metadata in `part1.tex` with the actual details before submission. The main results use `reports/food10_clean_v2/results.csv`, `summary.json` and `deployment_benchmark.json`, with underlying runs in `runs/food10_clean_v2/`. The validation-selected model scores 91.36% accuracy and 0.9133 macro-F1 on the 2,500 official test images.
 
-The updated PDF describes the external pretrained Grounding DINO Tiny extension, per-region MobileNet checks, explicit disagreement review, multiple regions sharing one user-entered portion, and unestimated foods with partial calorie totals. Separate annotation review and local AP tools are described as infrastructure. Grounding DINO's arXiv metadata was checked against https://arxiv.org/abs/2303.05499; the model source and Apache-2.0 license are cited separately.
+The paper describes the external pretrained Grounding DINO Tiny extension, per-region MobileNet checks, explicit disagreement review, multiple regions sharing one user-entered portion, and partial totals when some foods cannot be estimated. It cites the model source and Apache-2.0 license.
 
-Development checks are documented in `docs/重叠食物处理.md`; they are not part of the nine classification experiments or the 91.00% whole-image test accuracy. The synthetic mixed-plate probe is documented in `docs/合成混盘多标签实验.md`; its plates are geometric composites, so its component F1 is not a canteen overlap or occlusion result. There is no new detector training, independent detection result, real-canteen cross-domain result, or occlusion-segmentation performance claim. Permitted real canteen photos and fully reviewed detection annotations remain necessary before those evaluations.
+Development checks for localization appear in `docs/重叠食物处理.md`. The synthetic mixed-plate probe in `docs/合成混盘多标签实验.md` and `runs/plate_multilabel_v1/` used the original manifest and checkpoint before the cross-split image audit. Its results describe geometric composites with potential same-source overlap. Canteen performance requires permitted real photographs and reviewed annotations.

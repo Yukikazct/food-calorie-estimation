@@ -1,0 +1,73 @@
+{
+  "class_name": "dfood_021",
+  "name": "黄瓜炒肉",
+  "source_label": "DFood-TJ V3 · Jin 等",
+  "source_url": "https://doi.org/10.57760/sciencedb.28012",
+  "license": "CC0-1.0",
+  "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "preparation_method": "reviewed_mixed_plate_v1",
+  "selection_hint": "彩色轮廓标出实称菜品，灰色为同盘其他食物。各图拍摄距离和角度不同。点选接近的份量，再按实际食用量修改克数。",
+  "preparation": "原图按自动餐盘框等比缩放到同一画布。保留已核对食物的原图颜色和位置，同盘其他食物淡化。",
+  "photos": [
+    {
+      "grams": 100.0,
+      "url": "/portion-photos/dfood-021-100.jpg",
+      "alt": "混合餐盘中彩色轮廓内的黄瓜炒肉，原始实称 100 克",
+      "source_image_id": "000137",
+      "source_image_sha256": "5776b93062eb720c280e845d34d2e1278e74fe0429d1eb6d62b8f5769f9d6303",
+      "source_mask_sha256": "40d3fcedba10c3060fca892b337f45c49bdeeec0ff0db3ab4499f38bde167ce0",
+      "source_native_mask_index": 3,
+      "source_workbook_row": 493,
+      "source_weight_cell": "F493",
+      "source_role": "train",
+      "retained_native_fraction": 1.0,
+      "plate_crop_xyxy": [
+        251,
+        0,
+        621,
+        354
+      ],
+      "sha256": "52c56d39a394da19bcc7892134cede0e64a78be6e8052774cb61c90b8205c80c"
+    },
+    {
+      "grams": 114.0,
+      "url": "/portion-photos/dfood-021-114.jpg",
+      "alt": "混合餐盘中彩色轮廓内的黄瓜炒肉，原始实称 114 克",
+      "source_image_id": "000647",
+      "source_image_sha256": "1c28154d1dfe3eaef088a6f7761836c4927b71c8017d4a23e0834b1628f34b50",
+      "source_mask_sha256": "c024ccb79b9dc1c81b0bcacc3f44773da852dc052d2704908397bed9d15d3817",
+      "source_native_mask_index": 2,
+      "source_workbook_row": 2507,
+      "source_weight_cell": "F2507",
+      "source_role": "train",
+      "retained_native_fraction": 1.0,
+      "plate_crop_xyxy": [
+        251,
+        1,
+        620,
+        372
+      ],
+      "sha256": "ee03cd1a54197ace884748d88165b1ddea32691899b12a28ee7f9c51f6bae68c"
+    },
+    {
+      "grams": 129.0,
+      "url": "/portion-photos/dfood-021-129.jpg",
+      "alt": "混合餐盘中彩色轮廓内的黄瓜炒肉，原始实称 129 克",
+      "source_image_id": "000693",
+      "source_image_sha256": "118d5c28b249a1f10fb8b7e4f6d56faff28dbd39dd0dbed7b64f1de0c3893823",
+      "source_mask_sha256": "f467d5576611dc52910295e2693f3683b3aa7537ffbb2e523688147a7ce6dc09",
+      "source_native_mask_index": 3,
+      "source_workbook_row": 2691,
+      "source_weight_cell": "F2691",
+      "source_role": "train",
+      "retained_native_fraction": 0.9993633006494334,
+      "plate_crop_xyxy": [
+        210,
+        9,
+        541,
+        360
+      ],
+      "sha256": "4c9671aeae7001e387b17ad07127bfe4c3709d6deeeb04171d21d89afed4ca97"
+    }
+  ]
+}

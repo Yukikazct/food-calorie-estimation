@@ -1,0 +1,53 @@
+{
+  "class_name": "dfood_032",
+  "name": "茭白胡萝卜肉丝",
+  "source_label": "DFood-TJ V3 · Jin 等",
+  "source_url": "https://doi.org/10.57760/sciencedb.28012",
+  "license": "CC0-1.0",
+  "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "preparation_method": "reviewed_mixed_plate_v1",
+  "selection_hint": "彩色轮廓标出实称菜品，灰色为同盘其他食物。各图拍摄距离和角度不同。点选接近的份量，再按实际食用量修改克数。",
+  "preparation": "原图按自动餐盘框等比缩放到同一画布。保留已核对食物的原图颜色和位置，同盘其他食物淡化。",
+  "photos": [
+    {
+      "grams": 100.0,
+      "url": "/portion-photos/dfood-032-100.jpg",
+      "alt": "混合餐盘中彩色轮廓内的茭白胡萝卜肉丝，原始实称 100 克",
+      "source_image_id": "000100",
+      "source_image_sha256": "0d8f2780afbea2878afdb1a5284743922908425ea9037c0f194d863376f751a4",
+      "source_mask_sha256": "40928c59c0520dcf7a2d7258fbeb73829ca19b8e427aa09e72fff2c66221e8de",
+      "source_native_mask_index": 3,
+      "source_workbook_row": 349,
+      "source_weight_cell": "F349",
+      "source_role": "train",
+      "retained_native_fraction": 1.0,
+      "plate_crop_xyxy": [
+        45,
+        31,
+        677,
+        332
+      ],
+      "sha256": "73ead02cc6138a27b84f5d215228335a900989e40f0e834df7caaf7d23a52692"
+    },
+    {
+      "grams": 123.0,
+      "url": "/portion-photos/dfood-032-123.jpg",
+      "alt": "混合餐盘中彩色轮廓内的茭白胡萝卜肉丝，原始实称 123 克",
+      "source_image_id": "000151",
+      "source_image_sha256": "8b99fa328e11997d3c1b18356eefc51b0b0852dafa71c23164cf88ea886f7152",
+      "source_mask_sha256": "752f9dabfbad96ca8bf522db84c5bf8370fe081ebe6c8d90d4feccfafc53ddb0",
+      "source_native_mask_index": 3,
+      "source_workbook_row": 547,
+      "source_weight_cell": "F547",
+      "source_role": "train",
+      "retained_native_fraction": 1.0,
+      "plate_crop_xyxy": [
+        319,
+        73,
+        1342,
+        1079
+      ],
+      "sha256": "a24d2a33352f8d712f7fcd0218f066d1032f4ed10e9371ce6cbcd674a79f5e59"
+    }
+  ]
+}

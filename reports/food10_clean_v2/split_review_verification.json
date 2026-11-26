@@ -1,0 +1,71 @@
+{
+  "passed": true,
+  "counts": {
+    "train": 5994,
+    "val": 1500,
+    "test": 2500
+  },
+  "manifest_sha256": "fea28a7bf3bfde552f7649847686f3d417c1ec48a6c349563315c82625ff0b11",
+  "review_sha256": "4e81e203a8e14e397685b785e0b0ae53fc756c42b7d77cb2a5925b6f2b3623ed",
+  "official_test_metadata_sha256": "4c8977721ce1efe10085ef1be227dc39c4c374b578d6f08614253e46f0750594",
+  "excluded_after_v1": [
+    "waffles/76239"
+  ],
+  "all_retained_rows_identical_to_v1": true,
+  "official_test_membership_equal": true,
+  "reviewed_same_source_pairs": [
+    {
+      "first_id": "waffles/961486",
+      "first_sha256": "8ed1860c97abde7a39c1ccf95c32aa9985845572e64ebb34b603bcadd6de8515",
+      "second_id": "waffles/899285",
+      "second_sha256": "e2a2dabab2adec790c4f81a9b208c23d02a3b449ecb32f91b78013c86d745270",
+      "reason": "Exact decoded-pixel duplicate (0.0 RGB MAE, identical pHash/dHash); train copy removed, official test retained."
+    },
+    {
+      "first_id": "hot_dog/410713",
+      "first_sha256": "3778618bbc43a2eda5becb75129644ba923320d6262942fe917709ca6e8d2c93",
+      "second_id": "hot_dog/413426",
+      "second_sha256": "a424cff79b43a889e1436dfc7f1c5bfa12ceecc9934b940725a74ea715ab1c3a",
+      "reason": "Near-identical duplicate (0.56 64x64 RGB MAE, pHash/dHash 0); train copy removed, official test retained."
+    },
+    {
+      "first_id": "hot_dog/1335350",
+      "first_sha256": "e121d0da0dc0a2112d363eb7d0dff4c9e8039303ee490c06febc438461c966aa",
+      "second_id": "hot_dog/3497633",
+      "second_sha256": "6f0b073e703e1939e4b3fb311499e79ffbfd7a376e8800cc8c092ba939daccbe",
+      "reason": "Near-identical duplicate (2.13 64x64 RGB MAE, pHash 2/dHash 0); train copy removed, validation retained."
+    },
+    {
+      "first_id": "pizza/1576248",
+      "first_sha256": "c05b4d6e3bcd7b8607c1c59904092865810099ddd1bec493dc36f98b2cf902ed",
+      "second_id": "pizza/1088332",
+      "second_sha256": "4a3d4292e766de2079932eb5a113d77144480200c7509594261ee0ba75735f8b",
+      "reason": "Near-identical duplicate candidate (5.69 64x64 RGB MAE, pHash/dHash 0, 98 local-feature inliers); train copy removed, validation retained."
+    },
+    {
+      "first_id": "fried_rice/3781735",
+      "first_sha256": "d45847dbb1a52a5d1d82a989b04065231c0fbd045f2aa886d7e17006433a3047",
+      "second_id": "fried_rice/3775247",
+      "second_sha256": "3df8a42958d01350e62225cdc84b85ff3028597742d7839839fb2a43b6d9021e",
+      "reason": "Conservative near-duplicate candidate (15.12 64x64 RGB MAE, pHash 4/dHash 5, 485 local-feature inliers); train copy removed, validation retained."
+    },
+    {
+      "first_id": "waffles/76239",
+      "first_sha256": "ad0682adf956c2baba9058186e3c1a4e55d455e086a10a58754cbd9037796a9e",
+      "second_id": "waffles/789971",
+      "second_sha256": "eecb247d98649fde50f6273af9deea4d6e3580d6a0ed56f384e34c4ad6eae0f2",
+      "reason": "The crop shows the same two waffles, fruit pieces, sauce strokes and plate. 394 spatially consistent local features support the match."
+    }
+  ],
+  "predeclared_conditions": [
+    "A_frozen",
+    "B_last_block",
+    "C_last_block_color"
+  ],
+  "training_seeds": [
+    42,
+    43,
+    44
+  ],
+  "only_training_seed_differs_across_configurations": true
+}

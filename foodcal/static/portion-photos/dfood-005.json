@@ -1,0 +1,73 @@
+{
+  "class_name": "dfood_005",
+  "name": "荞麦馒头",
+  "source_label": "DFood-TJ V3 · Jin 等",
+  "source_url": "https://doi.org/10.57760/sciencedb.28012",
+  "license": "CC0-1.0",
+  "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "preparation_method": "reviewed_mixed_plate_v1",
+  "selection_hint": "彩色轮廓标出实称菜品，灰色为同盘其他食物。各图拍摄距离和角度不同。点选接近的份量，再按实际食用量修改克数。",
+  "preparation": "原图按自动餐盘框等比缩放到同一画布。保留已核对食物的原图颜色和位置，同盘其他食物淡化。",
+  "photos": [
+    {
+      "grams": 60.0,
+      "url": "/portion-photos/dfood-005-60.jpg",
+      "alt": "混合餐盘中彩色轮廓内的荞麦馒头，原始实称 60 克",
+      "source_image_id": "000029",
+      "source_image_sha256": "27f6a8dc5d553f37cc45f7b8d621cad5add82bb49b8a6a45c3d9f8a037316174",
+      "source_mask_sha256": "5c16d56b9984f354e5c466d21bee6e8c4336a0052e925c3581eb6b647cdabb8e",
+      "source_native_mask_index": 2,
+      "source_workbook_row": 74,
+      "source_weight_cell": "F74",
+      "source_role": "train",
+      "retained_native_fraction": 1.0,
+      "plate_crop_xyxy": [
+        62,
+        1,
+        1440,
+        1079
+      ],
+      "sha256": "00e7471d63066e7287a36f991ca537bd6a59349da358b346a39ddc33760f3060"
+    },
+    {
+      "grams": 104.0,
+      "url": "/portion-photos/dfood-005-104.jpg",
+      "alt": "混合餐盘中彩色轮廓内的荞麦馒头，原始实称 104 克",
+      "source_image_id": "000240",
+      "source_image_sha256": "0bb6b51391c06a81bded77205a4f98a45566ac7fa2ca758fd1739d0f2a966bce",
+      "source_mask_sha256": "597f1f16332bedadc8ada9c946b27e14c1b6fffad50c9acef02cc9ecc3aca224",
+      "source_native_mask_index": 1,
+      "source_workbook_row": 897,
+      "source_weight_cell": "F897",
+      "source_role": "train",
+      "retained_native_fraction": 1.0,
+      "plate_crop_xyxy": [
+        543,
+        42,
+        1384,
+        876
+      ],
+      "sha256": "ddd4f2e22616ae31a19f8b93fd3e4cd1c468fa04eede0e135a75631774f0fda6"
+    },
+    {
+      "grams": 134.0,
+      "url": "/portion-photos/dfood-005-134.jpg",
+      "alt": "混合餐盘中彩色轮廓内的荞麦馒头，原始实称 134 克",
+      "source_image_id": "000103",
+      "source_image_sha256": "fbd2bb3c03a65b8618331916c5b1b60528fc8f69e2606b9fdab2092e64c75fd4",
+      "source_mask_sha256": "58e405ffdc4a7aab0b4800349ff768f6ab4e5c18d3afc5e409d0c94eb7c37123",
+      "source_native_mask_index": 1,
+      "source_workbook_row": 360,
+      "source_weight_cell": "F360",
+      "source_role": "train",
+      "retained_native_fraction": 1.0,
+      "plate_crop_xyxy": [
+        211,
+        0,
+        574,
+        363
+      ],
+      "sha256": "a274dff746cc9557e368560ca71c3f6fa7fe07347b4ff7350ae47b64d285716a"
+    }
+  ]
+}

@@ -169,6 +169,9 @@ button:disabled { color: #58665d; border-color: #d4dbd1; background: #e3e8df; cu
 .plate-candidate strong { min-width: 0; }
 .plate-candidate .muted { grid-column: 1 / -1; }
 .plate-candidate button { grid-column: 2; grid-row: 1; flex: none; margin: 0; padding: 5px 10px; font-size: 14px; }
+#regionBagReview { margin: 10px 0; }
+#regionBagPrompt, #regionBagAnswer:not(:empty) { padding: 10px 12px; border: 1px solid var(--line); border-radius: 8px; }
+#regionBagPrompt p, #regionBagAnswer p { margin: 0 0 6px; }
 #chinesePlateDishResult, #chinesePlateTotal { color: var(--green); font-weight: 700; font-variant-numeric: tabular-nums; }
 #chinesePlateTotal { font-size: 20px; }
 .item-mass-estimate, #componentMassResult { font-size: 20px; }
@@ -219,3 +222,5 @@ button:disabled { color: #58665d; border-color: #d4dbd1; background: #e3e8df; cu
   .grid { grid-template-columns: 1fr; margin-top: 14px; gap: 14px; }
   #preview { max-height: 380px; }
 }
+
+.named-portion a:not([hidden]) { display: block; width: fit-content; margin-top: .4rem; }

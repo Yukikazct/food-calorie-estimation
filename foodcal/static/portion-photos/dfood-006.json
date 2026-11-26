@@ -1,0 +1,73 @@
+{
+  "class_name": "dfood_006",
+  "name": "鸡蛋",
+  "source_label": "DFood-TJ V3 · Jin 等",
+  "source_url": "https://doi.org/10.57760/sciencedb.28012",
+  "license": "CC0-1.0",
+  "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "preparation_method": "reviewed_mixed_plate_v1",
+  "selection_hint": "彩色轮廓标出实称菜品，灰色为同盘其他食物。各图拍摄距离和角度不同。点选接近的份量，再按实际食用量修改克数。",
+  "preparation": "原图按自动餐盘框等比缩放到同一画布。保留已核对食物的原图颜色和位置，同盘其他食物淡化。",
+  "photos": [
+    {
+      "grams": 40.0,
+      "url": "/portion-photos/dfood-006-40.jpg",
+      "alt": "混合餐盘中彩色轮廓内的鸡蛋，原始实称 40 克",
+      "source_image_id": "000020",
+      "source_image_sha256": "029cf82e60143d5ecef6e7e9bfe9abcfb578de3f8f4f3edcd4182c46792b5e6a",
+      "source_mask_sha256": "d05105103821453b0bd2cef247e06cfeee8a33c2eeb8e8a008850e97d51cc0cf",
+      "source_native_mask_index": 2,
+      "source_workbook_row": 49,
+      "source_weight_cell": "F49",
+      "source_role": "train",
+      "retained_native_fraction": 1.0,
+      "plate_crop_xyxy": [
+        179,
+        4,
+        1203,
+        1019
+      ],
+      "sha256": "c3cdea3873bbd8254c9d5eea76c55326678b69f461e92d7d7c6c0467ead7d313"
+    },
+    {
+      "grams": 53.0,
+      "url": "/portion-photos/dfood-006-53.jpg",
+      "alt": "混合餐盘中彩色轮廓内的鸡蛋，原始实称 53 克",
+      "source_image_id": "000201",
+      "source_image_sha256": "4e20fb67a26723b7d0bccf52984c55d782264cd2b3437c3c42a59a00fd176dd9",
+      "source_mask_sha256": "6d23b6cc32fba60adf4952cdea57e72a60039e317de5dd10c6e10f9f5b2fe036",
+      "source_native_mask_index": 2,
+      "source_workbook_row": 743,
+      "source_weight_cell": "F743",
+      "source_role": "train",
+      "retained_native_fraction": 1.0,
+      "plate_crop_xyxy": [
+        32,
+        165,
+        1407,
+        1018
+      ],
+      "sha256": "49fde50ca9c5539409727046862a323b22f5e5785af27a147067cf6af39eb652"
+    },
+    {
+      "grams": 66.0,
+      "url": "/portion-photos/dfood-006-66.jpg",
+      "alt": "混合餐盘中彩色轮廓内的鸡蛋，原始实称 66 克",
+      "source_image_id": "000240",
+      "source_image_sha256": "0bb6b51391c06a81bded77205a4f98a45566ac7fa2ca758fd1739d0f2a966bce",
+      "source_mask_sha256": "597f1f16332bedadc8ada9c946b27e14c1b6fffad50c9acef02cc9ecc3aca224",
+      "source_native_mask_index": 2,
+      "source_workbook_row": 896,
+      "source_weight_cell": "F896",
+      "source_role": "train",
+      "retained_native_fraction": 1.0,
+      "plate_crop_xyxy": [
+        543,
+        42,
+        1384,
+        876
+      ],
+      "sha256": "60f65993505b4b46aaee2c77038b30b0000d437c3a13644d0e02280cec3db9bf"
+    }
+  ]
+}

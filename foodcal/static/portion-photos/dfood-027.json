@@ -1,0 +1,53 @@
+{
+  "class_name": "dfood_027",
+  "name": "农家小炒肉",
+  "source_label": "DFood-TJ V3 · Jin 等",
+  "source_url": "https://doi.org/10.57760/sciencedb.28012",
+  "license": "CC0-1.0",
+  "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "preparation_method": "reviewed_mixed_plate_v1",
+  "selection_hint": "彩色轮廓标出实称菜品，灰色为同盘其他食物。各图拍摄距离和角度不同。点选接近的份量，再按实际食用量修改克数。",
+  "preparation": "原图按自动餐盘框等比缩放到同一画布。保留已核对食物的原图颜色和位置，同盘其他食物淡化。",
+  "photos": [
+    {
+      "grams": 115.0,
+      "url": "/portion-photos/dfood-027-115.jpg",
+      "alt": "混合餐盘中彩色轮廓内的农家小炒肉，原始实称 115 克",
+      "source_image_id": "000232",
+      "source_image_sha256": "14103be7d87325cda1a8f3237c241703243fd3d2932f85fecd670dc003806605",
+      "source_mask_sha256": "806739e52b00add38ac9bf540169f4863585e14e02d768f0e284dfe7b267319e",
+      "source_native_mask_index": 3,
+      "source_workbook_row": 867,
+      "source_weight_cell": "F867",
+      "source_role": "train",
+      "retained_native_fraction": 1.0,
+      "plate_crop_xyxy": [
+        176,
+        5,
+        512,
+        369
+      ],
+      "sha256": "f6871d01de3c33fac8a802e232f6dce63464ae1ecc8b91b7f4b8794904fee8b4"
+    },
+    {
+      "grams": 147.0,
+      "url": "/portion-photos/dfood-027-147.jpg",
+      "alt": "混合餐盘中彩色轮廓内的农家小炒肉，原始实称 147 克",
+      "source_image_id": "000546",
+      "source_image_sha256": "2f40567cd91990b3f75a37cbdd31e54d40e31422c966de0cffa1030dad058ee9",
+      "source_mask_sha256": "75248ecf5fe926311c6c64e38311a1bbad0943d24b90ffe03ab9d27a55bca088",
+      "source_native_mask_index": 4,
+      "source_workbook_row": 2104,
+      "source_weight_cell": "F2104",
+      "source_role": "train",
+      "retained_native_fraction": 0.99181725196045,
+      "plate_crop_xyxy": [
+        181,
+        0,
+        535,
+        366
+      ],
+      "sha256": "9e3a21731213a2bdfa5786b718bde1338bca87eec158235af440eb0d80d334ee"
+    }
+  ]
+}

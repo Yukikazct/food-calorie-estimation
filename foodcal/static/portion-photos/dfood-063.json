@@ -1,0 +1,53 @@
+{
+  "class_name": "dfood_063",
+  "name": "苋菜",
+  "source_label": "DFood-TJ V3 · Jin 等",
+  "source_url": "https://doi.org/10.57760/sciencedb.28012",
+  "license": "CC0-1.0",
+  "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "preparation_method": "reviewed_mixed_plate_v1",
+  "selection_hint": "彩色轮廓标出实称菜品，灰色为同盘其他食物。各图拍摄距离和角度不同。点选接近的份量，再按实际食用量修改克数。",
+  "preparation": "原图按自动餐盘框等比缩放到同一画布。保留已核对食物的原图颜色和位置，同盘其他食物淡化。",
+  "photos": [
+    {
+      "grams": 108.0,
+      "url": "/portion-photos/dfood-063-108.jpg",
+      "alt": "混合餐盘中彩色轮廓内的苋菜，原始实称 108 克",
+      "source_image_id": "000752",
+      "source_image_sha256": "24262e09b9ccc7210dd5425a4d6a39844357b9d10432c995c7484d809bb7b44c",
+      "source_mask_sha256": "b27a3bda9db7407454beac5c458e9ef4de23582bdb8d46520fe7f146dd1d34d5",
+      "source_native_mask_index": 4,
+      "source_workbook_row": 2927,
+      "source_weight_cell": "F2927",
+      "source_role": "train",
+      "retained_native_fraction": 1.0,
+      "plate_crop_xyxy": [
+        121,
+        3,
+        1115,
+        990
+      ],
+      "sha256": "29e88761b5bcfd694b6018f4d58875df7dcc0c1e6802c4a242d1f856c043475d"
+    },
+    {
+      "grams": 138.0,
+      "url": "/portion-photos/dfood-063-138.jpg",
+      "alt": "混合餐盘中彩色轮廓内的苋菜，原始实称 138 克",
+      "source_image_id": "000653",
+      "source_image_sha256": "8bb5bf20ed9df84ee5c76fbbe9727028377b5445a9f0283ff57b0ffd2669f2dd",
+      "source_mask_sha256": "78e77f83339bde034da461b8d1548c306f34f328d526ea6eb9e4dadff6159a19",
+      "source_native_mask_index": 3,
+      "source_workbook_row": 2532,
+      "source_weight_cell": "F2532",
+      "source_role": "train",
+      "retained_native_fraction": 1.0,
+      "plate_crop_xyxy": [
+        26,
+        54,
+        1411,
+        942
+      ],
+      "sha256": "778fcd201366b096a3210c8cc5f5f15b95520e3f4dd67dafc1649e8ff2a07fa4"
+    }
+  ]
+}

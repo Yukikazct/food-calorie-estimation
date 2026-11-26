@@ -1,0 +1,73 @@
+{
+  "class_name": "dfood_042",
+  "name": "白菜",
+  "source_label": "DFood-TJ V3 · Jin 等",
+  "source_url": "https://doi.org/10.57760/sciencedb.28012",
+  "license": "CC0-1.0",
+  "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "preparation_method": "reviewed_mixed_plate_v1",
+  "selection_hint": "彩色轮廓标出实称菜品，灰色为同盘其他食物。各图拍摄距离和角度不同。点选接近的份量，再按实际食用量修改克数。",
+  "preparation": "原图按自动餐盘框等比缩放到同一画布。保留已核对食物的原图颜色和位置，同盘其他食物淡化。",
+  "photos": [
+    {
+      "grams": 102.0,
+      "url": "/portion-photos/dfood-042-102.jpg",
+      "alt": "混合餐盘中彩色轮廓内的白菜，原始实称 102 克",
+      "source_image_id": "000103",
+      "source_image_sha256": "fbd2bb3c03a65b8618331916c5b1b60528fc8f69e2606b9fdab2092e64c75fd4",
+      "source_mask_sha256": "58e405ffdc4a7aab0b4800349ff768f6ab4e5c18d3afc5e409d0c94eb7c37123",
+      "source_native_mask_index": 3,
+      "source_workbook_row": 361,
+      "source_weight_cell": "F361",
+      "source_role": "train",
+      "retained_native_fraction": 1.0,
+      "plate_crop_xyxy": [
+        211,
+        0,
+        574,
+        363
+      ],
+      "sha256": "cefeed3a695a26a1a8dd6f7f21692e1082f06279a0ff3a37940601cf6e775efa"
+    },
+    {
+      "grams": 131.0,
+      "url": "/portion-photos/dfood-042-131.jpg",
+      "alt": "混合餐盘中彩色轮廓内的白菜，原始实称 131 克",
+      "source_image_id": "000076",
+      "source_image_sha256": "085265d191c66de5ff0effa4eb5ab0cc4f29381c4d659e818cbfcf76eeb8076b",
+      "source_mask_sha256": "853615be748e20b536d66a3084fd7acfeb064c2393a4e22e7c8d033593d79870",
+      "source_native_mask_index": 2,
+      "source_workbook_row": 256,
+      "source_weight_cell": "F256",
+      "source_role": "train",
+      "retained_native_fraction": 1.0,
+      "plate_crop_xyxy": [
+        125,
+        30,
+        598,
+        325
+      ],
+      "sha256": "f8e97cabf62e508256c950a6a0d0a94603df4668eabfbafd841113946520c700"
+    },
+    {
+      "grams": 163.0,
+      "url": "/portion-photos/dfood-042-163.jpg",
+      "alt": "混合餐盘中彩色轮廓内的白菜，原始实称 163 克",
+      "source_image_id": "000546",
+      "source_image_sha256": "2f40567cd91990b3f75a37cbdd31e54d40e31422c966de0cffa1030dad058ee9",
+      "source_mask_sha256": "75248ecf5fe926311c6c64e38311a1bbad0943d24b90ffe03ab9d27a55bca088",
+      "source_native_mask_index": 3,
+      "source_workbook_row": 2105,
+      "source_weight_cell": "F2105",
+      "source_role": "train",
+      "retained_native_fraction": 1.0,
+      "plate_crop_xyxy": [
+        181,
+        0,
+        535,
+        366
+      ],
+      "sha256": "8a0e3019a57e46217020592dbd0f26cff0a3289c73dd856beb8a490bab3fa479"
+    }
+  ]
+}

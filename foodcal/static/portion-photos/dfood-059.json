@@ -1,0 +1,53 @@
+{
+  "class_name": "dfood_059",
+  "name": "百叶结烧肉",
+  "source_label": "DFood-TJ V3 · Jin 等",
+  "source_url": "https://doi.org/10.57760/sciencedb.28012",
+  "license": "CC0-1.0",
+  "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "preparation_method": "reviewed_mixed_plate_v1",
+  "selection_hint": "彩色轮廓标出实称菜品，灰色为同盘其他食物。各图拍摄距离和角度不同。点选接近的份量，再按实际食用量修改克数。",
+  "preparation": "原图按自动餐盘框等比缩放到同一画布。保留已核对食物的原图颜色和位置，同盘其他食物淡化。",
+  "photos": [
+    {
+      "grams": 118.0,
+      "url": "/portion-photos/dfood-059-118.jpg",
+      "alt": "混合餐盘中彩色轮廓内的百叶结烧肉，原始实称 118 克",
+      "source_image_id": "000763",
+      "source_image_sha256": "d332781d5541ea41c0a491f90118a0d1b7444a5d3d191e1a9655b0ae84bdbb0b",
+      "source_mask_sha256": "3ffd76331edf591aeea5dd0a92f7ab0e936304e22a73c9584e04a245599d4b43",
+      "source_native_mask_index": 3,
+      "source_workbook_row": 2968,
+      "source_weight_cell": "F2968",
+      "source_role": "train",
+      "retained_native_fraction": 1.0,
+      "plate_crop_xyxy": [
+        51,
+        110,
+        1389,
+        866
+      ],
+      "sha256": "d3e67eebff69932c260c4b3f6f601debfd65a236423172608947488ad665aa54"
+    },
+    {
+      "grams": 140.0,
+      "url": "/portion-photos/dfood-059-140.jpg",
+      "alt": "混合餐盘中彩色轮廓内的百叶结烧肉，原始实称 140 克",
+      "source_image_id": "000697",
+      "source_image_sha256": "8ef654ac4a6bf5c59fa2e419cf018886cf83aa60a294914a9b63b245e6c3866c",
+      "source_mask_sha256": "b40371402b3269c826934e916570de86fcde677cafad50c938268e07978202aa",
+      "source_native_mask_index": 3,
+      "source_workbook_row": 2706,
+      "source_weight_cell": "F2706",
+      "source_role": "train",
+      "retained_native_fraction": 0.9978856860948622,
+      "plate_crop_xyxy": [
+        138,
+        5,
+        474,
+        369
+      ],
+      "sha256": "30653cb42e5d09996a53ecb7e13c4206e864772842dbe369ea6891ca869c6dc6"
+    }
+  ]
+}

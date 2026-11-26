@@ -1,0 +1,16 @@
+{
+  "seeds": [
+    42,
+    43,
+    44
+  ],
+  "conditions": [
+    "A_frozen",
+    "B_last_block",
+    "C_last_block_color"
+  ],
+  "selection": "Seed 42 validation Macro-F1 winner for the default model, regardless of its test or repeat metrics. No test selection.",
+  "manifest_sha256": "fea28a7bf3bfde552f7649847686f3d417c1ec48a6c349563315c82625ff0b11",
+  "review_sha256": "4e81e203a8e14e397685b785e0b0ae53fc756c42b7d77cb2a5925b6f2b3623ed",
+  "created": "2026-11-22T11:29:21.462324+00:00"
+}

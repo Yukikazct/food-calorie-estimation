@@ -1,0 +1,53 @@
+{
+  "class_name": "dfood_075",
+  "name": "炒菌菇",
+  "source_label": "DFood-TJ V3 · Jin 等",
+  "source_url": "https://doi.org/10.57760/sciencedb.28012",
+  "license": "CC0-1.0",
+  "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "preparation_method": "reviewed_mixed_plate_v1",
+  "selection_hint": "彩色轮廓标出实称菜品，灰色为同盘其他食物。各图拍摄距离和角度不同。点选接近的份量，再按实际食用量修改克数。",
+  "preparation": "原图按自动餐盘框等比缩放到同一画布。保留已核对食物的原图颜色和位置，同盘其他食物淡化。",
+  "photos": [
+    {
+      "grams": 111.0,
+      "url": "/portion-photos/dfood-075-111.jpg",
+      "alt": "混合餐盘中彩色轮廓内的炒菌菇，原始实称 111 克",
+      "source_image_id": "000134",
+      "source_image_sha256": "2170979ca082009769368b03fae30b405eab88c293957fdb52efc0f595359e03",
+      "source_mask_sha256": "6b0b9d3cabdfae5047a3e751d71d24334d5fd7032b690d82888c7296764dfd9b",
+      "source_native_mask_index": 4,
+      "source_workbook_row": 480,
+      "source_weight_cell": "F480",
+      "source_role": "train",
+      "retained_native_fraction": 1.0,
+      "plate_crop_xyxy": [
+        148,
+        0,
+        664,
+        355
+      ],
+      "sha256": "1ff5080b21336b956bcd43937d8bd69d5aa1be5f715b40f4ef46d385566a7d73"
+    },
+    {
+      "grams": 132.0,
+      "url": "/portion-photos/dfood-075-132.jpg",
+      "alt": "混合餐盘中彩色轮廓内的炒菌菇，原始实称 132 克",
+      "source_image_id": "000753",
+      "source_image_sha256": "a705efa4103f72726f37001e6574f34c4ad8c9c478548c19e21f9cb6c6a77352",
+      "source_mask_sha256": "81008c68e43352a35f45cebe0ceeb802ff2c64d35583879293c394749ccf2b4a",
+      "source_native_mask_index": 4,
+      "source_workbook_row": 2929,
+      "source_weight_cell": "F2929",
+      "source_role": "train",
+      "retained_native_fraction": 1.0,
+      "plate_crop_xyxy": [
+        172,
+        33,
+        707,
+        374
+      ],
+      "sha256": "e2ad5f2b2b45335efad9f318291f9b72e42c59d71de46be32352c00a699b0968"
+    }
+  ]
+}

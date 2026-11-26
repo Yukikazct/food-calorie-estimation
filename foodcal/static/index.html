@@ -44,6 +44,25 @@
 <p id="regionalStatus" class="muted" role="status"></p><ol id="regionalCandidates"></ol>
 <details><summary>可识别的菜名与实测表现</summary><p id="regionalVocabulary"></p><p id="regionalValidation" class="muted"></p></details>
 </section>
+<section id="regionBagCard" aria-labelledby="regionBagHeading" hidden>
+<h3 id="regionBagHeading">餐盘逐菜研究预览</h3>
+<p class="muted">从一张中餐餐盘照片提出菜名，并检索同菜实称份量。请选择盘中确实有的菜，补上漏菜，再核对食用克数。</p>
+<button id="previewPlateDishes" type="button" class="secondary" disabled>查找菜名和参考克数</button>
+<p id="regionBagStatus" class="muted" role="status"></p>
+<div id="regionBagSuggestions"></div>
+<div id="regionBagReview" hidden>
+  <button id="regionBagAsk" type="button" class="secondary" aria-controls="regionBagPrompt">核查一道可能漏掉的菜</button>
+  <div id="regionBagPrompt" role="group" aria-labelledby="regionBagQuestion" hidden>
+    <p id="regionBagQuestion"></p>
+    <div class="actions"><button id="regionBagYes" type="button">有这道菜</button>
+    <button id="regionBagNo" type="button" class="secondary">没有</button>
+    <button id="regionBagSkip" type="button" class="secondary">跳过</button></div>
+  </div>
+  <div id="regionBagAnswer" tabindex="-1" aria-live="polite"></div>
+</div>
+<button id="regionBagMissing" type="button" class="secondary" hidden>手动补一道漏菜</button>
+<details><summary>识别表现与称重来源</summary><p id="regionBagValidation"></p><a href="https://doi.org/10.57760/sciencedb.28012">DFood-TJ 菜单与实称记录</a></details>
+</section>
 <section id="chinesePlateCard" aria-labelledby="chinesePlateHeading" hidden>
 <h3 id="chinesePlateHeading">中餐单盘份量参考</h3>
 <p class="muted">拍摄一只盘或碗，可估计盘内食物总重。盘中各道菜可查同菜实称参考，计算热量时请填写实际食用克数。</p>
@@ -179,6 +198,14 @@
 <label for="annotationFile">导入同一图片的JSON记录（校验成功后替换列表）</label><input id="annotationFile" type="file" accept="application/json,.json" disabled>
 <p class="muted">导入会恢复区域和记录的份量，但清除热量确认及旧合计；图片哈希不符会拒绝，现有列表保留。</p>
 <p id="annotationStatus" role="status" aria-live="polite"></p>
+<section aria-labelledby="weighedPhotoTitle">
+<h3 id="weighedPhotoTitle">逐菜实称样本</h3>
+<p class="muted">填写上方来源，圈定并审核可见区域。用电子秤去皮或逐道加菜、取菜记录读数，再确认对应份量。可导出一部分菜品，原图需另行保留。</p>
+<label for="weighedParticipant">参与者代号（可选，同一参与者用同一代号）</label><input id="weighedParticipant" type="text" maxlength="200">
+<label class="item-confirm-label"><input id="weighedPhotoAttested" type="checkbox"><span>我确认要导出的秤读数对应此照片里这些菜品的可食总量。</span></label>
+<button type="button" id="exportWeighedPhoto" class="secondary" disabled>校验并导出逐菜实称样本</button>
+<p id="weighedPhotoStatus" role="status" aria-live="polite"></p>
+</section>
 </details>
 <p id="message" role="status" aria-live="polite"></p><p class="muted">模型给出的重量是估计值，照片不能确定实际重量；可填写实测克数校正。热量合计仅包含已核对且有营养来源的菜品。</p>
 </main><script src="/personal-portions.js"></script><script src="/weighed-history.js"></script><script src="/package-labels.js"></script><script src="/recipe-builder.js"></script><script src="/piece-weights.js"></script><script src="/plate-total.js"></script><script src="/plate-leftovers.js"></script><script src="/meal-timing.js"></script><script src="/meal-log-backup.js"></script><script src="/app.js"></script></body></html>

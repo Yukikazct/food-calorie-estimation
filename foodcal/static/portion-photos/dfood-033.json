@@ -1,0 +1,73 @@
+{
+  "class_name": "dfood_033",
+  "name": "油麦菜",
+  "source_label": "DFood-TJ V3 · Jin 等",
+  "source_url": "https://doi.org/10.57760/sciencedb.28012",
+  "license": "CC0-1.0",
+  "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "preparation_method": "reviewed_mixed_plate_v1",
+  "selection_hint": "彩色轮廓标出实称菜品，灰色为同盘其他食物。各图拍摄距离和角度不同。点选接近的份量，再按实际食用量修改克数。",
+  "preparation": "原图按自动餐盘框等比缩放到同一画布。保留已核对食物的原图颜色和位置，同盘其他食物淡化。",
+  "photos": [
+    {
+      "grams": 101.0,
+      "url": "/portion-photos/dfood-033-101.jpg",
+      "alt": "混合餐盘中彩色轮廓内的油麦菜，原始实称 101 克",
+      "source_image_id": "000358",
+      "source_image_sha256": "bb39e1630bd4c4ea9ef1835153351c41730f24159ded44d9bc89c486ffccd222",
+      "source_mask_sha256": "c80547163452d4d90f5f2603225a095144d8ceeb930540b056ac6f234394208c",
+      "source_native_mask_index": 2,
+      "source_workbook_row": 1365,
+      "source_weight_cell": "F1365",
+      "source_role": "train",
+      "retained_native_fraction": 1.0,
+      "plate_crop_xyxy": [
+        199,
+        0,
+        566,
+        354
+      ],
+      "sha256": "753d4f5d22ff051bbe637570c9c274e11a01e43a2aee2ca8042b13becfc9c152"
+    },
+    {
+      "grams": 116.0,
+      "url": "/portion-photos/dfood-033-116.jpg",
+      "alt": "混合餐盘中彩色轮廓内的油麦菜，原始实称 116 克",
+      "source_image_id": "000668",
+      "source_image_sha256": "4ceb2aa22c5c229852431ecca4ee172dd8f50a5b20f459fa90cf9a43c2886d66",
+      "source_mask_sha256": "703ca59f07cf9fc6cb109c3abea107da176c61e60e916feb61942f90a1171720",
+      "source_native_mask_index": 4,
+      "source_workbook_row": 2592,
+      "source_weight_cell": "F2592",
+      "source_role": "train",
+      "retained_native_fraction": 0.9977303564820525,
+      "plate_crop_xyxy": [
+        32,
+        50,
+        1439,
+        884
+      ],
+      "sha256": "33ff7b512b3b2c26768c994da83c880cfa25b0a56a1d97ef405d12db9c0235ff"
+    },
+    {
+      "grams": 128.0,
+      "url": "/portion-photos/dfood-033-128.jpg",
+      "alt": "混合餐盘中彩色轮廓内的油麦菜，原始实称 128 克",
+      "source_image_id": "000657",
+      "source_image_sha256": "8cfb53c4910c026d30a9d979170a651bd55da4921ffb5c87c62b80751867f43c",
+      "source_mask_sha256": "8fc972a4e70a91a6747ed415570e65c68b60c94b3ae239f091296c282a739668",
+      "source_native_mask_index": 2,
+      "source_workbook_row": 2548,
+      "source_weight_cell": "F2548",
+      "source_role": "train",
+      "retained_native_fraction": 1.0,
+      "plate_crop_xyxy": [
+        193,
+        39,
+        1175,
+        1017
+      ],
+      "sha256": "826d2f1ceb10253fd45413838152f21e557c779a0500e2b0e5bf80c694be7a80"
+    }
+  ]
+}

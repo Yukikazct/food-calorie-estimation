@@ -1,0 +1,246 @@
+{
+  "class_names": [
+    "pizza",
+    "hamburger",
+    "french_fries",
+    "hot_dog",
+    "fried_rice",
+    "gyoza",
+    "sushi",
+    "ice_cream",
+    "waffles",
+    "spaghetti_bolognese"
+  ],
+  "sample_count": 2500,
+  "accuracy": 0.9136,
+  "macro_f1": 0.9132960783409562,
+  "macro_f1_present_classes": 0.9132960783409562,
+  "per_class_recall": [
+    0.968,
+    0.832,
+    0.964,
+    0.848,
+    0.932,
+    0.924,
+    0.92,
+    0.876,
+    0.912,
+    0.96
+  ],
+  "support": [
+    250,
+    250,
+    250,
+    250,
+    250,
+    250,
+    250,
+    250,
+    250,
+    250
+  ],
+  "confusion_matrix": [
+    [
+      242,
+      1,
+      0,
+      0,
+      2,
+      1,
+      1,
+      0,
+      3,
+      0
+    ],
+    [
+      1,
+      208,
+      16,
+      16,
+      1,
+      5,
+      1,
+      0,
+      1,
+      1
+    ],
+    [
+      0,
+      0,
+      241,
+      2,
+      1,
+      2,
+      0,
+      0,
+      0,
+      4
+    ],
+    [
+      3,
+      9,
+      10,
+      212,
+      2,
+      3,
+      2,
+      3,
+      4,
+      2
+    ],
+    [
+      4,
+      2,
+      0,
+      1,
+      233,
+      4,
+      1,
+      2,
+      0,
+      3
+    ],
+    [
+      5,
+      0,
+      3,
+      2,
+      3,
+      231,
+      5,
+      0,
+      0,
+      1
+    ],
+    [
+      2,
+      2,
+      0,
+      4,
+      1,
+      7,
+      230,
+      1,
+      3,
+      0
+    ],
+    [
+      2,
+      3,
+      3,
+      4,
+      2,
+      6,
+      3,
+      219,
+      8,
+      0
+    ],
+    [
+      4,
+      1,
+      3,
+      0,
+      1,
+      3,
+      5,
+      3,
+      228,
+      2
+    ],
+    [
+      4,
+      1,
+      2,
+      0,
+      1,
+      2,
+      0,
+      0,
+      0,
+      240
+    ]
+  ],
+  "per_class": {
+    "pizza": {
+      "support": 250,
+      "predicted": 267,
+      "precision": 0.9063670411985019,
+      "recall": 0.968,
+      "f1": 0.9361702127659575
+    },
+    "hamburger": {
+      "support": 250,
+      "predicted": 227,
+      "precision": 0.9162995594713657,
+      "recall": 0.832,
+      "f1": 0.8721174004192872
+    },
+    "french_fries": {
+      "support": 250,
+      "predicted": 278,
+      "precision": 0.8669064748201439,
+      "recall": 0.964,
+      "f1": 0.9128787878787878
+    },
+    "hot_dog": {
+      "support": 250,
+      "predicted": 241,
+      "precision": 0.8796680497925311,
+      "recall": 0.848,
+      "f1": 0.8635437881873728
+    },
+    "fried_rice": {
+      "support": 250,
+      "predicted": 247,
+      "precision": 0.9433198380566802,
+      "recall": 0.932,
+      "f1": 0.937625754527163
+    },
+    "gyoza": {
+      "support": 250,
+      "predicted": 264,
+      "precision": 0.875,
+      "recall": 0.924,
+      "f1": 0.8988326848249028
+    },
+    "sushi": {
+      "support": 250,
+      "predicted": 248,
+      "precision": 0.9274193548387096,
+      "recall": 0.92,
+      "f1": 0.9236947791164659
+    },
+    "ice_cream": {
+      "support": 250,
+      "predicted": 228,
+      "precision": 0.9605263157894737,
+      "recall": 0.876,
+      "f1": 0.9163179916317992
+    },
+    "waffles": {
+      "support": 250,
+      "predicted": 247,
+      "precision": 0.9230769230769231,
+      "recall": 0.912,
+      "f1": 0.9175050301810865
+    },
+    "spaghetti_bolognese": {
+      "support": 250,
+      "predicted": 253,
+      "precision": 0.9486166007905138,
+      "recall": 0.96,
+      "f1": 0.9542743538767395
+    }
+  },
+  "macro_f1_policy": "All configured classes; undefined class F1 is zero; absent-class recall is null",
+  "cross_entropy": 0.28096805752664805,
+  "evaluation_seconds": 5.054886125028133,
+  "timing_scope": "Batch evaluation including image loading/transforms, model forward, loss and CPU result transfer; not web or camera FPS",
+  "split": "test",
+  "checkpoint_sha256": "54e559223b94fb5d18d1cd6524e8f624e33e5239fe7d88ad0ae5c06824db3a1e",
+  "manifest_sha256": "fea28a7bf3bfde552f7649847686f3d417c1ec48a6c349563315c82625ff0b11",
+  "device": "mps",
+  "checkpoint_best_epoch": 6,
+  "purpose": "Final held-out test; do not use to choose or tune models"
+}

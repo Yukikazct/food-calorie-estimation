@@ -6,9 +6,39 @@
       "url": "/portion-photos/rice.json"
     },
     {
+      "class_name": "dfood_003",
+      "name": "菠菜",
+      "url": "/portion-photos/dfood-003.json"
+    },
+    {
+      "class_name": "dfood_005",
+      "name": "荞麦馒头",
+      "url": "/portion-photos/dfood-005.json"
+    },
+    {
+      "class_name": "dfood_006",
+      "name": "鸡蛋",
+      "url": "/portion-photos/dfood-006.json"
+    },
+    {
+      "class_name": "dfood_008",
+      "name": "地瓜叶",
+      "url": "/portion-photos/dfood-008.json"
+    },
+    {
       "class_name": "dfood_015",
       "name": "杂粮饭",
       "url": "/portion-photos/dfood-015.json"
+    },
+    {
+      "class_name": "dfood_016",
+      "name": "蒸南瓜",
+      "url": "/portion-photos/dfood-016.json"
+    },
+    {
+      "class_name": "dfood_017",
+      "name": "莴笋肉丝",
+      "url": "/portion-photos/dfood-017.json"
     },
     {
       "class_name": "dfood_018",
@@ -21,6 +51,26 @@
       "url": "/portion-photos/dfood-019.json"
     },
     {
+      "class_name": "dfood_021",
+      "name": "黄瓜炒肉",
+      "url": "/portion-photos/dfood-021.json"
+    },
+    {
+      "class_name": "dfood_026",
+      "name": "肉糜茄子",
+      "url": "/portion-photos/dfood-026.json"
+    },
+    {
+      "class_name": "dfood_027",
+      "name": "农家小炒肉",
+      "url": "/portion-photos/dfood-027.json"
+    },
+    {
+      "class_name": "dfood_028",
+      "name": "胡萝卜烩小排",
+      "url": "/portion-photos/dfood-028.json"
+    },
+    {
       "class_name": "dfood_029",
       "name": "炒西葫芦",
       "url": "/portion-photos/dfood-029.json"
@@ -31,14 +81,114 @@
       "url": "/portion-photos/dfood-030.json"
     },
     {
+      "class_name": "dfood_032",
+      "name": "茭白胡萝卜肉丝",
+      "url": "/portion-photos/dfood-032.json"
+    },
+    {
+      "class_name": "dfood_033",
+      "name": "油麦菜",
+      "url": "/portion-photos/dfood-033.json"
+    },
+    {
       "class_name": "dfood_034",
       "name": "荠菜肉圆",
       "url": "/portion-photos/dfood-034.json"
     },
     {
+      "class_name": "dfood_035",
+      "name": "白切鸭",
+      "url": "/portion-photos/dfood-035.json"
+    },
+    {
+      "class_name": "dfood_036",
+      "name": "白萝卜烧肉",
+      "url": "/portion-photos/dfood-036.json"
+    },
+    {
+      "class_name": "dfood_037",
+      "name": "青椒肉丝",
+      "url": "/portion-photos/dfood-037.json"
+    },
+    {
+      "class_name": "dfood_038",
+      "name": "炒花菜",
+      "url": "/portion-photos/dfood-038.json"
+    },
+    {
       "class_name": "dfood_039",
       "name": "清蒸肉丸",
       "url": "/portion-photos/dfood-039.json"
+    },
+    {
+      "class_name": "dfood_041",
+      "name": "清炒虾仁",
+      "url": "/portion-photos/dfood-041.json"
+    },
+    {
+      "class_name": "dfood_042",
+      "name": "白菜",
+      "url": "/portion-photos/dfood-042.json"
+    },
+    {
+      "class_name": "dfood_043",
+      "name": "青椒塞肉",
+      "url": "/portion-photos/dfood-043.json"
+    },
+    {
+      "class_name": "dfood_044",
+      "name": "青椒肉片",
+      "url": "/portion-photos/dfood-044.json"
+    },
+    {
+      "class_name": "dfood_047",
+      "name": "炒芹菜",
+      "url": "/portion-photos/dfood-047.json"
+    },
+    {
+      "class_name": "dfood_052",
+      "name": "木耳炒肉丝",
+      "url": "/portion-photos/dfood-052.json"
+    },
+    {
+      "class_name": "dfood_053",
+      "name": "清蒸鱼片",
+      "url": "/portion-photos/dfood-053.json"
+    },
+    {
+      "class_name": "dfood_055",
+      "name": "豇豆",
+      "url": "/portion-photos/dfood-055.json"
+    },
+    {
+      "class_name": "dfood_057",
+      "name": "番茄烩肉片",
+      "url": "/portion-photos/dfood-057.json"
+    },
+    {
+      "class_name": "dfood_059",
+      "name": "百叶结烧肉",
+      "url": "/portion-photos/dfood-059.json"
+    },
+    {
+      "class_name": "dfood_063",
+      "name": "苋菜",
+      "url": "/portion-photos/dfood-063.json"
+    },
+    {
+      "class_name": "dfood_067",
+      "name": "葱油白萝卜",
+      "url": "/portion-photos/dfood-067.json"
+    },
+    {
+      "class_name": "dfood_075",
+      "name": "炒菌菇",
+      "url": "/portion-photos/dfood-075.json"
+    },
+    {
+      "class_name": "dfood_135",
+      "name": "炒苦瓜",
+      "url": "/portion-photos/dfood-135.json"
     },
     {
       "class_name": "dfood_136",

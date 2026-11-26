@@ -1,0 +1,298 @@
+{
+  "completed_seeds": [
+    42,
+    43,
+    44
+  ],
+  "manifest_sha256": "fea28a7bf3bfde552f7649847686f3d417c1ec48a6c349563315c82625ff0b11",
+  "aggregation": "Arithmetic mean and sample standard deviation across training seeds; one fixed clean split",
+  "groups": {
+    "A_frozen": {
+      "seeds": [
+        42,
+        43,
+        44
+      ],
+      "validation_accuracy": {
+        "mean": 0.8668888888888889,
+        "sample_std": 0.001677740985615758
+      },
+      "validation_macro_f1": {
+        "mean": 0.8670559563337659,
+        "sample_std": 0.0018311982546015692
+      },
+      "test_accuracy": {
+        "mean": 0.9098666666666666,
+        "sample_std": 0.0037806525010020894
+      },
+      "test_macro_f1": {
+        "mean": 0.9097044085060806,
+        "sample_std": 0.003675289743398556
+      }
+    },
+    "B_last_block": {
+      "seeds": [
+        42,
+        43,
+        44
+      ],
+      "validation_accuracy": {
+        "mean": 0.8695555555555555,
+        "sample_std": 0.0015396007178389607
+      },
+      "validation_macro_f1": {
+        "mean": 0.869458324861961,
+        "sample_std": 0.0015840401494535464
+      },
+      "test_accuracy": {
+        "mean": 0.9134666666666666,
+        "sample_std": 0.00220302821891442
+      },
+      "test_macro_f1": {
+        "mean": 0.9134322986504085,
+        "sample_std": 0.002110335429734423
+      }
+    },
+    "C_last_block_color": {
+      "seeds": [
+        42,
+        43,
+        44
+      ],
+      "validation_accuracy": {
+        "mean": 0.872,
+        "sample_std": 0.0041633319989322695
+      },
+      "validation_macro_f1": {
+        "mean": 0.8722081907334758,
+        "sample_std": 0.004135832423483061
+      },
+      "test_accuracy": {
+        "mean": 0.9132,
+        "sample_std": 0.0032741411087489586
+      },
+      "test_macro_f1": {
+        "mean": 0.9132384252799405,
+        "sample_std": 0.0036060079090289585
+      }
+    }
+  },
+  "per_seed_selection": {
+    "42": {
+      "condition": "B_last_block",
+      "validation_macro_f1": 0.8712263285784061,
+      "test_used_for_selection": false
+    },
+    "43": {
+      "condition": "C_last_block_color",
+      "validation_macro_f1": 0.8692330132747669,
+      "test_used_for_selection": false
+    },
+    "44": {
+      "condition": "C_last_block_color",
+      "validation_macro_f1": 0.8769309532065458,
+      "test_used_for_selection": false
+    }
+  },
+  "selected_by_validation": {
+    "mean_test_accuracy": 0.9142666666666667,
+    "mean_test_macro_f1": 0.9143192317577531,
+    "rows": [
+      {
+        "seed": 42,
+        "condition": "B_last_block",
+        "validation_macro_f1": 0.8712263285784061,
+        "test_accuracy": 0.9136,
+        "test_macro_f1": 0.9132960783409562
+      },
+      {
+        "seed": 43,
+        "condition": "C_last_block_color",
+        "validation_macro_f1": 0.8692330132747669,
+        "test_accuracy": 0.9168,
+        "test_macro_f1": 0.9171537893969376
+      },
+      {
+        "seed": 44,
+        "condition": "C_last_block_color",
+        "validation_macro_f1": 0.8769309532065458,
+        "test_accuracy": 0.9124,
+        "test_macro_f1": 0.9125078275353656
+      }
+    ]
+  },
+  "deployment_switched": true,
+  "deployment": {
+    "condition": "B_last_block",
+    "basis": "validation_macro_f1",
+    "score": 0.8712263285784061,
+    "test_used_for_selection": false,
+    "checkpoint_sha256": "54e559223b94fb5d18d1cd6524e8f624e33e5239fe7d88ad0ae5c06824db3a1e",
+    "validation_scores": {
+      "A_frozen": 0.8690531229004227,
+      "B_last_block": 0.8712263285784061,
+      "C_last_block_color": 0.8704606057191147
+    },
+    "suite": "runs/food10_clean_v2/seed42",
+    "manifest_sha256": "fea28a7bf3bfde552f7649847686f3d417c1ec48a6c349563315c82625ff0b11",
+    "test_accuracy": 0.9136,
+    "test_macro_f1": 0.9132960783409562,
+    "selection_scope": "Seed 42 validation Macro-F1 winner for the default model, regardless of its test or repeat metrics. No test selection.",
+    "supersedes": {
+      "suite": "runs/food10_clean_v1/seed42",
+      "checkpoint_sha256": "b126b5b238a371ed849f5e8249b9cafb0ddd00f40dbe02281b66a30c8ae47ac6",
+      "manifest_sha256": "9c3ca4fb56a3cc13743ad826c2fec73f92de16cbd327e049220b86d4d4249963",
+      "reason": "Validation-side crop of an additional waffles training photo confirmed by visual and local-feature matching."
+    }
+  },
+  "rows": [
+    {
+      "seed": 42,
+      "condition": "A_frozen",
+      "mode": "frozen",
+      "augment": false,
+      "best_epoch": 5,
+      "epochs": 9,
+      "validation_accuracy": 0.8686666666666667,
+      "validation_macro_f1": 0.8690531229004227,
+      "test_accuracy": 0.9112,
+      "test_macro_f1": 0.9111015507093239,
+      "training_seconds": 142.28493116702884,
+      "manifest_sha256": "fea28a7bf3bfde552f7649847686f3d417c1ec48a6c349563315c82625ff0b11",
+      "checkpoint_sha256": "aa7496c73e36ca25dc65f9872ac9e6d7de3e0cab7bfd60f1588f70acbc7480ea",
+      "test_metrics_sha256": "762a2d9444c40968abf4edfd0bc74cf0d5ca20c5ae84f777c2243f22f5917310"
+    },
+    {
+      "seed": 42,
+      "condition": "B_last_block",
+      "mode": "last_block",
+      "augment": false,
+      "best_epoch": 6,
+      "epochs": 10,
+      "validation_accuracy": 0.8713333333333333,
+      "validation_macro_f1": 0.8712263285784061,
+      "test_accuracy": 0.9136,
+      "test_macro_f1": 0.9132960783409562,
+      "training_seconds": 155.190284833021,
+      "manifest_sha256": "fea28a7bf3bfde552f7649847686f3d417c1ec48a6c349563315c82625ff0b11",
+      "checkpoint_sha256": "54e559223b94fb5d18d1cd6524e8f624e33e5239fe7d88ad0ae5c06824db3a1e",
+      "test_metrics_sha256": "02315bcac24ae144be92fae67800d71d23ae1f92ba277cc476d12d715d58fa94"
+    },
+    {
+      "seed": 42,
+      "condition": "C_last_block_color",
+      "mode": "last_block",
+      "augment": true,
+      "best_epoch": 6,
+      "epochs": 10,
+      "validation_accuracy": 0.8706666666666667,
+      "validation_macro_f1": 0.8704606057191147,
+      "test_accuracy": 0.9104,
+      "test_macro_f1": 0.9100536589075181,
+      "training_seconds": 199.79380391701125,
+      "manifest_sha256": "fea28a7bf3bfde552f7649847686f3d417c1ec48a6c349563315c82625ff0b11",
+      "checkpoint_sha256": "9c10fbcac069b80f87c411196c31966a7aad9cf627565c63a93b18d3b730d542",
+      "test_metrics_sha256": "84abfa22b5fd5b3cacccb92c0cb46e343a760880156dfd2b00a9309240214646"
+    },
+    {
+      "seed": 43,
+      "condition": "A_frozen",
+      "mode": "frozen",
+      "augment": false,
+      "best_epoch": 8,
+      "epochs": 12,
+      "validation_accuracy": 0.8666666666666667,
+      "validation_macro_f1": 0.8666588556573573,
+      "test_accuracy": 0.9128,
+      "test_macro_f1": 0.9124762480351867,
+      "training_seconds": 182.1028917079675,
+      "manifest_sha256": "fea28a7bf3bfde552f7649847686f3d417c1ec48a6c349563315c82625ff0b11",
+      "checkpoint_sha256": "5ed8aaca7edcac2d6c14d8938d001624b6328dab0badd9e025fbc7b57985ef19",
+      "test_metrics_sha256": "be4e44ca0c23c5725746e5c8f508e873e3cbe22bd25b06daf61a51302f54a245"
+    },
+    {
+      "seed": 43,
+      "condition": "B_last_block",
+      "mode": "last_block",
+      "augment": false,
+      "best_epoch": 9,
+      "epochs": 12,
+      "validation_accuracy": 0.8686666666666667,
+      "validation_macro_f1": 0.8681683607652753,
+      "test_accuracy": 0.9156,
+      "test_macro_f1": 0.915607444316573,
+      "training_seconds": 172.31685016700067,
+      "manifest_sha256": "fea28a7bf3bfde552f7649847686f3d417c1ec48a6c349563315c82625ff0b11",
+      "checkpoint_sha256": "1fb869b460c7d482ac0238f013e72e8876b0058a8f6f086b794a54f8d9680992",
+      "test_metrics_sha256": "76429ec4193e782998aa0e0be060333a82902594dfb823ba166731066f98040c"
+    },
+    {
+      "seed": 43,
+      "condition": "C_last_block_color",
+      "mode": "last_block",
+      "augment": true,
+      "best_epoch": 11,
+      "epochs": 12,
+      "validation_accuracy": 0.8686666666666667,
+      "validation_macro_f1": 0.8692330132747669,
+      "test_accuracy": 0.9168,
+      "test_macro_f1": 0.9171537893969376,
+      "training_seconds": 206.69564249995165,
+      "manifest_sha256": "fea28a7bf3bfde552f7649847686f3d417c1ec48a6c349563315c82625ff0b11",
+      "checkpoint_sha256": "dc0390f0416e231509779571994a1bb0a8a00138f0394cd16f4306a1ccafd8f2",
+      "test_metrics_sha256": "3e6a989a8e32c0b6564d82ede879f99450d2b289997bffac759d55c4d447dcaf"
+    },
+    {
+      "seed": 44,
+      "condition": "A_frozen",
+      "mode": "frozen",
+      "augment": false,
+      "best_epoch": 6,
+      "epochs": 10,
+      "validation_accuracy": 0.8653333333333333,
+      "validation_macro_f1": 0.8654558904435177,
+      "test_accuracy": 0.9056,
+      "test_macro_f1": 0.9055354267737312,
+      "training_seconds": 141.77004766697064,
+      "manifest_sha256": "fea28a7bf3bfde552f7649847686f3d417c1ec48a6c349563315c82625ff0b11",
+      "checkpoint_sha256": "a1a41def474c02ca2fc35b90ffc03abe3e8a7d1d264dc3fc3fe2c0b35a34cd93",
+      "test_metrics_sha256": "77f00f88e04b2b399f5c61c8b8565984b7dfda8d5525a82e5045a1bf91fda9ed"
+    },
+    {
+      "seed": 44,
+      "condition": "B_last_block",
+      "mode": "last_block",
+      "augment": false,
+      "best_epoch": 6,
+      "epochs": 10,
+      "validation_accuracy": 0.8686666666666667,
+      "validation_macro_f1": 0.8689802852422016,
+      "test_accuracy": 0.9112,
+      "test_macro_f1": 0.9113933732936965,
+      "training_seconds": 143.9078889999655,
+      "manifest_sha256": "fea28a7bf3bfde552f7649847686f3d417c1ec48a6c349563315c82625ff0b11",
+      "checkpoint_sha256": "70417104126ef0ecf526cbf3bab92729578df8de2382a72dcae7fc7549642bab",
+      "test_metrics_sha256": "e0582fe5b8f6df3008075ee8b712ec86365d89f9f2b49be078d77803291d416e"
+    },
+    {
+      "seed": 44,
+      "condition": "C_last_block_color",
+      "mode": "last_block",
+      "augment": true,
+      "best_epoch": 6,
+      "epochs": 10,
+      "validation_accuracy": 0.8766666666666667,
+      "validation_macro_f1": 0.8769309532065458,
+      "test_accuracy": 0.9124,
+      "test_macro_f1": 0.9125078275353656,
+      "training_seconds": 171.0842160829925,
+      "manifest_sha256": "fea28a7bf3bfde552f7649847686f3d417c1ec48a6c349563315c82625ff0b11",
+      "checkpoint_sha256": "ab6996c681549f156db74a70dd7479b14cc5a2aa3dd5521fa7c7ad1d5789ba0a",
+      "test_metrics_sha256": "c7dd335cf44da4112c615ab2f75d794bc0a1d8714747488fc562b2dd69d6840a"
+    }
+  ],
+  "scope": "v2 Food-101 selected 10-class official test after excluding six reviewed same-source train copies. The added crop pair has a validation-side counterpart. There is no real cafeteria or measured calorie evaluation in this result.",
+  "verification": "runs/food10_clean_v2/verification.json",
+  "split_review_verification": "runs/food10_clean_v2/split_review_verification.json",
+  "live_checkpoint_verification": "runs/food10_clean_v2/live_checkpoint_verification.json"
+}

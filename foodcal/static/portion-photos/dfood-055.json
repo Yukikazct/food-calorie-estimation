@@ -1,0 +1,73 @@
+{
+  "class_name": "dfood_055",
+  "name": "豇豆",
+  "source_label": "DFood-TJ V3 · Jin 等",
+  "source_url": "https://doi.org/10.57760/sciencedb.28012",
+  "license": "CC0-1.0",
+  "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "preparation_method": "reviewed_mixed_plate_v1",
+  "selection_hint": "彩色轮廓标出实称菜品，灰色为同盘其他食物。各图拍摄距离和角度不同。点选接近的份量，再按实际食用量修改克数。",
+  "preparation": "原图按自动餐盘框等比缩放到同一画布。保留已核对食物的原图颜色和位置，同盘其他食物淡化。",
+  "photos": [
+    {
+      "grams": 103.0,
+      "url": "/portion-photos/dfood-055-103.jpg",
+      "alt": "混合餐盘中彩色轮廓内的豇豆，原始实称 103 克",
+      "source_image_id": "000263",
+      "source_image_sha256": "79169b0108e71649f59e3df050819e36c7073debd95ae854611d8c6f553c57d9",
+      "source_mask_sha256": "aa0abc80eae2ef73cb8a6d94e2feabf0a325752fd892276f0efb55af637abe50",
+      "source_native_mask_index": 2,
+      "source_workbook_row": 991,
+      "source_weight_cell": "F991",
+      "source_role": "train",
+      "retained_native_fraction": 1.0,
+      "plate_crop_xyxy": [
+        140,
+        13,
+        668,
+        347
+      ],
+      "sha256": "9f443b606638ddb01b72ae3eab8c98ce77e723a31dc76dced457ed684f2a264b"
+    },
+    {
+      "grams": 137.0,
+      "url": "/portion-photos/dfood-055-137.jpg",
+      "alt": "混合餐盘中彩色轮廓内的豇豆，原始实称 137 克",
+      "source_image_id": "000649",
+      "source_image_sha256": "4b1bebb304ba54f5a3a57d7aeff8d97aa83d5a23e1f5b414bf9d4beddadd41d9",
+      "source_mask_sha256": "f8912374bdc4ffbda5f2284d6555307e0faff322a0763fb9ed624ef68b82b529",
+      "source_native_mask_index": 2,
+      "source_workbook_row": 2514,
+      "source_weight_cell": "F2514",
+      "source_role": "train",
+      "retained_native_fraction": 1.0,
+      "plate_crop_xyxy": [
+        9,
+        154,
+        1440,
+        996
+      ],
+      "sha256": "62eadeffb1ea3d60055a0ef3b9d31620576e14136d66e68894c4adcd2327d1bb"
+    },
+    {
+      "grams": 152.0,
+      "url": "/portion-photos/dfood-055-152.jpg",
+      "alt": "混合餐盘中彩色轮廓内的豇豆，原始实称 152 克",
+      "source_image_id": "000585",
+      "source_image_sha256": "f3c4c6d6c5b83eb9cea4d5cdd2f04d8b0a7cdf965266dc6787d732d39cff70ea",
+      "source_mask_sha256": "faa2da52cdffe9e70ae01593df2a5161d1ce8315e29db2b1d17df52e9fcb5b9b",
+      "source_native_mask_index": 4,
+      "source_workbook_row": 2260,
+      "source_weight_cell": "F2260",
+      "source_role": "train",
+      "retained_native_fraction": 1.0,
+      "plate_crop_xyxy": [
+        233,
+        58,
+        1253,
+        1078
+      ],
+      "sha256": "dd93bd740e3bd22013f9ba2559a5dfd8793ec6e1fb667785f9772761380f6143"
+    }
+  ]
+}

@@ -1,0 +1,53 @@
+{
+  "class_name": "dfood_035",
+  "name": "白切鸭",
+  "source_label": "DFood-TJ V3 · Jin 等",
+  "source_url": "https://doi.org/10.57760/sciencedb.28012",
+  "license": "CC0-1.0",
+  "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "preparation_method": "reviewed_mixed_plate_v1",
+  "selection_hint": "彩色轮廓标出实称菜品，灰色为同盘其他食物。各图拍摄距离和角度不同。点选接近的份量，再按实际食用量修改克数。",
+  "preparation": "原图按自动餐盘框等比缩放到同一画布。保留已核对食物的原图颜色和位置，同盘其他食物淡化。",
+  "photos": [
+    {
+      "grams": 86.0,
+      "url": "/portion-photos/dfood-035-86.jpg",
+      "alt": "混合餐盘中彩色轮廓内的白切鸭，原始实称 86 克",
+      "source_image_id": "000195",
+      "source_image_sha256": "387557cf236b9f65a5f475c3c0fbb2ca7a9ed279e496dbfaa78d93bc77063a0c",
+      "source_mask_sha256": "31f161f10a5a9eaa1b4ab27561f6d1da1228b6984e6fa80ac4c06bb45ad627c9",
+      "source_native_mask_index": 2,
+      "source_workbook_row": 720,
+      "source_weight_cell": "F720",
+      "source_role": "train",
+      "retained_native_fraction": 1.0,
+      "plate_crop_xyxy": [
+        152,
+        4,
+        491,
+        369
+      ],
+      "sha256": "bc5a56282fec03cfa995acd0c1782d7ce3599a0f28f51c1dfc505e675272406b"
+    },
+    {
+      "grams": 107.0,
+      "url": "/portion-photos/dfood-035-107.jpg",
+      "alt": "混合餐盘中彩色轮廓内的白切鸭，原始实称 107 克",
+      "source_image_id": "000068",
+      "source_image_sha256": "038dcdb0c306af4f457b86ce716f04434fc4dfc09ed48141562f64c31940c8ea",
+      "source_mask_sha256": "dc50107ec127dadc83a6965887fddbad5c3996506c11386b7f44f120951e98a9",
+      "source_native_mask_index": 2,
+      "source_workbook_row": 221,
+      "source_weight_cell": "F221",
+      "source_role": "train",
+      "retained_native_fraction": 0.9981551124671822,
+      "plate_crop_xyxy": [
+        146,
+        8,
+        639,
+        331
+      ],
+      "sha256": "babf3450ca410b49aa943f721dbf6893aed52b3773ccacd863b68287785ab6e7"
+    }
+  ]
+}

@@ -1,0 +1,60 @@
+{
+  "checkpoint_sha256": "54e559223b94fb5d18d1cd6524e8f624e33e5239fe7d88ad0ae5c06824db3a1e",
+  "manifest_sha256": "fea28a7bf3bfde552f7649847686f3d417c1ec48a6c349563315c82625ff0b11",
+  "architecture": "mobilenet_v3_small",
+  "input_shape": [
+    1,
+    3,
+    224,
+    224
+  ],
+  "total_parameters": 1528106,
+  "conv_linear_macs": 55496640,
+  "mac_scope": "Conv2d and Linear only, one multiply-accumulate counts as one MAC; excludes bias/BN/activation/pooling/other elementwise operations",
+  "device": "mps",
+  "cpu_threads": 5,
+  "warmup_iterations": 5,
+  "timing_sample_ids": [
+    "pizza/1069629",
+    "pizza/1088332",
+    "hamburger/100517",
+    "hamburger/1010695",
+    "french_fries/1026314",
+    "french_fries/1035421",
+    "hot_dog/1013916",
+    "hot_dog/1023510",
+    "fried_rice/1019981",
+    "fried_rice/1052689",
+    "gyoza/1101243",
+    "gyoza/1105406",
+    "sushi/1049178",
+    "sushi/1060699",
+    "ice_cream/1152340",
+    "ice_cream/1169627",
+    "waffles/100242",
+    "waffles/1021349",
+    "spaghetti_bolognese/1038906",
+    "spaghetti_bolognese/1075884"
+  ],
+  "timing_split": "val",
+  "pure_forward": {
+    "mean_ms": 4.153014597250149,
+    "median_ms": 4.067479487275705,
+    "min_ms": 3.8171670166775584,
+    "max_ms": 4.617042024619877,
+    "samples": 20
+  },
+  "pure_forward_scope": "Synchronized batch1 model forward on preloaded device tensors; excludes decode/transforms/transfer/softmax/HTTP",
+  "image_to_top3": {
+    "mean_ms": 6.698543904349208,
+    "median_ms": 6.271666497923434,
+    "min_ms": 5.6563750258646905,
+    "max_ms": 13.189916964620352,
+    "samples": 20
+  },
+  "image_to_top3_scope": "Warm filesystem image decode, preprocessing, host-device transfer, model, softmax and CPU top3; excludes HTTP/browser/cold loading",
+  "scope": "Timing and complexity of a trained checkpoint, not an accuracy evaluation; no browser FPS or peak-memory claim",
+  "mps_current_allocated_bytes": 19032832,
+  "mps_driver_allocated_bytes": 70205440,
+  "memory_scope": "End-of-benchmark allocation snapshot, not peak memory"
+}

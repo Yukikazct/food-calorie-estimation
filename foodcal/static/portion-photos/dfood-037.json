@@ -1,0 +1,73 @@
+{
+  "class_name": "dfood_037",
+  "name": "青椒肉丝",
+  "source_label": "DFood-TJ V3 · Jin 等",
+  "source_url": "https://doi.org/10.57760/sciencedb.28012",
+  "license": "CC0-1.0",
+  "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "preparation_method": "reviewed_mixed_plate_v1",
+  "selection_hint": "彩色轮廓标出实称菜品，灰色为同盘其他食物。各图拍摄距离和角度不同。点选接近的份量，再按实际食用量修改克数。",
+  "preparation": "原图按自动餐盘框等比缩放到同一画布。保留已核对食物的原图颜色和位置，同盘其他食物淡化。",
+  "photos": [
+    {
+      "grams": 107.0,
+      "url": "/portion-photos/dfood-037-107.jpg",
+      "alt": "混合餐盘中彩色轮廓内的青椒肉丝，原始实称 107 克",
+      "source_image_id": "000657",
+      "source_image_sha256": "8cfb53c4910c026d30a9d979170a651bd55da4921ffb5c87c62b80751867f43c",
+      "source_mask_sha256": "8fc972a4e70a91a6747ed415570e65c68b60c94b3ae239f091296c282a739668",
+      "source_native_mask_index": 4,
+      "source_workbook_row": 2547,
+      "source_weight_cell": "F2547",
+      "source_role": "train",
+      "retained_native_fraction": 1.0,
+      "plate_crop_xyxy": [
+        193,
+        39,
+        1175,
+        1017
+      ],
+      "sha256": "d94a01dd26a84a2357608e64733111ea35e63163366be0d0f41413d269944813"
+    },
+    {
+      "grams": 124.0,
+      "url": "/portion-photos/dfood-037-124.jpg",
+      "alt": "混合餐盘中彩色轮廓内的青椒肉丝，原始实称 124 克",
+      "source_image_id": "000568",
+      "source_image_sha256": "f76e52743729b1b161be27a36c5e8bcd430cbfe2167fb2c6d77bc6f87297a2d0",
+      "source_mask_sha256": "5cfb02ef72837543d557974303923dad8890a9d98b81508472107947e9fdd7ef",
+      "source_native_mask_index": 1,
+      "source_workbook_row": 2193,
+      "source_weight_cell": "F2193",
+      "source_role": "train",
+      "retained_native_fraction": 0.9997150959397858,
+      "plate_crop_xyxy": [
+        143,
+        144,
+        1392,
+        889
+      ],
+      "sha256": "f89c9dfed1a4edde43c9985512cf3c7fa58d955ec39a8bd726ea9146eef18021"
+    },
+    {
+      "grams": 137.0,
+      "url": "/portion-photos/dfood-037-137.jpg",
+      "alt": "混合餐盘中彩色轮廓内的青椒肉丝，原始实称 137 克",
+      "source_image_id": "000269",
+      "source_image_sha256": "087be79c7d84247e13977a06105b1731540cb8f11ec188e67b159855d162825f",
+      "source_mask_sha256": "e59686dc446ddf82efbfc46849dcd9b3c7d7e7140aae6bdd151193c03eaa9248",
+      "source_native_mask_index": 4,
+      "source_workbook_row": 1013,
+      "source_weight_cell": "F1013",
+      "source_role": "train",
+      "retained_native_fraction": 0.9996245221190606,
+      "plate_crop_xyxy": [
+        25,
+        24,
+        693,
+        356
+      ],
+      "sha256": "4dec7d44cd022953bd684046f191893cad195f506339938e8b3382aa03fe97da"
+    }
+  ]
+}
