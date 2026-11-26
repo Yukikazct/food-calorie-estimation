@@ -55,6 +55,26 @@ class FusedPortionTests(unittest.TestCase):
                 with self.subTest(changed=list(changed)), self.assertRaises(ValueError):
                     self.app.compare_fused_portion(query | changed)
 
+    def test_fpb_menu_keeps_individual_boxes_without_open_names_or_nutrition(self):
+        region = {"source_class": "unknown_dish", "source_class_id": 28, "bbox": [.1, .1, .6, .8],
+                  "grams_estimate": 100.0, "id": "fpb1"}
+        detections = [region, region | {"id": "fpb2", "grams_estimate": None},
+                      region | {"id": "fpb3", "bbox": [0, 0, .0001, .0001]}]
+        result = {"regions": detections, "selection": {"candidate_count": 3, "truncated": False}}
+        with patch.object(self.weight_model, "predict", return_value=result), \
+             patch.object(self.open_model, "predict", side_effect=AssertionError("no second recognizer")), \
+             patch.object(self.fused, "_load", return_value=FixedContextHead()):
+            menu = self.app.detect(self.payload | {"method": "fpb_portions"})
+        self.assertEqual(menu["selection"], {"candidate_count": 3, "returned_count": 2, "truncated": True, "too_small": 1})
+        self.assertEqual(len(menu["catalog"]), 1)
+        self.assertFalse(menu["catalog"][0]["nutrition_ready"])
+        first, second = menu["regions"]
+        self.assertEqual(first["detected_name"], "unknown dish")
+        self.assertEqual(first["mass_estimate"]["grams_estimate"], 175.0)
+        self.assertFalse(first["mass_estimate"]["confirmed"])
+        self.assertIsNone(second["mass_estimate"])
+        self.assertEqual(first["detected_class"], second["detected_class"])
+
     def test_missing_or_modified_checkpoint_does_not_hide_the_original(self):
         query = self.match()
         with self.assertRaises(RuntimeError):

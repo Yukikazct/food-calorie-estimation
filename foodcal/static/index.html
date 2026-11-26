@@ -12,6 +12,10 @@
 <div class="settings">
   <div><label for="recognitionProfile">菜品范围</label><select id="recognitionProfile"><option value="chinese">常见中餐 · 专用模型</option><option value="food101">原 Food-101 十类</option><option value="open_food">开放菜品 · 本机模型</option></select></div>
   <div><label for="mode">识别方式</label><select id="mode"><option value="multi">自动查找多种菜品 / 相互遮挡</option><option value="single">一种菜品 · 整图识别</option></select></div>
+  <div id="openDetectorChoice" hidden>
+    <label for="openDetector">多菜识别模型</label>
+    <select id="openDetector"><option value="open">开放菜名识别</option><option value="fpb_portions">FPB 菜单与逐菜融合估重 · 138 类</option></select>
+  </div>
   <details class="model-info"><summary>模型状态</summary>
   <p id="status" class="status" role="status">正在读取项目状态…</p>
   <p id="profileStatus" class="muted" role="status">正在检查菜品模型…</p></details>

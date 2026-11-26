@@ -69,7 +69,10 @@ const usdaEntry = id => usdaMenu().find(food => food.id === id);
 const profileClasses = () => profile() === 'open_food' ? openFoodCatalog : profile() === 'chinese' ? (info?.chinese_classes || []) : (info?.classes || []);
 const recognizerReady = () => profile() === 'open_food' ? (info?.open_food_recognizer?.ready || info?.open_food_recognizer?.retryable)
   : profile() === 'chinese' ? (info?.chinese_recognizer?.ready || info?.chinese_recognizer?.retryable) : info?.model_ready;
-const detectorReady = () => profile() === 'open_food' ? recognizerReady()
+const fpbPortions = () => profile() === 'open_food' && $('openDetector').value === 'fpb_portions';
+const fpbReady = () => info?.instance_mass_model?.fpb_menu_available
+  && (info.instance_mass_model.ready || info.instance_mass_model.retryable);
+const detectorReady = () => fpbPortions() ? fpbReady() : profile() === 'open_food' ? recognizerReady()
   : profile() === 'chinese' ? (info?.chinese_recognizer?.detector_ready || info?.chinese_recognizer?.detector_retryable) : (info?.detector_ready || info?.detector_retryable);
 const massReady = () => Boolean(info?.mass_model?.ready || info?.mass_model?.retryable);
 const componentsReady = () => Boolean(info?.component_mass_model?.ready || info?.component_mass_model?.retryable);
@@ -383,6 +386,8 @@ function invalidatePlatePortions() {
 }
 function refreshControls() {
   refreshComponentMassControls();
+  $('openDetectorChoice').hidden = !multi() || profile() !== 'open_food' || (!fpbReady() && !fpbPortions());
+  $('openDetector').disabled = busy;
   const plate = info?.chinese_plate_model;
   $('chinesePlateCard').hidden = profile() === 'food101' || !(plate?.ready || Object.keys(plate?.references || {}).length);
   $('analyzeChinesePlate').hidden = !plate?.ready;
@@ -542,7 +547,9 @@ function refreshModelStatus() {
   if (!chinese && !open && info.data_preparation?.state === 'downloading') status += ' 数据准备：' + info.data_preparation.percent + '%。';
   if (!chinese && !open && info.data_preparation?.state === 'prepared') status += ' 训练数据已准备好。';
   $('status').textContent = status + ' ' + (open ? info.instance_mass_model?.message || '逐菜重量模型尚未准备。' : info.mass_model?.message || '重量模型尚未准备。');
-  $('detectorStatus').textContent = (open ? info.open_food_recognizer?.message : chinese ? info.chinese_recognizer?.message : info.detector_message) || '自动识别尚未就绪，可以先圈选可见食物或手动添加菜品。';
+  $('detectorStatus').textContent = fpbPortions()
+    ? 'FPB 菜单以中亚菜品为主。在 85 张验证照片上，205 份正确检出的菜平均相差 113 克，另有 50 份实称菜漏检。请核对菜名和食用量。'
+    : (open ? info.open_food_recognizer?.message : chinese ? info.chinese_recognizer?.message : info.detector_message) || '自动识别尚未就绪，可以先圈选可见食物或手动添加菜品。';
   $('singlePredictionHeading').textContent = open ? '整图发现的食物' : '整图分类候选';
   $('recognize').textContent = open ? '识别整图食物名称' : '识别菜品';
 }
@@ -1538,8 +1545,10 @@ function mergedOpenCatalog(incoming, replace = false) {
   return [...entries.values()];
 }
 function instanceMass(value) {
-  if (!value || value.target_scope !== 'food_instance' || value.mass_source !== 'pretrained_instance_regression'
+  if (!value || value.target_scope !== 'food_instance' || !['pretrained_instance_regression', 'fpb_context_fusion'].includes(value.mass_source)
     || typeof value.grams_estimate !== 'number' || !Number.isFinite(value.grams_estimate) || value.grams_estimate <= 0) return null;
+  if (value.mass_source === 'fpb_context_fusion' && (!Number.isFinite(value.original_g) || !(value.original_g > 0)
+      || value.context_share !== .75 || value.estimated_g !== value.grams_estimate || value.estimated_g > 5000)) return null;
   return {...value};
 }
 function photoWeightFor(item) {
@@ -2360,7 +2369,9 @@ function renderItems() {
       comparison.hidden = compareWeight.hidden || !fused;
       comparison.textContent = comparison.hidden ? ''
         : `原版约 ${fused.original_g.toFixed(1)} 克，融合约 ${fused.estimated_g.toFixed(1)} 克。融合值取原版的 25% 和整盘与菜框模型（${fused.context_g.toFixed(1)} 克）的 75%。验证照片以中亚菜品为主。`;
-      massText.textContent = mass ? `模型估计约 ${gramReading.format(weight || mass.grams_estimate)} 克`
+      massText.textContent = mass?.mass_source === 'fpb_context_fusion'
+        ? `融合估重约 ${gramReading.format(weight || mass.grams_estimate)} 克 · FPB 原版 ${gramReading.format(mass.original_g)} 克`
+        : mass ? `模型估计约 ${gramReading.format(weight || mass.grams_estimate)} 克`
         : '该菜逐项重量暂未匹配';
       massNote.textContent = mass ? [mass.note,
         !live ? '此提示随标注导入。重新自动识别后可使用本次照片估计。'
@@ -2380,7 +2391,7 @@ function renderItems() {
     usePhotoWeight.addEventListener('click', () => {
       if (busy || usePhotoWeight.disabled || usePhotoWeight.hidden || !row.isConnected) return;
       const mass = photoWeightFor(item);
-      if (mass) applyPhotoWeight(mass.grams_estimate, 'photo_model');
+      if (mass) applyPhotoWeight(mass.grams_estimate, mass.mass_source === 'fpb_context_fusion' ? 'fused_photo_model' : 'photo_model');
     });
     compareWeight.addEventListener('click', async () => {
       if (busy || compareWeight.disabled || compareWeight.hidden || !row.isConnected || !photoWeightFor(item)) return;
@@ -2875,8 +2886,10 @@ async function detectFoods() {
   detecting = true; const operation = beginOperation('正在自动识别多种食物…');
   $('detectionProgress').textContent = '正在本机查找食物并核对局部图像，首次加载可能较慢。可随时取消等待。';
   try {
-    const result = await post('/api/detect', {image: await encodedImage(selectedFile), profile: profile()}, operation);
+    const result = await post('/api/detect', {image: await encodedImage(selectedFile), profile: profile(),
+      ...(fpbPortions() ? {method:'fpb_portions'} : {})}, operation);
     if (!currentOperation(operation)) return;
+    if (fpbPortions() && result.detector?.method !== 'fpb_portions') throw Error('服务未返回所选 FPB 模型的结果。请重新启动当前版本。');
     if (!Array.isArray(result.regions) || result.regions.length > MAX_ITEMS) throw Error('自动识别返回的区域无效，请重试或手动圈选。');
     const nextCatalog = result.profile === 'open_food' ? mergedOpenCatalog(result.catalog) : openFoodCatalog;
     const availableCatalog = result.profile === 'open_food' ? nextCatalog : catalog();
@@ -2916,6 +2929,11 @@ async function detectFoods() {
     }
   } finally { finishOperation(operation); }
 }
+$('openDetector').addEventListener('change', () => {
+  $('redetectConfirm').hidden = true;
+  refreshModelStatus(); refreshControls();
+  if (imageReady) $('detectionProgress').textContent = '已切换模型，点击自动识别以使用所选模型。';
+});
 $('detectFoods').addEventListener('click', () => {
   if (busy) return;
   if (items.length) {

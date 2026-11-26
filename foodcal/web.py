@@ -258,7 +258,8 @@ class FoodApp:
                          "state": instance_state, "error": instance_model.load_error,
                          "metadata": instance_model.metadata, "target_scope": "food_instance",
                          "fused_portion_available": self.fused_portion_estimator.available,
-                         "message": "逐菜重量仅在菜名和位置同时匹配时显示；模型尚未通过常见中餐称重验证。"}
+                         "fpb_menu_available": bool(instance_model.available and self.fused_portion_estimator.available),
+                         "message": "开放识别按菜名和位置匹配逐菜重量。FPB 菜单可直接对检测框估重，以中亚菜品为主。"}
         return {"app": "food-calorie", "model_ready": self.model is not None,
                 "instance": dict(self.instance),
                 "detector_ready": bool(detector_ready), "detector_message": detector_message,
@@ -647,6 +648,10 @@ class FoodApp:
 
     def detect(self, payload):
         """Locate supported visible foods; never invent a box or a portion."""
+        if payload.get("method") == "fpb_portions":
+            if payload.get("profile") != "open_food":
+                raise ValueError("请在开放菜品范围使用 FPB 菜单。")
+            return self._detect_fpb_portions(payload)
         profile = self._profile(payload)
         if profile == "open_food":
             return self._detect_open(payload)
@@ -734,6 +739,55 @@ class FoodApp:
                 or selection["truncated"] != (selection["candidate_count"] > len(clean))):
             raise RuntimeError("开放识别返回无效候选数量")
         return {**output, "foods": clean, "catalog": catalog}
+
+    def _detect_fpb_portions(self, payload):
+        from .instance_mass import ALIASES
+        from .open_food import food_id
+        from .regions import MIN_REGION_PIXELS
+        image = self._decode_image(payload)
+        detector = self._instance_mass_model()
+        if not detector.available or not self.fused_portion_estimator.available:
+            raise RuntimeError("请先准备 FPB 检测和融合估重权重。")
+        output = detector.predict(image)
+        catalog, regions = {}, []
+        small = 0
+        for row in output["regions"]:
+            left, top, right, bottom = row["bbox"]
+            width, height = (right - left) * image.width, (bottom - top) * image.height
+            if min(width, height) < 4 or width * height < MIN_REGION_PIXELS:
+                small += 1
+                continue
+            source = row["source_class"]
+            label = ALIASES[source][0] if source in ALIASES else source.replace("_", " ")
+            identifier, name = food_id(label)
+            catalog[identifier] = {"id": identifier, "name": name, "nutrition_ready": False}
+            original = row["grams_estimate"]
+            mass = None
+            if original is not None:
+                try:
+                    estimate = self.fused_portion_estimator.compare_region(image, row["bbox"], original)
+                except ValueError:
+                    pass  # Retain the detected food even when its weight is unavailable.
+                else:
+                    mass = {**estimate, "target_scope": "food_instance", "grams_estimate": estimate["estimated_g"],
+                            "source_class": source, "source_bbox": row["bbox"],
+                            "note": "融合估重采用原模型的 25% 和整图与菜框回归值的 75%。请按本餐食用量核对。"}
+            regions.append({"id": row["id"], "bbox": row["bbox"],
+                            "polygon": [[left, top], [right, top], [right, bottom], [left, bottom]],
+                            "detected_class": identifier, "suggested_class": identifier, "detected_name": name,
+                            "predictions": [{"class_name": identifier, "name_zh": name}],
+                            "needs_review": True, "review_reason": "open_food_requires_confirmation",
+                            "source_class_id": row["source_class_id"], "source_class": source,
+                            "upstream_g": original, "mass_estimate": mass})
+        warnings = overlap_warnings(regions) + list(output.get("warnings", []))
+        if small:
+            warnings.append(f"另有 {small} 个候选框过小，无法在图上核对。")
+        return {"profile": "open_food", "catalog": list(catalog.values()), "regions": regions,
+                "image_predictions": [], "warnings": warnings,
+                "selection": {"candidate_count": output["selection"]["candidate_count"], "returned_count": len(regions),
+                              "truncated": output["selection"]["candidate_count"] > len(regions), "too_small": small},
+                "detector": {**detector.metadata, "profile": "open_food", "method": "fpb_portions"},
+                "needs_review": True, "note": "FPB 菜单覆盖 138 类，以中亚菜品为主。请核对框内菜名、份量及营养条目。"}
 
     def _detect_open(self, payload):
         from .instance_mass import associate_masses

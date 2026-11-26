@@ -25,6 +25,9 @@ nav { display: flex; flex-wrap: wrap; gap: 16px; }
 nav a, summary { font-size: 14px; font-weight: 650; }
 .settings { display: grid; grid-template-columns: 1fr 1fr minmax(110px, auto); align-items: end; gap: 12px 22px; padding: 16px 20px; border-block: 1px solid var(--line); background: #edefe6; }
 .settings label { margin-top: 0; }
+@media (min-width: 900px) {
+  .settings:has(#openDetectorChoice:not([hidden])) { grid-template-columns: repeat(3, minmax(0, 1fr)) auto; }
+}
 .model-info { align-self: center; max-width: 20rem; }
 .model-info[open] { grid-column: 1 / -1; max-width: none; }
 summary { cursor: pointer; color: var(--green); }
