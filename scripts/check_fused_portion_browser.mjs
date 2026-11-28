@@ -92,6 +92,8 @@ try {
   const row = '.meal-item[data-id=' + JSON.stringify(matched.id) + ']';
   const blend = row + ' .item-fused-weight', grams = row + ' .item-grams', confirm = row + ' .item-confirmed';
   const raw = row + ' .item-use-photo-weight';
+  assert.equal(await prop(row + ' .item-evidence', 'open'),false);
+  await click(row+' .item-evidence > summary');
   assert.equal(await evaluate(active(blend)), false);
   assert.equal(await evaluate("fusionCalls.filter(o=>o.url==='/api/compare-fused-portion').length"),0);
   console.log('Selecting the rice nutrition reference');

@@ -115,3 +115,33 @@ class RegionBagPreviewTests(unittest.TestCase):
         proxy.region_bag_preview.predict.assert_called_once_with(self.image,include_review=True)
         with self.assertRaises(ValueError):
             FoodApp.preview_plate_dishes(proxy,{'image':'placeholder','include_review':'true'})
+
+    def test_optional_drink_advisory_preserves_candidates_and_fails_open(self):
+        from foodcal.web import FoodApp
+
+        proxy = Mock()
+        proxy._decode_image.return_value = self.image
+        registered = {"located": True, "confirmation_required": True, "candidates": [{"class_name": "dfood_000"}]}
+        proxy.region_bag_preview.predict.return_value = registered
+        recognizer = proxy._open_model.return_value
+        recognizer.state = "ready"
+        request = {"image": "placeholder", "include_scene": True}
+
+        recognizer.meal_scene.return_value = "drink_only"
+        result = FoodApp.preview_plate_dishes(proxy, request)
+        self.assertEqual(result, {**registered, "possible_drink_only": True})
+        self.assertNotIn("possible_drink_only", registered)
+
+        for scene in ("solid_food", "mixed", "uncertain", None):
+            with self.subTest(scene=scene):
+                recognizer.meal_scene.return_value = scene
+                self.assertEqual(FoodApp.preview_plate_dishes(proxy, request), registered)
+        recognizer.meal_scene.side_effect = RuntimeError("local model unavailable")
+        self.assertEqual(FoodApp.preview_plate_dishes(proxy, request), registered)
+        with self.assertRaises(ValueError):
+            FoodApp.preview_plate_dishes(proxy, {**request, "include_scene": "true"})
+
+        recognizer.meal_scene.reset_mock()
+        proxy.region_bag_preview.predict.return_value = {**registered, "candidates": []}
+        FoodApp.preview_plate_dishes(proxy, request)
+        recognizer.meal_scene.assert_not_called()

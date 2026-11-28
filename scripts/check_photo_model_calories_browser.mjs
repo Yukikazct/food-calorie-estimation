@@ -86,6 +86,8 @@ async function recheckWithoutOriginalName(row, regionId) {
       };
     })()
   `);
+  if (!await read(row + ' .item-evidence', 'open')) await click(row + ' .item-evidence > summary');
+  assert(await evaluate(active(row + ' .item-recheck')));
   await click(row + ' .item-recheck');
   await until('window.photoModelFixtureRequests === ' + (before + 1) + ' && !busy');
 }
@@ -120,14 +122,14 @@ try {
   const riceSource = row + ' .matched-source-use[data-food="dfood_000"]';
   assert.equal(await read(weight, 'value'), '');
   assert.equal(await read(confirmed, 'checked'), false);
-  assert.match(await read(modelHint, 'textContent'), /模型估计约/);
+  assert.equal(await read(modelHint, 'textContent'), `参考份量约 ${displayedGrams} 克`);
   assert.equal(await evaluate(active(useWeight)), false);
   assert((await evaluate(active(riceSource))), 'Existing matched DFood-TJ nutrition entry should be offered');
   checks.push('real_fpb_weight_is_only_a_hint_until_selecting_a_nutrition_source');
 
   await click(riceSource);
   assert.equal(await read(row + ' .item-food', 'value'), 'dfood_000');
-  assert.match(await read(modelHint, 'textContent'), /模型估计约/);
+  assert.equal(await read(modelHint, 'textContent'), `参考份量约 ${displayedGrams} 克`);
   assert.equal(await read(weight, 'value'), '');
   assert.equal(await read(confirmed, 'checked'), false);
   assert(await evaluate(active(useWeight)));
@@ -208,6 +210,8 @@ try {
   await choose(row + ' .item-food', 'dfood_000');
   await until(active(useWeight));
   await click(useWeight);
+  if (!await read(row + ' .item-evidence', 'open')) await click(row + ' .item-evidence > summary');
+  assert(await evaluate(active(row + ' .item-redraw')));
   await click(row + ' .item-redraw');
   const canvas = await evaluate(`
     (() => {

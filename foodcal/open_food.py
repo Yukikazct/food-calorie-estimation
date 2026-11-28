@@ -36,6 +36,40 @@ PROMPT = ('请识别图片中所有可见的食物，只输出JSON数组。每�
 FORMAT_RETRY = ('上次回答未通过JSON或位置格式校验，请重新查看原图并定位完整菜品。'
                 '每个数组元素必须同时具有label和bbox_2d两个字段。bbox_2d必须是四个0至1000的数字，'
                 '依次为左、上、右、下，左小于右，上小于下。不要只列原料名称。\n')
+MEAL_SCENES = frozenset({"drink_only", "solid_food", "mixed", "uncertain"})
+MEAL_SCENE_SEED = 20261128
+MEAL_SCENE_MAX_TOKENS = 40
+MEAL_SCENE_PROMPT = (
+    '根据整张图片的真实可见内容判断饮食场景。只输出一个JSON对象，例如{"scene":"uncertain"}，不要写解释。'
+    'scene只能是下面四项之一：'
+    'drink_only：能清楚看到单独的饮料（如咖啡、茶、奶茶、汽水或啤酒），或明确可辨认的饮料包装，且没有独立可食的菜、主食或点心。'
+    'solid_food：能看到正餐、主食、零食或甜点，但没有明确饮料；米饭、泡面、汤、粥都按食物处理。'
+    'mixed：同时有明确饮料和独立可食的食物。'
+    'uncertain：视野不足、普通杯子或无明确标签的不透明容器，其内容看不清，或没有辨认到食物和饮料。'
+    '不要把盛饭或汤的碗当成饮料。不要仅因为看到杯、瓶、碗或包装就猜测其内容。'
+)
+
+
+def parse_meal_scene(text):
+    if not isinstance(text, str):
+        return None
+    content = text.strip()
+    fence = re.fullmatch(r"```(?:json)?\s*([\s\S]+?)\s*```", content)
+    if fence:
+        content = fence[1]
+    try:
+        parsed = json.loads(content)
+    except ValueError:
+        return None
+    if isinstance(parsed, dict) and set(parsed) == {"scene"} and isinstance(parsed["scene"], str) and parsed["scene"] in MEAL_SCENES:
+        return parsed["scene"]
+    return None
+
+
+def _food_rgb(image):
+    if not isinstance(image, Image.Image) or min(image.size) <= 0 or image.width * image.height > 20_000_000:
+        raise ValueError("开放菜品识别需要不超过2000万像素的有效图片")
+    return ImageOps.exif_transpose(image).convert("RGB")
 
 
 def food_id(name):
@@ -166,18 +200,30 @@ class OpenFoodRecognizer:
             raise RuntimeError(self.load_error) from exc
         self.model, self.processor, self._state = model, processor, "ready"
 
-    def _generate(self, image, prompt_text=PROMPT):
+    def _generate(self, image, prompt_text=PROMPT, *, max_tokens=768, seed=None):
         from mlx_vlm import generate
         from mlx_vlm.prompt_utils import apply_chat_template
         prompt = apply_chat_template(self.processor, self.model.config, prompt_text, num_images=1)
+        if seed is not None:
+            import mlx.core as mx
+            mx.random.seed(seed)
         result = generate(self.model, self.processor, prompt, image=[image],
-                          temperature=0., max_tokens=768, verbose=False)
+                          temperature=0., max_tokens=max_tokens, verbose=False)
         return result.text
 
+    def meal_scene(self, image):
+        """Return a local scene hint, or no hint when inference is unavailable."""
+        try:
+            rgb = _food_rgb(image)
+            with self.lock:
+                self._load()
+                text = self._generate(rgb, MEAL_SCENE_PROMPT, max_tokens=MEAL_SCENE_MAX_TOKENS, seed=MEAL_SCENE_SEED)
+            return parse_meal_scene(text)
+        except Exception:
+            return None
+
     def predict(self, image):
-        if not isinstance(image, Image.Image) or min(image.size) <= 0 or image.width * image.height > 20_000_000:
-            raise ValueError("开放菜品识别需要不超过2000万像素的有效图片")
-        rgb = ImageOps.exif_transpose(image).convert("RGB")
+        rgb = _food_rgb(image)
         with self.lock:
             self._load()
             try:

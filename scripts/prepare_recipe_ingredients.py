@@ -43,12 +43,15 @@ CFS = (
     (722, "灼菜心(不加油)", "Boiled flowering white cabbage (without oil)",
      "boiled_choy_sum", "菜心（水煮，不加油）", "蔬菜与菌菇", "白灼菜心"),
     (743, "蒸节瓜", "Steamed hairy melon", "steamed_hairy_melon", "节瓜（蒸熟）", "蔬菜与菌菇", "毛瓜"),
+    (58, "牛角酥", "Croissant", "croissant", "原味可颂（牛角酥）", "面包与糕点", "可颂"),
 )
 
 # Historical NDB codes identify the chosen form. Energy is always read from the files.
 USDA = {
     "糖与调味品": [
         ("19335", "白砂糖（颗粒状）", "白糖"), ("19334", "褐砂糖（美式红糖）", "红糖"),
+        ("11935", "番茄沙司（普通调味款）", "番茄沙司 番茄调味酱 Ketchup"),
+        ("19296", "蜂蜜（原味）", "蜂蜜"),
     ],
     "面粉与淀粉": [
         ("20481", "通用白面粉（未强化，干粉）", "小麦粉 中筋面粉"), ("20080", "全麦面粉（干粉）", "全麦粉"),
@@ -82,6 +85,23 @@ USDA = {
         ("11216", "生姜（生）", "姜 姜根"), ("11260", "白蘑菇（生）", "口蘑 洋菇"),
         ("11352", "马铃薯（生，带皮）", "土豆 洋芋"), ("11365", "马铃薯（带皮水煮后取肉，无盐）", "熟土豆"),
         ("11457", "菠菜（生）", "菠菜叶"), ("11109", "卷心菜（生）", "圆白菜 包菜 甘蓝"),
+    ],
+    "果干": [
+        ("09032", "杏干（硫处理，未炖煮）", "杏干 干杏"),
+        ("09298", "深色葡萄干（无籽）", "深色无籽葡萄干"),
+    ],
+    "坚果": [
+        ("12155", "普通核桃仁（去壳）", "普通核桃仁 欧洲核桃仁"),
+        ("12061", "原味扁桃仁（去壳）", "扁桃仁 巴旦木仁"),
+    ],
+    "饮品": [
+        ("14209", "黑咖啡（冲泡，不加奶糖）", "滤泡咖啡 美式黑咖啡"),
+        ("14210", "意式浓缩咖啡（不加奶糖）", "意式浓缩 Espresso"),
+        ("14278", "绿茶（冲泡，不加糖）", "清泡绿茶"),
+        ("14355", "红茶（冲泡，不加奶糖）", "清泡红茶"),
+        ("01211", "全脂牛奶（乳脂 3.25%）", "全脂奶"),
+        ("14148", "普通含糖可乐（非无糖）", "含糖可乐"),
+        ("14003", "普通啤酒（非淡啤）", "啤酒"),
     ],
 }
 
@@ -221,7 +241,8 @@ def usda_entries(raw_fdc, raw_ars):
 def build(download=False):
     entries = cfs_entries(load_release("hk_cfs", download))
     entries.update(usda_entries(load_release("usda_fdc", download), load_release("usda_ars", download)))
-    require(len(entries) == 50 and len({e["name_zh"] for e in entries.values()}) == 50, "Duplicate or missing ingredient")
+    expected = len(CFS) + sum(len(items) for items in USDA.values())
+    require(len(entries) == expected == len({e["name_zh"] for e in entries.values()}), "Duplicate or missing ingredient")
     return {"schema_version": 1, "unit": "kcal_per_100g", "source_releases": {
                 key: {"url": url, "sha256": hashed} for key, (_, url, hashed) in INPUTS.items()},
             "entries": entries}

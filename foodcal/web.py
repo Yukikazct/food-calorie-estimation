@@ -315,7 +315,8 @@ class FoodApp:
                                              **({"serving": entry["serving"]} if "serving" in entry else {})}
                                            for key, entry in self.menu_entries.items()],
                 "recipe_ingredient_foods": [{"id": key, "name": entry["name_zh"], "nutrition_ready": True,
-                                            "category": "常用食材", "source_label": entry["source_label"],
+                                            "category": "饮品" if entry.get("category") == "饮品" else "常用食材",
+                                            "source_label": entry["source_label"],
                                             "search_names": entry.get("search_names", []),
                                             "kcal_per_100g_low": entry["kcal_per_100g_low"],
                                             "kcal_per_100g_high": entry["kcal_per_100g_high"]}
@@ -564,6 +565,10 @@ class FoodApp:
         return result
 
     def lookup_named_portion(self, payload):
+        if "class_names" in payload:
+            if "class_name" in payload:
+                raise ValueError("请使用单个菜名或菜名列表。")
+            return self.named_portion_reference.predict_many(self._decode_image(payload), payload["class_names"])
         return self.named_portion_reference.predict(self._decode_image(payload), payload.get("class_name"))
 
     def estimate_ingredient_portion(self, payload):
@@ -578,12 +583,23 @@ class FoodApp:
 
     def preview_plate_dishes(self, payload):
         include_review = payload.get("include_review", False)
-        if type(include_review) is not bool:
+        include_scene = payload.get("include_scene", False)
+        if type(include_review) is not bool or type(include_scene) is not bool:
             raise ValueError("核查选项需要布尔值。")
         image = self._decode_image(payload)
         if include_review:
-            return self.region_bag_preview.predict(image, include_review=True)
-        return self.region_bag_preview.predict(image)
+            result = self.region_bag_preview.predict(image, include_review=True)
+        else:
+            result = self.region_bag_preview.predict(image)
+        if include_scene and result["candidates"]:
+            recognizer = self._open_model()
+            if recognizer.state in ("unloaded", "ready"):
+                try:
+                    if recognizer.meal_scene(image) == "drink_only":
+                        result = {**result, "possible_drink_only": True}
+                except (RuntimeError, ValueError, OSError):
+                    pass
+        return result
 
     def compare_fused_portion(self, payload):
         image = self._decode_image(payload)
@@ -741,7 +757,7 @@ class FoodApp:
         return {**output, "foods": clean, "catalog": catalog}
 
     def _detect_fpb_portions(self, payload):
-        from .instance_mass import ALIASES
+        from .instance_mass import ALIASES, FPB_PREPARATION_REFERENCES
         from .open_food import food_id
         from .regions import MIN_REGION_PIXELS
         image = self._decode_image(payload)
@@ -772,6 +788,9 @@ class FoodApp:
                     mass = {**estimate, "target_scope": "food_instance", "grams_estimate": estimate["estimated_g"],
                             "source_class": source, "source_bbox": row["bbox"],
                             "note": "融合估重采用原模型的 25% 和整图与菜框回归值的 75%。请按本餐食用量核对。"}
+                    reference_id = FPB_PREPARATION_REFERENCES.get(source)
+                    if reference_id in self.ingredient_entries:
+                        mass["preparation_reference_id"] = reference_id
             regions.append({"id": row["id"], "bbox": row["bbox"],
                             "polygon": [[left, top], [right, top], [right, bottom], [left, bottom]],
                             "detected_class": identifier, "suggested_class": identifier, "detected_name": name,

@@ -2,14 +2,45 @@
 <html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>菜品识别与热量估算</title>
 <link rel="stylesheet" href="/app.css">
-</head><body><main>
+</head><body>
 <header class="masthead">
-  <div><p class="course">神经网络与深度学习 · 课程第 02 题</p>
-  <h1>菜品识别与热量估算</h1>
-  <p class="intro">上传一张餐盘照片，逐份核对菜品与克数，查看热量区间。</p></div>
-  <nav aria-label="页面导航"><a href="#photoPanel">餐盘照片</a><a href="#portionPanel">菜品与份量</a></nav>
+  <div class="masthead-inner">
+    <h1>菜品识别与热量估算</h1>
+    <nav aria-label="页面导航"><a id="diaryLink" href="#mealLog">饮食记录</a></nav>
+  </div>
 </header>
-<div class="settings">
+<main>
+<div class="grid"><section class="card" id="photoPanel" aria-labelledby="photoTitle">
+<div class="photo-heading">
+  <h2 id="photoTitle">餐盘照片</h2>
+  <div class="upload-actions">
+    <label class="file-action"><input id="photo" type="file" accept="image/*" aria-describedby="uploadStatus">选择照片</label>
+    <button type="button" class="secondary" id="openCamera" aria-haspopup="dialog">拍照</button>
+  </div>
+</div>
+<div id="photoDropZone" class="preview">
+  <div id="imageStage" hidden><img id="preview" alt="所选餐盘"><svg id="regionCanvas" viewBox="0 0 1000 1000" preserveAspectRatio="none" tabindex="0" role="img" aria-label="查看食物区域，或依次点击圈出一种食物的可见部分" aria-describedby="regionHelp"></svg><div id="regionPins" role="group" aria-label="核对照片上的菜品" hidden></div></div>
+  <figure id="placeholder">
+    <p class="drop-hint">把餐盘照片拖到这里</p>
+    <figcaption>
+      <img src="/meal-example.jpg" alt="麻婆豆腐示例">
+      <button type="button" id="useExample">试用示例照片</button>
+      <small><a href="https://commons.wikimedia.org/wiki/File:Billyfoodmabodofu3.jpg">Archon6812</a> · <a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a></small>
+    </figcaption>
+  </figure>
+</div>
+<p id="uploadStatus" class="muted" role="status" aria-live="polite">照片在本机处理，最大 8 MB、2000 万像素。</p>
+<div id="oversizedPhotoAction" hidden>
+  <p id="oversizedPhotoStatus" class="muted" role="status"></p>
+  <div class="actions">
+    <button id="resizeOversizedPhoto" type="button" aria-describedby="oversizedPhotoStatus">缩小后继续</button>
+    <button id="cancelOversizedPhoto" type="button" class="secondary">取消</button>
+  </div>
+</div>
+<a id="downloadResizedPhoto" class="muted" hidden download>下载识别所用的缩小图</a>
+<details class="recognition-settings">
+  <summary>识别设置</summary>
+  <div class="settings">
   <div><label for="recognitionProfile">菜品范围</label><select id="recognitionProfile"><option value="chinese">常见中餐 · 专用模型</option><option value="food101">原 Food-101 十类</option><option value="open_food">开放菜品 · 本机模型</option></select></div>
   <div><label for="mode">识别方式</label><select id="mode"><option value="multi">自动查找多种菜品 / 相互遮挡</option><option value="single">一种菜品 · 整图识别</option></select></div>
   <div id="openDetectorChoice" hidden>
@@ -19,16 +50,8 @@
   <details class="model-info"><summary>模型状态</summary>
   <p id="status" class="status" role="status">正在读取项目状态…</p>
   <p id="profileStatus" class="muted" role="status">正在检查菜品模型…</p></details>
-</div>
-<div class="grid"><section class="card" id="photoPanel" aria-labelledby="photoTitle">
-<h2 id="photoTitle">餐盘照片</h2>
-<div class="preview"><div id="imageStage" hidden><img id="preview" alt="所选菜品"><svg id="regionCanvas" viewBox="0 0 1000 1000" preserveAspectRatio="none" tabindex="0" role="img" aria-label="查看食物区域，或依次点击圈出一种食物的可见部分" aria-describedby="regionHelp"></svg><div id="regionPins" role="group" aria-label="核对照片上的菜品" hidden></div></div><figure id="placeholder">
-  <img src="/meal-example.jpg" alt="麻婆豆腐示例照片">
-  <figcaption><span>示例照片 · 麻婆豆腐</span><small><a href="https://commons.wikimedia.org/wiki/File:Billyfoodmabodofu3.jpg">Archon6812</a> · <a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a></small></figcaption>
-</figure></div>
-<div class="upload-row"><div><label for="photo">从相册或文件选图</label><input id="photo" type="file" accept="image/*"></div>
-<button type="button" id="openCamera" aria-haspopup="dialog">拍摄餐盘</button>
-<button type="button" class="secondary" id="useExample">试用示例照片</button></div><p id="uploadStatus" class="muted" role="status" aria-live="polite">照片在本机处理。支持 JPG、PNG 等格式，最大 8 MB、2000 万像素。</p>
+  </div>
+</details>
 <dialog id="cameraDialog" aria-labelledby="cameraTitle">
 <h2 id="cameraTitle">拍摄餐盘</h2>
 <video id="cameraVideo" muted playsinline aria-label="相机实时预览" hidden></video>
@@ -40,19 +63,20 @@
 <button type="button" id="cancelCamera" class="secondary" autofocus>取消</button></div>
 </dialog>
 <button id="cancelRequest" class="secondary" hidden>取消等待</button>
-<div id="singlePrediction" hidden><h3 id="singlePredictionHeading">整图分类候选</h3><button id="recognize" disabled>识别菜品</button><ol id="predictions"></ol><p id="predictionNote" class="muted">识别完成后会显示三个候选，请再核对菜品。候选不代表照片中有三种食物。</p></div>
-<section id="imageReference" class="warning" hidden aria-labelledby="imageReferenceHeading"><h3 id="imageReferenceHeading">整图参考候选</h3><ol id="imagePredictions"></ol><p id="imageReferenceNote" class="muted">针对照片中的主要菜肴，不能当成三种食物。整图候选不会自动添加菜品、填入克数或确认热量；请结合图片核对。</p></section>
-<section id="regionalCard" aria-labelledby="regionalHeading" hidden>
-<h3 id="regionalHeading">点心与地方菜</h3>
-<button id="lookupRegional" type="button" class="secondary" disabled>识别照片中的主要菜品</button>
-<p id="regionalStatus" class="muted" role="status"></p><ol id="regionalCandidates"></ol>
-<details><summary>可识别的菜名与实测表现</summary><p id="regionalVocabulary"></p><p id="regionalValidation" class="muted"></p></details>
-</section>
-<section id="regionBagCard" aria-labelledby="regionBagHeading" hidden>
-<h3 id="regionBagHeading">餐盘逐菜研究预览</h3>
-<p class="muted">从一张中餐餐盘照片提出菜名，并检索同菜实称份量。请选择盘中确实有的菜，补上漏菜，再核对食用克数。</p>
-<button id="previewPlateDishes" type="button" class="secondary" disabled>查找菜名和参考克数</button>
+<div id="photoResults" hidden>
+  <div id="singlePrediction" hidden>
+    <h3 id="singlePredictionHeading">可能的菜品</h3>
+    <ol id="predictions"></ol>
+    <p id="predictionNote" class="muted" role="status">识别完成后，请选择照片中实际的菜品。</p>
+    <button id="recognize" class="secondary" disabled>识别菜品</button>
+  </div>
+<section id="regionBagCard" aria-label="中餐混盘核对" hidden>
+<button id="previewPlateDishes" type="button" class="secondary" disabled>核对中餐混盘</button>
 <p id="regionBagStatus" class="muted" role="status"></p>
+<div id="regionBagSceneNote" class="warning" hidden>
+  <p role="status">照片可能主要是饮品。请核对盘中是否有这些菜；饮品可按包装营养标签或实际份量另行记录。</p>
+  <button id="regionBagAddDrink" class="secondary" type="button" hidden>手动添加饮品</button>
+</div>
 <div id="regionBagSuggestions"></div>
 <div id="regionBagReview" hidden>
   <button id="regionBagAsk" type="button" class="secondary" aria-controls="regionBagPrompt">核查一道可能漏掉的菜</button>
@@ -65,11 +89,42 @@
   <div id="regionBagAnswer" tabindex="-1" aria-live="polite"></div>
 </div>
 <button id="regionBagMissing" type="button" class="secondary" hidden>手动补一道漏菜</button>
-<details><summary>识别表现与称重来源</summary><p id="regionBagValidation"></p><a href="https://doi.org/10.57760/sciencedb.28012">DFood-TJ 菜单与实称记录</a></details>
+<details id="regionBagEvidence" hidden><summary>识别表现与份量来源</summary><p id="regionBagValidation"></p><a href="https://doi.org/10.57760/sciencedb.28012">DFood-TJ 菜单与实称记录</a></details>
 </section>
-<section id="chinesePlateCard" aria-labelledby="chinesePlateHeading" hidden>
-<h3 id="chinesePlateHeading">中餐单盘份量参考</h3>
-<p class="muted">拍摄一只盘或碗，可估计盘内食物总重。盘中各道菜可查同菜实称参考，计算热量时请填写实际食用克数。</p>
+  <div id="multiControls">
+    <p id="detectionProgress" role="status" aria-live="polite"></p>
+    <button id="detectFoods" class="secondary" disabled>自动识别多种食物</button>
+    <div id="redetectConfirm" class="warning" hidden>
+      <p>重新识别会替换菜品清单，已填写的份量也会清空。</p>
+      <div class="actions"><button id="confirmRedetect">重新识别并替换列表</button><button id="cancelRedetect" class="secondary">保留当前列表</button></div>
+    </div>
+    <p id="regionWarnings" class="warning" role="status" hidden></p>
+    <details id="regionTools" class="photo-tool">
+      <summary>手动圈选菜品</summary>
+      <p id="regionHelp" class="muted">沿一道菜的可见边缘点至少 3 下，再点「完成圈选」。同一道菜分开的部分可以分次圈选，再合并为一份。每张照片最多圈 12 个区域。</p>
+      <p id="draftStatus" role="status"></p>
+      <p id="draftError" class="error" role="alert"></p>
+      <div class="actions"><button id="finishRegion" disabled>完成圈选</button><button id="undoPoint" class="secondary" disabled>撤销一点</button><button id="clearDraft" class="secondary" disabled>取消圈选</button></div>
+      <button id="recognizeRegions" class="secondary" disabled>识别已圈的菜品</button>
+      <p class="muted">用键盘圈选时，先聚焦照片。方向键移动，Shift 加大步幅，回车落点，Esc 取消。</p>
+    </details>
+  </div>
+  <details id="imageReference" class="photo-tool" hidden>
+    <summary id="imageReferenceHeading">整图参考候选</summary>
+    <ol id="imagePredictions"></ol><p id="imageReferenceNote" class="muted">请结合照片核对候选菜名。</p>
+  </details>
+</div>
+<details id="weightResearch" class="photo-tool"><summary>更多菜品和份量参考</summary>
+<p id="detectorStatus" class="muted" role="status">正在读取自动识别状态…</p>
+<details id="regionalCard" class="photo-subtool" hidden>
+<summary id="regionalHeading">点心与地方菜</summary>
+<button id="lookupRegional" type="button" class="secondary" disabled>识别照片中的主要菜品</button>
+<p id="regionalStatus" class="muted" role="status"></p><ol id="regionalCandidates"></ol>
+<details><summary>可识别的菜名与实测表现</summary><p id="regionalVocabulary"></p><p id="regionalValidation" class="muted"></p></details>
+</details>
+<details id="chinesePlateCard" class="photo-subtool" hidden>
+<summary id="chinesePlateHeading">中餐单盘份量参考</summary>
+<p class="muted">输入菜名可查同菜实称份量；拍一只盘或碗，还可估算盘内食物总重。</p>
 <button id="analyzeChinesePlate" type="button" class="secondary" disabled>分析这盘中餐</button>
 <p id="chinesePlateStatus" class="muted" role="status"></p><p id="chinesePlateTotal" class="result" aria-live="polite"></p>
 <div id="chinesePlateSuggestions" class="actions"></div>
@@ -79,8 +134,8 @@
 <p id="chinesePlateDishResult" aria-live="polite"></p><p id="chinesePlateSample" class="muted"></p>
 <details><summary>验证样本与误差</summary><p id="chinesePlateValidation" class="muted"></p>
 <a href="https://doi.org/10.57760/sciencedb.28012">DFood-TJ 实称数据与菜单来源</a></details>
-</section>
-<details id="weightResearch"><summary>估计整餐重量与查看食材组参考</summary>
+</details>
+<details class="photo-subtool"><summary>整餐重量和食材组参考</summary>
 <section id="massCard"><h3>自动重量估计（整餐）</h3><p id="massStatus" class="muted" role="status">正在读取重量模型状态…</p>
 <p id="dpfGuide" class="muted" hidden>从正上方拍下整个餐盘，可用 DPF-Nutrition 估算盘内食物总克数。<span id="dpfChineseGuide" hidden>中餐单盘可优先使用上方的「分析这盘中餐」。</span></p>
 <div class="actions"><button type="button" id="estimateDpfMass" hidden disabled>估计俯拍整餐 · DPF-Nutrition</button><button type="button" id="estimateMass" class="secondary" disabled>用课程模型估计整餐</button></div>
@@ -95,34 +150,30 @@
 <p id="componentMassResidual" class="muted"></p><p id="componentMassNote" class="muted">小份额食物组可能不单列，会合并在剩余估计重量中。重量占比指该组占本分析估计总重的比例。</p>
 </section>
 </details>
-<div id="multiControls">
-<p id="detectorStatus" class="muted" role="status">正在读取自动识别状态…</p>
-<button id="detectFoods" disabled>自动识别多种食物</button>
-<p id="detectionProgress" class="muted" role="status" aria-live="polite">上传图片后会自动查找食物，并标出候选区域。</p>
-<div id="redetectConfirm" class="warning" hidden><p>重新识别成功后会替换当前菜品列表，并清空已填写的份量。是否继续？</p><div class="actions"><button id="confirmRedetect">重新识别并替换列表</button><button id="cancelRedetect" class="secondary">保留当前列表</button></div></div>
-<p class="muted">请核对自动找到的菜品和边框；漏掉的食物可补圈或手动添加，误检可移除。</p>
-<p id="regionHelp" class="muted">沿一种食物的可见部分依次点击至少 3 个点，再点“完成圈选”。避开压在它上面的其他食物。同一份的多个可见部分可分别圈出，再在菜品列表中合并份量；最多12个区域、12份菜品。</p>
-<p id="draftStatus" class="muted" role="status">上传图片后即可圈选，也可手动添加菜品。</p>
-<p id="draftError" class="error" role="alert"></p>
-<div class="actions"><button id="finishRegion" disabled>完成圈选</button><button id="undoPoint" class="secondary" disabled>撤销一点</button><button id="clearDraft" class="secondary" disabled>取消圈选</button></div>
-<button id="recognizeRegions" disabled>分别识别已圈食物</button>
-<p class="muted">键盘操作：聚焦图片后，用方向键移动光标，回车添加点；按住 Shift 可大步移动，Esc 取消。</p>
-<p class="muted">自动边框可能包含相邻食物，可重新圈选可见部分。严重遮挡仍可能认错或漏检，完全被遮住的食物请手动添加；类别范围由上方识别范围决定；不支持的菜也可能得到高分，请核对。</p>
-<p id="regionWarnings" class="warning" role="status" hidden></p>
-</div></section>
-<section class="card" id="portionPanel" aria-labelledby="portionTitle"><h2 id="portionTitle">菜品与份量</h2>
-<div id="singleForm" hidden><label for="food">实际菜品</label><select id="food"><option value="">请选择菜品</option></select>
-<div id="singleMenu"></div>
-<label for="grams">份量（克）</label><input id="grams" type="number" min="0" max="5000" step="any" placeholder="输入实测或核对后的克数">
-<div id="singlePersonal"></div>
-<div class="actions"><button id="estimate">确认菜品并估算热量</button><button id="saveSingleMeal" class="secondary" disabled>保存这一餐</button></div>
+</details></section>
+<section class="card" id="portionPanel" aria-labelledby="portionTitle">
+<div class="portion-heading"><h2 id="portionTitle">本餐清单</h2><span id="mealItemCount">0 道菜</span></div>
+<div id="singleForm" hidden><label for="food">菜名</label><select id="food"><option value="">请选择菜品</option></select>
+<div id="singleMenu" class="item-extras"></div>
+<label for="grams">食用量（克）</label><input id="grams" type="number" min="0" max="5000" step="any" inputmode="decimal" placeholder="填写实际吃下的克数">
+<div class="actions"><button id="estimate">确认并计算热量</button></div>
 <p id="result" class="result" aria-live="polite"></p><p id="note" class="muted"></p><div id="sources"></div>
-<p class="muted">份量需由你填写。热量参考不同配方，实际食物的油量、酱料和原料会影响结果。</p></div>
+<button id="saveSingleMeal" class="secondary" disabled hidden>保存这一餐</button>
+<div class="item-extras"><div id="singlePersonal"></div></div></div>
 <div id="multiForm">
-<p class="muted">每份食物只计一次。请核对菜名，填写这一份的可食重量。</p>
-<div class="actions"><button type="button" id="openPlateScale" class="secondary" aria-haspopup="dialog" disabled>用一台秤逐道称重</button>
+<div id="mealItems"></div>
+<div id="mealEmpty"><strong>还没有菜品</strong><p>拍下餐盘，或手动记下吃了什么。</p></div>
+<div class="meal-add-row">
+  <button id="addManualItem" class="secondary" disabled><span aria-hidden="true">＋</span> 手动添加菜品</button>
+  <button id="lookupMealReferences" type="button" class="secondary" hidden disabled>查已选菜品的份量</button>
+</div>
+<p id="mealReferenceStatus" class="muted" role="status" hidden></p>
+<div class="group-actions"><button id="mergeItems" class="secondary" disabled>合并为同一份</button><p class="muted">同一道菜被分到多个区域时，可勾选合并，再填写总克数。</p></div>
+<details id="mealScaleTools" class="meal-tools" hidden><summary>称量工具</summary>
+<div class="actions"><button type="button" id="openPlateScale" class="secondary" aria-haspopup="dialog" disabled>逐道称重</button>
 <button type="button" id="openPlateTotal" class="secondary" aria-haspopup="dialog" disabled>已知整盘净重</button>
 <button type="button" id="openPlateLeftovers" class="secondary" aria-haspopup="dialog" disabled>餐前减餐后</button></div>
+</details>
 <div id="savedPlateLeftovers" class="actions" hidden>
 <button type="button" id="resumePlateLeftovers" class="secondary">继续已保存的称量</button>
 <button type="button" id="removePlateLeftovers" class="secondary">移除称量草稿</button>
@@ -139,11 +190,10 @@
 <p id="plateScaleSummary" class="muted" role="status"></p>
 <div class="actions"><button type="button" id="plateScaleApply" disabled>采用这些份量</button><button type="button" id="plateScaleCancel" class="secondary">取消</button></div>
 </dialog>
-<div id="mealItems"></div><div id="mealEmpty"><strong>等待添加菜品</strong><p>上传照片后，在这里逐份核对。也可以直接手动添加。</p></div><div class="group-actions"><button id="mergeItems" class="secondary" disabled>将勾选区域合并为同一份</button><p class="muted">请先为待合并项选择同一种实际菜品。合并后会清空原克数，需要重新填写该份总克数。</p></div>
-
-<div class="actions"><button id="addManualItem" class="secondary">手动添加菜品</button><button id="estimateMeal" disabled>合计已确认菜品热量</button><button id="saveMeal" class="secondary" disabled>保存这一餐</button></div>
-<p id="mealResult" class="result" aria-live="polite"></p><p id="mealNote" class="muted"></p></div>
-<details id="mealTiming" class="meal-timing"><summary>记录时间和餐别 <span id="mealTimingSummary" class="muted">当前时间</span></summary>
+<div id="mealCheckout" hidden><button id="estimateMeal" disabled>合计热量</button>
+<p id="mealResult" class="result" aria-live="polite"></p><p id="mealNote" class="muted"></p>
+<button id="saveMeal" class="secondary" disabled hidden>保存这一餐</button></div></div>
+<details id="mealTiming" class="meal-timing"><summary>用餐时间 <span id="mealTimingSummary" class="muted">当前时间</span></summary>
 <div class="scale-fields">
 <div><label for="mealTimeMode">进餐时间</label><select id="mealTimeMode">
 <option value="now">保存时的当前时间</option><option value="custom">选择实际进餐时间</option></select></div>
@@ -154,13 +204,13 @@
 <input id="mealOccurredAt" type="datetime-local" step="60"></div>
 <p id="mealTimingError" class="error" role="alert" hidden></p></details>
 <details id="mealLog"><summary>饮食记录</summary>
-<p class="muted">记录保存在当前浏览器，最多保留最近 200 餐。</p>
+<p class="muted">本机浏览器保留最近 200 餐。</p>
 <div class="meal-log-toolbar"><div><label for="mealLogDate">查看日期</label><select id="mealLogDate"></select></div>
 <button type="button" id="exportMealLog" class="secondary">导出备份</button>
 <button type="button" id="importMealLog" class="secondary">导入备份</button>
 <input type="file" id="mealLogBackupFile" accept="application/json,.json" hidden>
 <button id="clearMealLog" class="secondary" hidden>清除今日记录</button></div>
-<p class="muted">导出文件包含本机全部饮食记录，可复制到另一浏览器导入；导入只新增记录，不会上传或覆盖已有记录。</p>
+<p class="muted">备份包含全部饮食记录。在其他浏览器导入时，只添加缺少的记录。</p>
 <div id="mealLogImportPreview" hidden>
 <p id="mealLogImportSummary"></p>
 <div class="actions"><button type="button" id="mealLogImportConfirm">确认导入</button>
@@ -186,7 +236,7 @@
 </form>
 <ol id="mealLogList" class="meal-log-list"></ol></details>
 </section></div>
-<details id="annotationForm" class="card"><summary>保存纠错记录与标注审核</summary>
+<details id="annotationForm" class="card"><summary>标注工具</summary>
 <p class="muted">记录仅在本机校验与下载。热量确认不会自动变成检测真值；只有核对全部可见目标、逐区域审核并完成全图声明，才能导出为已审核记录。原图需另行保留。</p>
 <label for="annotationDataset">数据集名称</label><input id="annotationDataset" type="text" maxlength="200" placeholder="例如 Food-101 或已获许可的实拍集合">
 <label for="annotationReference">图片来源 / 样本编号</label><input id="annotationReference" type="text" maxlength="2000" placeholder="记录真实来源，不依据模型猜测">
@@ -211,5 +261,5 @@
 <p id="weighedPhotoStatus" role="status" aria-live="polite"></p>
 </section>
 </details>
-<p id="message" role="status" aria-live="polite"></p><p class="muted">模型给出的重量是估计值，照片不能确定实际重量；可填写实测克数校正。热量合计仅包含已核对且有营养来源的菜品。</p>
+<p id="message" role="status" aria-live="polite"></p><p class="muted calculation-note">照片估重可用秤上的克数修正。热量按已确认的食用量和所选营养条目计算。</p>
 </main><script src="/personal-portions.js"></script><script src="/weighed-history.js"></script><script src="/package-labels.js"></script><script src="/recipe-builder.js"></script><script src="/piece-weights.js"></script><script src="/plate-total.js"></script><script src="/plate-leftovers.js"></script><script src="/meal-timing.js"></script><script src="/meal-log-backup.js"></script><script src="/app.js"></script></body></html>

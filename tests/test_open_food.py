@@ -4,7 +4,7 @@ from unittest.mock import patch
 
 from PIL import Image
 
-from foodcal.open_food import OpenFoodRecognizer, food_id, parse_foods, validate_catalog
+from foodcal.open_food import MEAL_SCENE_PROMPT, OpenFoodRecognizer, food_id, parse_foods, parse_meal_scene, validate_catalog
 
 
 class OpenFoodTests(unittest.TestCase):
@@ -66,6 +66,38 @@ class OpenFoodTests(unittest.TestCase):
         self.assertEqual(generate.call_count, 2)
         self.assertEqual(result['metadata']['generation_attempts'], 2)
         self.assertEqual(result['foods'], [])
+
+    def test_meal_scene_parser_uses_only_frozen_enum(self):
+        self.assertEqual(parse_meal_scene(' {"scene":"drink_only"} '), 'drink_only')
+        self.assertEqual(parse_meal_scene('```json\n{"scene":"mixed"}\n```'), 'mixed')
+        self.assertEqual(parse_meal_scene('{"scene":"solid_food"}'), 'solid_food')
+        self.assertEqual(parse_meal_scene('{"scene":"uncertain"}'), 'uncertain')
+        for bad in (None, 'drink_only', '{"scene":"beverage"}', '{"scene":true}',
+                    '{"scene":"drink_only","grams":150}', '{"scene":"drink_only"} text',
+                    '```json\n{"scene":"drink_only"}', '[{"scene":"drink_only"}]'):
+            with self.subTest(bad=bad):
+                self.assertIsNone(parse_meal_scene(bad))
+
+    def test_meal_scene_reuses_lock_and_fails_open(self):
+        recognizer = OpenFoodRecognizer('models/nonexistent-open-food-test')
+        self.assertIsNone(recognizer.meal_scene(Image.new('RGB', (50, 60))))
+        recognizer.model = object()
+        recognizer._state = 'ready'
+        image = Image.new('L', (50, 60))
+
+        def mock_generate(rgb, prompt, *, max_tokens, seed):
+            self.assertTrue(recognizer.lock.locked())
+            self.assertEqual((rgb.mode, rgb.size), ('RGB', image.size))
+            self.assertEqual((prompt, max_tokens, seed), (MEAL_SCENE_PROMPT, 40, 20261128))
+            return '{"scene":"drink_only"}'
+
+        with patch.object(recognizer, '_generate', side_effect=mock_generate) as generate:
+            self.assertIsNone(recognizer.meal_scene(None))
+            self.assertEqual(recognizer.meal_scene(image), 'drink_only')
+            generate.assert_called_once()
+        with patch.object(recognizer, '_generate', side_effect=RuntimeError('generation failed')):
+            self.assertIsNone(recognizer.meal_scene(image))
+        self.assertEqual(recognizer._state, 'ready')
 
 
 if __name__ == '__main__':

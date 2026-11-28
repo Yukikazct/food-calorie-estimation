@@ -35,6 +35,42 @@ class NamedPortionReferenceTests(unittest.TestCase):
                 self.assertFalse(service.predict(Image.new("RGB", (10, 40)), "dfood_000")["located"])
                 self.assertEqual(encode.call_count, 3)
 
+    def test_batch_shares_query_and_matches_ordered_single_results(self):
+        with TemporaryDirectory() as tmp:
+            service = NamedPortionReference(gallery=Path(tmp) / "missing.npz")
+            names = [f"dfood_{i:03d}" for i in range(13)]
+            service.columns = {name: index for index, name in enumerate(names)}
+            service.grams = np.arange(1, 118).reshape(9, 13)
+            service.people = np.arange(9)
+            image = Image.new("RGB", (20, 20))
+            requested = names[:12][::-1]
+            with patch.object(service, "_photo_similarity", side_effect=[np.arange(9), None]) as encode:
+                batch = service.predict_many(image, requested)["items"]
+                self.assertEqual([item["class_name"] for item in batch], requested)
+                self.assertEqual(batch, [service.predict(image.copy(), name) for name in requested])
+                self.assertEqual(len({id(item["source"]) for item in batch}), 12)
+                self.assertEqual(encode.call_count, 1)
+
+                new_image = Image.new("RGB", (10, 40))
+                unlocated = service.predict_many(new_image, requested)["items"]
+                self.assertEqual([item["class_name"] for item in unlocated], requested)
+                self.assertTrue(all(not item["located"] and item["reference"] is None for item in unlocated))
+                self.assertEqual(encode.call_count, 2)
+
+    def test_batch_validates_entire_request_before_visual_query(self):
+        with TemporaryDirectory() as tmp:
+            service = NamedPortionReference(gallery=Path(tmp) / "missing.npz")
+            names = [f"dfood_{i:03d}" for i in range(13)]
+            service.columns = {name: index for index, name in enumerate(names)}
+            image = Image.new("RGB", (20, 20))
+            invalid = ([], None, names[0], tuple(names[:2]), names, [names[0], names[0]],
+                       [names[0], "dfood_999"], [names[0], [names[1]]])
+            with patch.object(service, "_photo_similarity") as encode:
+                for value in invalid:
+                    with self.subTest(value=value), self.assertRaises(ValueError):
+                        service.predict_many(image, value)
+                encode.assert_not_called()
+
     def test_missing_archive(self):
         with TemporaryDirectory() as tmp:
             service=NamedPortionReference(gallery=Path(tmp)/'missing.npz')

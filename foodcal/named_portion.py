@@ -49,9 +49,13 @@ def reference_crop(image, box):
 
 
 def nearest_reference(similarity, grams, people):
+    return _nearest_reference_from_order(np.argsort(-similarity, kind='stable'), grams, people)
+
+
+def _nearest_reference_from_order(order, grams, people):
     selected = []
     seen = set()
-    for i in np.argsort(-similarity,kind='stable'):
+    for i in order:
         if grams[i] > 0 and people[i] not in seen:
             seen.add(people[i])
             selected.append(float(grams[i]))
@@ -104,10 +108,18 @@ class NamedPortionReference:
         return self.vectors @ feature
 
     def predict(self, image, class_name):
+        return self.predict_many(image, [class_name])['items'][0]
+
+    def predict_many(self, image, class_names):
+        """Return references in request order after locating and encoding the plate once."""
         if not self.columns:
             raise RuntimeError('本机同菜实称参考图库或图像模型尚未就绪。')
-        if not isinstance(class_name, str) or class_name not in self.columns:
+        if not isinstance(class_names, list) or not 1 <= len(class_names) <= 12:
+            raise ValueError('请选择一至十二道有实称参考的菜品。')
+        if any(not isinstance(name, str) or name not in self.columns for name in class_names):
             raise ValueError('请选择有九位独立训练参与者实称记录的菜品。')
+        if len(set(class_names)) != len(class_names):
+            raise ValueError('同一菜品只能查询一次。')
         image = ImageOps.exif_transpose(image).convert('RGB')
         identity = (image.size, sha256(image.tobytes()).digest())
         with self.lock:
@@ -115,7 +127,10 @@ class NamedPortionReference:
                 self.last_similarity = self._photo_similarity(image)
                 self.last_photo = identity
             similarity = self.last_similarity
-        estimate = None
-        if similarity is not None:
-            estimate = nearest_reference(similarity, self.grams[:, self.columns[class_name]], self.people)
-        return {'class_name': class_name, 'located': estimate is not None, 'reference': estimate, 'source': SOURCE.copy()}
+        order = np.argsort(-similarity, kind='stable') if similarity is not None else None
+        items = []
+        for name in class_names:
+            estimate = None if order is None else _nearest_reference_from_order(
+                order, self.grams[:, self.columns[name]], self.people)
+            items.append({'class_name': name, 'located': estimate is not None, 'reference': estimate, 'source': SOURCE.copy()})
+        return {'items': items}

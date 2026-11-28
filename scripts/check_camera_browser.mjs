@@ -49,12 +49,30 @@ Image.new('1', (5000, 4001)).save(sys.argv[3])
   const corrupt = join(directory, 'broken.jpg'), tooBig = join(directory, 'over-byte-limit.jpg');
   await writeFile(corrupt, 'broken image');
   await writeFile(tooBig, Buffer.alloc(8000001));
-  for (const [path, reason] of [[corrupt, '无法读取'], [tooBig, '8 MB'], [tooManyPixels, '2000万像素']]) {
+  for (const [path, reason] of [[corrupt, '无法读取'], [tooBig, '8 MB']]) {
     await upload('#photo', path);
     await until(`$('uploadStatus').className === 'error' && $('uploadStatus').textContent.includes(${JSON.stringify(reason)})`);
+    assert(await evaluate("$('oversizedPhotoAction').hidden"));
     assert.deepEqual(await meal(), original);
   }
-  checks.push('Corrupt images and both size limits leave the native picker, active image, dish and grams intact.');
+  checks.push('Corrupt files and files over the byte limit preserve the current work.');
+
+  await upload('#photo', tooManyPixels);
+  await until("!$('oversizedPhotoAction').hidden && $('uploadStatus').textContent.includes('2000 万像素')");
+  assert.deepEqual(await meal(), original);
+  await evaluate(`window.realCanvasEncoder = HTMLCanvasElement.prototype.toBlob;
+    HTMLCanvasElement.prototype.toBlob = callback => callback(null);`);
+  await click('#resizeOversizedPhoto');
+  await until("$('oversizedPhotoStatus').textContent.includes('未能缩小') && !$('resizeOversizedPhoto').disabled");
+  assert.deepEqual(await meal(), original);
+  await evaluate(`HTMLCanvasElement.prototype.toBlob = callback => { window.finishOldResize = callback; };`);
+  await click('#resizeOversizedPhoto');
+  await until('typeof window.finishOldResize === "function"');
+  await click('#cancelOversizedPhoto');
+  await evaluate('window.finishOldResize(new Blob(["stale"], {type:"image/jpeg"})); HTMLCanvasElement.prototype.toBlob = window.realCanvasEncoder');
+  assert(await evaluate("$('oversizedPhotoAction').hidden"));
+  assert.deepEqual(await meal(), original);
+  checks.push('An oversized image is offered for local resizing and a failed or canceled encoder does not touch the meal.');
 
   await evaluate(`window.decodeImage = HTMLImageElement.prototype.decode;
     HTMLImageElement.prototype.decode = function () {
@@ -75,8 +93,16 @@ Image.new('1', (5000, 4001)).save(sys.argv[3])
   checks.push('An empty change from the native file chooser restores the current photo.');
 
   await permission('denied');
+  await upload('#photo', tooManyPixels);
+  await until("!$('oversizedPhotoAction').hidden && !$('resizeOversizedPhoto').disabled");
+  await evaluate(`window.finishOldResize = null;
+    HTMLCanvasElement.prototype.toBlob = callback => { window.finishOldResize = callback; };`);
+  await click('#resizeOversizedPhoto');
+  await until('typeof window.finishOldResize === "function"');
   await click('#openCamera');
   await until("$('cameraDialog').open && !$('cameraChooseFile').hidden");
+  await evaluate('window.finishOldResize(new Blob(["stale"], {type:"image/jpeg"})); HTMLCanvasElement.prototype.toBlob = window.realCanvasEncoder');
+  assert(await evaluate("$('cameraDialog').open && $('oversizedPhotoAction').hidden"));
   assert.match(await evaluate("$('cameraStatus').textContent"), /权限/);
   await click('#cancelCamera');
   assert.deepEqual(await meal(), original);

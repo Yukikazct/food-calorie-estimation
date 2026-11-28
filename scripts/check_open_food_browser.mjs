@@ -61,7 +61,7 @@ try{
       evidence.checks.push('photo_marker_opens_matching_portion_without_drawing_or_confirming');
     }
     if(id==='rice_png'){
-      assert(state.weights.some(text=>text.includes('模型估计约')));
+      assert(state.weights.some(text=>/参考份量约 [\d.]+ 克/.test(text)));
       assert(state.last_response.result.regions.some(row=>row.mass_estimate?.source_class==='rice'));
     }
     evidence.examples.push({id,...state});
@@ -87,7 +87,7 @@ try{
   await upload('#annotationFile',join(output,exported));
   await until("document.querySelector('#annotationStatus').textContent.includes('恢复记录') && !document.querySelector('#photo').disabled");
   assert.deepEqual(await evaluate("[...document.querySelectorAll('.item-food')].map(select=>select.value)"),savedNames);
-  assert((await evaluate("document.querySelector('#mealItems').textContent")).includes('模型估计约'));
+  assert.match(await evaluate("document.querySelector('#mealItems').textContent"), /参考份量约 [\d.]+ 克（导入记录）/);
   const bad=structuredClone(annotation);bad.open_food_catalog[0].name+='错误';
   const invalid=join(output,'invalid-catalog-fixture.json');await writeFile(invalid,JSON.stringify(bad));
   await upload('#annotationFile',invalid);

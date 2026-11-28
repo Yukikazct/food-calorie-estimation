@@ -355,6 +355,40 @@
       ],
       "note": "使用香港食物安全中心每 100 克可食部分参考值，请按实际加入并食用的克数填写。"
     },
+    "ingredient_cfs_croissant": {
+      "name_zh": "原味可颂（牛角酥）",
+      "status": "verified_reference",
+      "category": "面包与糕点",
+      "source_label": "香港食物安全中心",
+      "search_names": [
+        "原味可颂（牛角酥）",
+        "牛角酥",
+        "可颂",
+        "Croissant"
+      ],
+      "kcal_per_100g_low": 440.0,
+      "kcal_per_100g_high": 440.0,
+      "source_urls": [
+        "https://www.cfs.gov.hk/resources/Nutrient%20profiles_FRL.xlsx"
+      ],
+      "references": [
+        {
+          "description": "香港食物安全中心 · 牛角酥，简表 E58，每 100 克 440 千卡",
+          "source_description": "Croissant",
+          "source_name_zh": "牛角酥",
+          "source_name_zh_hant": "牛角酥",
+          "source_sheet": "简",
+          "source_row": 58,
+          "energy_cell": "E58",
+          "source_code": "C",
+          "nutrient_unit": "KCAL",
+          "basis_grams": 100,
+          "kcal_per_100g": 440.0,
+          "url": "https://www.cfs.gov.hk/resources/Nutrient%20profiles_FRL.xlsx"
+        }
+      ],
+      "note": "使用香港食物安全中心每 100 克可食部分参考值，请按实际加入并食用的克数填写。"
+    },
     "ingredient_fdc_169655": {
       "name_zh": "白砂糖（颗粒状）",
       "status": "verified_reference",
@@ -416,6 +450,74 @@
           "nutrient_unit": "KCAL",
           "basis_grams": 100,
           "kcal_per_100g": 380.0,
+          "url": "https://fdc.nal.usda.gov/fdc-datasets/FoodData_Central_sr_legacy_food_csv_2018-04.zip"
+        }
+      ],
+      "note": "请称可食部分，并选择与称重时生熟和加工状态一致的食材。"
+    },
+    "ingredient_fdc_168556": {
+      "name_zh": "番茄沙司（普通调味款）",
+      "status": "verified_reference",
+      "category": "糖与调味品",
+      "source_label": "USDA FoodData Central",
+      "search_names": [
+        "番茄沙司（普通调味款）",
+        "番茄沙司",
+        "番茄调味酱",
+        "Ketchup",
+        "Catsup"
+      ],
+      "kcal_per_100g_low": 101.0,
+      "kcal_per_100g_high": 101.0,
+      "source_urls": [
+        "https://fdc.nal.usda.gov/fdc-datasets/FoodData_Central_sr_legacy_food_csv_2018-04.zip"
+      ],
+      "references": [
+        {
+          "description": "USDA SR Legacy · FDC 168556 · Catsup，每 100 克 101 千卡",
+          "source_description": "Catsup",
+          "fdc_id": 168556,
+          "ndb_number": "11935",
+          "data_type": "SR Legacy",
+          "published_date": "2019-04-01",
+          "nutrient_id": 1008,
+          "energy_record_id": 1369734,
+          "nutrient_unit": "KCAL",
+          "basis_grams": 100,
+          "kcal_per_100g": 101.0,
+          "url": "https://fdc.nal.usda.gov/fdc-datasets/FoodData_Central_sr_legacy_food_csv_2018-04.zip"
+        }
+      ],
+      "note": "请称可食部分，并选择与称重时生熟和加工状态一致的食材。"
+    },
+    "ingredient_fdc_169640": {
+      "name_zh": "蜂蜜（原味）",
+      "status": "verified_reference",
+      "category": "糖与调味品",
+      "source_label": "USDA FoodData Central",
+      "search_names": [
+        "蜂蜜（原味）",
+        "蜂蜜",
+        "Honey"
+      ],
+      "kcal_per_100g_low": 304.0,
+      "kcal_per_100g_high": 304.0,
+      "source_urls": [
+        "https://fdc.nal.usda.gov/fdc-datasets/FoodData_Central_sr_legacy_food_csv_2018-04.zip"
+      ],
+      "references": [
+        {
+          "description": "USDA SR Legacy · FDC 169640 · Honey，每 100 克 304 千卡",
+          "source_description": "Honey",
+          "fdc_id": 169640,
+          "ndb_number": "19296",
+          "data_type": "SR Legacy",
+          "published_date": "2019-04-01",
+          "nutrient_id": 1008,
+          "energy_record_id": 1458583,
+          "nutrient_unit": "KCAL",
+          "basis_grams": 100,
+          "kcal_per_100g": 304.0,
           "url": "https://fdc.nal.usda.gov/fdc-datasets/FoodData_Central_sr_legacy_food_csv_2018-04.zip"
         }
       ],
@@ -1694,6 +1796,374 @@
           "nutrient_unit": "KCAL",
           "basis_grams": 100,
           "kcal_per_100g": 25.0,
+          "url": "https://fdc.nal.usda.gov/fdc-datasets/FoodData_Central_sr_legacy_food_csv_2018-04.zip"
+        }
+      ],
+      "note": "请称可食部分，并选择与称重时生熟和加工状态一致的食材。"
+    },
+    "ingredient_fdc_173941": {
+      "name_zh": "杏干（硫处理，未炖煮）",
+      "status": "verified_reference",
+      "category": "果干",
+      "source_label": "USDA FoodData Central",
+      "search_names": [
+        "杏干（硫处理，未炖煮）",
+        "杏干",
+        "干杏",
+        "Apricots, dried, sulfured, uncooked"
+      ],
+      "kcal_per_100g_low": 241.0,
+      "kcal_per_100g_high": 241.0,
+      "source_urls": [
+        "https://fdc.nal.usda.gov/fdc-datasets/FoodData_Central_sr_legacy_food_csv_2018-04.zip"
+      ],
+      "references": [
+        {
+          "description": "USDA SR Legacy · FDC 173941 · Apricots, dried, sulfured, uncooked，每 100 克 241 千卡",
+          "source_description": "Apricots, dried, sulfured, uncooked",
+          "fdc_id": 173941,
+          "ndb_number": "09032",
+          "data_type": "SR Legacy",
+          "published_date": "2019-04-01",
+          "nutrient_id": 1008,
+          "energy_record_id": 1817613,
+          "nutrient_unit": "KCAL",
+          "basis_grams": 100,
+          "kcal_per_100g": 241.0,
+          "url": "https://fdc.nal.usda.gov/fdc-datasets/FoodData_Central_sr_legacy_food_csv_2018-04.zip"
+        }
+      ],
+      "note": "请称可食部分，并选择与称重时生熟和加工状态一致的食材。"
+    },
+    "ingredient_fdc_168165": {
+      "name_zh": "深色葡萄干（无籽）",
+      "status": "verified_reference",
+      "category": "果干",
+      "source_label": "USDA FoodData Central",
+      "search_names": [
+        "深色葡萄干（无籽）",
+        "深色无籽葡萄干",
+        "Raisins, dark, seedless (Includes foods for USDA's Food Distribution Program)"
+      ],
+      "kcal_per_100g_low": 299.0,
+      "kcal_per_100g_high": 299.0,
+      "source_urls": [
+        "https://fdc.nal.usda.gov/fdc-datasets/FoodData_Central_sr_legacy_food_csv_2018-04.zip"
+      ],
+      "references": [
+        {
+          "description": "USDA SR Legacy · FDC 168165 · Raisins, dark, seedless (Includes foods for USDA's Food Distribution Program)，每 100 克 299 千卡",
+          "source_description": "Raisins, dark, seedless (Includes foods for USDA's Food Distribution Program)",
+          "fdc_id": 168165,
+          "ndb_number": "09298",
+          "data_type": "SR Legacy",
+          "published_date": "2019-04-01",
+          "nutrient_id": 1008,
+          "energy_record_id": 1335361,
+          "nutrient_unit": "KCAL",
+          "basis_grams": 100,
+          "kcal_per_100g": 299.0,
+          "url": "https://fdc.nal.usda.gov/fdc-datasets/FoodData_Central_sr_legacy_food_csv_2018-04.zip"
+        }
+      ],
+      "note": "请称可食部分，并选择与称重时生熟和加工状态一致的食材。"
+    },
+    "ingredient_fdc_170187": {
+      "name_zh": "普通核桃仁（去壳）",
+      "status": "verified_reference",
+      "category": "坚果",
+      "source_label": "USDA FoodData Central",
+      "search_names": [
+        "普通核桃仁（去壳）",
+        "普通核桃仁",
+        "欧洲核桃仁",
+        "Nuts, walnuts, english"
+      ],
+      "kcal_per_100g_low": 654.0,
+      "kcal_per_100g_high": 654.0,
+      "source_urls": [
+        "https://fdc.nal.usda.gov/fdc-datasets/FoodData_Central_sr_legacy_food_csv_2018-04.zip"
+      ],
+      "references": [
+        {
+          "description": "USDA SR Legacy · FDC 170187 · Nuts, walnuts, english，每 100 克 654 千卡",
+          "source_description": "Nuts, walnuts, english",
+          "fdc_id": 170187,
+          "ndb_number": "12155",
+          "data_type": "SR Legacy",
+          "published_date": "2019-04-01",
+          "nutrient_id": 1008,
+          "energy_record_id": 1501869,
+          "nutrient_unit": "KCAL",
+          "basis_grams": 100,
+          "kcal_per_100g": 654.0,
+          "url": "https://fdc.nal.usda.gov/fdc-datasets/FoodData_Central_sr_legacy_food_csv_2018-04.zip"
+        }
+      ],
+      "note": "请称可食部分，并选择与称重时生熟和加工状态一致的食材。"
+    },
+    "ingredient_fdc_170567": {
+      "name_zh": "原味扁桃仁（去壳）",
+      "status": "verified_reference",
+      "category": "坚果",
+      "source_label": "USDA FoodData Central",
+      "search_names": [
+        "原味扁桃仁（去壳）",
+        "扁桃仁",
+        "巴旦木仁",
+        "Nuts, almonds"
+      ],
+      "kcal_per_100g_low": 579.0,
+      "kcal_per_100g_high": 579.0,
+      "source_urls": [
+        "https://fdc.nal.usda.gov/fdc-datasets/FoodData_Central_sr_legacy_food_csv_2018-04.zip"
+      ],
+      "references": [
+        {
+          "description": "USDA SR Legacy · FDC 170567 · Nuts, almonds，每 100 克 579 千卡",
+          "source_description": "Nuts, almonds",
+          "fdc_id": 170567,
+          "ndb_number": "12061",
+          "data_type": "SR Legacy",
+          "published_date": "2019-04-01",
+          "nutrient_id": 1008,
+          "energy_record_id": 1533885,
+          "nutrient_unit": "KCAL",
+          "basis_grams": 100,
+          "kcal_per_100g": 579.0,
+          "url": "https://fdc.nal.usda.gov/fdc-datasets/FoodData_Central_sr_legacy_food_csv_2018-04.zip"
+        }
+      ],
+      "note": "请称可食部分，并选择与称重时生熟和加工状态一致的食材。"
+    },
+    "ingredient_fdc_171890": {
+      "name_zh": "黑咖啡（冲泡，不加奶糖）",
+      "status": "verified_reference",
+      "category": "饮品",
+      "source_label": "USDA FoodData Central",
+      "search_names": [
+        "黑咖啡（冲泡，不加奶糖）",
+        "滤泡咖啡",
+        "美式黑咖啡",
+        "Beverages, coffee, brewed, prepared with tap water"
+      ],
+      "kcal_per_100g_low": 1.0,
+      "kcal_per_100g_high": 1.0,
+      "source_urls": [
+        "https://fdc.nal.usda.gov/fdc-datasets/FoodData_Central_sr_legacy_food_csv_2018-04.zip"
+      ],
+      "references": [
+        {
+          "description": "USDA SR Legacy · FDC 171890 · Beverages, coffee, brewed, prepared with tap water，每 100 克 1 千卡",
+          "source_description": "Beverages, coffee, brewed, prepared with tap water",
+          "fdc_id": 171890,
+          "ndb_number": "14209",
+          "data_type": "SR Legacy",
+          "published_date": "2019-04-01",
+          "nutrient_id": 1008,
+          "energy_record_id": 1649242,
+          "nutrient_unit": "KCAL",
+          "basis_grams": 100,
+          "kcal_per_100g": 1.0,
+          "url": "https://fdc.nal.usda.gov/fdc-datasets/FoodData_Central_sr_legacy_food_csv_2018-04.zip"
+        }
+      ],
+      "note": "请称可食部分，并选择与称重时生熟和加工状态一致的食材。"
+    },
+    "ingredient_fdc_171891": {
+      "name_zh": "意式浓缩咖啡（不加奶糖）",
+      "status": "verified_reference",
+      "category": "饮品",
+      "source_label": "USDA FoodData Central",
+      "search_names": [
+        "意式浓缩咖啡（不加奶糖）",
+        "意式浓缩",
+        "Espresso",
+        "Beverages, coffee, brewed, espresso, restaurant-prepared"
+      ],
+      "kcal_per_100g_low": 9.0,
+      "kcal_per_100g_high": 9.0,
+      "source_urls": [
+        "https://fdc.nal.usda.gov/fdc-datasets/FoodData_Central_sr_legacy_food_csv_2018-04.zip"
+      ],
+      "references": [
+        {
+          "description": "USDA SR Legacy · FDC 171891 · Beverages, coffee, brewed, espresso, restaurant-prepared，每 100 克 9 千卡",
+          "source_description": "Beverages, coffee, brewed, espresso, restaurant-prepared",
+          "fdc_id": 171891,
+          "ndb_number": "14210",
+          "data_type": "SR Legacy",
+          "published_date": "2019-04-01",
+          "nutrient_id": 1008,
+          "energy_record_id": 1649437,
+          "nutrient_unit": "KCAL",
+          "basis_grams": 100,
+          "kcal_per_100g": 9.0,
+          "url": "https://fdc.nal.usda.gov/fdc-datasets/FoodData_Central_sr_legacy_food_csv_2018-04.zip"
+        }
+      ],
+      "note": "请称可食部分，并选择与称重时生熟和加工状态一致的食材。"
+    },
+    "ingredient_fdc_171917": {
+      "name_zh": "绿茶（冲泡，不加糖）",
+      "status": "verified_reference",
+      "category": "饮品",
+      "source_label": "USDA FoodData Central",
+      "search_names": [
+        "绿茶（冲泡，不加糖）",
+        "清泡绿茶",
+        "Beverages, tea, green, brewed, regular"
+      ],
+      "kcal_per_100g_low": 1.0,
+      "kcal_per_100g_high": 1.0,
+      "source_urls": [
+        "https://fdc.nal.usda.gov/fdc-datasets/FoodData_Central_sr_legacy_food_csv_2018-04.zip"
+      ],
+      "references": [
+        {
+          "description": "USDA SR Legacy · FDC 171917 · Beverages, tea, green, brewed, regular，每 100 克 1 千卡",
+          "source_description": "Beverages, tea, green, brewed, regular",
+          "fdc_id": 171917,
+          "ndb_number": "14278",
+          "data_type": "SR Legacy",
+          "published_date": "2019-04-01",
+          "nutrient_id": 1008,
+          "energy_record_id": 1651124,
+          "nutrient_unit": "KCAL",
+          "basis_grams": 100,
+          "kcal_per_100g": 1.0,
+          "url": "https://fdc.nal.usda.gov/fdc-datasets/FoodData_Central_sr_legacy_food_csv_2018-04.zip"
+        }
+      ],
+      "note": "请称可食部分，并选择与称重时生熟和加工状态一致的食材。"
+    },
+    "ingredient_fdc_173227": {
+      "name_zh": "红茶（冲泡，不加奶糖）",
+      "status": "verified_reference",
+      "category": "饮品",
+      "source_label": "USDA FoodData Central",
+      "search_names": [
+        "红茶（冲泡，不加奶糖）",
+        "清泡红茶",
+        "Beverages, tea, black, brewed, prepared with tap water"
+      ],
+      "kcal_per_100g_low": 1.0,
+      "kcal_per_100g_high": 1.0,
+      "source_urls": [
+        "https://fdc.nal.usda.gov/fdc-datasets/FoodData_Central_sr_legacy_food_csv_2018-04.zip"
+      ],
+      "references": [
+        {
+          "description": "USDA SR Legacy · FDC 173227 · Beverages, tea, black, brewed, prepared with tap water，每 100 克 1 千卡",
+          "source_description": "Beverages, tea, black, brewed, prepared with tap water",
+          "fdc_id": 173227,
+          "ndb_number": "14355",
+          "data_type": "SR Legacy",
+          "published_date": "2019-04-01",
+          "nutrient_id": 1008,
+          "energy_record_id": 1760204,
+          "nutrient_unit": "KCAL",
+          "basis_grams": 100,
+          "kcal_per_100g": 1.0,
+          "url": "https://fdc.nal.usda.gov/fdc-datasets/FoodData_Central_sr_legacy_food_csv_2018-04.zip"
+        }
+      ],
+      "note": "请称可食部分，并选择与称重时生熟和加工状态一致的食材。"
+    },
+    "ingredient_fdc_172217": {
+      "name_zh": "全脂牛奶（乳脂 3.25%）",
+      "status": "verified_reference",
+      "category": "饮品",
+      "source_label": "USDA FoodData Central",
+      "search_names": [
+        "全脂牛奶（乳脂 3.25%）",
+        "全脂奶",
+        "Milk, whole, 3.25% milkfat, without added vitamin A and vitamin D"
+      ],
+      "kcal_per_100g_low": 61.0,
+      "kcal_per_100g_high": 61.0,
+      "source_urls": [
+        "https://fdc.nal.usda.gov/fdc-datasets/FoodData_Central_sr_legacy_food_csv_2018-04.zip"
+      ],
+      "references": [
+        {
+          "description": "USDA SR Legacy · FDC 172217 · Milk, whole, 3.25% milkfat, without added vitamin A and vitamin D，每 100 克 61 千卡",
+          "source_description": "Milk, whole, 3.25% milkfat, without added vitamin A and vitamin D",
+          "fdc_id": 172217,
+          "ndb_number": "01211",
+          "data_type": "SR Legacy",
+          "published_date": "2019-04-01",
+          "nutrient_id": 1008,
+          "energy_record_id": 1677542,
+          "nutrient_unit": "KCAL",
+          "basis_grams": 100,
+          "kcal_per_100g": 61.0,
+          "url": "https://fdc.nal.usda.gov/fdc-datasets/FoodData_Central_sr_legacy_food_csv_2018-04.zip"
+        }
+      ],
+      "note": "请称可食部分，并选择与称重时生熟和加工状态一致的食材。"
+    },
+    "ingredient_fdc_174852": {
+      "name_zh": "普通含糖可乐（非无糖）",
+      "status": "verified_reference",
+      "category": "饮品",
+      "source_label": "USDA FoodData Central",
+      "search_names": [
+        "普通含糖可乐（非无糖）",
+        "含糖可乐",
+        "Beverages, carbonated, cola, regular"
+      ],
+      "kcal_per_100g_low": 42.0,
+      "kcal_per_100g_high": 42.0,
+      "source_urls": [
+        "https://fdc.nal.usda.gov/fdc-datasets/FoodData_Central_sr_legacy_food_csv_2018-04.zip"
+      ],
+      "references": [
+        {
+          "description": "USDA SR Legacy · FDC 174852 · Beverages, carbonated, cola, regular，每 100 克 42 千卡",
+          "source_description": "Beverages, carbonated, cola, regular",
+          "fdc_id": 174852,
+          "ndb_number": "14148",
+          "data_type": "SR Legacy",
+          "published_date": "2019-04-01",
+          "nutrient_id": 1008,
+          "energy_record_id": 1892245,
+          "nutrient_unit": "KCAL",
+          "basis_grams": 100,
+          "kcal_per_100g": 42.0,
+          "url": "https://fdc.nal.usda.gov/fdc-datasets/FoodData_Central_sr_legacy_food_csv_2018-04.zip"
+        }
+      ],
+      "note": "请称可食部分，并选择与称重时生熟和加工状态一致的食材。"
+    },
+    "ingredient_fdc_168746": {
+      "name_zh": "普通啤酒（非淡啤）",
+      "status": "verified_reference",
+      "category": "饮品",
+      "source_label": "USDA FoodData Central",
+      "search_names": [
+        "普通啤酒（非淡啤）",
+        "啤酒",
+        "Alcoholic beverage, beer, regular, all"
+      ],
+      "kcal_per_100g_low": 43.0,
+      "kcal_per_100g_high": 43.0,
+      "source_urls": [
+        "https://fdc.nal.usda.gov/fdc-datasets/FoodData_Central_sr_legacy_food_csv_2018-04.zip"
+      ],
+      "references": [
+        {
+          "description": "USDA SR Legacy · FDC 168746 · Alcoholic beverage, beer, regular, all，每 100 克 43 千卡",
+          "source_description": "Alcoholic beverage, beer, regular, all",
+          "fdc_id": 168746,
+          "ndb_number": "14003",
+          "data_type": "SR Legacy",
+          "published_date": "2019-04-01",
+          "nutrient_id": 1008,
+          "energy_record_id": 1386580,
+          "nutrient_unit": "KCAL",
+          "basis_grams": 100,
+          "kcal_per_100g": 43.0,
           "url": "https://fdc.nal.usda.gov/fdc-datasets/FoodData_Central_sr_legacy_food_csv_2018-04.zip"
         }
       ],

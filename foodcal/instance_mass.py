@@ -7,6 +7,20 @@ import math
 import unicodedata
 
 MIN_MATCH_IOU = .5
+
+# These FPB labels can offer one specific preparation as a reference.
+# The user still chooses whether that preparation matches what they ate.
+FPB_PREPARATION_REFERENCES = {
+    "almond": "ingredient_fdc_170567",
+    "butter": "ingredient_cfs_butter",
+    "croissant": "ingredient_cfs_croissant",
+    "dried_apricot": "ingredient_fdc_173941",
+    "honey": "ingredient_fdc_169640",
+    "ketchup": "ingredient_fdc_168556",
+    "raisins": "ingredient_fdc_168165",
+    "walnut": "ingredient_fdc_170187",
+}
+
 # Only translations with a clear common meaning. Other FPB classes remain
 # unavailable; a broad class such as chicken cannot stand for 宫保鸡丁.
 ALIASES = {
