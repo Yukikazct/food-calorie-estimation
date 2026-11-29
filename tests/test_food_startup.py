@@ -27,13 +27,14 @@ def local_info_server(value=None, *, raw=None, status=200, release=None):
         def do_GET(self):
             if release is not None:
                 release.wait(timeout=2)
-            self.send_response(status)
-            self.send_header("Content-Length", str(len(body)))
-            self.end_headers()
             try:
+                self.send_response(status)
+                self.send_header("Content-Length", str(len(body)))
+                self.end_headers()
                 self.wfile.write(body)
-            except (BrokenPipeError, ConnectionResetError):
-                pass
+            except ConnectionError:
+                if release is None:
+                    raise
 
     server = ThreadingHTTPServer(("127.0.0.1", 0), Handler)
     thread = threading.Thread(target=server.serve_forever, kwargs={"poll_interval": .01}, daemon=True)

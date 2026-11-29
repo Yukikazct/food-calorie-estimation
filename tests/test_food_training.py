@@ -138,7 +138,7 @@ class FoodTrainingTests(unittest.TestCase):
             with self.assertRaises(FileExistsError):
                 train(path, config, root / "run", device="cpu")
             self.assertTrue((root / "run/training_curves.png").is_file())
-            protocol = json.loads((root / "run/protocol.json").read_text())
+            protocol = json.loads((root / "run/protocol.json").read_text(encoding="utf-8"))
             self.assertNotIn("test", protocol["counts"])
 
     def test_preprocessing_has_same_shape_and_normalization_for_rgba_inputs(self):

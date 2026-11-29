@@ -29,14 +29,14 @@ class AnnotationCommandTests(unittest.TestCase):
         with self.original.open("w", newline="") as handle:
             writer = csv.DictWriter(handle, fieldnames=["sha256", "split"])
             writer.writeheader(); writer.writerow({"sha256": self.doc["image"]["sha256"], "split": "val"})
-        config = json.loads((ROOT / "configs/default.json").read_text())
+        config = json.loads((ROOT / "configs/default.json").read_text(encoding="utf-8"))
         config["data"]["manifest"] = str(self.original)
         self.config = self.root / "config.json"
         self.config.write_text(json.dumps(config))
 
     def run_script(self, script, *args):
-        return subprocess.run([sys.executable, str(ROOT / "scripts" / script), *map(str, args)],
-                              cwd=ROOT, text=True, capture_output=True, timeout=20)
+        return subprocess.run([sys.executable, "-X", "utf8", str(ROOT / "scripts" / script), *map(str, args)],
+                              cwd=ROOT, encoding="utf-8", capture_output=True, timeout=20)
 
     def prepare(self):
         return self.run_script("prepare_food_annotations.py", "--annotations", self.root / "annotations",

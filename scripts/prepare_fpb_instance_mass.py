@@ -7,13 +7,12 @@ import argparse
 from concurrent.futures import ThreadPoolExecutor, as_completed
 from datetime import datetime, timezone
 from decimal import Decimal
-import fcntl
 import hashlib
 import io
 import json
 import math
 import os
-from pathlib import Path
+from pathlib import Path, PurePosixPath
 import re
 import sys
 import subprocess
@@ -23,6 +22,8 @@ from urllib.parse import quote
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
+from foodcal.file_lock import lock_exclusive
+
 REPO = "issai/Food_Portion_Benchmark"
 REVISION = "53fcacf4b9dbe24c1c6ffa5a2cdb9d8c502e482f"
 THREAD = threading.local()
@@ -70,7 +71,7 @@ def atomic_json(path, value):
 
 
 def source_group(path):
-    match = re.match(r"(.+?)_(small|average|big|medium|large)(?:_|-)", Path(path).name, re.I)
+    match = re.match(r"(.+?)_(small|average|big|medium|large)(?:_|-)", PurePosixPath(path).name, re.I)
     if match is None:
         return None
     name = re.sub("[^a-z0-9]", "", match[1].lower())
@@ -92,7 +93,7 @@ def select_sources(paths, per_group=4):
     for group, members in sorted(groups.items()):
         ranked = sorted(members, key=lambda value: sha256(("fpb-context-v2:" + value).encode()))
         selected.extend({"image_source": path, "coarse_group": group,
-                         "label_source": str(Path(path.replace("/images/", "/labels/")).with_suffix(".txt"))}
+                         "label_source": str(PurePosixPath(path.replace("/images/", "/labels/")).with_suffix(".txt"))}
                         for path in ranked[:per_group])
     return selected, excluded
 
@@ -134,7 +135,7 @@ def verify_object(raw, entry):
 def download(entry, raw_dir, endpoint):
     import requests
     source = entry["path"]
-    name = sha256(source.encode())[:20] + Path(source).suffix.lower()
+    name = sha256(source.encode())[:20] + PurePosixPath(source).suffix.lower()
     path = raw_dir / name
     if path.is_file():
         raw = path.read_bytes()
@@ -258,7 +259,7 @@ def main():
     output.mkdir(parents=True, exist_ok=True)
     raw_dir.mkdir(parents=True, exist_ok=True)
     with (output / ".prepare.lock").open("a+") as lock:
-        fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
+        lock_exclusive(lock)
         lock.seek(0); lock.truncate(); lock.write(str(os.getpid())); lock.flush()
         _prepare(args, output, raw_dir)
 

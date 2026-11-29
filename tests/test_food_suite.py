@@ -50,7 +50,7 @@ class FoodSuiteTests(unittest.TestCase):
         path.write_text(json.dumps(value), encoding="utf-8")
 
     def read_json(self, relative):
-        return json.loads((self.output / relative).read_text())
+        return json.loads((self.output / relative).read_text(encoding="utf-8"))
 
     def fake_train(self, manifest, config, output, mode, augment, device):
         self.assertEqual(Path(manifest), self.manifest)

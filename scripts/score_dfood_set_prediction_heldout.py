@@ -13,8 +13,6 @@ import numpy as np
 from confirm_dfood_set_prediction_heldout import (ROOT, OUT, MENU, RESAMPLES, SEED, check_protocol, digest, read,
                                                 utc, write_new)
 from audit_dfood_tj import NS, TRUTH_SHA256
-from prepare_chinese_portions import food_table
-from prepare_dfood_single_dish_views import allowed_table_rows
 
 ARMS = ("incumbent", "set_prediction")
 WORKBOOK = ROOT / "data/raw/dfood_tj_v3/portion_food_v1/truth_raw_v3.xlsx"
@@ -77,6 +75,9 @@ def official_scale(wanted):
 
 
 def ground_truth(rows):
+    from prepare_chinese_portions import food_table
+    from prepare_dfood_single_dish_views import allowed_table_rows
+
     identity = {r["photo"]:r["person"] for r in rows}
     allowed = set(identity)
     official = official_scale(allowed)
@@ -90,7 +91,7 @@ def ground_truth(rows):
         result[photo] = {code:float(g) for code, g in grams.items()}
     if set(result) != allowed:
         raise ValueError("Some registered photos lack matched processed weighed portions")
-    menu = {r["id"]:r["kcal_per_100g"] for r in read(MENU)}
+    menu = {r["id"]:r["kcal_per_100g"] for r in json.loads(MENU.read_text(encoding="utf-8"))}
     source = food_table()
     if any(abs(source[k]["kcal_per_100g"] - v) > 1e-10 or v <= 0 for k,v in menu.items()):
         raise ValueError("Processed and official kcal/100g densities disagree")

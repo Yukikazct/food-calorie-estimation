@@ -1,7 +1,6 @@
 """Run three predeclared controls, select on validation, then evaluate test."""
 import argparse
 from datetime import datetime, timezone
-import fcntl
 import json
 import os
 from pathlib import Path
@@ -11,12 +10,13 @@ import sys
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 from foodcal.data import file_hash, load_config
+from foodcal.file_lock import lock_exclusive
 from foodcal.training import train, evaluate
 
 
 def save(path, value):
     temporary = path.with_suffix('.tmp')
-    temporary.write_text(json.dumps(value, ensure_ascii=False, indent=2, allow_nan=False) + '\n')
+    temporary.write_text(json.dumps(value, ensure_ascii=False, indent=2, allow_nan=False) + '\n', encoding='utf-8')
     temporary.replace(path)
 
 
@@ -36,14 +36,14 @@ def main():
     out.mkdir(parents=True, exist_ok=True)
     with (out / '.lock').open('a') as lock:
         try:
-            fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
+            lock_exclusive(lock)
         except BlockingIOError:
             raise SystemExit('This experiment suite is already running')
         if not manifest.is_file() and args.wait_for_data:
             save(out / 'status.json', {'state': 'waiting_for_data', 'manifest': str(manifest)})
             print('Waiting for the existing Food-101 download and preparation...', flush=True)
             with Path('data/raw/.food101-download.lock').open('a') as data_lock:
-                fcntl.flock(data_lock, fcntl.LOCK_EX)
+                lock_exclusive(data_lock, wait=True)
         if not manifest.is_file():
             save(out / 'status.json', {'state': 'failed', 'error': 'Dataset preparation did not produce a manifest'})
             raise SystemExit('Prepare the dataset first: scripts/download_food101.py --prepare')
@@ -63,7 +63,7 @@ def main():
         protocol = json.loads(json.dumps(protocol))
         protocol_path = out / 'suite_protocol.json'
         if protocol_path.exists():
-            if json.loads(protocol_path.read_text()) != protocol:
+            if json.loads(protocol_path.read_text(encoding='utf-8')) != protocol:
                 raise ValueError('Protocol changed; use a new output directory')
         else:
             save(protocol_path, protocol)
@@ -79,8 +79,8 @@ def main():
                      'completed': list(summaries), 'updated_utc': datetime.now(timezone.utc).isoformat()})
                 summary_path = destination / 'summary.json'
                 if summary_path.exists():
-                    summary = json.loads(summary_path.read_text())
-                    run_protocol = json.loads((destination / 'protocol.json').read_text())
+                    summary = json.loads(summary_path.read_text(encoding='utf-8'))
+                    run_protocol = json.loads((destination / 'protocol.json').read_text(encoding='utf-8'))
                     if (summary['manifest_sha256'] != protocol['manifest_sha256'] or
                             summary['mode'] != mode or summary['augment'] != augment or
                             run_protocol['config'] != config or
@@ -107,10 +107,10 @@ def main():
                 metrics_path = test_output / 'metrics.json'
                 completion = test_output / 'completion.json'
                 if completion.exists():
-                    checksums = json.loads(completion.read_text())
+                    checksums = json.loads(completion.read_text(encoding='utf-8'))
                     if any(file_hash(test_output / name) != digest for name, digest in checksums.items()):
                         raise ValueError('Completed evaluation artifacts have changed')
-                    metrics = json.loads(metrics_path.read_text())
+                    metrics = json.loads(metrics_path.read_text(encoding='utf-8'))
                     if (metrics['checkpoint_sha256'] != file_hash(checkpoint) or
                             metrics['manifest_sha256'] != protocol['manifest_sha256']):
                         raise ValueError('Existing evaluation does not match the checkpoint')

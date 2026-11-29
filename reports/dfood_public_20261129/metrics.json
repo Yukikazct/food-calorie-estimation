@@ -1,0 +1,560 @@
+{
+  "source": "DFood-TJ V3, DOI 10.57760/sciencedb.28012",
+  "results": [
+    {
+      "label": "Energy weighting · 15 meals (heldout)",
+      "comparison": "Energy weighting, 80 training meals",
+      "people": 12,
+      "arms": {
+        "baseline": {
+          "meals": 15,
+          "portions": 56,
+          "meal_mae_kcal": 204.2027266666667,
+          "inclusive_g": 99.44642857142857,
+          "missed": 32,
+          "extra": 7
+        },
+        "energy_weighted": {
+          "meals": 15,
+          "portions": 56,
+          "meal_mae_kcal": 185.14694,
+          "inclusive_g": 92.91071428571429,
+          "missed": 30,
+          "extra": 6
+        }
+      },
+      "paired_b_minus_a": {
+        "meal_mae_kcal": {
+          "difference": -19.055786666666705,
+          "ci95": [
+            -57.03364142857142,
+            7.757347999999992
+          ],
+          "valid_draws": 4000
+        },
+        "inclusive_g": {
+          "difference": -6.535714285714278,
+          "ci95": [
+            -14.893811576354675,
+            3.161188679245284
+          ],
+          "valid_draws": 4000
+        }
+      },
+      "gate_passed": true,
+      "source": {
+        "file": "runs/dfood_energy_public_v1/heldout/metrics.json",
+        "sha256": "febbcd20cea000afea00776eea8e2984dc3ecc01a6463155a49259b92591f46f"
+      }
+    },
+    {
+      "label": "Energy weighting · 109 meals (replication)",
+      "comparison": "Energy weighting, 80 training meals",
+      "people": 11,
+      "arms": {
+        "baseline": {
+          "meals": 109,
+          "portions": 415,
+          "meal_mae_kcal": 328.4246889908257,
+          "inclusive_g": 101.09156626506024,
+          "missed": 246,
+          "extra": 38
+        },
+        "energy_weighted": {
+          "meals": 109,
+          "portions": 415,
+          "meal_mae_kcal": 323.82872018348627,
+          "inclusive_g": 101.20240963855422,
+          "missed": 252,
+          "extra": 34
+        }
+      },
+      "paired_b_minus_a": {
+        "meal_mae_kcal": {
+          "difference": -4.595968807339432,
+          "ci95": [
+            -17.38048731319479,
+            8.509332853535362
+          ],
+          "valid_draws": 4000
+        },
+        "inclusive_g": {
+          "difference": 0.11084337349397799,
+          "ci95": [
+            -3.9165985490804887,
+            4.0027991150103555
+          ],
+          "valid_draws": 4000
+        }
+      },
+      "gate_passed": false,
+      "source": {
+        "file": "runs/dfood_energy_public_replication_v2/metrics.json",
+        "sha256": "bc2636d9c6e775649e73d02f0d6bf024118686c076774da991c7d2a1143687b5"
+      }
+    },
+    {
+      "label": "Energy weighting · 89 meals (development)",
+      "comparison": "Energy weighting, 418 training meals",
+      "people": 14,
+      "arms": {
+        "baseline": {
+          "meals": 89,
+          "portions": 343,
+          "meal_mae_kcal": 206.57875730337076,
+          "inclusive_g": 79.75364431486881,
+          "missed": 143,
+          "extra": 47
+        },
+        "energy_weighted": {
+          "meals": 89,
+          "portions": 343,
+          "meal_mae_kcal": 201.23975056179776,
+          "inclusive_g": 80.87900874635568,
+          "missed": 146,
+          "extra": 46
+        }
+      },
+      "paired_b_minus_a": {
+        "meal_mae_kcal": {
+          "difference": -5.339006741573002,
+          "ci95": [
+            -20.414616051532782,
+            7.981532562790668
+          ],
+          "valid_draws": 4000
+        },
+        "inclusive_g": {
+          "difference": 1.1253644314868723,
+          "ci95": [
+            -2.7367359158412428,
+            5.587814916381944
+          ],
+          "valid_draws": 4000
+        }
+      },
+      "gate_passed": false,
+      "source": {
+        "file": "runs/dfood_energy_public_676/evaluation/metrics.json",
+        "sha256": "e687f9b6acc5b3812e0c3b2d06ca27c1c9b58b5232cfccc2353caf33cbb55458"
+      }
+    },
+    {
+      "label": "Energy weighting · 69 meals (calibration)",
+      "comparison": "Energy weighting, 418 training meals",
+      "people": 10,
+      "arms": {
+        "baseline": {
+          "meals": 69,
+          "portions": 268,
+          "meal_mae_kcal": 253.28790000000004,
+          "inclusive_g": 80.69776119402985,
+          "missed": 126,
+          "extra": 26
+        },
+        "energy_weighted": {
+          "meals": 69,
+          "portions": 268,
+          "meal_mae_kcal": 254.3261217391304,
+          "inclusive_g": 80.78731343283582,
+          "missed": 126,
+          "extra": 25
+        }
+      },
+      "paired_b_minus_a": {
+        "meal_mae_kcal": {
+          "difference": 1.038221739130364,
+          "ci95": [
+            -17.794126130434883,
+            24.191176485507256
+          ],
+          "valid_draws": 4000
+        },
+        "inclusive_g": {
+          "difference": 0.08955223880596463,
+          "ci95": [
+            -4.04638783269962,
+            3.8673999946521134
+          ],
+          "valid_draws": 4000
+        }
+      },
+      "gate_passed": false,
+      "source": {
+        "file": "runs/dfood_energy_public_676/evaluation/metrics.json",
+        "sha256": "e687f9b6acc5b3812e0c3b2d06ca27c1c9b58b5232cfccc2353caf33cbb55458"
+      }
+    },
+    {
+      "label": "Larger training set · 107 meals",
+      "comparison": "80 vs 418 training meals",
+      "people": 11,
+      "arms": {
+        "80_meals": {
+          "meals": 107,
+          "portions": 409,
+          "meal_mae_kcal": 334.2707897196262,
+          "inclusive_g": 102.47432762836186,
+          "missed": 246,
+          "extra": 38
+        },
+        "418_meals": {
+          "meals": 107,
+          "portions": 409,
+          "meal_mae_kcal": 286.12701588785046,
+          "inclusive_g": 96.76283618581907,
+          "missed": 205,
+          "extra": 56
+        }
+      },
+      "paired_b_minus_a": {
+        "meal_mae_kcal": {
+          "difference": -48.14377383177572,
+          "ci95": [
+            -71.81372270588234,
+            -17.880912705479457
+          ],
+          "valid_draws": 4000
+        },
+        "inclusive_g": {
+          "difference": -5.711491442542794,
+          "ci95": [
+            -12.516759776536318,
+            2.3853093394690568
+          ],
+          "valid_draws": 4000
+        }
+      },
+      "gate_passed": null,
+      "source": {
+        "file": "runs/dfood_training_scale_v1/metrics.json",
+        "sha256": "0a9a3d8918eecef5a44556ed9472597425eb43bc64888e32b849a95ef11831d7",
+        "prediction_sha256": "b9e4532868b93a211e53acf417c0b93e2a9aae738310b0bebd1d62f78ba1e2ea"
+      }
+    },
+    {
+      "label": "Independent scores · 89 meals (development)",
+      "comparison": "Independent scores",
+      "people": 14,
+      "arms": {
+        "baseline": {
+          "meals": 89,
+          "portions": 343,
+          "meal_mae_kcal": 206.57875730337076,
+          "inclusive_g": 79.75364431486881,
+          "missed": 143,
+          "extra": 47
+        },
+        "independent": {
+          "meals": 89,
+          "portions": 343,
+          "meal_mae_kcal": 189.4606112359551,
+          "inclusive_g": 78.100583090379,
+          "missed": 132,
+          "extra": 52
+        }
+      },
+      "paired_b_minus_a": {
+        "meal_mae_kcal": {
+          "difference": -17.118146067415665,
+          "ci95": [
+            -26.477277074999993,
+            -7.1472448500105585
+          ],
+          "valid_draws": 4000
+        },
+        "inclusive_g": {
+          "difference": -1.6530612244898037,
+          "ci95": [
+            -5.354910300682224,
+            1.5783169383807687
+          ],
+          "valid_draws": 4000
+        }
+      },
+      "gate_passed": true,
+      "source": {
+        "file": "runs/dfood_independent_dishes_v1_cpu/metrics.json",
+        "sha256": "4ab5e93d5004224f8965753bf08937cfcf1c6d6227577e37561de7081780d6e1"
+      }
+    },
+    {
+      "label": "Independent scores · 69 meals (calibration)",
+      "comparison": "Independent scores",
+      "people": 10,
+      "arms": {
+        "baseline": {
+          "meals": 69,
+          "portions": 268,
+          "meal_mae_kcal": 253.28790000000004,
+          "inclusive_g": 80.69776119402985,
+          "missed": 126,
+          "extra": 26
+        },
+        "independent": {
+          "meals": 69,
+          "portions": 268,
+          "meal_mae_kcal": 238.1289304347826,
+          "inclusive_g": 81.27985074626865,
+          "missed": 121,
+          "extra": 31
+        }
+      },
+      "paired_b_minus_a": {
+        "meal_mae_kcal": {
+          "difference": -15.158969565217433,
+          "ci95": [
+            -33.83183043478266,
+            1.9764625714285824
+          ],
+          "valid_draws": 4000
+        },
+        "inclusive_g": {
+          "difference": 0.5820895522387985,
+          "ci95": [
+            -2.9634799215654275,
+            3.774560482087572
+          ],
+          "valid_draws": 4000
+        }
+      },
+      "gate_passed": false,
+      "source": {
+        "file": "runs/dfood_independent_dishes_v1_cpu/metrics.json",
+        "sha256": "4ab5e93d5004224f8965753bf08937cfcf1c6d6227577e37561de7081780d6e1"
+      }
+    },
+    {
+      "label": "Elliptical plate crop · 89 meals (development)",
+      "comparison": "Elliptical plate crop",
+      "people": 14,
+      "arms": {
+        "baseline": {
+          "meals": 89,
+          "portions": 343,
+          "meal_mae_kcal": 206.57875730337076,
+          "inclusive_g": 79.75364431486881,
+          "missed": 143,
+          "extra": 47
+        },
+        "plate_crop": {
+          "meals": 89,
+          "portions": 343,
+          "meal_mae_kcal": 183.70530337078654,
+          "inclusive_g": 69.28862973760933,
+          "missed": 120,
+          "extra": 41
+        }
+      },
+      "paired_b_minus_a": {
+        "meal_mae_kcal": {
+          "difference": -22.873453932584226,
+          "ci95": [
+            -64.51376346926152,
+            15.885223709415603
+          ],
+          "valid_draws": 4000
+        },
+        "inclusive_g": {
+          "difference": -10.465014577259481,
+          "ci95": [
+            -16.497115384615377,
+            -3.9378905713107617
+          ],
+          "valid_draws": 4000
+        }
+      },
+      "gate_passed": true,
+      "source": {
+        "file": "runs/dfood_public_plate_crop_v1/metrics.json",
+        "sha256": "00867fe3cd16054f171982b23158810caaf94986ec0737e58d5b7b50fb25ca38"
+      }
+    },
+    {
+      "label": "Elliptical plate crop · 69 meals (calibration)",
+      "comparison": "Elliptical plate crop",
+      "people": 10,
+      "arms": {
+        "baseline": {
+          "meals": 69,
+          "portions": 268,
+          "meal_mae_kcal": 253.28790000000004,
+          "inclusive_g": 80.69776119402985,
+          "missed": 126,
+          "extra": 26
+        },
+        "plate_crop": {
+          "meals": 69,
+          "portions": 268,
+          "meal_mae_kcal": 215.7112782608696,
+          "inclusive_g": 66.96641791044776,
+          "missed": 94,
+          "extra": 22
+        }
+      },
+      "paired_b_minus_a": {
+        "meal_mae_kcal": {
+          "difference": -37.576621739130445,
+          "ci95": [
+            -66.40325942028986,
+            -10.118618893907557
+          ],
+          "valid_draws": 4000
+        },
+        "inclusive_g": {
+          "difference": -13.731343283582092,
+          "ci95": [
+            -22.86021574136195,
+            -5.0115330188679135
+          ],
+          "valid_draws": 4000
+        }
+      },
+      "gate_passed": true,
+      "source": {
+        "file": "runs/dfood_public_plate_crop_v1/metrics.json",
+        "sha256": "00867fe3cd16054f171982b23158810caaf94986ec0737e58d5b7b50fb25ca38"
+      }
+    },
+    {
+      "label": "Padded rectangular crop · 89 meals (development)",
+      "comparison": "Padded rectangular crop",
+      "people": 14,
+      "arms": {
+        "baseline": {
+          "meals": 89,
+          "portions": 343,
+          "meal_mae_kcal": 206.57875730337076,
+          "inclusive_g": 79.75364431486881,
+          "missed": 143,
+          "extra": 47
+        },
+        "plate_crop": {
+          "meals": 89,
+          "portions": 343,
+          "meal_mae_kcal": 199.98434269662923,
+          "inclusive_g": 68.1399416909621,
+          "missed": 129,
+          "extra": 30
+        }
+      },
+      "paired_b_minus_a": {
+        "meal_mae_kcal": {
+          "difference": -6.5944146067415375,
+          "ci95": [
+            -40.74701633097086,
+            23.498041425000036
+          ],
+          "valid_draws": 4000
+        },
+        "inclusive_g": {
+          "difference": -11.613702623906704,
+          "ci95": [
+            -15.885074473467828,
+            -7.9205465835198705
+          ],
+          "valid_draws": 4000
+        }
+      },
+      "gate_passed": true,
+      "source": {
+        "file": "runs/dfood_public_plate_crop_rect_v1/metrics.json",
+        "sha256": "1c327452dd105c5ee165aaea891e1262ecd120f27e304fd63b6133a426e0c8af"
+      }
+    },
+    {
+      "label": "Padded rectangular crop · 69 meals (calibration)",
+      "comparison": "Padded rectangular crop",
+      "people": 10,
+      "arms": {
+        "baseline": {
+          "meals": 69,
+          "portions": 268,
+          "meal_mae_kcal": 253.28790000000004,
+          "inclusive_g": 80.69776119402985,
+          "missed": 126,
+          "extra": 26
+        },
+        "plate_crop": {
+          "meals": 69,
+          "portions": 268,
+          "meal_mae_kcal": 206.2183275362319,
+          "inclusive_g": 71.95149253731343,
+          "missed": 105,
+          "extra": 23
+        }
+      },
+      "paired_b_minus_a": {
+        "meal_mae_kcal": {
+          "difference": -47.06957246376814,
+          "ci95": [
+            -82.75432952898545,
+            -10.952260869024451
+          ],
+          "valid_draws": 4000
+        },
+        "inclusive_g": {
+          "difference": -8.746268656716424,
+          "ci95": [
+            -14.141500724360375,
+            -2.8092271257968906
+          ],
+          "valid_draws": 4000
+        }
+      },
+      "gate_passed": true,
+      "source": {
+        "file": "runs/dfood_public_plate_crop_rect_v1/metrics.json",
+        "sha256": "1c327452dd105c5ee165aaea891e1262ecd120f27e304fd63b6133a426e0c8af"
+      }
+    },
+    {
+      "label": "Selected ellipse · 100 meals (heldout)",
+      "comparison": "Selected plate crop",
+      "people": 12,
+      "arms": {
+        "baseline": {
+          "meals": 100,
+          "portions": 378,
+          "meal_mae_kcal": 257.61278699999997,
+          "inclusive_g": 90.1137566137566,
+          "missed": 181,
+          "extra": 45
+        },
+        "plate_crop": {
+          "meals": 100,
+          "portions": 378,
+          "meal_mae_kcal": 226.40086600000004,
+          "inclusive_g": 81.39550264550265,
+          "missed": 147,
+          "extra": 50
+        }
+      },
+      "paired_b_minus_a": {
+        "meal_mae_kcal": {
+          "difference": -31.211920999999933,
+          "ci95": [
+            -53.27998004289209,
+            -6.561900461764664
+          ],
+          "valid_draws": 4000
+        },
+        "inclusive_g": {
+          "difference": -8.718253968253961,
+          "ci95": [
+            -15.176368503187401,
+            -2.049548156096371
+          ],
+          "valid_draws": 4000
+        }
+      },
+      "gate_passed": true,
+      "source": {
+        "file": "runs/dfood_public_plate_holdout_v1/metrics.json",
+        "sha256": "86a5022b772fa4316732a82baad0fbe6a3928130fd7392b3453b4d131f0002c1"
+      }
+    }
+  ],
+  "reference": "Official weighed edible grams multiplied by fixed reference recipe density",
+  "intervals": "Paired 95% bootstrap by participant, 4000 resamples. Several experiments share cohorts."
+}

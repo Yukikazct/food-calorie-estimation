@@ -18,6 +18,8 @@ from foodcal.data import load_config
 from foodcal.runtime import file_sha256, identity_differences, instance_identity
 
 INFO_LIMIT = 256 * 1024
+# Winsock can take about two seconds to refuse an unused loopback port.
+PROBE_TIMEOUT = 3 if os.name == "nt" else 1
 DIFFERENCE_NAMES = {
     "missing_identity": "现有服务未提供配置和版本指纹",
     "identity_version": "服务身份协议版本不同",
@@ -35,7 +37,7 @@ class ExistingServiceError(RuntimeError):
     """An occupied local port cannot safely serve this launch request."""
 
 
-def probe_service(port, *, timeout=1):
+def probe_service(port, *, timeout=PROBE_TIMEOUT):
     """Read only the requested loopback endpoint; never stop another process."""
     if not port:
         return None

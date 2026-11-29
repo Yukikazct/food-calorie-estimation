@@ -22,6 +22,23 @@ uv venv --python 3.12.2 .venv-sitting-posture
 uv pip install --python .venv-sitting-posture/bin/python -r requirements-macos-py312.lock.txt
 ```
 
+### Windows CPU 快速启动
+
+在项目根目录打开 PowerShell。实测版本为 Python 3.12.10、PyTorch 2.8.0 CPU 和 torchvision 0.23.0 CPU。
+
+```powershell
+py -3.12 -m venv .venv-sitting-posture
+$foodAppPython = '.\.venv-sitting-posture\Scripts\python.exe'
+& $foodAppPython -m pip install torch==2.8.0 torchvision==0.23.0 --index-url https://download.pytorch.org/whl/cpu
+& $foodAppPython -m pip install -e .
+& $foodAppPython -X utf8 -m foodcal check
+& $foodAppPython -X utf8 scripts/start_food_app.py --device cpu --open-browser
+```
+
+缺少模型权重时也可手动记餐。Windows 实测了首页、服务状态、同配置启动复用和热量接口，手动选择热狗、填写 150 克应得到 **406.5–444.0 千卡**。若要验证自动识别，将可信的已训练 Food-101 十类权重放到 `models/food10/best.pt`，重启后确认 `/api/info` 的 `model_ready` 为 `true`，再上传对应菜品照片查看 Top-3。自动定位、中式混盘和开放模型各自需要权重和核验。[模型准备与来源](models/README.md)
+
+Windows 已从官方 Food-101 数据重训十类权重，并通过本机网页 Top-3 与热量接口验证，可用 `--checkpoint` 指向复跑权重。[Windows 复跑结果与启动命令](docs/Windows单菜模型复跑.md)
+
 1. **上传与识别。** 拍摄或上传餐盘照片。8 MB 以内、超过 2000 万像素的图片可点「缩小后继续」。上传中式混盘后，可直接点照片下方的「核对中餐混盘」。希望查看 FPB 支持菜品的逐框克数时，打开「识别设置」，选择「开放菜品 · 本机模型」和多菜模式，再选「FPB 菜单与逐菜融合估重」。
 2. **核对每一份。** 检查框里的食物和实际菜名，移除误检、补上漏菜，选择与做法相符的营养条目。选好两道以上有参考且未填克数的中餐后，可点「查已选菜品的份量」，逐道采用或修改参考克数。饮品可手动选择有来源的条目或使用包装营养标签。
 3. **合计与记录。** 勾选已核对的条目后计算热量。还有菜品缺少份量或营养来源时，页面显示部分合计。餐食可保存到当前浏览器，按天回看、查看最近七天记录或导出备份。
@@ -71,6 +88,8 @@ MAE 是预测克数与实称克数之差的绝对值的平均数。「含错漏�
 FPB 网页的同类同位置覆盖率为 **78.05%**，公开原模型为 **83.16%**。排除与本地训练或开发数据有已知份量组、图像或称重记录关联的样本后，剩余 413 张的含错漏误差为原模型 169.08、网页 173.99 克/份。商业应用研究的另一组 22 张餐照中，FPB 菜单在 15 张上给出了克数，能同时认对整餐菜名并关联营养来源的为 **0/22**。新菜系的漏检和营养条目覆盖仍限制自动记餐。[FPB 官方测试复核](docs/FPB官方测试共同实称对照.md) · [中餐留出结果](docs/中餐混盘历史留出98餐确认.md) · [商业餐照逐图对照](docs/FPB全量逐菜同图复核.md)
 
 ## 复现实验与测试
+
+中式混盘的公开数据复跑覆盖热量加权、训练扩样和先定位餐盘的对照。热量加权未稳定通过复验。418 餐模型先定位再裁剪餐盘，在按参与者隔离的 100 餐公开留出上把整餐热量 MAE 从 257.61 降至 226.40 千卡，含错漏克差从 90.11 降至 81.40 克/份。[扩样结果与复跑命令](docs/中餐混盘扩样与召回复核.md) · [初次热量加权对照](docs/中餐混盘热量加权实验.md)
 
 在项目指定的虚拟环境中，用以下命令准备 Food-101 十类数据和 ImageNet 初始化权重，并在新的输出目录复跑种子 42 的 A/B/C 三组实验。`--no-deploy` 会保留当前网页使用的分类模型。
 

@@ -122,7 +122,7 @@ class NutritionTests(unittest.TestCase):
     def test_project_table_has_each_configured_class(self):
         root = Path(__file__).resolve().parents[1]
         data = load_nutrition(root / "data/nutrition.json")
-        config = json.loads((root / "configs/default.json").read_text())
+        config = json.loads((root / "configs/default.json").read_text(encoding="utf-8"))
         self.assertEqual(set(data["entries"]), set(config["classes"]))
         for name, entry in data["entries"].items():
             if entry["status"] == "verified_reference":

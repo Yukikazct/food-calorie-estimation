@@ -5,7 +5,6 @@ Existing invalid assets are preserved, never silently overwritten.
 """
 import argparse
 from datetime import datetime, timezone
-import fcntl
 import hashlib
 import json
 import os
@@ -17,6 +16,7 @@ import requests
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 from foodcal.chinese import FILES, MODEL_ID, REVISION, asset_digest, validate_config
+from foodcal.file_lock import lock_exclusive
 
 
 def sha256_file(path):
@@ -32,8 +32,8 @@ def download_assets(output, endpoint="https://huggingface.co", *, session=reques
     if endpoint not in ("https://huggingface.co", "https://hf-mirror.com"):
         raise ValueError("Only the official model host or configured mirror is allowed")
     output.mkdir(parents=True, exist_ok=True)
-    with (output / ".download.lock").open("w") as lock:
-        fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
+    with (output / ".download.lock").open("a") as lock:
+        lock_exclusive(lock)
         records = []
         for name, (size, expected) in FILES.items():
             target = output / name

@@ -4,14 +4,17 @@ Only public model assets are downloaded; no images are uploaded. The optional
 mirror transports exactly the same revision, checked against upstream hashes.
 """
 import argparse
-import fcntl
 import hashlib
 import json
 from pathlib import Path
+import sys
 
 import requests
 
 ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT))
+from foodcal.file_lock import lock_exclusive
+
 MODEL_ID = "IDEA-Research/grounding-dino-tiny"
 REVISION = "a2bb814dd30d776dcf7e30523b00659f4f141c71"
 # Git blob SHA-1 for small files; upstream LFS SHA-256 for safetensors.
@@ -45,8 +48,8 @@ def main():
     args = parser.parse_args()
     output = ROOT / args.output
     output.mkdir(parents=True, exist_ok=True)
-    with (output / ".download.lock").open("w") as lock:
-        fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
+    with (output / ".download.lock").open("a") as lock:
+        lock_exclusive(lock)
         records = []
         for name, (size, expected) in FILES.items():
             target = output / name

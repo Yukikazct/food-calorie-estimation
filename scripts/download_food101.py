@@ -1,6 +1,5 @@
 """Resume the official Food-101 archive, verify checksum, extract chosen classes."""
 import argparse
-import fcntl
 import json
 import os
 from pathlib import Path
@@ -11,6 +10,7 @@ import urllib.request
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 from foodcal.data import ARCHIVE_BYTES, ARCHIVE_MD5, ARCHIVE_URL, extract_subset, file_hash, load_config, make_manifest
+from foodcal.file_lock import lock_exclusive
 
 
 def main():
@@ -28,7 +28,7 @@ def main():
     status.parent.mkdir(parents=True, exist_ok=True)
     with (raw / ".food101-download.lock").open("a") as lock:
         try:
-            fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
+            lock_exclusive(lock)
         except BlockingIOError:
             raise SystemExit("Food-101 setup is already running")
         if not archive.exists():
