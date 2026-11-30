@@ -1,8 +1,10 @@
 """Preview the validated public DFood plate study on one local RGB image."""
 
 import argparse
+from contextlib import redirect_stdout
 import json
 from pathlib import Path
+import sys
 
 import cv2
 import numpy as np
@@ -72,4 +74,6 @@ if __name__ == "__main__":
     args = parser.parse_args()
     torch.set_num_threads(4)
     cv2.setNumThreads(1)
-    print(json.dumps(preview(args.photo.resolve(), args.study.resolve()), ensure_ascii=False, indent=2))
+    with redirect_stdout(sys.stderr):
+        result = preview(args.photo.resolve(), args.study.resolve())
+    print(json.dumps(result, ensure_ascii=False, indent=2))
