@@ -1,3 +1,12 @@
 * text=auto
 *.command text eol=lf
 *.sh text eol=lf
+
+# The recorded training and release digests depend on the archived byte sequences.
+/models/unified-dishes/class_ids.json -text
+/reports/course_submission/*.json -text
+/scripts/audit_unified_dish_splits.py -text
+/scripts/study_dfood_gpu_capacity.py -text
+/scripts/study_dfood_gpu_ensemble.py -text
+/scripts/train_unified_dishes.py -text
+/scripts/train_vireofood172.py -text

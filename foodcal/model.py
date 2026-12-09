@@ -74,7 +74,7 @@ def load_classifier(checkpoint, device="cpu"):
     payload = torch.load(Path(checkpoint), map_location="cpu", weights_only=True)
     if (not isinstance(payload, dict) or payload.get("format") != "foodcal-classifier"
             or payload.get("version") != 1 or payload.get("trained") is not True
-            or payload.get("architecture") != ARCHITECTURE):
+            or payload.get("architecture") not in (ARCHITECTURE, "dinov2_base_linear")):
         raise ValueError("Expected a trained foodcal classifier checkpoint, not ImageNet initialization")
     classes = validate_classes(payload.get("class_names"))
     translated = payload.get("class_names_zh")
@@ -83,7 +83,11 @@ def load_classifier(checkpoint, device="cpu"):
     if payload.get("normalization") != NORMALIZATION:
         raise ValueError("Unsupported checkpoint preprocessing")
     image_transform(payload.get("input_size"))
-    model = build_model(len(classes))
+    if payload["architecture"] == "dinov2_base_linear":
+        from .dino_classifier import DinoFoodClassifier
+        model = DinoFoodClassifier(len(classes))
+    else:
+        model = build_model(len(classes))
     model.load_state_dict(payload["state_dict"], strict=True)
     model.to(resolve_device(device)).eval()
     metadata = {key: value for key, value in payload.items() if key != "state_dict"}

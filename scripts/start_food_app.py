@@ -17,7 +17,7 @@ sys.path.insert(0, str(ROOT))
 from foodcal.data import load_config
 from foodcal.runtime import file_sha256, identity_differences, instance_identity
 
-INFO_LIMIT = 256 * 1024
+INFO_LIMIT = 512 * 1024
 # Winsock can take about two seconds to refuse an unused loopback port.
 PROBE_TIMEOUT = 3 if os.name == "nt" else 1
 DIFFERENCE_NAMES = {

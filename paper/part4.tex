@@ -1,53 +1,24 @@
-
 \section{Discussion}
-\subsection{Effect of Fine-Tuning and Color Augmentation}
-With 5,994 training images, a frozen ImageNet backbone already reaches about 91\% test accuracy. Updating the final projection adds 56,448 trainable parameters and adapts its batch-normalization statistics to Food-101. B improves on A across the three evaluated seeds. This experiment changes the weights and normalization statistics together, so we cannot attribute the gain to either one individually. Prior work describes how transfer gains vary with the target data and the scope of fine-tuning \cite{zhuang2021comprehensive}.
+\subsection{Recognition across Different Vocabularies}
+The MobileNet controls isolate changes in trainable scope and color augmentation. Final-block tuning improves accuracy for every seed relative to freezing. The two fine-tuned test means differ by only 0.03 percentage points. The compact baseline and the 180-class DINOv2 model differ in data, representation and vocabulary, so their scores do not isolate the effect of backbone size. On the domain-specific tests, the top-1 accuracy of the unified head is 0.11 percentage points below the VIREO specialist and 1.04 points below the ten-class specialist on their respective test images. The joint model gives users access to both vocabularies without requiring a cuisine choice for a single dish.
 
-Color jitter improves mean validation macro-F1, but the test means of B and C are similar and C wins on only two of the three seeds. The data support a modest gain from final-block tuning on the reviewed split. The value of this jitter setting on other lighting conditions, augmentation strengths or dish sets remains open.
+The external cohort contains six recognizable dish categories. Its largest gain over the 114-class ResNet is seven additional correct images for Yuxiang shredded pork (42/43 versus 35/43). Dish-specific performance varies. Only 21 of 28 Sichuan-style boiled fish photos are correct with the unified model. The external score describes this cohort and should not be extrapolated to unrepresented recipes.
 
-\subsection{Comparison with Prior Work}
-Direct numerical comparison with Food-101 papers is not meaningful here. Published results usually report 101-class accuracy, often with much larger training sets, longer schedules and test-time augmentation. Our ten-class subset has a different chance level and a different confusion structure, and we deliberately avoid test-time augmentation so that the reported number reflects a single deterministic forward pass. The relevant comparison is internal: the three conditions differ only in the variables named in Table~\ref{tab:conditions}.
+\subsection{Interpreting Portion and Energy Errors}
+Energy error combines the choice of dish, the amount assigned and the recipe's energy density. In the crop experiment both arms use identical gram retrieval for any commonly reported dish. Much of the gain in inclusive error comes from recovering omitted portions. Even with correct dish names, a standard Western serving can differ substantially from the pictured item. The photographed serving, published brand serving and a directly weighed portion have different evidential value.
 
-The ten-class workflow uses the entered mass and recorded energy densities to make the calorie calculation traceable. The evaluation measures recognition errors. Weighed canteen meals would allow a separate assessment of portion and recipe errors.
+The calorie interval spans the selected reference recipes for a user-confirmed mass. Its coverage of an unseen recipe has not been measured. Food preparation changes energy density, and a single RGB view rarely supplies a physical length or depth reference. Exact and near-duplicate screening covers the specified transformations. Separate views, substantial crops and unknown overlaps in backbone pretraining can remain. The reported results are limited to the named public datasets, reference servings and test conditions.
 
-\subsection{Threats to Validity}
-\textbf{Data leakage.} File-hash grouping and the visual audit remove known cross-split matches from training. Without capture-group identifiers, the audit can still miss re-encoded variants, crops or separate views of one meal. Residual overlap could affect both absolute scores and the observed differences between training policies.
-
-\textbf{Class and domain coverage.} Ten classes are not a canteen. The subset over-represents Western fast food and contains only a few Asian staples. A deployed system would need many more dishes, and its accuracy on those dishes cannot be extrapolated from this study.
-
-\textbf{Multi-food extension.} Localization was checked during development on validation-source composites and a real development image. The real image helped inspect the detection threshold. Food-101 whole-image labels cannot establish box precision, recall or AP. Overlap between the external detector's pretraining corpus and Food-101 is unknown. The 91.36\% result measures whole-image classification on ten classes. The separate synthetic probe measures label recovery on geometric composites and retains the source-overlap limitations of its earlier manifest.
-
-\textbf{Seed count.} Three runs per condition on one fixed split characterize seed variation coarsely. The samples are too few to establish statistical significance or performance on a new data distribution.
-
-\textbf{Selection noise.} The two leading seed-42 configurations differ by less than 0.001 validation macro-F1. The highest-scoring validation configuration changes from B in seed 42 to C in seeds 43 and 44, so the winning choice depends on the training seed under this protocol.
-
-\textbf{Efficiency accounting.} The MAC count excludes normalization, activations, pooling and biases, and latency was measured on one laptop with the MPS backend. Neither number should be compared with a different convention or hardware without adjustment.
-
-\textbf{Nutrition mapping.} USDA records describe generic reference foods, not the specific recipe served in a canteen. The range captures variation among the listed references only; it is not a confidence interval and does not include portion or recipe uncertainty. Gyoza is explicitly approximate.
-
-\section{Reproducibility and Artifact Availability}
-The repository provides environment checks, data preparation, training, repeat experiments, verification, benchmarking and a local demo. The environment uses Python 3.12.2, and a macOS lock file pins dependencies including PyTorch 2.8.0 and torchvision 0.23.0. Preparation uses the official Food-101 archive, the ten class names, the seed-42 validation split and a table of reviewed image pairs. Each training protocol records the resulting manifest digest. The historical synthetic benchmark, its multi-label training and its reported metrics are recorded separately.
-
-Every run saves its configuration, per-epoch history, checkpoint and predictions. The nine-run summary and figures derive from these files. Independent verification recomputed accuracy, macro-F1 and confusion matrices from 18 prediction files (36,000 rows), checked all 9,994 image hashes and verified the validation-only selection records. A CPU replay of the selected checkpoint matched all 2,500 saved MPS top-1 predictions and reference labels, and the confusion matrices agreed. The deployment and latency records identify the checkpoint by SHA-256, \texttt{54e55922\ldots db3a1e}.
-
-The web interface is a local server bound to 127.0.0.1 with a token-protected API. It loads the classifier locally and the optional detector on demand, disables classification when the checkpoint is missing, and keeps manual dish selection and calorie lookup available. The interface is a demonstration, not a public service: it has no authentication beyond the local token, no rate limiting and no claim of clinical validity.
-
-The extension includes local annotation validation and box-AP evaluation tools. Review records are bound to the actual image hash and EXIF-corrected dimensions; incomplete reviews and cross-split image or capture-group reuse are rejected. The AP tool uses documented box matching and 101-point interpolation over IoU thresholds 0.50--0.95, not the official COCO evaluator. These tools are evaluation infrastructure: without a fully reviewed real detection dataset, they provide no new empirical score. Real canteen photographs and their usage permission are still unavailable.
-
-The main artifact limits are the absence of a canteen dataset and the absence of a user study. We did not collect photographs in a real canteen, so cross-domain accuracy is unknown. We also did not measure whether users find the top-3 confirmation flow faster or more accurate than manual logging. Both are necessary before any claim of practical dietary benefit.
+\section{Reproducibility}
+The experiment records include the source image and split hashes, label order, frozen encoder and selected head hashes, validation curves, and per-image predictions. The joint classification head was selected using validation scores before either labeled test set or the external cohort was evaluated. The external screen also compared the retained photos against all 9,994 Food-101 source images. The 100-meal historical comparison, the later calibration group and the ten-photo check have separate prediction and scoring records. The project provides local single-dish inference and a mixed-plate workflow for reviewing retrieved gram values and recipe-derived calories.
 
 \section{Conclusion}
-We evaluated a compact food classifier on a reviewed ten-class Food-101 split. Across three seeds, tuning the final projection improved mean test accuracy by 0.36 percentage points over freezing the backbone, and the tested color jitter setting changed the fine-tuned mean by $-0.03$ points. The validation-selected MobileNetV3-Small reaches 91.36\% accuracy and 0.9133 macro-F1 on 2,500 official test images. Its 55.5M Conv/Linear MACs give a mean measured forward time of 4.15\,ms on an Apple M5 Pro GPU.
-
-In the earlier synthetic experiment, multi-label training recovered more dish components than the single-label baseline. Exact-set accuracy remained 0.165 under that synthetic protocol, and evaluation with reviewed canteen regions remains open.
-
-The calorie interface combines a confirmed dish, user-entered mass and energy values from 34 USDA reference records. The interval reflects the selected reference recipes. Testing on canteen photographs with weighed portions would help quantify how recognition, portion and recipe errors affect the estimate in practice.
+The 180-way classifier achieves 89.73\% top-1 accuracy on VIREO and 98.12\% on the ten Food-101 classes. It matches the VIREO specialist on the 210 external photos and returns three candidates in 10.39\,ms per local file. The mixed-plate ensemble's inclusive mass error is 62.74\,g per weighed portion on 69 calibration meals. In the ten-photo demonstration, missed dishes account for the largest mixed-plate error, and an undersized reference serving accounts for the largest single-dish error.
 
 \section*{Acknowledgment}
-The author thanks the course staff for the project framework. Food-101 images were used under the terms of the original dataset release; nutrition values were derived from USDA FoodData Central public-domain records.
+The author thanks the course staff and the publishers of Food-101, VIREO Food-172, DFood-TJ, Nutrition5k, the external dish photographs and the nutrition references.
 
-\IEEEtriggeratref{4}
+\IEEEtriggeratref{12}
 \bibliographystyle{IEEEtran}
 \bibliography{references}
-
 \end{document}

@@ -41,7 +41,8 @@ def main():
         import torchvision
         from importlib.metadata import PackageNotFoundError, version
         from .detection import FoodDetector
-        from .chinese import ChineseFoodClassifier
+        from .vireo_classifier import VireoFoodClassifier
+        from .unified_classifier import MODEL_DIR as UNIFIED_DIR, UnifiedDishClassifier
         from .chinese_plate import ChinesePlateEstimator
         from .named_portion import NamedPortionReference
         from .ingredient_photo_portion import IngredientPhotoPortion
@@ -56,6 +57,7 @@ def main():
         except PackageNotFoundError:
             transformers_version = None
         config = load_config(args.config)
+        chinese = VireoFoodClassifier()
         pretrained = Path(config["model"]["pretrained_weights"])
         menu = chinese_menu_entries()
         plate = ChinesePlateEstimator()
@@ -68,8 +70,12 @@ def main():
                   "classes": config["classes"], "pretrained_weights_exist": pretrained.is_file(),
                   "food_checkpoint_exists": Path("models/food10/best.pt").is_file(),
                   "detector_assets_exist": FoodDetector().available, "transformers": transformers_version,
-                  "chinese_model_assets_exist": ChineseFoodClassifier().available,
-                  "chinese_dish_class_count": len(ChineseFoodClassifier().classes),
+                  "chinese_model_assets_exist": chinese.available,
+                  "chinese_dish_class_count": len(chinese.classes),
+                  "unified_dish_class_count": UnifiedDishClassifier.output_count,
+                  "unified_dish_assets_exist": (chinese.encoder_dir / "model.safetensors").is_file()
+                    and (chinese.encoder_dir / "config.json").is_file()
+                    and all((UNIFIED_DIR / name).is_file() for name in ("head.safetensors", "class_ids.json")),
                   "chinese_nutrition_references": len(menu),
                   "recipe_ingredient_references": len(load_nutrition(RECIPE_INGREDIENTS_PATH)["entries"]),
                   "published_serving_weights": sum("serving" in entry and not entry["serving"].get("method") for entry in menu.values()),

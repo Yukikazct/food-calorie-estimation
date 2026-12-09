@@ -5,67 +5,52 @@
 \usepackage{amsmath,amssymb,amsfonts}
 \usepackage{graphicx}
 \usepackage{booktabs}
-\usepackage{tikz}
-\usetikzlibrary{arrows.meta,positioning}
 \usepackage{url}
-\usepackage{xcolor}
 \usepackage[hidelinks]{hyperref}
 \emergencystretch=1em
-\hypersetup{pdftitle={Lightweight Food Recognition and Portion-Based Calorie Range Estimation via Transfer-Learned MobileNetV3},pdfauthor={Student Author}}
+\hypersetup{pdftitle={Dish Recognition and Portion-Based Energy Estimation from Meal Photographs},pdfauthor={Chentian Zou}}
 
 \begin{document}
 
-\title{Lightweight Food Recognition and Portion-Based\\Calorie Range Estimation via Transfer-Learned MobileNetV3}
+\title{Dish Recognition and Portion-Based Energy\\Estimation from Meal Photographs}
 
-\author{\IEEEauthorblockN{Student Author}
+\author{\IEEEauthorblockN{Chentian Zou}
 \IEEEauthorblockA{Course Project: Neural Networks and Deep Learning\\
-Department of Computer Science\\
-Email: student@example.com}}
+School of Artificial Intelligence, Shandong University\\
+Email: Yukikazct@gmail.com}}
 
 \maketitle
 
 \begin{abstract}
-We study transfer learning for ten Food-101 classes and use the resulting classifier to support portion-based calorie estimation. After removing six reviewed training images with same-source counterparts in validation or test, the fixed dataset contains 5,994 training, 1,500 validation and 2,500 official test images. Across three training seeds, MobileNetV3-Small achieves $90.99\%\pm0.38\%$ test accuracy with a frozen ImageNet backbone, $91.35\%\pm0.22\%$ after fine-tuning the final feature projection, and $91.32\%\pm0.33\%$ with the same fine-tuning and color jitter. Mean test macro-F1 is 0.9097, 0.9134 and 0.9132, respectively. Fine-tuning improved accuracy modestly across the evaluated seeds, while the effect of color jitter varied by seed. The validation-selected model attains $91.36\%$ accuracy and $0.9133$ macro-F1 on the official test set. The network has 1.53M parameters, uses 55.5M Conv/Linear MACs at $224\times224$ and averages 4.15\,ms per forward pass on an Apple M5 Pro GPU. Users confirm a dish and enter its edible mass; the application computes a calorie range from USDA reference values per 100\,g. Per-class recall and diagnostic examples show where the classifier makes confident errors. Performance on actual canteen photographs remains unmeasured.
+Identifying a dish and estimating its serving mass require different information from a food photograph. We evaluate both tasks in a local application. A frozen DINOv2-Base encoder and a single trainable head classify 180 dishes from VIREO Food-172 and ten Food-101 categories. With all 180 outputs available, top-1 accuracy is 89.73\% on 32,762 VIREO photographs and 98.12\% on 2,499 Food-101 photographs. On an external six-dish test of 210 images, the model recognizes 195 correctly, compared with 174 for an externally trained ResNet-50. In a separate three-seed MobileNetV3 control, final-block tuning improves mean ten-class accuracy by 0.36 percentage points. For mixed plates, we recognize several dishes and retrieve reference portions from weighed DFood-TJ meals. The three-seed ensemble has an energy mean absolute error (MAE) of 179.57\,kcal per meal and an inclusive mass error of 62.74\,g per weighed portion on 69 calibration meals. With the processing mode specified in advance, five mixed plates and five single-dish photographs yield an energy MAE of 116.57\,kcal per image. The Western single-dish estimates use standard servings, which account for substantial errors even when the dish name is correct.
 \end{abstract}
 
 \begin{IEEEkeywords}
-food recognition, transfer learning, MobileNetV3, Food-101, calorie estimation, lightweight neural networks
+food recognition, DINOv2, transfer learning, portion estimation, dietary energy
 \end{IEEEkeywords}
 
 \section{Introduction}
-\IEEEPARstart{C}{ampus} canteens present a recurrent dietary-logging problem: a meal contains several dishes, portion sizes vary, and manually looking up energy values is tedious. A photograph is a natural input, but it is an incomplete one. The image can suggest \emph{which} dish is present; it cannot reliably measure \emph{how much} of it is present. Systems that silently convert pixels into calories therefore hide two distinct error sources behind a single number.
+\IEEEPARstart{A}{ photograph} of a hamburger can establish its identity while providing little evidence of its edible mass. Overlooking a dish on a mixed plate removes its entire contribution from the predicted meal energy. Food recognition, portion estimation and conversion from mass to energy therefore require distinct measurements.
 
-This project treats the problem as two coupled but separable components. A convolutional classifier maps an image to a probability distribution over ten dishes and displays the top-3 candidates. The user confirms or corrects the dish, enters the edible mass, and a deterministic lookup returns a calorie interval computed from published per-100\,g energy values. The learned component is evaluated as a classifier; the lookup component is evaluated by source provenance and arithmetic tests. Neither is presented as a measurement of an individual meal.
+Our web application handles two types of input. For a single dish, one classifier ranks Chinese and Western dishes in a common vocabulary and returns three candidates. For dishes with suitable nutrition references, confirming a recipe and its edible mass enables calculation of a calorie interval. For a mixed plate, the system predicts several dish identities, retrieves a reference portion for each from weighed training meals and reports the resulting estimated grams and energy for review.
 
-The classification task itself is not trivial. Many foods share color and texture (fried rice, french fries and gyoza are all beige and oil-textured), plates often contain more than one item, and web-collected benchmark images differ from canteen photographs in lighting, containers and camera angle. At the same time, deployment on a laptop or a small server requires a compact model. We therefore ask a practical question: with a pretrained lightweight backbone and a small ten-class dataset, does fine-tuning more layers help, and does color augmentation help the fine-tuned variant?
-
-We hold the reviewed image split fixed across the nine classification runs. Three conditions are trained for seeds 42, 43 and 44 using identical data, initialization and optimization settings. Selection for deployment uses validation macro-F1 in seed 42, with the selection recorded before scoring that seed's official test set. We report the test scores of all conditions to show how the two controlled comparisons vary across seeds.
-
-The contributions are:
-\begin{itemize}
-\item a reproducible ten-class Food-101 protocol with 5,994/1,500/2,500 training/validation/test images and a documented review of cross-split image duplicates;
-\item a controlled comparison of frozen features, final-block fine-tuning and color augmentation, repeated over three training seeds with test data excluded from all tuning decisions;
-\item an efficiency characterization of the deployed model covering parameters, Conv/Linear MACs and measured latency, with explicit accounting boundaries;
-\item a transparent portion-based calorie pipeline that uses 34 USDA FoodData Central records and returns a reference range rather than a point prediction;
-\item a failure analysis that documents recurring class confusions and high-confidence errors;
-\item an exploratory multi-label probe on synthetic mixed plates from the earlier dataset version.
-\end{itemize}
+We study three questions. First, does fine-tuning a compact classifier improve accuracy under controlled conditions? We compare three MobileNetV3 training policies across three seeds. Second, what accuracy does a common 180-class head retain when every Chinese and Western category competes at inference? We report results by source and compare the head with two specialists on the same photographs. Third, how do missed dishes and assumptions about serving size affect total energy? We evaluate a controlled crop comparison on 100 DFood-TJ meals, report the selected ensemble's calibration results, and analyze a ten-photo demonstration with independent references for each image.
 
 \section{Related Work}
 \subsection{Food Recognition Benchmarks}
-Food-101 introduced 101 food categories with 101,000 images, 750 training and 250 test images per class, collected from a photo-sharing website \cite{bossard2014food}. It remains a standard closed-set benchmark and is the source of the data used here. ChineseFoodNet provides a large Chinese-dish alternative \cite{chen2017chinesefoodnet}, and surveys of food computing describe recognition, retrieval and dietary applications \cite{min2019food}. Benchmark accuracy on 101 classes is not directly comparable to accuracy on a ten-class subset: the chance level, the number of confusable categories and the class prior all differ, so we compare our conditions only with each other.
+Food-101 introduced 101 food categories with 101,000 images, 750 training and 250 test images per class, collected from a photo-sharing website \cite{bossard2014food}. We use ten of these categories. VIREO Food-172 provides the Chinese-dish vocabulary and supervision for our unified model \cite{chen2016vireo}. An external ResNet-50 trained on 114 ChineseFoodNet classes provides a comparison on a shared six-dish test set \cite{chen2017chinesefoodnet,chineseresnet}. Food-computing studies span recognition, retrieval and dietary applications \cite{min2019food}. Because class priors and the number of confusable dishes change with the label vocabulary, we report each model's evaluation vocabulary explicitly.
 
 \subsection{Lightweight Transfer Learning}
-MobileNetV3 was found by architecture search and combines depthwise separable convolutions, inverted residuals, squeeze-and-excitation and hard-swish activations \cite{howard2019searching}. Its small variant is attractive when inference runs on a CPU or an integrated GPU. EfficientNet provides a complementary scaling family \cite{tan2019efficientnet}, and residual networks remain strong generic backbones \cite{he2016deep}. Transfer from ImageNet \cite{deng2009imagenet} is the standard recipe when target data are limited \cite{zhuang2021comprehensive}. A common finding is that fine-tuning more parameters helps when the target domain is sufficiently different and enough labeled data are available; with small target sets, frozen features can be competitive or better. Our experiment is a direct test of that trade-off for a ten-class food problem.
+MobileNetV3 was found by architecture search and combines depthwise separable convolutions, inverted residuals, squeeze-and-excitation and hard-swish activations \cite{howard2019searching}. Its small variant is attractive when inference runs on a CPU or an integrated GPU. EfficientNet provides a complementary scaling family \cite{tan2019efficientnet}, and residual networks remain strong generic backbones \cite{he2016deep}. Transfer from ImageNet \cite{deng2009imagenet} is the standard recipe when target data are limited \cite{zhuang2021comprehensive}. The ten-class experiment measures how much accuracy changes when training the last feature projection in addition to the classifier.
 
 \subsection{Calorie Estimation}
-Im2Calories combined food recognition with volume estimation from a single image \cite{meyers2015im2calories}. Nutrition5k paired overhead RGB-D captures with weighed ingredients and nutrition labels, enabling data-driven mass and energy regression \cite{thames2021nutrition5k}. The ten-class workflow in this paper uses a classifier for dish recognition and takes mass as an explicit user input. Its calorie range describes the variation among documented reference foods.
+Im2Calories combined food recognition with volume estimation from a single image \cite{meyers2015im2calories}. Nutrition5k paired overhead RGB-D captures with weighed ingredients and nutrition labels, enabling data-driven mass and energy regression \cite{thames2021nutrition5k}. DFood-TJ V3 provides portion-level weights and recipe-based nutrition references for Chinese meals \cite{jin2026dfood}. These data allow us to evaluate retrieval-based mass estimates and to quantify the effect of missed dishes on estimated meal energy.
 
-\section{Dataset}
+\section{Data and Evaluation Cohorts}
 \subsection{Source and Class Selection}
-Food-101 contains 101 classes, 750 training images and 250 test images per class \cite{bossard2014food}. We select ten classes that are plausible in a mixed campus canteen and are available in the official release: pizza, hamburger, french fries, hot dog, fried rice, gyoza, sushi, ice cream, waffles and spaghetti bolognese. This subset mixes Western fast food with several Asian staples, but it is not a representative sample of Chinese canteen food; the choice is a course-scale compromise, not a claim of domain coverage.
+The ten Food-101 categories chosen for this project are pizza, hamburger, french fries, hot dog, fried rice, gyoza, sushi, ice cream, waffles and spaghetti bolognese. They include both Western and Asian dishes.
 
-Each class contributes 750 official training images and 250 official test images to the initial subset. We hold out 150 official training images per class for validation and remove six training images identified during the cross-split audit. Pizza and fried rice each retain 599 training images, hot dog and waffles each retain 598, and the other six classes retain 600 each. Table~\ref{tab:split} shows the final counts. The official test membership is preserved, with checkpoint selection and early stopping based on validation.
+Each class contributes 750 official training images and 250 official test images to the initial subset. We hold out 150 official training images per class for validation and remove six training images identified during the cross-split audit. Pizza and fried rice each retain 599 training images, hot dog and waffles each retain 598, and the other six classes retain 600 each. Table~\ref{tab:split} shows the final counts. The nine MobileNet runs preserve official test membership. The union experiment applies a second duplicate screen, described below.
 
 \begin{table}[t]
 \centering
@@ -90,5 +75,32 @@ We stratify validation by class and group byte-identical files by SHA-256 using 
 
 Food-101 provides no capture-group metadata. Unreviewed variants or different views of the same physical meal can therefore remain across splits.
 
-\subsection{Preprocessing}
-All images are EXIF-corrected, converted to RGB, resized with bilinear interpolation so that the shorter side is 256 pixels, and center-cropped to $224\times224$. Normalization uses the ImageNet mean and standard deviation. The same deterministic center crop is applied in training and evaluation. The only augmentation used in this study is color jitter, applied after cropping and before normalization; no random crop, horizontal flip, rotation or mixup is used. This keeps the augmentation comparison clean: conditions B and C differ only in photometric perturbation.
+\subsection{Preprocessing for the MobileNet Control}
+The Food-101 images for this control are EXIF-corrected, converted to RGB, resized with bilinear interpolation so that the shorter side is 256 pixels, and center-cropped to $224\times224$. Normalization uses the ImageNet mean and standard deviation. The same deterministic center crop is applied in training and evaluation. The augmentation condition applies color jitter after cropping and before normalization. The fine-tuning conditions B and C therefore differ only in photometric perturbation.
+
+\subsection{Unified Classification and External Test}
+VIREO Food-172 contains 110,241 labeled photographs in 172 classes. We join the 224-pixel JPEGs from the Paddle research mirror to the published train, validation and test lists by class number and original filename \cite{chen2016vireo,vireomirror,vireosplit}. Gyoza and spaghetti bolognese are shared with Food-101. Merging each pair once leaves 180 unique outputs. Generic fried rice remains distinct from Yangzhou and pineapple fried rice.
+
+We group exact decoded images and screen near duplicates using 64-bit difference hashes and RGB thumbnails. Within VIREO, the distance threshold is three bits and the $16\times16$ thumbnail mean absolute difference is at most 2 on an 8-bit scale. Groups with conflicting labels are discarded. For consistent groups we retain one image with priority test, validation, then train. For comparisons involving Food-101 we also test horizontal flips and a DCT perceptual hash, using a six-bit threshold and mean RGB difference at most 12. This second screen finds five within-source groups and no cross-source match. The resulting VIREO train/validation/test sizes are 62,897/10,742/32,762. The corresponding Food-101 sizes are 5,989/1,500/2,499. These screens address known duplicates and close visual variants. They cannot establish full independence after large crops or viewpoint changes.
+
+We use the publisher's test list of \emph{16 Famous Chinese Dishes} \cite{patzer2024dishes} as an external check. Before inference we fix six compatible dish names in the source and comparison vocabularies, yielding 215 candidates from the 580-file test list. We verify the dish labels against the annotations. Five images match VIREO near duplicates under the normal/flipped hash screen, leaving 210. The same screen finds no matches to the Food-101 subset. These images participate only in final evaluation.
+
+\subsection{Weighed Chinese Meals}
+The portion experiment uses a separate set of 676 DFood-TJ V3 meal photographs with dish identities and portion weights \cite{jin2026dfood}. Table~\ref{tab:dfood_split} gives the study split. A participant appears in only one role. We remove exact pixel duplicates and screen for near-duplicates across participants using EXIF-corrected 64-bit difference hashes with Hamming distance at most five. The training subset supports 87 dish labels and supplies the measured masses for retrieval. Development and calibration guide crop selection. We evaluate the historical two-arm crop comparison on 100 held-out meals.
+
+\begin{table}[t]
+\centering
+\caption{Participant-disjoint splits in the DFood-TJ V3 study.}
+\label{tab:dfood_split}
+\footnotesize
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+Role & Meals & Participants & Weighed portions \\
+\midrule
+Training & 418 & 55 & 1,605 \\
+Development & 89 & 14 & 343 \\
+Calibration & 69 & 10 & 268 \\
+Held out & 100 & 12 & 378 \\
+\bottomrule
+\end{tabular}
+\end{table}

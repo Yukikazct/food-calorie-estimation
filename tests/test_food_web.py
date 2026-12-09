@@ -208,7 +208,10 @@ class FoodWebTests(unittest.TestCase):
             self.assertEqual(info["app"], "food-calorie")
             for path, content_type in (("/", "text/html"), ("/app.js", "text/javascript"), ("/personal-portions.js", "text/javascript"),
                                        ("/weighed-history.js", "text/javascript"), ("/meal-log-backup.js", "text/javascript"),
-                                       ("/app.css", "text/css"), ("/meal-example.jpg", "image/jpeg")):
+                                       ("/app.css", "text/css"), ("/meal-example.jpg", "image/jpeg"),
+                                       ("/mixed-plate", "text/html"), ("/mixed-plate.js", "text/javascript"),
+                                       ("/meal-examples.js", "text/javascript"), ("/meal-example-pizza.png", "image/png"),
+                                       ("/meal-example-mixed.png", "image/png")):
                 with urllib.request.urlopen(url + path) as response:
                     self.assertEqual(response.status, 200)
                     self.assertEqual(response.headers.get_content_type(), content_type)

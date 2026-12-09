@@ -1,0 +1,31 @@
+{
+  "model": "vireo-course-correctness-v2",
+  "checkpoint_sha256": "ba381e6e3df5dc0db492a355c0fb079f8ac37b1a391d9f3f9cbd9bd2ec645e2a",
+  "chinese_sha256": "00e93cfae7b610b1679f2f7bc7d8d93554f9cf215d69df33ae532db10dae3d3a",
+  "calibrators": {
+    "food101": {
+      "coefficients": [
+        1.6974001150372893,
+        0.6300203567145897,
+        -1.5940109383225392,
+        1.259876594519643
+      ],
+      "bias": -4.422588147412059
+    },
+    "chinese": {
+      "coefficients": [
+        -0.8559597414524184,
+        -0.23436842668724986,
+        1.8476093617688687,
+        -1.052746199797871
+      ],
+      "bias": 1.127008899713524
+    }
+  },
+  "minimum_margin": 0.05,
+  "shared_classes": {
+    "vireo_128": "gyoza",
+    "vireo_169": "spaghetti_bolognese"
+  },
+  "minimum_correctness": 0.5
+}

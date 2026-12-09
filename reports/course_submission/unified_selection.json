@@ -1,0 +1,25 @@
+{
+  "course_weight": 2.0,
+  "epoch": 58,
+  "balanced_top1": 0.9297765779184509,
+  "domains": {
+    "food101": {
+      "n": 1500,
+      "top1_correct": 1440,
+      "top3_correct": 1480,
+      "top1": 0.96,
+      "top3": 0.9866666666666667
+    },
+    "vireo": {
+      "n": 10742,
+      "top1_correct": 9663,
+      "top3_correct": 10412,
+      "top1": 0.8995531558369019,
+      "top3": 0.9692794637870042
+    }
+  },
+  "head_sha256": "3ddfd6346f88f220e24a7a6d94df123c268743243c80d601f6fcab9b19d8289b",
+  "protocol_sha256": "5ff4c0d60f87cd2e92502a35267800439125ce75aa44da25baee7621f92df99e",
+  "class_ids_sha256": "257e0e95bbe6626a7683a9b98a93e19947a9a1b4aa813a0b6d7d42d962e328f9",
+  "validation_sha256": "bf7db3fb4822886b8ea84ee149d5f48dc32c775b9649c7badaca35861e70ced1"
+}

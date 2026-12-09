@@ -1,0 +1,40 @@
+{
+  "architecture": "frozen DINOv2-Base, 768-dimensional L2-normalized CLS, one linear 180-way head",
+  "encoder_sha256": "d73036b56966966d07975d696bde331762f37297e2f095de8cea0040c3aa0841",
+  "preprocessing_sha256": "7ec111702912cdc883c175cec63b63b9516cff527e8d0b6329e2eec7d5777719",
+  "vireo_feature_protocol_sha256": "cf25e5f1dd30b18b6ae23afbb35428e191965cf2d8b8aaa176302c8c9cc9fe80",
+  "course_feature_protocol_sha256": "65994dfa876840ec3e6806865a0ab91889e9e4e94ee711de1b452c66714c7d2a",
+  "vireo_selected_rows_sha256": "55634db482ac3a7e666ab2a82ffc906d790fcd19be0e3cd3a3c0ed6ad5acf66d",
+  "course_manifest_sha256": "595375ff24afa3ae01eb4252a26b57156d6986aacda333f614fbf5785a0934fa",
+  "class_ids_sha256": "257e0e95bbe6626a7683a9b98a93e19947a9a1b4aa813a0b6d7d42d962e328f9",
+  "source_aliases": {
+    "gyoza": "vireo_128",
+    "spaghetti_bolognese": "vireo_169"
+  },
+  "audit_exclusions_sha256": "175770fd29c5619fadb41cb715843d9df89e4ab27543660f2541bfb539bba10a",
+  "audit_protocol_sha256": "5077dfad899899a80b830ac7c93d8582afe356cc47d12287ab4833a78c7dda9a",
+  "kept_indices_sha256": "e4d5baa2408fdf57ba5fc886dfc7308ea7d4721e3993767b361a9db082292fb9",
+  "counts": {
+    "food101": {
+      "train": 5989,
+      "val": 1500,
+      "test": 2499
+    },
+    "vireo": {
+      "train": 62897,
+      "val": 10742,
+      "test": 32762
+    }
+  },
+  "selection": "Highest unweighted mean of VIREO and Food-101 validation top-1; earliest epoch on tie, then lower course-example loss weight. One test evaluation of the locked head.",
+  "course_weights": [
+    1.0,
+    2.0
+  ],
+  "seed": 1209180,
+  "epochs": 60,
+  "optimizer": "AdamW(lr=0.002, weight_decay=0.01); weighted cross-entropy; shuffled batches of 256",
+  "training_script_sha256": "5e04117372622d8b984d842494c715a9ec11be82bec0c86b911899d94c64d6fa",
+  "gpu": "NVIDIA GeForce RTX 4060 Laptop GPU",
+  "torch": "2.8.0+cu126"
+}

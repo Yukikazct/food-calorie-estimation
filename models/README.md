@@ -8,6 +8,10 @@
 
 ## 中餐与重量扩展
 
+网页的中西餐单菜模型从 `dinov2-base/` 加载骨干，从 `unified-dishes/` 加载 `head.safetensors` 与 `class_ids.json`，两项部署文件取自本机选中的 180 类训练结果。分类头 SHA-256 为 `3ddfd6346f88f220e24a7a6d94df123c268743243c80d601f6fcab9b19d8289b`。缺少统一模型时，具备相应权重的安装仍可使用课程十类和 `vireofood172/head.safetensors`。这两套单菜权重与 DFood-TJ 混盘模型各自独立。[选中权重与训练目录](../reports/course_submission/unified_selection.json) · [评估](../docs/VIREO中餐172类识别实验.md)
+
+新克隆可从 [DINOv2-Base 固定版本](https://huggingface.co/facebook/dinov2-base/tree/f9e44c814b77203eaa57a6bdbbd535f21ede1415) 下载 `config.json` 和 `model.safetensors`，放进 `models/dinov2-base/`。骨干约 346 MB，运行时检查 SHA-256。仓库附带 180 类和 172 类小型分类头，启动 180 类单菜识别所需的本地骨干准备好后即可运行。三种子混盘还需按复跑文档准备本地数据、CUDA 环境与实验权重。[混盘复跑说明](../docs/中餐三种子识别融合与估重复核.md)
+
 `dpf-nutrition/` 和 `depth-anything-v2-small/` 供 DPF-Nutrition 整餐估重使用。准备脚本固定网络结构、365 MB 回归权重和相对深度模型的版本，首次推理再次校验 SHA-256。DPF 权重许可为 CC BY-NC 4.0，商用需另行授权。[公开权重](https://huggingface.co/T0MYYY/dpf-nutrition/tree/05850dd44c18c12e2af4bfd7ff17e570164ea098) · [实测范围](../docs/现成估重模型实测.md)
 
 `chinese-food-resnet50/`保存固定版本的公开ChineseFoodNet 114类权重，使用`scripts/download_chinese_food_model.py`重建；该模型不是本项目重新训练，来源与哈希见`docs/中餐模型来源.md`。

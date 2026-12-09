@@ -10,6 +10,22 @@
   </div>
 </header>
 <main>
+<section class="analysis-modes" aria-label="分析模式">
+  <div class="mode-switch" role="group" aria-label="分析模式">
+    <button id="modeIdentify" type="button" aria-pressed="true">菜品识别</button>
+    <button id="modeMixed" type="button" aria-pressed="false">中餐混盘估重</button>
+  </div>
+  <div class="mode-scope" id="identifyScope">
+    <label for="recognitionProfile">识别范围</label>
+    <select id="recognitionProfile">
+      <option value="auto" selected>自动识别 · 中餐与课程十类</option>
+      <option value="chinese">常见中餐</option>
+      <option value="food101">课程十类 · Food-101</option>
+      <option value="open_food">开放菜品 · 本机模型</option>
+    </select>
+  </div>
+  <p id="analysisModeHelp" class="mode-help">选择与照片相符的识别范围，再核对候选菜名和食用份量。</p>
+</section>
 <div class="grid"><section class="card" id="photoPanel" aria-labelledby="photoTitle">
 <div class="photo-heading">
   <h2 id="photoTitle">餐盘照片</h2>
@@ -19,13 +35,14 @@
   </div>
 </div>
 <div id="photoDropZone" class="preview">
-  <div id="imageStage" hidden><img id="preview" alt="所选餐盘"><svg id="regionCanvas" viewBox="0 0 1000 1000" preserveAspectRatio="none" tabindex="0" role="img" aria-label="查看食物区域，或依次点击圈出一种食物的可见部分" aria-describedby="regionHelp"></svg><div id="regionPins" role="group" aria-label="核对照片上的菜品" hidden></div></div>
+  <div id="imageStage" hidden><img id="preview" alt="所选餐盘"><svg id="regionCanvas" hidden viewBox="0 0 1000 1000" preserveAspectRatio="none" tabindex="0" role="img" aria-label="查看食物区域，或依次点击圈出一种食物的可见部分" aria-describedby="regionHelp"></svg><div id="regionPins" role="group" aria-label="核对照片上的菜品" hidden></div></div>
   <figure id="placeholder">
     <p class="drop-hint">把餐盘照片拖到这里</p>
     <figcaption>
-      <img src="/meal-example.jpg" alt="麻婆豆腐示例">
-      <button type="button" id="useExample">试用示例照片</button>
-      <small><a href="https://commons.wikimedia.org/wiki/File:Billyfoodmabodofu3.jpg">Archon6812</a> · <a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a></small>
+      <img id="examplePreview" src="/meal-example.jpg" alt="麻婆豆腐示例">
+      <div class="example-actions"><button type="button" id="useExample">试用示例照片</button>
+      <button type="button" class="secondary" id="otherExample" hidden>试用披萨示例</button></div>
+      <small id="exampleCredit"><a href="https://commons.wikimedia.org/wiki/File:Billyfoodmabodofu3.jpg">Archon6812</a> · <a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a></small>
     </figcaption>
   </figure>
 </div>
@@ -38,11 +55,10 @@
   </div>
 </div>
 <a id="downloadResizedPhoto" class="muted" hidden download>下载识别所用的缩小图</a>
-<details class="recognition-settings">
+<details id="recognitionSettings" class="recognition-settings">
   <summary>识别设置</summary>
   <div class="settings">
-  <div><label for="recognitionProfile">菜品范围</label><select id="recognitionProfile"><option value="chinese">常见中餐 · 专用模型</option><option value="food101">原 Food-101 十类</option><option value="open_food">开放菜品 · 本机模型</option></select></div>
-  <div><label for="mode">识别方式</label><select id="mode"><option value="multi">自动查找多种菜品 / 相互遮挡</option><option value="single">一种菜品 · 整图识别</option></select></div>
+  <div><label for="mode">识别方式</label><select id="mode"><option value="single">一种菜品 · 整图识别</option><option value="multi">多种菜品 · 区域检测</option></select></div>
   <div id="openDetectorChoice" hidden>
     <label for="openDetector">多菜识别模型</label>
     <select id="openDetector"><option value="open">开放菜名识别</option><option value="fpb_portions">FPB 菜单与逐菜融合估重 · 138 类</option></select>
@@ -64,7 +80,7 @@
 </dialog>
 <button id="cancelRequest" class="secondary" hidden>取消等待</button>
 <div id="photoResults" hidden>
-  <div id="singlePrediction" hidden>
+  <div id="singlePrediction">
     <h3 id="singlePredictionHeading">可能的菜品</h3>
     <ol id="predictions"></ol>
     <p id="predictionNote" class="muted" role="status">识别完成后，请选择照片中实际的菜品。</p>
@@ -91,7 +107,7 @@
 <button id="regionBagMissing" type="button" class="secondary" hidden>手动补一道漏菜</button>
 <details id="regionBagEvidence" hidden><summary>识别表现与份量来源</summary><p id="regionBagValidation"></p><a href="https://doi.org/10.57760/sciencedb.28012">DFood-TJ 菜单与实称记录</a></details>
 </section>
-  <div id="multiControls">
+  <div id="multiControls" hidden>
     <p id="detectionProgress" role="status" aria-live="polite"></p>
     <button id="detectFoods" class="secondary" disabled>自动识别多种食物</button>
     <div id="redetectConfirm" class="warning" hidden>
@@ -153,14 +169,14 @@
 </details></section>
 <section class="card" id="portionPanel" aria-labelledby="portionTitle">
 <div class="portion-heading"><h2 id="portionTitle">本餐清单</h2><span id="mealItemCount">0 道菜</span></div>
-<div id="singleForm" hidden><label for="food">菜名</label><select id="food"><option value="">请选择菜品</option></select>
+<div id="singleForm"><label for="food">菜名</label><select id="food"><option value="">请选择菜品</option></select>
 <div id="singleMenu" class="item-extras"></div>
 <label for="grams">食用量（克）</label><input id="grams" type="number" min="0" max="5000" step="any" inputmode="decimal" placeholder="填写实际吃下的克数">
 <div class="actions"><button id="estimate">确认并计算热量</button></div>
 <p id="result" class="result" aria-live="polite"></p><p id="note" class="muted"></p><div id="sources"></div>
 <button id="saveSingleMeal" class="secondary" disabled hidden>保存这一餐</button>
 <div class="item-extras"><div id="singlePersonal"></div></div></div>
-<div id="multiForm">
+<div id="multiForm" hidden>
 <div id="mealItems"></div>
 <div id="mealEmpty"><strong>还没有菜品</strong><p>拍下餐盘，或手动记下吃了什么。</p></div>
 <div class="meal-add-row">
@@ -235,6 +251,27 @@
 <button type="button" id="mealLogEditCancel" class="secondary">取消修改</button></div>
 </form>
 <ol id="mealLogList" class="meal-log-list"></ol></details>
+</section>
+<section class="card mixed-results" id="mixedPanel" aria-labelledby="mixedHeading" hidden>
+  <div class="mixed-heading"><h2 id="mixedHeading">逐菜估算</h2><span id="mixedCount" aria-live="polite"></span></div>
+  <div id="mixedEmpty"><strong>等待餐盘照片</strong><p>上传一张中餐混盘照片，查看各道菜的估计份量和热量。</p></div>
+  <p id="mixedStatus" role="status" aria-live="polite" hidden></p>
+  <button id="mixedToSingle" type="button" hidden>用这张照片识别单菜</button>
+  <div id="mixedResult" hidden>
+    <dl class="mixed-summary" id="mixedTotals" hidden>
+      <div><dt>所选菜品估计总重</dt><dd><span id="mixedWeight"></span><small>克</small></dd></div>
+      <div><dt>所选菜品估计热量</dt><dd><span id="mixedEnergy"></span><small>千卡</small></dd></div>
+      <div id="mixedRange" class="mixed-range" hidden><dt>参考范围</dt><dd><span id="mixedEnergyRange"></span><small>千卡</small></dd></div>
+    </dl>
+    <p id="mixedRangeNote" hidden>每道已选菜品取 9 位参考者同菜实称克数的最低值和最高值，按菜谱换算后分别相加。</p>
+    <p id="mixedSelectionHint">请勾选照片中能确认的菜品，查看所选菜品的合计。</p>
+    <table class="mixed-table" aria-label="逐菜重量与热量估计">
+      <thead><tr><th scope="col">候选菜品</th><th scope="col">估计份量</th><th scope="col">估计热量</th></tr></thead>
+      <tbody id="mixedRows"></tbody>
+    </table>
+    <p class="mixed-source">份量取自相似餐照中同菜的称重记录。热量依据<a href="https://doi.org/10.57760/sciencedb.28012" target="_blank" rel="noopener noreferrer">DFood-TJ 菜谱</a>换算。</p>
+  </div>
+  <button id="runMixed" type="button" class="secondary" hidden>重新估算</button>
 </section></div>
 <details id="annotationForm" class="card"><summary>标注工具</summary>
 <p class="muted">记录仅在本机校验与下载。热量确认不会自动变成检测真值；只有核对全部可见目标、逐区域审核并完成全图声明，才能导出为已审核记录。原图需另行保留。</p>
@@ -262,4 +299,4 @@
 </section>
 </details>
 <p id="message" role="status" aria-live="polite"></p><p class="muted calculation-note">照片估重可用秤上的克数修正。热量按已确认的食用量和所选营养条目计算。</p>
-</main><script src="/personal-portions.js"></script><script src="/weighed-history.js"></script><script src="/package-labels.js"></script><script src="/recipe-builder.js"></script><script src="/piece-weights.js"></script><script src="/plate-total.js"></script><script src="/plate-leftovers.js"></script><script src="/meal-timing.js"></script><script src="/meal-log-backup.js"></script><script src="/app.js"></script></body></html>
+</main><script src="/personal-portions.js"></script><script src="/weighed-history.js"></script><script src="/package-labels.js"></script><script src="/recipe-builder.js"></script><script src="/piece-weights.js"></script><script src="/plate-total.js"></script><script src="/plate-leftovers.js"></script><script src="/meal-timing.js"></script><script src="/meal-log-backup.js"></script><script src="/meal-examples.js"></script><script src="/mixed-plate.js"></script><script src="/app.js"></script></body></html>

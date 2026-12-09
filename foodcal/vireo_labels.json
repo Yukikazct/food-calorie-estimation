@@ -1,0 +1,862 @@
+{
+  "1": {
+    "name_en": "Braised_Pork",
+    "name_zh": "红烧肉",
+    "legacy_class": "chinese_077"
+  },
+  "2": {
+    "name_en": "Sauteed_Spicy_Pork",
+    "name_zh": "回锅肉",
+    "legacy_class": "chinese_084"
+  },
+  "3": {
+    "name_en": "Cripsy_sweet_&_sour_pork_slices",
+    "name_zh": "酥脆糖醋肉片",
+    "legacy_class": "chinese_088"
+  },
+  "4": {
+    "name_en": "Steamed_pork_with_rice_powder",
+    "name_zh": "粉蒸肉",
+    "legacy_class": "chinese_057"
+  },
+  "5": {
+    "name_en": "Pork_with_salted_vegetable",
+    "name_zh": "咸菜烧肉",
+    "legacy_class": "chinese_083"
+  },
+  "6": {
+    "name_en": "Shredded_Pork_with_pepper",
+    "name_zh": "辣椒炒肉丝",
+    "legacy_class": null
+  },
+  "7": {
+    "name_en": "Yu-Shiang_Shredded_Pork",
+    "name_zh": "鱼香肉丝",
+    "legacy_class": "chinese_097"
+  },
+  "8": {
+    "name_en": "Sauteed_Sliced_Pork-_Eggs_and_Black_Fungus",
+    "name_zh": "木须肉",
+    "legacy_class": "chinese_099"
+  },
+  "9": {
+    "name_en": "Braised_Spare_Ribs_in_Brown_Sauce",
+    "name_zh": "红烧排骨",
+    "legacy_class": null
+  },
+  "10": {
+    "name_en": "Fried_Sweet_and_Sour_Tenderloin",
+    "name_zh": "糖醋里脊",
+    "legacy_class": "chinese_087"
+  },
+  "11": {
+    "name_en": "Sauteed_Vermicelli_with_Spicy_Minced_Pork",
+    "name_zh": "蚂蚁上树",
+    "legacy_class": "chinese_101"
+  },
+  "12": {
+    "name_en": "Sauteed_pork_with_mushrooms",
+    "name_zh": "蘑菇炒肉",
+    "legacy_class": null
+  },
+  "13": {
+    "name_en": "Braised_pork_leg",
+    "name_zh": "红烧猪腿",
+    "legacy_class": null
+  },
+  "14": {
+    "name_en": "Pork_with_Garlic_Sauce",
+    "name_zh": "蒜泥白肉",
+    "legacy_class": null
+  },
+  "15": {
+    "name_en": "Fried_pork",
+    "name_zh": "炸猪肉",
+    "legacy_class": null
+  },
+  "16": {
+    "name_en": "Boiled_sliced_pork_in_hot_chili_sauce",
+    "name_zh": "水煮肉片",
+    "legacy_class": null
+  },
+  "17": {
+    "name_en": "Deep_Fried_lotus_root",
+    "name_zh": "炸藕片",
+    "legacy_class": "chinese_027"
+  },
+  "18": {
+    "name_en": "Sauteed_Shredded_Pork_in_Sweet_Bean_Sauce",
+    "name_zh": "京酱肉丝",
+    "legacy_class": "chinese_092"
+  },
+  "19": {
+    "name_en": "Sauteed_Shredded_Pork_with_skin_of_tofu",
+    "name_zh": "豆皮炒肉丝",
+    "legacy_class": null
+  },
+  "20": {
+    "name_en": "Roast_chicken",
+    "name_zh": "烤鸡",
+    "legacy_class": null
+  },
+  "21": {
+    "name_en": "Sauteed_Diced_Chicken_with_Chili_and_Pepper",
+    "name_zh": "辣子鸡丁",
+    "legacy_class": null
+  },
+  "22": {
+    "name_en": "Sweet_and_sour_garlic",
+    "name_zh": "糖醋蒜",
+    "legacy_class": null
+  },
+  "23": {
+    "name_en": "Kung_Pao_Chicken",
+    "name_zh": "宫保鸡丁",
+    "legacy_class": "chinese_071"
+  },
+  "24": {
+    "name_en": "Chicken_Feet_with_Pickled_Peppers",
+    "name_zh": "泡椒凤爪",
+    "legacy_class": "chinese_061"
+  },
+  "25": {
+    "name_en": "Saute_Spicy_Chicken",
+    "name_zh": "辣炒鸡",
+    "legacy_class": "chinese_066"
+  },
+  "26": {
+    "name_en": "Roast_chicken_wings",
+    "name_zh": "烤鸡翅",
+    "legacy_class": null
+  },
+  "27": {
+    "name_en": "boiled_sliced_chicken",
+    "name_zh": "白切鸡",
+    "legacy_class": "chinese_065"
+  },
+  "28": {
+    "name_en": "Stewed_chicken_with_mushroom",
+    "name_zh": "小鸡炖蘑菇",
+    "legacy_class": null
+  },
+  "29": {
+    "name_en": "deep_fried_chicken_wings",
+    "name_zh": "炸鸡翅",
+    "legacy_class": null
+  },
+  "30": {
+    "name_en": "Steamed_Chicken_with_Chili_Sauce",
+    "name_zh": "辣汁蒸鸡",
+    "legacy_class": "chinese_063"
+  },
+  "31": {
+    "name_en": "Shredded_chicken",
+    "name_zh": "手撕鸡",
+    "legacy_class": "chinese_073"
+  },
+  "32": {
+    "name_en": "Stewed_Chicken_with_Three_Cups_Sauce",
+    "name_zh": "三杯鸡",
+    "legacy_class": "chinese_072"
+  },
+  "33": {
+    "name_en": "fried_chicken_drumsticks",
+    "name_zh": "炸鸡腿",
+    "legacy_class": "chinese_074"
+  },
+  "34": {
+    "name_en": "grilled_fish",
+    "name_zh": "烤鱼",
+    "legacy_class": "chinese_107"
+  },
+  "35": {
+    "name_en": "Fish_Filets_in_Hot_Chili_Oil",
+    "name_zh": "水煮鱼片",
+    "legacy_class": "chinese_112"
+  },
+  "36": {
+    "name_en": "sweet_and_sour_fish",
+    "name_zh": "糖醋鱼",
+    "legacy_class": "chinese_108"
+  },
+  "37": {
+    "name_en": "Boiled_Fish_with_Pickled_Cabbage_and_Chili",
+    "name_zh": "酸菜鱼",
+    "legacy_class": "chinese_106"
+  },
+  "38": {
+    "name_en": "Steamed_Fish_Head_with_Diced_Hot_Red_Peppers",
+    "name_zh": "剁椒鱼头",
+    "legacy_class": "chinese_111"
+  },
+  "39": {
+    "name_en": "Steamed_fish",
+    "name_zh": "清蒸鱼",
+    "legacy_class": null
+  },
+  "40": {
+    "name_en": "Fried_and_stewed_hairtail_in_soy_sauce",
+    "name_zh": "红烧带鱼",
+    "legacy_class": "chinese_110"
+  },
+  "41": {
+    "name_en": "steamed_egg_custard",
+    "name_zh": "蒸蛋羹",
+    "legacy_class": "chinese_053"
+  },
+  "42": {
+    "name_en": "Poached_egg",
+    "name_zh": "荷包蛋",
+    "legacy_class": null
+  },
+  "43": {
+    "name_en": "Tea_eggs",
+    "name_zh": "茶叶蛋",
+    "legacy_class": null
+  },
+  "44": {
+    "name_en": "Scrambled_egg_with_tomato",
+    "name_zh": "西红柿炒鸡蛋",
+    "legacy_class": "chinese_050"
+  },
+  "45": {
+    "name_en": "Scrambled_Egg_with_Leek",
+    "name_zh": "韭菜炒鸡蛋",
+    "legacy_class": "chinese_051"
+  },
+  "46": {
+    "name_en": "Scrambled_Egg_with_green_pepper",
+    "name_zh": "青椒炒鸡蛋",
+    "legacy_class": null
+  },
+  "47": {
+    "name_en": "Fried_egg_a",
+    "name_zh": "金钱蛋",
+    "legacy_class": null
+  },
+  "48": {
+    "name_en": "Shredded_preserved_egg",
+    "name_zh": "凉拌皮蛋",
+    "legacy_class": null
+  },
+  "49": {
+    "name_en": "Scrambled_Egg_with_loofah",
+    "name_zh": "丝瓜炒鸡蛋",
+    "legacy_class": null
+  },
+  "50": {
+    "name_en": "Sweet_and_sour_spareribs",
+    "name_zh": "糖醋排骨",
+    "legacy_class": "chinese_058"
+  },
+  "51": {
+    "name_en": "Stired_Mushrooms_&_vegetables",
+    "name_zh": "菌菇炒青菜",
+    "legacy_class": null
+  },
+  "52": {
+    "name_en": "Spare_ribs_with_garlic",
+    "name_zh": "蒜香排骨",
+    "legacy_class": null
+  },
+  "53": {
+    "name_en": "Spicy_shrump",
+    "name_zh": "香辣虾",
+    "legacy_class": null
+  },
+  "54": {
+    "name_en": "Deep_fried_shrump_",
+    "name_zh": "炸虾",
+    "legacy_class": null
+  },
+  "55": {
+    "name_en": "Braised_beef_with_brown_sauce",
+    "name_zh": "红烧牛肉",
+    "legacy_class": "chinese_078"
+  },
+  "56": {
+    "name_en": "Beef_curry",
+    "name_zh": "咖喱牛肉",
+    "legacy_class": null
+  },
+  "57": {
+    "name_en": "Braised_Beef_with_Potatoes",
+    "name_zh": "土豆烧牛肉",
+    "legacy_class": null
+  },
+  "58": {
+    "name_en": "Millet_congee",
+    "name_zh": "小米粥",
+    "legacy_class": null
+  },
+  "59": {
+    "name_en": "Beef_noodles",
+    "name_zh": "牛肉面",
+    "legacy_class": null
+  },
+  "60": {
+    "name_en": "Beefsteak",
+    "name_zh": "牛排",
+    "legacy_class": null
+  },
+  "61": {
+    "name_en": "Beef_Kebabs",
+    "name_zh": "烤牛肉串",
+    "legacy_class": null
+  },
+  "62": {
+    "name_en": "Fried_Lamb_with_Cumin",
+    "name_zh": "孜然羊肉",
+    "legacy_class": "chinese_102"
+  },
+  "63": {
+    "name_en": "Mapo_Tofu",
+    "name_zh": "麻婆豆腐",
+    "legacy_class": "chinese_000"
+  },
+  "64": {
+    "name_en": "Braised_Tofu",
+    "name_zh": "红烧豆腐",
+    "legacy_class": null
+  },
+  "65": {
+    "name_en": "Tofu_with_Preserved_Eggs",
+    "name_zh": "皮蛋豆腐",
+    "legacy_class": null
+  },
+  "66": {
+    "name_en": "Braised_eggplant_with_minced_pork",
+    "name_zh": "肉末烧茄子",
+    "legacy_class": null
+  },
+  "67": {
+    "name_en": "Fried_Potato-_Green_Pepper_&_Eggplant",
+    "name_zh": "地三鲜",
+    "legacy_class": "chinese_009"
+  },
+  "68": {
+    "name_en": "Fried_beans_with_eggplant",
+    "name_zh": "茄子炒豆角",
+    "legacy_class": null
+  },
+  "69": {
+    "name_en": "Mashed_Potato",
+    "name_zh": "土豆泥",
+    "legacy_class": null
+  },
+  "70": {
+    "name_en": "Hot_and_sour_potato_silk",
+    "name_zh": "酸辣土豆丝",
+    "legacy_class": null
+  },
+  "71": {
+    "name_en": "Shredded_cabbage",
+    "name_zh": "卷心菜丝",
+    "legacy_class": "chinese_017"
+  },
+  "72": {
+    "name_en": "Fried_beans",
+    "name_zh": "炒豆角",
+    "legacy_class": "chinese_037"
+  },
+  "73": {
+    "name_en": "Fried_green_peppers",
+    "name_zh": "炒青椒",
+    "legacy_class": null
+  },
+  "74": {
+    "name_en": "Sauteed_Lettuce_in_Oyster_Sauce",
+    "name_zh": "蚝油生菜",
+    "legacy_class": "chinese_018"
+  },
+  "75": {
+    "name_en": "Stir-fried_Spinach",
+    "name_zh": "炒菠菜",
+    "legacy_class": "chinese_022"
+  },
+  "76": {
+    "name_en": "Stir-fried_lotus_root",
+    "name_zh": "炒藕片",
+    "legacy_class": null
+  },
+  "77": {
+    "name_en": "Marinated_cold_cucumber",
+    "name_zh": "凉拌黄瓜",
+    "legacy_class": "chinese_032"
+  },
+  "78": {
+    "name_en": "Sauteed_Snow_Peas_with_sausage",
+    "name_zh": "香肠炒荷兰豆",
+    "legacy_class": null
+  },
+  "79": {
+    "name_en": "Yuba_salad",
+    "name_zh": "凉拌腐竹",
+    "legacy_class": "chinese_042"
+  },
+  "80": {
+    "name_en": "Griddle_Cooked_cauliflower",
+    "name_zh": "干锅花菜",
+    "legacy_class": null
+  },
+  "81": {
+    "name_en": "Stir-fried_pork_slices_of_lettuce",
+    "name_zh": "莴笋炒肉片",
+    "legacy_class": null
+  },
+  "82": {
+    "name_en": "Black_fungus_salad",
+    "name_zh": "凉拌木耳",
+    "legacy_class": null
+  },
+  "83": {
+    "name_en": "Griddle_Cooked_Tea_Tree_Mushrooms",
+    "name_zh": "干锅茶树菇",
+    "legacy_class": null
+  },
+  "84": {
+    "name_en": "Deep-Fried_Fermented_Tofu",
+    "name_zh": "炸臭豆腐",
+    "legacy_class": null
+  },
+  "85": {
+    "name_en": "Steamed_Scallops_with_Vermicelli",
+    "name_zh": "粉丝蒸扇贝",
+    "legacy_class": null
+  },
+  "86": {
+    "name_en": "Steamed_Dazha_Crabs",
+    "name_zh": "清蒸大闸蟹",
+    "legacy_class": null
+  },
+  "87": {
+    "name_en": "Spicy_clams",
+    "name_zh": "辣炒蛤蜊",
+    "legacy_class": null
+  },
+  "88": {
+    "name_en": "Sauteed_squid_tentacles",
+    "name_zh": "炒鱿鱼须",
+    "legacy_class": null
+  },
+  "89": {
+    "name_en": "Seaweed_and_Egg_Soup",
+    "name_zh": "紫菜蛋花汤",
+    "legacy_class": null
+  },
+  "90": {
+    "name_en": "Sweet_mung_bean_soup",
+    "name_zh": "绿豆甜汤",
+    "legacy_class": null
+  },
+  "91": {
+    "name_en": "Rice_with_Stewed_Pork",
+    "name_zh": "卤肉饭",
+    "legacy_class": null
+  },
+  "92": {
+    "name_en": "Stir-Fried_Beef_Tripe_Slices_with_Chili",
+    "name_zh": "辣炒牛肚丝",
+    "legacy_class": null
+  },
+  "93": {
+    "name_en": "Sauteed_Sour_Beans_with_Minced_Pork",
+    "name_zh": "酸豆角炒肉末",
+    "legacy_class": null
+  },
+  "94": {
+    "name_en": "Sauteed_Sweet_Corn_with_Pine_Nuts",
+    "name_zh": "松仁玉米",
+    "legacy_class": "chinese_044"
+  },
+  "95": {
+    "name_en": "Pickles-shredded_pork_&_vermicelli",
+    "name_zh": "酸菜肉丝粉条",
+    "legacy_class": null
+  },
+  "96": {
+    "name_en": "Scrambled_egg_with_Okra",
+    "name_zh": "秋葵炒鸡蛋",
+    "legacy_class": null
+  },
+  "97": {
+    "name_en": "Sauteed_shredded_Pork_with_Dried_Tofu_Slices",
+    "name_zh": "香干炒肉丝",
+    "legacy_class": null
+  },
+  "98": {
+    "name_en": "Sauteed_Preserved_Pork_with_garlic_sprout",
+    "name_zh": "蒜苗炒腊肉",
+    "legacy_class": null
+  },
+  "99": {
+    "name_en": "Sauteed_Shrimps_with_Celery",
+    "name_zh": "西芹炒虾仁",
+    "legacy_class": null
+  },
+  "100": {
+    "name_en": "Fried_egg_b",
+    "name_zh": "煎蛋饼",
+    "legacy_class": null
+  },
+  "101": {
+    "name_en": "Noodles_with_Wonton",
+    "name_zh": "云吞面",
+    "legacy_class": null
+  },
+  "102": {
+    "name_en": "Hot_and_Sour_Fern_Root_Noodles",
+    "name_zh": "酸辣蕨根粉",
+    "legacy_class": null
+  },
+  "103": {
+    "name_en": "Sour_cabbage",
+    "name_zh": "酸白菜",
+    "legacy_class": "chinese_015"
+  },
+  "104": {
+    "name_en": "Braised_Intestines_in_Brown_Sauce",
+    "name_zh": "红烧肥肠",
+    "legacy_class": null
+  },
+  "105": {
+    "name_en": "Chinese_Yam_in_Hot_Toffee",
+    "name_zh": "拔丝山药",
+    "legacy_class": "chinese_035"
+  },
+  "106": {
+    "name_en": "Barbecued_pork_with_rice",
+    "name_zh": "叉烧饭",
+    "legacy_class": null
+  },
+  "107": {
+    "name_en": "Braised_Sea_Cucumber_with_Scallion",
+    "name_zh": "葱烧海参",
+    "legacy_class": null
+  },
+  "108": {
+    "name_en": "Four-Joy_Meatballs",
+    "name_zh": "四喜丸子",
+    "legacy_class": null
+  },
+  "109": {
+    "name_en": "Griddle_cooked_duck_head",
+    "name_zh": "干锅鸭头",
+    "legacy_class": null
+  },
+  "110": {
+    "name_en": "Yam_with_Blueberry_sauce",
+    "name_zh": "蓝莓山药",
+    "legacy_class": null
+  },
+  "111": {
+    "name_en": "Qishan_Noodles",
+    "name_zh": "岐山臊子面",
+    "legacy_class": null
+  },
+  "112": {
+    "name_en": "Giddle_cooked_bullfrog",
+    "name_zh": "干锅牛蛙",
+    "legacy_class": null
+  },
+  "113": {
+    "name_en": "Salt_Green_Tender",
+    "name_zh": "盐水菜心",
+    "legacy_class": null
+  },
+  "114": {
+    "name_en": "Cold_green_soyabean_",
+    "name_zh": "凉拌毛豆",
+    "legacy_class": null
+  },
+  "115": {
+    "name_en": "Steamed_Baby_Cabbage_with_galic_&_vermicelli",
+    "name_zh": "蒜蓉粉丝蒸娃娃菜",
+    "legacy_class": null
+  },
+  "116": {
+    "name_en": "Beef_Seasoned_with_Soy_Sauce",
+    "name_zh": "酱牛肉",
+    "legacy_class": "chinese_079"
+  },
+  "117": {
+    "name_en": "Deep_fried_Spring_Rolls",
+    "name_zh": "炸春卷",
+    "legacy_class": null
+  },
+  "118": {
+    "name_en": "Pork_Ribs_and_White_Gourd_Soup",
+    "name_zh": "冬瓜排骨汤",
+    "legacy_class": null
+  },
+  "119": {
+    "name_en": "Tremella_and_red_dates_soup",
+    "name_zh": "银耳红枣汤",
+    "legacy_class": null
+  },
+  "120": {
+    "name_en": "Crucian_Carp_and_tofu_soup",
+    "name_zh": "鲫鱼豆腐汤",
+    "legacy_class": null
+  },
+  "121": {
+    "name_en": "Pork_Ribs_and_lotus_root_soup",
+    "name_zh": "莲藕排骨汤",
+    "legacy_class": null
+  },
+  "122": {
+    "name_en": "Sour_Beef_Soup",
+    "name_zh": "酸汤牛肉",
+    "legacy_class": null
+  },
+  "123": {
+    "name_en": "Chicken_pot",
+    "name_zh": "鸡煲",
+    "legacy_class": null
+  },
+  "124": {
+    "name_en": "Grilled_eggplant",
+    "name_zh": "烤茄子",
+    "legacy_class": null
+  },
+  "125": {
+    "name_en": "Roast_leek",
+    "name_zh": "烤韭菜",
+    "legacy_class": null
+  },
+  "126": {
+    "name_en": "Grilled_Wheat_Gluten",
+    "name_zh": "烤面筋",
+    "legacy_class": null
+  },
+  "127": {
+    "name_en": "Scrambled_Egg_with_Bitter_Melon",
+    "name_zh": "苦瓜炒鸡蛋",
+    "legacy_class": null
+  },
+  "128": {
+    "name_en": "Fried_dumpling",
+    "name_zh": "煎饺",
+    "legacy_class": null
+  },
+  "129": {
+    "name_en": "Deep-fried_dough_sticks",
+    "name_zh": "油条",
+    "legacy_class": null
+  },
+  "130": {
+    "name_en": "Battercake",
+    "name_zh": "煎饼",
+    "legacy_class": null
+  },
+  "131": {
+    "name_en": "Duck_neck",
+    "name_zh": "鸭脖",
+    "legacy_class": null
+  },
+  "132": {
+    "name_en": "Fried_Peanuts",
+    "name_zh": "油炸花生米",
+    "legacy_class": null
+  },
+  "133": {
+    "name_en": "Steamed_Bun_Stuffed",
+    "name_zh": "蒸包子",
+    "legacy_class": null
+  },
+  "134": {
+    "name_en": "Hot_and_dry_noodle",
+    "name_zh": "热干面",
+    "legacy_class": null
+  },
+  "135": {
+    "name_en": "Liuzhou_river_snails_rice_noodle",
+    "name_zh": "柳州螺蛳粉",
+    "legacy_class": null
+  },
+  "136": {
+    "name_en": "Cold_Rice_Noodles",
+    "name_zh": "凉米皮",
+    "legacy_class": null
+  },
+  "137": {
+    "name_en": "Lanzhou_hand-pulled_noodles",
+    "name_zh": "兰州拉面",
+    "legacy_class": null
+  },
+  "138": {
+    "name_en": "Pita_Bread_Soaked_in_Lamb_Soup",
+    "name_zh": "羊肉泡馍",
+    "legacy_class": null
+  },
+  "139": {
+    "name_en": "Sizzling_tofu",
+    "name_zh": "铁板豆腐",
+    "legacy_class": null
+  },
+  "140": {
+    "name_en": "Sizzling_Squid",
+    "name_zh": "铁板鱿鱼",
+    "legacy_class": null
+  },
+  "141": {
+    "name_en": "Chinese_hamburger",
+    "name_zh": "肉夹馍",
+    "legacy_class": null
+  },
+  "142": {
+    "name_en": "Hot_and_Sour_Rice_Noodles",
+    "name_zh": "酸辣粉",
+    "legacy_class": null
+  },
+  "143": {
+    "name_en": "Rice_dumplings",
+    "name_zh": "粽子",
+    "legacy_class": null
+  },
+  "144": {
+    "name_en": "Sweet_dumplings",
+    "name_zh": "汤圆",
+    "legacy_class": null
+  },
+  "145": {
+    "name_en": "Steamed_vermicelli_roll",
+    "name_zh": "肠粉",
+    "legacy_class": null
+  },
+  "146": {
+    "name_en": "Sumai",
+    "name_zh": "烧卖",
+    "legacy_class": null
+  },
+  "147": {
+    "name_en": "Sauteed_snails",
+    "name_zh": "炒螺蛳",
+    "legacy_class": null
+  },
+  "148": {
+    "name_en": "Yangzhou_fried_rice",
+    "name_zh": "扬州炒饭",
+    "legacy_class": null
+  },
+  "149": {
+    "name_en": "Fried_Baked_Scallion_Pancake",
+    "name_zh": "葱油饼",
+    "legacy_class": null
+  },
+  "150": {
+    "name_en": "Sliced_Kelp_in_Garlic_Sauce",
+    "name_zh": "蒜拌海带丝",
+    "legacy_class": null
+  },
+  "151": {
+    "name_en": "Mixed_rice",
+    "name_zh": "拌饭",
+    "legacy_class": null
+  },
+  "152": {
+    "name_en": "Spicy_crayfish",
+    "name_zh": "麻辣小龙虾",
+    "legacy_class": null
+  },
+  "153": {
+    "name_en": "Mango_glutinous_rice",
+    "name_zh": "芒果糯米饭",
+    "legacy_class": null
+  },
+  "154": {
+    "name_en": "Tom_yum_kung",
+    "name_zh": "冬阴功汤",
+    "legacy_class": null
+  },
+  "155": {
+    "name_en": "Coconut_Cake",
+    "name_zh": "椰子糕",
+    "legacy_class": null
+  },
+  "156": {
+    "name_en": "Fried_Rice_with_pineaple",
+    "name_zh": "菠萝炒饭",
+    "legacy_class": null
+  },
+  "157": {
+    "name_en": "Laver-wrapped_rice",
+    "name_zh": "紫菜包饭",
+    "legacy_class": null
+  },
+  "158": {
+    "name_en": "Chicken_Feet_with_black_bean_sauce",
+    "name_zh": "豉汁凤爪",
+    "legacy_class": "chinese_062"
+  },
+  "159": {
+    "name_en": "Steamed_Glutinous_Rice_Stuffed_with_Chicken",
+    "name_zh": "糯米鸡",
+    "legacy_class": null
+  },
+  "160": {
+    "name_en": "Sauteed_Bullfrog_with_Pickled_Peppers",
+    "name_zh": "泡椒牛蛙",
+    "legacy_class": null
+  },
+  "161": {
+    "name_en": "Pork_Lungs_in_Chili_Sauce",
+    "name_zh": "夫妻肺片",
+    "legacy_class": null
+  },
+  "162": {
+    "name_en": "Spicy_pot",
+    "name_zh": "麻辣香锅",
+    "legacy_class": null
+  },
+  "163": {
+    "name_en": "Sauteed_shredded_Pork_with_garlic_sprout",
+    "name_zh": "蒜苗肉丝",
+    "legacy_class": null
+  },
+  "164": {
+    "name_en": "Black_chicken_soup",
+    "name_zh": "乌鸡汤",
+    "legacy_class": null
+  },
+  "165": {
+    "name_en": "Roasted_suckling_pig",
+    "name_zh": "烤乳猪",
+    "legacy_class": null
+  },
+  "166": {
+    "name_en": "Minced_Pork_Congee_with_Preserved_Egg",
+    "name_zh": "皮蛋瘦肉粥",
+    "legacy_class": null
+  },
+  "167": {
+    "name_en": "Steamed_twisted_roll",
+    "name_zh": "花卷",
+    "legacy_class": null
+  },
+  "168": {
+    "name_en": "Corn_salad",
+    "name_zh": "玉米沙拉",
+    "legacy_class": null
+  },
+  "169": {
+    "name_en": "Spaghetti_Bolognese",
+    "name_zh": "肉酱意大利面",
+    "legacy_class": null
+  },
+  "170": {
+    "name_en": "Sauteed_bitter_gourd",
+    "name_zh": "炒苦瓜",
+    "legacy_class": "chinese_040"
+  },
+  "171": {
+    "name_en": "Braised_Pork_with_Vermicelli",
+    "name_zh": "猪肉炖粉条",
+    "legacy_class": "chinese_085"
+  },
+  "172": {
+    "name_en": "Rice",
+    "name_zh": "米饭",
+    "legacy_class": null
+  }
+}

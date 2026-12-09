@@ -1,0 +1,64 @@
+{
+  "summary": {
+    "n": 210,
+    "vireo_top1_hits": 195,
+    "legacy_top1_hits": 174,
+    "vireo_top3_hits": 206,
+    "legacy_top3_hits": 196
+  },
+  "per_dish": {
+    "宫保鸡丁": {
+      "n": 33,
+      "vireo_top1_hits": 32,
+      "legacy_top1_hits": 27,
+      "vireo_top3_hits": 33,
+      "legacy_top3_hits": 33
+    },
+    "水煮鱼片": {
+      "n": 28,
+      "vireo_top1_hits": 21,
+      "legacy_top1_hits": 18,
+      "vireo_top3_hits": 27,
+      "legacy_top3_hits": 26
+    },
+    "糖醋里脊": {
+      "n": 37,
+      "vireo_top1_hits": 33,
+      "legacy_top1_hits": 32,
+      "vireo_top3_hits": 34,
+      "legacy_top3_hits": 35
+    },
+    "酸菜鱼": {
+      "n": 34,
+      "vireo_top1_hits": 34,
+      "legacy_top1_hits": 28,
+      "vireo_top3_hits": 34,
+      "legacy_top3_hits": 29
+    },
+    "鱼香肉丝": {
+      "n": 43,
+      "vireo_top1_hits": 42,
+      "legacy_top1_hits": 35,
+      "vireo_top3_hits": 43,
+      "legacy_top3_hits": 38
+    },
+    "麻婆豆腐": {
+      "n": 35,
+      "vireo_top1_hits": 33,
+      "legacy_top1_hits": 34,
+      "vireo_top3_hits": 35,
+      "legacy_top3_hits": 35
+    }
+  },
+  "both_correct": 167,
+  "both_wrong": 8,
+  "new_only_correct": 28,
+  "old_only_correct": 7,
+  "paired_exact_mcnemar_p": 0.0005082604475319386,
+  "new_head_sha256": "00e93cfae7b610b1679f2f7bc7d8d93554f9cf215d69df33ae532db10dae3d3a",
+  "encoder_sha256": "d73036b56966966d07975d696bde331762f37297e2f095de8cea0040c3aa0841",
+  "legacy_sha256": "301c5262348a25beeb782d11cbd083dfad8d478f92672ef5a237b4f557d79849",
+  "device": "cuda",
+  "protocol_sha256": "33859130148138183e1083393444f4c260fc08ab8ca239de7cd44ad4d9681977",
+  "cohort_sha256": "2dd306218d31f62adc3ccdaf7627308c8d0fb93a25e57fcd087933afbf5962ef"
+}

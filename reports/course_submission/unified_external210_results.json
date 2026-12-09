@@ -1,0 +1,72 @@
+{
+  "full_vocabulary": 180,
+  "cohort_sha256": "2dd306218d31f62adc3ccdaf7627308c8d0fb93a25e57fcd087933afbf5962ef",
+  "selection_sha256": "f349d4d08c92cc3366360ff1b71c644bc30824a730059f77aa1fd69b24377f12",
+  "head_sha256": "3ddfd6346f88f220e24a7a6d94df123c268743243c80d601f6fcab9b19d8289b",
+  "food101_images_screened": 9994,
+  "food101_overlapping_external_images": 0,
+  "summary": {
+    "n": 210,
+    "top1": 195,
+    "top3": 206,
+    "old172_top1": 195,
+    "legacy114_top1": 174
+  },
+  "also_excluding_food101_overlap": {
+    "n": 210,
+    "top1": 195,
+    "top3": 206,
+    "old172_top1": 195,
+    "legacy114_top1": 174
+  },
+  "per_dish": {
+    "宫保鸡丁": {
+      "n": 33,
+      "top1": 32,
+      "top3": 33,
+      "old172_top1": 32,
+      "legacy114_top1": 27
+    },
+    "水煮鱼片": {
+      "n": 28,
+      "top1": 21,
+      "top3": 27,
+      "old172_top1": 21,
+      "legacy114_top1": 18
+    },
+    "糖醋里脊": {
+      "n": 37,
+      "top1": 33,
+      "top3": 34,
+      "old172_top1": 33,
+      "legacy114_top1": 32
+    },
+    "酸菜鱼": {
+      "n": 34,
+      "top1": 34,
+      "top3": 34,
+      "old172_top1": 34,
+      "legacy114_top1": 28
+    },
+    "鱼香肉丝": {
+      "n": 43,
+      "top1": 42,
+      "top3": 43,
+      "old172_top1": 42,
+      "legacy114_top1": 35
+    },
+    "麻婆豆腐": {
+      "n": 35,
+      "top1": 33,
+      "top3": 35,
+      "old172_top1": 33,
+      "legacy114_top1": 34
+    }
+  },
+  "vs172": {
+    "both_correct": 195,
+    "both_wrong": 15,
+    "only_180_correct": 0,
+    "only_172_correct": 0
+  }
+}

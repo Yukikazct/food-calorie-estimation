@@ -1,0 +1,464 @@
+{
+  "counts": {
+    "train": 62897,
+    "val": 10742,
+    "test": 32762
+  },
+  "removed_duplicates": 2190,
+  "n_classes": 172,
+  "encoder_frozen": true,
+  "device": "NVIDIA GeForce RTX 4060 Laptop GPU",
+  "selected_epoch": {
+    "epoch": 57,
+    "n": 10742,
+    "top1": 0.9002048035747533,
+    "top3": 0.969838018990877
+  },
+  "test": {
+    "n": 32762,
+    "top1": 0.8984188999450583,
+    "top3": 0.970880898602039,
+    "macro_f1": 0.899114322374443
+  },
+  "head_sha256": "00e93cfae7b610b1679f2f7bc7d8d93554f9cf215d69df33ae532db10dae3d3a",
+  "same_photos_in_both_vocabularies": {
+    "mapping": [
+      {
+        "vireo_id": 1,
+        "vireo_names": [
+          "Braised_Pork"
+        ],
+        "legacy_index": 77,
+        "legacy_names": [
+          "Braised pork",
+          "红烧肉"
+        ]
+      },
+      {
+        "vireo_id": 3,
+        "vireo_names": [
+          "Cripsy_sweet_&_sour_pork_slices"
+        ],
+        "legacy_index": 88,
+        "legacy_names": [
+          "Cripsy sweet & sour pork slices",
+          "酥脆糖醋肉片（原类别088）"
+        ]
+      },
+      {
+        "vireo_id": 4,
+        "vireo_names": [
+          "Steamed_pork_with_rice_powder"
+        ],
+        "legacy_index": 57,
+        "legacy_names": [
+          "Steamed pork with rice powder",
+          "粉蒸肉"
+        ]
+      },
+      {
+        "vireo_id": 5,
+        "vireo_names": [
+          "Pork_with_salted_vegetable"
+        ],
+        "legacy_index": 83,
+        "legacy_names": [
+          "Pork with salted vegetable",
+          "咸菜猪肉"
+        ]
+      },
+      {
+        "vireo_id": 7,
+        "vireo_names": [
+          "Yu-Shiang_Shredded_Pork"
+        ],
+        "legacy_index": 97,
+        "legacy_names": [
+          "Yu-Shiang Shredded Pork",
+          "鱼香肉丝"
+        ]
+      },
+      {
+        "vireo_id": 8,
+        "vireo_names": [
+          "Sauteed_Sliced_Pork-_Eggs_and_Black_Fungus"
+        ],
+        "legacy_index": 99,
+        "legacy_names": [
+          "Sauteed Sliced Pork,Eggs and Black Fungus",
+          "木须肉"
+        ]
+      },
+      {
+        "vireo_id": 10,
+        "vireo_names": [
+          "Fried_Sweet_and_Sour_Tenderloin"
+        ],
+        "legacy_index": 87,
+        "legacy_names": [
+          "Fried Sweet and Sour Tenderloin",
+          "糖醋里脊"
+        ]
+      },
+      {
+        "vireo_id": 11,
+        "vireo_names": [
+          "Sauteed_Vermicelli_with_Spicy_Minced_Pork"
+        ],
+        "legacy_index": 101,
+        "legacy_names": [
+          "Sauteed Vermicelli with Spicy Minced Pork",
+          "蚂蚁上树"
+        ]
+      },
+      {
+        "vireo_id": 17,
+        "vireo_names": [
+          "Deep_Fried_lotus_root"
+        ],
+        "legacy_index": 27,
+        "legacy_names": [
+          "Deep Fried lotus root",
+          "炸藕片"
+        ]
+      },
+      {
+        "vireo_id": 18,
+        "vireo_names": [
+          "Sauteed_Shredded_Pork_in_Sweet_Bean_Sauce"
+        ],
+        "legacy_index": 92,
+        "legacy_names": [
+          "Sauteed Shredded Pork in Sweet Bean Sauce",
+          "京酱肉丝"
+        ]
+      },
+      {
+        "vireo_id": 23,
+        "vireo_names": [
+          "Kung_Pao_Chicken"
+        ],
+        "legacy_index": 71,
+        "legacy_names": [
+          "Kung Pao Chicken",
+          "宫保鸡丁"
+        ]
+      },
+      {
+        "vireo_id": 24,
+        "vireo_names": [
+          "Chicken_Feet_with_Pickled_Peppers"
+        ],
+        "legacy_index": 61,
+        "legacy_names": [
+          "Chicken Feet with Pickled Peppers",
+          "泡椒凤爪"
+        ]
+      },
+      {
+        "vireo_id": 25,
+        "vireo_names": [
+          "Saute_Spicy_Chicken"
+        ],
+        "legacy_index": 66,
+        "legacy_names": [
+          "Saute Spicy Chicken",
+          "辣炒鸡（原类别066）"
+        ]
+      },
+      {
+        "vireo_id": 30,
+        "vireo_names": [
+          "Steamed_Chicken_with_Chili_Sauce"
+        ],
+        "legacy_index": 63,
+        "legacy_names": [
+          "Steamed Chicken with Chili Sauce",
+          "辣汁蒸鸡"
+        ]
+      },
+      {
+        "vireo_id": 31,
+        "vireo_names": [
+          "Shredded_chicken"
+        ],
+        "legacy_index": 73,
+        "legacy_names": [
+          "Shredded chicken",
+          "手撕鸡"
+        ]
+      },
+      {
+        "vireo_id": 32,
+        "vireo_names": [
+          "Stewed_Chicken_with_Three_Cups_Sauce"
+        ],
+        "legacy_index": 72,
+        "legacy_names": [
+          "Stewed Chicken with Three Cups Sauce",
+          "三杯鸡"
+        ]
+      },
+      {
+        "vireo_id": 33,
+        "vireo_names": [
+          "fried_chicken_drumsticks"
+        ],
+        "legacy_index": 74,
+        "legacy_names": [
+          "Fried chicken drumsticks",
+          "炸鸡腿"
+        ]
+      },
+      {
+        "vireo_id": 34,
+        "vireo_names": [
+          "grilled_fish"
+        ],
+        "legacy_index": 107,
+        "legacy_names": [
+          "grilled fish",
+          "烤鱼"
+        ]
+      },
+      {
+        "vireo_id": 35,
+        "vireo_names": [
+          "Fish_Filets_in_Hot_Chili_Oil"
+        ],
+        "legacy_index": 112,
+        "legacy_names": [
+          "Fish Filets in Hot Chili Oil",
+          "水煮鱼片"
+        ]
+      },
+      {
+        "vireo_id": 36,
+        "vireo_names": [
+          "sweet_and_sour_fish"
+        ],
+        "legacy_index": 108,
+        "legacy_names": [
+          "Sweet and sour fish",
+          "糖醋鱼"
+        ]
+      },
+      {
+        "vireo_id": 38,
+        "vireo_names": [
+          "Steamed_Fish_Head_with_Diced_Hot_Red_Peppers"
+        ],
+        "legacy_index": 111,
+        "legacy_names": [
+          "Steamed Fish Head with Diced Hot Red Peppers",
+          "剁椒鱼头"
+        ]
+      },
+      {
+        "vireo_id": 41,
+        "vireo_names": [
+          "steamed_egg_custard"
+        ],
+        "legacy_index": 53,
+        "legacy_names": [
+          "Steamed egg custard",
+          "蒸蛋羹"
+        ]
+      },
+      {
+        "vireo_id": 44,
+        "vireo_names": [
+          "Scrambled_egg_with_tomato"
+        ],
+        "legacy_index": 50,
+        "legacy_names": [
+          "Scrambled egg with tomato",
+          "西红柿炒鸡蛋"
+        ]
+      },
+      {
+        "vireo_id": 45,
+        "vireo_names": [
+          "Scrambled_Egg_with_Leek"
+        ],
+        "legacy_index": 51,
+        "legacy_names": [
+          "Scrambled Egg with Leek",
+          "韭菜炒鸡蛋"
+        ]
+      },
+      {
+        "vireo_id": 50,
+        "vireo_names": [
+          "Sweet_and_sour_spareribs"
+        ],
+        "legacy_index": 58,
+        "legacy_names": [
+          "Sweet and sour spareribs",
+          "糖醋排骨"
+        ]
+      },
+      {
+        "vireo_id": 62,
+        "vireo_names": [
+          "Fried_Lamb_with_Cumin"
+        ],
+        "legacy_index": 102,
+        "legacy_names": [
+          "Fried Lamb with Cumin",
+          "孜然羊肉"
+        ]
+      },
+      {
+        "vireo_id": 63,
+        "vireo_names": [
+          "Mapo_Tofu"
+        ],
+        "legacy_index": 0,
+        "legacy_names": [
+          "Mapo Tofu",
+          "麻婆豆腐"
+        ]
+      },
+      {
+        "vireo_id": 67,
+        "vireo_names": [
+          "Fried_Potato-_Green_Pepper_&_Eggplant"
+        ],
+        "legacy_index": 9,
+        "legacy_names": [
+          "Fried Potato, Green Pepper & Eggplant",
+          "地三鲜"
+        ]
+      },
+      {
+        "vireo_id": 71,
+        "vireo_names": [
+          "Shredded_cabbage"
+        ],
+        "legacy_index": 17,
+        "legacy_names": [
+          "Shredded cabbage",
+          "卷心菜丝"
+        ]
+      },
+      {
+        "vireo_id": 72,
+        "vireo_names": [
+          "Fried_beans"
+        ],
+        "legacy_index": 37,
+        "legacy_names": [
+          "Fried beans",
+          "炒豆角"
+        ]
+      },
+      {
+        "vireo_id": 74,
+        "vireo_names": [
+          "Sauteed_Lettuce_in_Oyster_Sauce"
+        ],
+        "legacy_index": 18,
+        "legacy_names": [
+          "Sauteed Lettuce in Oyster Sauce",
+          "蚝油生菜"
+        ]
+      },
+      {
+        "vireo_id": 79,
+        "vireo_names": [
+          "Yuba_salad"
+        ],
+        "legacy_index": 42,
+        "legacy_names": [
+          "Yuba salad",
+          "凉拌腐竹"
+        ]
+      },
+      {
+        "vireo_id": 94,
+        "vireo_names": [
+          "Sauteed_Sweet_Corn_with_Pine_Nuts"
+        ],
+        "legacy_index": 44,
+        "legacy_names": [
+          "Sauteed Sweet Corn with Pine Nuts",
+          "松仁玉米"
+        ]
+      },
+      {
+        "vireo_id": 103,
+        "vireo_names": [
+          "Sour_cabbage"
+        ],
+        "legacy_index": 15,
+        "legacy_names": [
+          "Sour cabbage",
+          "酸白菜"
+        ]
+      },
+      {
+        "vireo_id": 105,
+        "vireo_names": [
+          "Chinese_Yam_in_Hot_Toffee"
+        ],
+        "legacy_index": 35,
+        "legacy_names": [
+          "Chinese Yam in Hot Toffee",
+          "拔丝山药"
+        ]
+      },
+      {
+        "vireo_id": 116,
+        "vireo_names": [
+          "Beef_Seasoned_with_Soy_Sauce"
+        ],
+        "legacy_index": 79,
+        "legacy_names": [
+          "Beef Seasoned with Soy Sauce",
+          "酱牛肉"
+        ]
+      },
+      {
+        "vireo_id": 158,
+        "vireo_names": [
+          "Chicken_Feet_with_black_bean_sauce"
+        ],
+        "legacy_index": 62,
+        "legacy_names": [
+          "Chicken Feet with black bean sauce",
+          "豉汁凤爪"
+        ]
+      },
+      {
+        "vireo_id": 171,
+        "vireo_names": [
+          "Braised_Pork_with_Vermicelli"
+        ],
+        "legacy_index": 85,
+        "legacy_names": [
+          "Braised Pork with Vermicelli",
+          "猪肉炖粉条"
+        ]
+      }
+    ],
+    "vireo": {
+      "n": 8894,
+      "top1": 0.8890263098718237,
+      "top3": 0.9670564425455364
+    },
+    "legacy": {
+      "n": 8894,
+      "top1": 0.6124353496739375,
+      "top3": 0.7753541713514729
+    },
+    "top1_pairs": {
+      "both_correct": 5217,
+      "both_wrong": 757,
+      "only_vireo_correct": 2690,
+      "only_legacy_correct": 230
+    },
+    "legacy_model_sha256": "301c5262348a25beeb782d11cbd083dfad8d478f92672ef5a237b4f557d79849"
+  },
+  "baseline_scope": "Frozen externally supervised ChineseFoodNet-labelled checkpoint. Its training photos cannot be independently checked for overlap with VIREO."
+}

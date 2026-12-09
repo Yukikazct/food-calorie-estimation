@@ -3,7 +3,7 @@ const $ = id => document.getElementById(id);
 function openLinkedDiary() {
   if (location.hash === '#mealLog') $('mealLog').open = true;
 }
-$('diaryLink').addEventListener('click', () => { $('mealLog').open = true; });
+$('diaryLink').addEventListener('click', () => { setAnalysisMode(false); $('mealLog').open = true; });
 window.addEventListener('hashchange', openLinkedDiary);
 openLinkedDiary();
 const SVG = 'http://www.w3.org/2000/svg';
@@ -15,9 +15,11 @@ let info, file = null, previewURL = null, busy = false, imageReady = false;
 let items = [], draft = [], editingId = null, nextItem = 1, revision = 0;
 let keyboardCursor = [.5, .5], keyboardFocus = false;
 let pendingDetection = false, detecting = false, serverRegionWarnings = [];
-let pendingMass = false, profileInitialized = false, profileManuallySelected = false, openFoodCatalog = [];
+let pendingMass = false, profileInitialized = false, openFoodCatalog = [];
 let pendingComponents = false, componentOperation = null, componentPhase = 'idle', uploadGeneration = 0;
 let photoChoice = 0;
+let mixedMode = location.pathname === '/mixed-plate';
+function isMixedPlateMode() { return mixedMode; }
 let oversizedPhoto = null;
 let imagePredictions = [];
 let chinesePlateResult = null;
@@ -68,23 +70,45 @@ const recipeId = id => typeof id === 'string' && /^recipe_[0-9a-f]{32}$/.test(id
 const multi = () => $('mode').value === 'multi';
 const profile = () => $('recognitionProfile').value;
 const catalog = () => [...(info?.classes || []), ...(info?.chinese_classes || []), ...openFoodCatalog];
+const legacyChineseEntry = id => info?.legacy_chinese_classes?.find(food => food.id === id);
+const chineseModelLabel = () => {
+  const count = info?.chinese_recognizer?.metadata?.class_count;
+  return count === 172 ? 'VIREO Food-172 中餐模型' : count ? `中餐模型（${count} 类）` : '中餐模型';
+};
+const unifiedReady = () => Boolean(info?.unified_recognizer?.ready);
+const unifiedLabel = () => {
+  const count = info?.unified_recognizer?.metadata?.class_count;
+  return count ? `中西餐统一模型（${count} 类）` : '中西餐统一模型';
+};
+const autoReady = () => Boolean(unifiedReady() || info?.unified_recognizer?.retryable ||
+  info?.model_ready || info?.chinese_recognizer?.ready || info?.chinese_recognizer?.retryable);
+function autoDescription() {
+  if (multi()) return '多菜区域检测需指定范围，中餐拼盘可使用混盘估重。';
+  if (unifiedReady()) return `${unifiedLabel()}同时识别中餐和课程十类，在同一组候选中核对菜名。`;
+  if (info && Boolean(info.model_ready) !== Boolean(info.chinese_recognizer?.ready)) {
+    return `当前可用${info.model_ready ? '课程十类模型' : chineseModelLabel()}，请核对候选菜名。`;
+  }
+  return '同一张照片同时匹配常见中餐和课程十类，核对候选菜名后可计算热量。';
+}
 const chineseMenu = () => info?.chinese_reference_foods || [];
 const ingredientMenu = () => info?.recipe_ingredient_foods || [];
 const searchableMenu = () => [...chineseMenu(), ...ingredientMenu()];
 const usdaMenu = () => info?.usda_reference_foods || [];
 const usdaEntry = id => usdaMenu().find(food => food.id === id);
-const profileClasses = () => profile() === 'open_food' ? openFoodCatalog : profile() === 'chinese' ? (info?.chinese_classes || []) : (info?.classes || []);
-const recognizerReady = () => profile() === 'open_food' ? (info?.open_food_recognizer?.ready || info?.open_food_recognizer?.retryable)
+const profileClasses = () => profile() === 'auto' ? [...(info?.classes || []), ...(info?.chinese_classes || [])]
+  : profile() === 'open_food' ? openFoodCatalog : profile() === 'chinese' ? (info?.chinese_classes || []) : (info?.classes || []);
+const recognizerReady = () => profile() === 'auto' ? autoReady()
+  : profile() === 'open_food' ? (info?.open_food_recognizer?.ready || info?.open_food_recognizer?.retryable)
   : profile() === 'chinese' ? (info?.chinese_recognizer?.ready || info?.chinese_recognizer?.retryable) : info?.model_ready;
 const fpbPortions = () => profile() === 'open_food' && $('openDetector').value === 'fpb_portions';
 const fpbReady = () => info?.instance_mass_model?.fpb_menu_available
   && (info.instance_mass_model.ready || info.instance_mass_model.retryable);
-const detectorReady = () => fpbPortions() ? fpbReady() : profile() === 'open_food' ? recognizerReady()
+const detectorReady = () => profile() === 'auto' ? false : fpbPortions() ? fpbReady() : profile() === 'open_food' ? recognizerReady()
   : profile() === 'chinese' ? (info?.chinese_recognizer?.detector_ready || info?.chinese_recognizer?.detector_retryable) : (info?.detector_ready || info?.detector_retryable);
 const massReady = () => Boolean(info?.mass_model?.ready || info?.mass_model?.retryable);
 const componentsReady = () => Boolean(info?.component_mass_model?.ready || info?.component_mass_model?.retryable);
 const menuEntry = id => chineseMenu().find(food => food.id === id) || ingredientMenu().find(food => food.id === id);
-const foodEntry = id => menuEntry(id) || usdaEntry(id) || packagedFood(id) || recipeFood(id) || catalog().find(food => food.id === id);
+const foodEntry = id => menuEntry(id) || usdaEntry(id) || packagedFood(id) || recipeFood(id) || catalog().find(food => food.id === id) || legacyChineseEntry(id);
 function packagedFood(id) {
   const label = packageLabels.get(id);
   return label ? {id, name: label.name, nutrition_ready: true} : null;
@@ -300,6 +324,12 @@ const referenceAliases = new Map([
   ['比萨', '披萨'], ['汉堡包', '汉堡'], ['煎饺子', '煎饺'], ['冰激凌', '冰淇淋'],
 ]);
 const nutritionReferenceNames = name => new Set([name, referenceAliases.get(name)].filter(Boolean));
+function predictionReferenceNames(food) {
+  const names = nutritionReferenceNames(food?.name);
+  const legacy = food?.legacy_class && legacyChineseEntry(food.legacy_class);
+  if (legacy) names.add(legacy.name);
+  return names;
+}
 const searchKey = value => value.normalize('NFKC').toLowerCase().replace(/[^\p{L}\p{N}]/gu,'');
 const gramReading = new Intl.NumberFormat('zh-CN', {maximumFractionDigits:2});
 function referenceEnergy(food) {
@@ -394,7 +424,7 @@ function invalidatePlatePortions() {
 }
 function refreshControls() {
   refreshComponentMassControls();
-  $('photoResults').hidden = !imageReady;
+  $('photoResults').hidden = mixedMode || !imageReady;
   $('openDetectorChoice').hidden = !multi() || profile() !== 'open_food' || (!fpbReady() && !fpbPortions());
   $('openDetector').disabled = busy;
   const plate = info?.chinese_plate_model;
@@ -414,9 +444,9 @@ function refreshControls() {
   $('estimateMass').disabled = busy || !file || !imageReady || !massReady();
   $('estimateDpfMass').hidden = !info?.dpf_mass_model?.available;
   $('estimateDpfMass').disabled = busy || !file || !imageReady || !info?.dpf_mass_model?.available;
-  $('photo').disabled = busy;
+  $('photo').disabled = busy && !mixedMode;
   $('resizeOversizedPhoto').disabled = busy || Boolean(oversizedPhoto?.resizing);
-  $('openCamera').disabled = busy;
+  $('openCamera').disabled = busy && !mixedMode;
   $('useExample').hidden = busy || imageReady;
   $('recognize').disabled = busy || !file || !imageReady || !recognizerReady();
   $('detectFoods').disabled = busy || !file || !imageReady || !detectorReady() || draft.length > 0 || !!editingId;
@@ -445,7 +475,7 @@ function refreshControls() {
   const canMerge = items.filter(item => regionsOf(item).length && item.status !== 'excluded').length > 1;
   $('mergeItems').parentElement.hidden = !canMerge;
   $('mergeItems').disabled = busy || selectedGroups.size < 2 || draft.length > 0 || !!editingId;
-  $('cancelRequest').hidden = !busy;
+  $('cancelRequest').hidden = mixedMode || !busy;
   $('cancelRequest').disabled = !activeOperation;
   $('exportAnnotation').disabled = busy || !file || !imageReady || !info || draft.length > 0 || !!editingId;
   $('exportWeighedPhoto').disabled = busy || !file || !imageReady || !info || !multi() || draft.length > 0 || !!editingId;
@@ -512,18 +542,14 @@ async function updateInfo() {
     if (!profileInitialized) {
       profileInitialized = true;
       $('chinesePlateNames').replaceChildren(...chineseMenu().filter(food => food.id.startsWith('dfood_')).map(food => new Option(food.name, food.name)));
-      if (!profileManuallySelected) {
-        if (data.open_food_recognizer?.ready) $('recognitionProfile').value = 'open_food';
-        else if (!data.chinese_recognizer || data.chinese_recognizer.state === 'not_installed') $('recognitionProfile').value = 'food101';
-      }
       populateSingleClasses();
       renderMealLog();
-    } else if (!profileManuallySelected && !file && !items.length && !busy && data.open_food_recognizer?.ready && profile() !== 'open_food') {
-      $('recognitionProfile').value = 'open_food'; populateSingleClasses();
     }
+    updateModeDescription();
+    window.foodExamples.update();
     refreshModelStatus();
     refreshControls();
-    maybeDetectFoods(); maybeEstimateMass(); maybeEstimateComponents();
+    maybeDetectFoods(); maybeEstimateMass(); maybeEstimateComponents(); mixedPlate.maybeRun();
   } catch (error) { if (!busy) message(error.name === 'AbortError' ? '服务状态查询超时，可稍后重试。' : error.message, true); }
   finally { clearTimeout(timer); }
 }
@@ -558,15 +584,18 @@ function refreshModelStatus() {
     $('regionalValidation').textContent = `词表含 ${regional.names} 道菜。独立验证覆盖 ${v.dishes} 道菜，${v.photos} 张照片中给出 ${v.suggested} 次候选，其中 ${v.correct_suggestions} 次前三含实际菜名。其余照片留空。`;
   }
   refreshComponentMassStatus();
-  const chinese = profile() === 'chinese', open = profile() === 'open_food';
-  $('profileStatus').textContent = open ? info.open_food_recognizer?.message || '开放菜品模型尚未准备；当前范围不会退回固定类别模型。'
-    : chinese ? info.chinese_recognizer?.message || '中餐模型尚未准备。' : '原十类课程模型，适合列出的十类；不适合泛化到任意中餐。';
+  const chinese = profile() === 'chinese', open = profile() === 'open_food', combined = profile() === 'auto';
+  $('profileStatus').textContent = combined ? autoDescription() : open ? info.open_food_recognizer?.message || '开放菜品模型尚未准备；当前范围不会退回固定类别模型。'
+    : unifiedReady() ? (chinese ? '统一模型仅在 VIREO 的 172 个类别内排序。' : '统一模型仅在 Food-101 的十个课程类别内排序。')
+    : chinese ? info.chinese_recognizer?.message || '中餐模型尚未准备。' : '原十类课程模型，适合列出的十类。';
   if (!busy && !$('massResult').textContent) $('massStatus').textContent = info.mass_model?.message || '重量模型尚未准备。';
-  let status = open ? info.open_food_recognizer?.message || '开放菜品模型尚未准备。' : chinese ? info.chinese_recognizer?.message || '中餐模型尚未准备。' : info.model_message;
+  const autoStatus = unifiedReady() ? (info.unified_recognizer.message || unifiedLabel() + '已就绪。')
+    : [info.chinese_recognizer?.message, info.model_message].filter(Boolean).join(' ');
+  let status = combined ? autoStatus : open ? info.open_food_recognizer?.message || '开放菜品模型尚未准备。' : chinese ? info.chinese_recognizer?.message || '中餐模型尚未准备。' : info.model_message;
   if (!chinese && !open && info.data_preparation?.state === 'downloading') status += ' 数据准备：' + info.data_preparation.percent + '%。';
   if (!chinese && !open && info.data_preparation?.state === 'prepared') status += ' 训练数据已准备好。';
   $('status').textContent = status + ' ' + (open ? info.instance_mass_model?.message || '逐菜重量模型尚未准备。' : info.mass_model?.message || '重量模型尚未准备。');
-  $('detectorStatus').textContent = fpbPortions()
+  $('detectorStatus').textContent = combined ? '自动范围用于整图识别。进行区域检测时请选择专用范围，中餐拼盘也可直接切换到中餐混盘估重。' : fpbPortions()
     ? 'FPB 菜单以中亚菜品为主。在 85 张验证照片上，205 份正确检出的菜平均相差 113 克，另有 50 份实称菜漏检。请核对菜名和食用量。'
     : (open ? info.open_food_recognizer?.message : chinese ? info.chinese_recognizer?.message : info.detector_message) || '自动识别尚未就绪，可以先圈选可见食物或手动添加菜品。';
   $('singlePredictionHeading').textContent = open ? '整图发现的食物' : '整图分类候选';
@@ -586,11 +615,13 @@ function renderImagePredictions(predictions = []) {
 function populateSingleClasses() {
   const old = $('food').value; $('food').replaceChildren(new Option('请选择菜品', ''));
   for (const food of profileClasses()) $('food').add(foodOption(food));
+  const historical = legacyChineseEntry(old);
+  if (historical && ![...$('food').options].some(option => option.value === old)) $('food').add(foodOption(historical));
   if (singleMenuUpdate) $('food').removeEventListener('change', singleMenuUpdate);
   singleMenuUpdate = null;
   $('singleMenu').replaceChildren();
   if (profile() !== 'food101') {
-    appendFood101References($('food'));
+    if (profile() !== 'auto') appendFood101References($('food'));
     if (chineseMenu().length) {
       const previous = menuEntry(old);
       if (previous) $('food').add(foodOption(previous));
@@ -1127,7 +1158,7 @@ function menuSearch(select, target, predictions, item) {
     exactChoices.replaceChildren();
     const picked = foodEntry(select.value);
     if (picked && !picked.nutrition_ready) {
-      const names = nutritionReferenceNames(picked.name);
+      const names = predictionReferenceNames(picked);
       const fpbReference = item && select.value === regionsOf(item)[0]?.detectedClass
         ? fpbPreparationReference(item) : null;
       if (fpbReference) {
@@ -1147,6 +1178,9 @@ function menuSearch(select, target, predictions, item) {
           element('span', 'muted', [food.source_label, referenceEnergy(food)].filter(Boolean).join(' · ')));
         button.addEventListener('click', () => adoptReference(food));
         exactChoices.append(button);
+      }
+      if (picked.id.startsWith('vireo_') && !exactChoices.childElementCount) {
+        exactChoices.append(element('p', 'muted', '尚无与该候选同名的营养条目。请在下方按实际菜名或做法查询参考。'));
       }
       if (multi() && select.id !== 'food' && info?.ingredient_photo_portion?.ready) {
         const supported = info.ingredient_photo_portion.foods;
@@ -1213,9 +1247,8 @@ function menuSearch(select, target, predictions, item) {
     const inputAlias = referenceAliases.get(field.value.trim());
     if (inputAlias) names.add(inputAlias);
     for (const item of predictions()) {
-      const raw = item.name_zh || foodName(item.class_name);
-      names.add(raw);
-      if (referenceAliases.has(raw)) names.add(referenceAliases.get(raw));
+      const food = foodEntry(item.class_name) || {name: item.name_zh};
+      for (const name of predictionReferenceNames(food)) names.add(name);
     }
     const matched = namedReferences(names);
     if (select.id === 'food') {
@@ -2142,8 +2175,11 @@ function predictionsInto(container, predictions, choose) {
   container.replaceChildren();
   for (const item of predictions || []) {
     const li = document.createElement('li');
-    const label = (item.name_zh || foodName(item.class_name)) + (typeof item.probability === 'number' && Number.isFinite(item.probability)
-      ? ' ' + (item.probability * 100).toFixed(1) + '%' : '');
+    const modelName = {unified:unifiedLabel(), chinese:chineseModelLabel(), food101:'课程十类'}[item.model_profile];
+    const value = typeof item.probability === 'number' && Number.isFinite(item.probability)
+      ? (item.probability * 100).toFixed(1) + '%' : '';
+    const label = (item.name_zh || foodName(item.class_name))
+      + (modelName ? ' · ' + modelName : value ? ' ' + value : '');
     if (choose) {
       const button = element('button', 'secondary choose-prediction', label);
       button.type = 'button'; button.dataset.food = item.class_name;
@@ -2154,8 +2190,42 @@ function predictionsInto(container, predictions, choose) {
     container.append(li);
   }
 }
+function showSinglePredictions(result) {
+  const target = $('predictions');
+  const choose = id => choosePrediction($('food'), id);
+  const automatic = result.profile === 'auto' || result.profile === 'unified';
+  target.classList.toggle('prediction-groups', automatic);
+  if (!automatic) { predictionsInto(target, result.predictions, choose); return; }
+  target.replaceChildren();
+  const preferred = result.routing?.preferred_profile;
+  const branchNames = {unified: unifiedLabel(), chinese: chineseModelLabel(), food101: '课程十类模型'};
+  const order = preferred === 'food101' ? ['unified', 'food101', 'chinese'] : ['unified', 'chinese', 'food101'];
+  for (const branch of order) {
+    const candidates = result.predictions.filter(food => (food.model_profile || result.profile) === branch);
+    if (!candidates.length) continue;
+    const group = element('li', 'model-candidates');
+    group.dataset.model = branch;
+    const list = element('ul', 'candidate-list');
+    predictionsInto(list, candidates.map(({model_profile, probability, ...food}) => branch === 'unified' ? {...food, probability} : food), choose);
+    const singleBranch = candidates.length === result.predictions.length;
+    if (!singleBranch && result.routing?.status === 'selected' && preferred !== branch) {
+      const detail = document.createElement('details');
+      detail.append(element('summary', '', '其他模型候选 · ' + branchNames[branch]), list);
+      group.append(detail);
+    } else {
+      const fallback = singleBranch && branch !== 'unified' ? '（当前可用分支）' : '';
+      group.append(element('h4', '', branchNames[branch] + '候选' + fallback), list);
+    }
+    target.append(group);
+  }
+}
 function choosePrediction(select, id) {
-  if (!select || ![...select.options].some(option => option.value === id)) return;
+  if (!select) return;
+  if (![...select.options].some(option => option.value === id)) {
+    const archived = legacyChineseEntry(id);
+    if (!archived) return;
+    select.add(foodOption(archived));
+  }
   select.value = id;
   select.dispatchEvent(new Event('change', {bubbles: true}));
   select.focus();
@@ -2425,6 +2495,8 @@ function renderItems() {
     } else {
       for (const food of catalog()) select.add(foodOption(food));
     }
+    const historical = legacyChineseEntry(item.className);
+    if (historical && ![...select.options].some(option => option.value === item.className)) select.add(foodOption(historical));
     const selectedMenu = menuEntry(item.className);
     if (selectedMenu) select.add(foodOption(selectedMenu));
     const selectedUsda = usdaEntry(item.className);
@@ -2750,7 +2822,7 @@ $('addManualItem').addEventListener('click', () => {
   message('请填写实际菜品和这一项的克数，再勾选确认。');
 });
 $('recognitionProfile').addEventListener('change', () => {
-  profileManuallySelected = true;
+  updateModeDescription(); window.foodExamples.update();
   if (activeOperation) cancelOperation('已切换菜品范围，旧请求已取消。');
   clearChinesePlate();
   $('grams').value = '';
@@ -2768,6 +2840,7 @@ $('recognitionProfile').addEventListener('change', () => {
   maybeEstimateMass(); maybeEstimateComponents();
 });
 $('mode').addEventListener('change', () => {
+  updateModeDescription();
   changed(); draft = []; editingId = null;
   $('regionTools').open = false;
   renderRegionalLookup();
@@ -2981,21 +3054,7 @@ $('usePhoto').addEventListener('click', () => {
     selectGeneratedPhoto(photo);
   }, 'image/jpeg', 0.90);
 });
-$('useExample').addEventListener('click', async () => {
-  const choice = ++photoChoice;
-  clearOversizedPhoto();
-  setPickerPhoto(file);
-  showLoadedPhoto();
-  try {
-    const response = await fetch('/meal-example.jpg');
-    if (!response.ok) throw Error('示例照片读取失败，可选择自己的照片。');
-    const sample = new File([await response.blob()], '麻婆豆腐示例.jpg', {type: 'image/jpeg'});
-    if (choice !== photoChoice || busy || imageReady || cameraDialog.open) return;
-    selectGeneratedPhoto(sample);
-  } catch (error) {
-    if (choice === photoChoice) uploadError(error.message);
-  }
-});
+$('useExample').addEventListener('click', () => window.foodExamples.load());
 $('photo').addEventListener('click', () => {
   if (!oversizedPhoto?.resizing) return;
   clearOversizedPhoto();
@@ -3047,6 +3106,7 @@ async function loadPhoto(selected, resized = false) {
   }
   if (activeOperation) cancelOperation('已更换图片，旧请求已取消。');
   uploadGeneration++;
+  mixedPlate.reset();
   clearChinesePlate();
   $('grams').value = '';
   singleScale.dispatchEvent(new Event('scaleclear'));
@@ -3096,21 +3156,21 @@ async function loadPhoto(selected, resized = false) {
     }
     message(multi() ? '新图片已载入，正在准备自动识别；原菜品列表已清空。' : '图片已载入，可以识别菜品。');
     drawRegions();
-    refreshControls(); maybeDetectFoods(); maybeEstimateMass(); maybeEstimateComponents();
+    refreshControls(); maybeDetectFoods(); maybeEstimateMass(); maybeEstimateComponents(); mixedPlate.maybeRun();
   };
   $('preview').onerror = () => { if (thisURL === previewURL) { imageReady = false; uploadError('无法读取此图片，请选择 JPEG、PNG 或其他浏览器支持的图片。'); refreshControls(); } };
   $('preview').src = thisURL;
   refreshControls();
 }
 function maybeDetectFoods() {
-  if (!pendingDetection || busy || !imageReady || !file) return;
+  if (mixedMode || !pendingDetection || busy || !imageReady || !file) return;
   if (!multi()) {
     if (recognizerReady()) recognizeSingle();
     return;
   }
   if (items.length || draft.length || editingId) return;
   if (!detectorReady()) {
-    $('detectionProgress').textContent = '自动识别尚未就绪，可以先圈选可见食物或手动添加。';
+    $('detectionProgress').textContent = profile() === 'auto' ? '区域检测需要指定识别范围，或切换到中餐混盘估重。' : '自动识别尚未就绪，可以先圈选可见食物或手动添加。';
     return;
   }
   detectFoods();
@@ -3193,9 +3253,9 @@ async function recognizeSingle() {
     if (result.profile === 'open_food') { openFoodCatalog = mergedOpenCatalog(result.catalog); populateSingleClasses(); }
     $('food').value = '';
     $('food').dispatchEvent(new Event('change', {bubbles: true}));
-    predictionsInto($('predictions'), result.predictions, id => choosePrediction($('food'), id));
-    renderImagePredictions(result.profile === 'chinese' || result.profile === 'open_food' ? result.predictions : []);
-    $('predictionNote').textContent = result.note + (result.profile === 'open_food' ? ' 列出发现的食物名称，可能有多种食物。' : ' 三个候选均针对同一种菜品，请核对。');
+    showSinglePredictions(result);
+    renderImagePredictions(['auto','unified','chinese','open_food'].includes(result.profile) ? result.predictions : []);
+    $('predictionNote').textContent = result.profile === 'auto' ? result.note : result.note + (result.profile === 'open_food' ? ' 列出发现的食物名称，可能有多种食物。' : ' 三个候选均针对同一种菜品，请核对。');
     message('点选照片中的实际菜品，或手动查找后填写份量。');
   } catch (error) { if (currentOperation(operation)) message(error.message, true); }
   finally { finishOperation(operation); }
@@ -3597,7 +3657,8 @@ async function annotationDocument(selectedFile) {
   if (complete && items.some(item => diaryFood(item) && regionsOf(item).some(region => !region.ignore))) {
     throw Error('营养条目未对应分类类别。导出完整分类标注时，请为对应区域选择分类类别，或明确勾选忽略并填写原因。');
   }
-  return {schema_version: 1, catalog_version: open ? 'open_food_v1' : items.some(item => item.className.startsWith('chinese_')) || profile() === 'chinese' ? 'chinese_food_v1' : 'food101_10_v1',
+  const chinese = profile() === 'chinese' || items.some(item => info?.chinese_classes?.some(food => food.id === item.className) || legacyChineseEntry(item.className));
+  return {schema_version: 1, catalog_version: open ? 'open_food_v1' : chinese ? 'chinese_food_v1' : 'food101_10_v1',
     ...(open ? {open_food_catalog: structuredClone(openFoodCatalog)} : {}),
     image, source: annotationSource(),
     review: {complete, reviewer: $('annotationReviewer').value, reviewed_at: complete ? new Date().toISOString() : null},
@@ -3718,7 +3779,7 @@ $('annotationFile').addEventListener('change', async event => {
     });
     openFoodCatalog = nextCatalog;
     $('recognitionProfile').value = doc.catalog_version === 'open_food_v1' ? 'open_food' : doc.catalog_version === 'chinese_food_v1' ? 'chinese' : 'food101';
-    profileManuallySelected = true; populateSingleClasses(); refreshModelStatus();
+    updateModeDescription(); window.foodExamples.update(); populateSingleClasses(); refreshModelStatus();
     items = replacement; draft = []; editingId = null; selectedGroups.clear(); serverRegionWarnings = [];
     lastDetectionMetadata = doc.model_metadata || null; pendingDetection = false;
     clearSingle(); clearMeal();
@@ -3735,7 +3796,7 @@ $('annotationFile').addEventListener('change', async event => {
 });
 
 async function maybeEstimateMass() {
-  if (!pendingMass || busy || !file || !imageReady || !info) return;
+  if (mixedMode || !pendingMass || busy || !file || !imageReady || !info) return;
   if (profile() === 'chinese' && info.chinese_plate_model?.ready) {
     pendingMass = false;
     await analyzeChinesePlate();
@@ -4136,6 +4197,7 @@ function cancelComponentEstimate(reason = '', operation = componentOperation) {
   refreshComponentMassControls();
 }
 function maybeEstimateComponents() {
+  if (mixedMode) return;
   if (profile() !== 'food101') { pendingComponents = false; return; }
   if (!pendingComponents || componentOperation || !file || !imageReady || !info?.component_mass_model?.ready) return;
   estimateComponents();
@@ -4196,4 +4258,65 @@ async function estimateComponents() {
 }
 $('estimateComponents').addEventListener('click', estimateComponents);
 $('cancelComponents').addEventListener('click', () => cancelComponentEstimate('已取消本次食物组重量分析，可以重试；旧响应不会覆盖当前结果。'));
-refreshControls(); renderMealLog(); updateInfo(); setInterval(updateInfo, 10000);
+function updateModeDescription() {
+  const descriptions = {
+    chinese: unifiedReady() ? '限定 VIREO 的 172 类菜品，由同一模型列出前三个候选。'
+      : `${chineseModelLabel()}列出三道候选菜。请核对菜名、选择营养来源，再按食用量计算热量。`,
+    auto: autoDescription(),
+    food101: '课程十类覆盖披萨、汉堡、薯条、热狗、炒饭、煎饺、寿司、冰淇淋、华夫饼和肉酱意大利面。',
+    open_food: '开放菜品模型提供本机可识别的食物名称，请核对候选及营养来源。',
+  };
+  $('analysisModeHelp').textContent = mixedMode
+    ? '适用于与 DFood-TJ 称重餐照相似的中餐混盘。请对照照片核对候选菜品。' : descriptions[profile()];
+  if (!info) return;
+  const readiness = {auto: autoReady(), chinese: info.chinese_recognizer?.ready || info.chinese_recognizer?.retryable,
+    food101: info.model_ready, open_food: info.open_food_recognizer?.ready || info.open_food_recognizer?.retryable};
+  const names = {auto:unifiedReady() ? unifiedLabel() : '自动识别 · 中餐与课程十类',
+    chinese:unifiedReady() ? '仅中餐 · VIREO 172 类' : chineseModelLabel(),
+    food101:unifiedReady() ? '仅课程十类 · Food-101' : '课程十类 · Food-101',open_food:'开放菜品 · 本机模型'};
+  for (const option of $('recognitionProfile').options) {
+    option.textContent = names[option.value] + (readiness[option.value] ? '' : '（未就绪）');
+  }
+}
+function paintAnalysisMode() {
+  document.body.dataset.analysisMode = mixedMode ? 'mixed' : 'identify';
+  $('modeIdentify').setAttribute('aria-pressed', String(!mixedMode));
+  $('modeMixed').setAttribute('aria-pressed', String(mixedMode));
+  $('mixedPanel').hidden = !mixedMode;
+  for (const id of ['portionPanel','identifyScope','recognitionSettings','weightResearch','annotationForm','message']) {
+    $(id).hidden = mixedMode;
+  }
+  document.querySelector('.calculation-note').hidden = mixedMode;
+  updateModeDescription();
+  window.foodExamples.update();
+  refreshControls();
+}
+function setAnalysisMode(next, syncLocation = true) {
+  if (next === mixedMode) return;
+  mixedMode = next;
+  if (syncLocation) {
+    const url = new URL(location.href);
+    url.pathname = next ? '/mixed-plate' : '/';
+    url.hash = '';
+    history.pushState(null, '', url);
+  }
+  paintAnalysisMode();
+  if (mixedMode) mixedPlate.maybeRun();
+  else { maybeDetectFoods(); maybeEstimateMass(); maybeEstimateComponents(); }
+}
+$('modeIdentify').addEventListener('click', () => setAnalysisMode(false));
+$('modeMixed').addEventListener('click', () => setAnalysisMode(true));
+$('runMixed').addEventListener('click', mixedPlate.estimate);
+$('mixedToSingle').addEventListener('click', () => {
+  if (!mixedMode || !file || !imageReady) return;
+  if (activeOperation && (multi() || profile() !== 'auto')) cancelOperation('正在切换为单道菜识别。');
+  for (const [id, value] of [['mode', 'single'], ['recognitionProfile', 'auto']]) {
+    const select = $(id);
+    if (select.value !== value) { select.value = value; select.dispatchEvent(new Event('change')); }
+  }
+  if (!busy) pendingDetection = !$('predictions').children.length && !$('food').value;
+  setAnalysisMode(false);
+  $('modeIdentify').focus();
+});
+window.addEventListener('popstate', () => setAnalysisMode(location.pathname === '/mixed-plate', false));
+paintAnalysisMode(); renderMealLog(); updateInfo(); setInterval(updateInfo, 10000);

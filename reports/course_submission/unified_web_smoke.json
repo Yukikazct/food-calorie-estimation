@@ -1,0 +1,95 @@
+{
+  "model": {
+    "model_id": "unified-dishes180-dinov2-base",
+    "class_count": 180,
+    "device": "cuda",
+    "weights_sha256": "3ddfd6346f88f220e24a7a6d94df123c268743243c80d601f6fcab9b19d8289b",
+    "encoder_sha256": "d73036b56966966d07975d696bde331762f37297e2f095de8cea0040c3aa0841",
+    "training_dataset": "VIREO Food-172 + Food-101 (10 classes)",
+    "project_training": true,
+    "image_processing": "local_only",
+    "architecture": "Frozen DINOv2-Base with a linear classifier",
+    "score_meaning": "closed-set softmax score, not probability of correctness",
+    "output_class_count": 180
+  },
+  "photos": [
+    {
+      "path": "runs\\course_test10_20261209\\西餐\\01.png",
+      "top3": [
+        "披萨",
+        "华夫饼",
+        "热狗"
+      ],
+      "ids": [
+        "pizza",
+        "waffles",
+        "hot_dog"
+      ]
+    },
+    {
+      "path": "runs\\course_test10_20261209\\西餐\\02.png",
+      "top3": [
+        "汉堡",
+        "热狗",
+        "肉夹馍"
+      ],
+      "ids": [
+        "hamburger",
+        "hot_dog",
+        "vireo_141"
+      ]
+    },
+    {
+      "path": "runs\\course_test10_20261209\\西餐\\03.png",
+      "top3": [
+        "肉酱意大利面",
+        "热干面",
+        "蚂蚁上树"
+      ],
+      "ids": [
+        "spaghetti_bolognese",
+        "vireo_134",
+        "vireo_011"
+      ]
+    },
+    {
+      "path": "runs\\course_test10_20261209\\西餐\\04.png",
+      "top3": [
+        "薯条",
+        "汉堡",
+        "热狗"
+      ],
+      "ids": [
+        "french_fries",
+        "hamburger",
+        "hot_dog"
+      ]
+    },
+    {
+      "path": "runs\\course_test10_20261209\\西餐\\05.png",
+      "top3": [
+        "冰淇淋",
+        "华夫饼",
+        "热狗"
+      ],
+      "ids": [
+        "ice_cream",
+        "waffles",
+        "hot_dog"
+      ]
+    },
+    {
+      "path": "foodcal\\static\\meal-example.jpg",
+      "top3": [
+        "红烧豆腐",
+        "麻婆豆腐",
+        "红烧带鱼"
+      ],
+      "ids": [
+        "vireo_064",
+        "vireo_063",
+        "vireo_040"
+      ]
+    }
+  ]
+}

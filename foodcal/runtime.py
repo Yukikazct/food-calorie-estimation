@@ -48,7 +48,8 @@ def _large_file_hash(path, fingerprint):
 def implementation_hash(package_dir=None):
     """Hash backend package source; live-served static HTML/JS is excluded."""
     directory = Path(package_dir) if package_dir is not None else Path(__file__).parent
-    files = sorted([*directory.glob("*.py"), *directory.glob("*.m")])
+    files = sorted([*directory.glob("*.py"), *directory.glob("*.m"), *directory.glob("single_dish_gate.json"),
+                    *directory.glob("vireo_labels.json")])
     if not files:
         raise ValueError("未找到服务端实现文件，无法确认运行版本")
     result = hashlib.sha256()
@@ -97,6 +98,11 @@ def instance_identity(config, checkpoint, requested_device, *, implementation_sh
             "chinese_plate_total_correction": "models/chinese-plate/total_correction.json",
             "chinese_plate_portion_correction": "models/chinese-plate/portion_correction.json",
             "chinese_weights": "models/chinese-food-resnet50/model.safetensors",
+            "vireo_weights": "models/vireofood172/head.safetensors",
+            "vireo_encoder_weights": "models/dinov2-base/model.safetensors",
+            "vireo_encoder_config": "models/dinov2-base/config.json",
+            "unified_dish_head": "models/unified-dishes/head.safetensors",
+            "unified_dish_labels": "models/unified-dishes/class_ids.json",
             "chinese_config": "models/chinese-food-resnet50/config.json",
             "mass_weights": "models/food_mass/best.pt",
             "dpf_graph": "models/dpf-nutrition/dpf_nutrition.py",

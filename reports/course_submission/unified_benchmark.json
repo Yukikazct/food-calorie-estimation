@@ -1,0 +1,91 @@
+{
+  "model": "unified-dishes180-dinov2-base",
+  "head_sha256": "3ddfd6346f88f220e24a7a6d94df123c268743243c80d601f6fcab9b19d8289b",
+  "encoder_sha256": "d73036b56966966d07975d696bde331762f37297e2f095de8cea0040c3aa0841",
+  "class_ids_sha256": "257e0e95bbe6626a7683a9b98a93e19947a9a1b4aa813a0b6d7d42d962e328f9",
+  "input_shape": [
+    1,
+    3,
+    224,
+    224
+  ],
+  "gpu": "NVIDIA GeForce RTX 4060 Laptop GPU",
+  "torch": "2.8.0+cu126",
+  "cuda": "12.6",
+  "precision": "FP16 encoder autocast, normalized CLS rounded to FP16 then FP32 linear head",
+  "torch_cpu_threads": 4,
+  "total_parameters": 86718900,
+  "frozen_encoder_parameters": 86580480,
+  "trained_head_parameters": 138420,
+  "macs": {
+    "conv2d": 115605504,
+    "linear": 21828344832,
+    "attention_qk_and_av": 1217415168,
+    "total": 23161365504
+  },
+  "mac_scope": "One multiply-accumulate is one MAC. Conv2d and Linear output shapes from forward hooks plus QK^T and probability-times-V contractions (2 * batch * tokens^2 * width per layer). Bias, interpolation, softmax, GELU, residual additions, normalization and top-k excluded.",
+  "transformer_layers": 12,
+  "tokens_per_layer": 257,
+  "warmups_per_path": 20,
+  "repeats_per_photo": 5,
+  "timing_protocol": "Synchronized CUDA wall time, two paths interleaved with alternating order. 20 SHA-verified validation photos: ten per source, deterministic selection.",
+  "tensor_to_logits": {
+    "count": 100,
+    "mean_ms": 7.951384999923903,
+    "p50_ms": 7.358399999247922,
+    "p95_ms": 11.623025000244525,
+    "min_ms": 7.174899999881745,
+    "max_ms": 12.435799999366282
+  },
+  "tensor_to_logits_scope": "Resident 224x224 CUDA input through encoder, normalized CLS and linear head; excludes image decode, host transfer, top-k and HTTP.",
+  "local_file_to_top3": {
+    "count": 100,
+    "mean_ms": 10.389383000056114,
+    "p50_ms": 9.978549999686948,
+    "p95_ms": 14.24375500091628,
+    "min_ms": 8.551700000680285,
+    "max_ms": 16.47620000039751
+  },
+  "local_file_to_top3_scope": "Warm local file open and decode, EXIF, resizing, CPU transform, H2D, deployed encoder/head, softmax and top-three result on CPU. Excludes HTTP, browser rendering, model loading and mixed-plate estimation.",
+  "timing_photos": [
+    "data/raw/vireofood172/images/1/11_15.jpg",
+    "data/raw/food-101/images/pizza/1069629.jpg",
+    "data/raw/vireofood172/images/15/3_19.jpg",
+    "data/raw/food-101/images/hamburger/100517.jpg",
+    "data/raw/vireofood172/images/32/17_50.jpg",
+    "data/raw/food-101/images/french_fries/1026314.jpg",
+    "data/raw/vireofood172/images/46/16_31.jpg",
+    "data/raw/food-101/images/hot_dog/1013916.jpg",
+    "data/raw/vireofood172/images/63/15_54.jpg",
+    "data/raw/food-101/images/fried_rice/1019981.jpg",
+    "data/raw/vireofood172/images/80/8_9.jpg",
+    "data/raw/food-101/images/gyoza/1101243.jpg",
+    "data/raw/vireofood172/images/103/7_36.jpg",
+    "data/raw/food-101/images/sushi/1049178.jpg",
+    "data/raw/vireofood172/images/127/10_25.jpg",
+    "data/raw/food-101/images/ice_cream/1152340.jpg",
+    "data/raw/vireofood172/images/150/1_43.jpg",
+    "data/raw/food-101/images/waffles/100242.jpg",
+    "data/raw/vireofood172/images/172/15789.jpg",
+    "data/raw/food-101/images/spaghetti_bolognese/1038906.jpg"
+  ],
+  "official_test_macro_f1": {
+    "test_predictions_sha256": "13ee49951fe79e0ee080d74e1f845a20d49e3e65d5d9ed0e508733dde2d66cc6",
+    "scope": "Score the full 180-way argmax; average per-class F1 over labels with nonzero ground-truth support in each cohort.",
+    "vireo": {
+      "n": 32762,
+      "support_classes": 172,
+      "macro_f1": 0.898793275913994
+    },
+    "food101": {
+      "n": 2499,
+      "support_classes": 10,
+      "macro_f1": 0.9865008588099023
+    },
+    "pooled": {
+      "n": 35261,
+      "support_classes": 180,
+      "macro_f1": 0.90168101840911
+    }
+  }
+}

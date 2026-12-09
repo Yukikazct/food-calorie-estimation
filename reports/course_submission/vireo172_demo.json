@@ -1,0 +1,23 @@
+{
+  "photo": "foodcal/static/meal-example.jpg",
+  "image_sha256": "e41f20cd56fc1e1d594b8c97e2a0a61e5f921bd9b731c951c689457190896060",
+  "head_sha256": "00e93cfae7b610b1679f2f7bc7d8d93554f9cf215d69df33ae532db10dae3d3a",
+  "sample_role": "UI demonstration only",
+  "top3": [
+    {
+      "vireo_id": 64,
+      "name": "Braised_Tofu",
+      "score": 0.4833012819290161
+    },
+    {
+      "vireo_id": 63,
+      "name": "Mapo_Tofu",
+      "score": 0.3763929009437561
+    },
+    {
+      "vireo_id": 40,
+      "name": "Fried_and_stewed_hairtail_in_soy_sauce",
+      "score": 0.023306330665946007
+    }
+  ]
+}

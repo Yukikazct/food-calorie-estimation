@@ -1,0 +1,40 @@
+{
+  "head_sha256": "3ddfd6346f88f220e24a7a6d94df123c268743243c80d601f6fcab9b19d8289b",
+  "class_count": 180,
+  "test": {
+    "vireo": {
+      "n": 32762,
+      "top1_correct": 29397,
+      "top3_correct": 31796,
+      "top1": 0.8972895427629571,
+      "top3": 0.9705146205970332
+    },
+    "food101": {
+      "n": 2499,
+      "top1_correct": 2452,
+      "top3_correct": 2490,
+      "top1": 0.9811924769907964,
+      "top3": 0.9963985594237695
+    }
+  },
+  "reference_single_domain": {
+    "vireo": {
+      "n": 32762,
+      "top1": 0.8984188999450583,
+      "top3": 0.970880898602039
+    },
+    "food101": {
+      "n": 2499,
+      "top1": 0.9915966386554622,
+      "top3": 0.9991996798719488
+    }
+  },
+  "course_fried_rice": {
+    "total": 250,
+    "strict_correct": 243,
+    "specific_recipe_first": 3
+  },
+  "selection_sha256": "f349d4d08c92cc3366360ff1b71c644bc30824a730059f77aa1fd69b24377f12",
+  "test_predictions_sha256": "13ee49951fe79e0ee080d74e1f845a20d49e3e65d5d9ed0e508733dde2d66cc6",
+  "feature_sources_sha256": "1d03c38a2caabfd71b82b26213df4c81d4f96bf74ad50fa7238793db609cdef9"
+}

@@ -20,7 +20,7 @@ from .packaged import is_packaged_food, package_energy
 from .recipe import is_recipe_food, recipe_energy
 from .region_bag_preview import RegionBagPreview
 from .regions import MAX_REGIONS, MAX_VERTICES, isolate_region, region_name_candidates, overlap_warnings, validate_id, validate_regions
-from .runtime import implementation_hash, instance_identity
+from .runtime import file_sha256, implementation_hash, instance_identity
 
 IMPLEMENTATION_SHA256 = implementation_hash()
 
@@ -94,10 +94,20 @@ class FoodApp:
             from .model import resolve_device
             detector = FoodDetector(device=resolve_device(detector_device))
         self.detector = detector
+        self.unified_classifier = None
         if chinese_classifier is None:
-            from .chinese import ChineseFoodClassifier
-            chinese_classifier = ChineseFoodClassifier(device="cpu")
+            from .vireo_classifier import VireoFoodClassifier
+            from .unified_classifier import COURSE_EXTRAS, COURSE_SHARED, ROOT, UnifiedDishClassifier
+            # Explicit alternative checkpoints keep their own class and inference contracts.
+            if (self.checkpoint.resolve() == (ROOT / "models/food10/best.pt").resolve()
+                    and set(self.config["classes"]) == set(COURSE_EXTRAS) | set(COURSE_SHARED.values())):
+                unified = UnifiedDishClassifier(self.config, device)
+                if unified.available:
+                    self.unified_classifier = unified
+            chinese_classifier = self.unified_classifier or VireoFoodClassifier(device=device)
         self.chinese_classifier = chinese_classifier
+        from .chinese import ChineseFoodClassifier
+        self.legacy_chinese_classes = ChineseFoodClassifier().classes
         self.mass_estimator = mass_estimator
         from .dpf_mass import DpfMealEstimator
         self.dpf_estimator = dpf_estimator if dpf_estimator is not None else DpfMealEstimator(device=device)
@@ -108,8 +118,17 @@ class FoodApp:
         effective_detector_device = getattr(detector, "device", None)
         self.instance["effective_detector_device"] = (str(effective_detector_device)
                                                       if effective_detector_device is not None else None)
-        if self.checkpoint.is_file():
+        if self.unified_classifier:
+            from .model import resolve_device
+            self.metadata = {"input_size": 224}
+            self.device = resolve_device(device)
+            self.instance.update(checkpoint_sha256=file_sha256(self.checkpoint), effective_device=str(self.device))
+        elif self.checkpoint.is_file():
             self._load_checkpoint()
+
+    @property
+    def course_available(self):
+        return self.unified_classifier is not None or self.model is not None
 
     def _mass_model(self):
         if self.mass_estimator is None and Path("models/food_mass/best.pt").is_file():
@@ -143,7 +162,7 @@ class FoodApp:
 
     def _profile(self, payload):
         profile = payload.get("profile", "food101")
-        if profile not in ("food101", "chinese", "open_food"):
+        if profile not in ("auto", "food101", "chinese", "open_food"):
             raise ValueError("识别范围无效")
         if profile == "chinese" and not self.chinese_classifier.available:
             raise RuntimeError("中餐模型尚未安装；不会回退到十类模型猜测中餐。")
@@ -169,7 +188,7 @@ class FoodApp:
             self.load_error = None
 
     def info(self):
-        if self.model is None and self.checkpoint.is_file():
+        if not self.course_available and self.checkpoint.is_file():
             try:
                 self._load_checkpoint()
             except (ValueError, OSError, RuntimeError, KeyError):
@@ -191,9 +210,9 @@ class FoodApp:
                 pass
         detector_state = getattr(self.detector, "state", "ready" if self.detector.available else "not_installed")
         detector_error = getattr(self.detector, "load_error", None)
-        detector_ready = (self.model is not None and self.detector.available
+        detector_ready = (self.course_available and self.detector.available
                           and detector_state in ("unloaded", "ready"))
-        detector_retryable = self.model is not None and self.detector.available and detector_state == "failed"
+        detector_retryable = self.course_available and self.detector.available and detector_state == "failed"
         detector_message = {
             "not_installed": "自动定位模型文件尚未准备好；可以手动圈选或添加菜品。",
             "unloaded": "自动定位文件已准备好；首次识别会在本机加载模型。",
@@ -201,7 +220,7 @@ class FoodApp:
             "ready": "自动定位模型已就绪。",
             "failed": detector_error or "自动定位模型出错，可以重试或手动圈选。",
         }.get(detector_state, "自动定位状态未知，可以手动圈选。")
-        if self.model is None:
+        if not self.course_available:
             detector_message = "菜品分类模型尚未就绪，暂不能自动识别多种食物。"
         chinese_state = self.chinese_classifier.state
         chinese_ready = self.chinese_classifier.available and chinese_state in ("unloaded", "ready")
@@ -247,7 +266,7 @@ class FoodApp:
                      "state": open_state, "error": open_model.load_error, "metadata": open_model.metadata,
                      "message": {
                          "unloaded": "本机开放菜品模型已准备，上传后自动识别多道菜；首次加载请稍候。",
-                         "ready": "本机开放菜品识别可用，范围不限于原十类或114类；请核对菜名与边框。",
+                         "ready": "本机开放菜品识别可用，请核对菜名与边框。",
                          "loading": "正在本机加载开放菜品模型，请稍候。",
                          "failed": (open_model.load_error or "开放菜品识别未完成。") + " 可以重试。",
                      }.get(open_state, "本机开放菜品模型尚未安装。")}
@@ -260,12 +279,18 @@ class FoodApp:
                          "fused_portion_available": self.fused_portion_estimator.available,
                          "fpb_menu_available": bool(instance_model.available and self.fused_portion_estimator.available),
                          "message": "开放识别按菜名和位置匹配逐菜重量。FPB 菜单可直接对检测框估重，以中亚菜品为主。"}
-        return {"app": "food-calorie", "model_ready": self.model is not None,
+        unified_info = {"ready": False, "retryable": False, "state": "not_installed", "metadata": {}}
+        if self.unified_classifier:
+            unified_info = {"ready": bool(chinese_ready), "retryable": bool(chinese_retryable), "state": chinese_state,
+                            "metadata": {**self.unified_classifier.metadata,
+                                         "class_count": self.unified_classifier.output_count}}
+        return {"app": "food-calorie", "model_ready": self.course_available, "unified_recognizer": unified_info,
                 "instance": dict(self.instance),
                 "detector_ready": bool(detector_ready), "detector_message": detector_message,
                 "detector_state": detector_state, "detector_error": detector_error,
                 "detector_retryable": bool(detector_retryable),
                 "chinese_classes": self._chinese_catalog(),
+                "legacy_chinese_classes": self.legacy_chinese_classes,
                 "chinese_recognizer": {"ready": bool(chinese_ready), "state": chinese_state,
                     "retryable": bool(chinese_retryable),
                     "error": self.chinese_classifier.load_error,
@@ -279,7 +304,7 @@ class FoodApp:
                     "message": ((self.chinese_classifier.load_error or "中餐模型加载失败。") + " 可重试中餐识别。"
                                 if chinese_state == "failed" else
                                 "正在本机加载中餐模型，请稍候。" if chinese_state == "loading" else
-                                "中餐模型已准备：114类菜肴；主食自动定位另给粗类别，请核对。" if chinese_ready
+                                f"中餐模型已准备，支持{len(self.chinese_classifier.classes)}类菜肴。定位候选仍需核对。" if chinese_ready
                                 else "中餐模型尚未安装；不能用十类模型代替中餐识别。")},
                 "mass_model": mass_info,
                 "dpf_mass_model": {"available": self.dpf_estimator.available, "state": self.dpf_estimator.state,
@@ -323,7 +348,7 @@ class FoodApp:
                                            for key, entry in self.ingredient_entries.items()],
                 "regional_dish_lookup": self.regional_lookup.info(),
                 "data_preparation": download,
-                "model_message": "菜品模型已就绪" if self.model is not None else (self.load_error or "菜品模型尚未训练；可以先手选菜品，按输入份量估算热量。")}
+                "model_message": "菜品模型已就绪" if self.course_available else (self.load_error or "菜品模型尚未训练；可以先手选菜品，按输入份量估算热量。")}
 
     def _estimate_data(self):
         from .nutrition import load_nutrition, usda_reference_entries
@@ -354,7 +379,7 @@ class FoodApp:
         ):
             if isinstance(payload.get("class_name"), str) and payload["class_name"].startswith("open_food_"):
                 raise ValueError("该开放菜品营养来源尚待核验，保留菜名与重量估计，暂不计算热量。")
-            if payload.get("class_name") in {food["id"] for food in self._chinese_catalog()}:
+            if payload.get("class_name") in {food["id"] for food in self._chinese_catalog() + self.legacy_chinese_classes}:
                 raise ValueError("该中餐可保留识别结果，但营养来源尚待核验，暂不计算热量。")
             raise ValueError("请选择支持的菜品")
         grams = payload.get("grams")
@@ -475,7 +500,13 @@ class FoodApp:
             # dimensions above can be checked. Keep this a normal API error.
             raise ValueError("图片尺寸过大，请选择不超过2000万像素的图片") from exc
 
+    def estimate_mixed_plate(self, payload):
+        from .mixed_plate import predict_upload
+        return predict_upload(base64.b64decode(payload["image"], validate=True))
+
     def _classify_images(self, images):
+        if self.unified_classifier:
+            return self.unified_classifier.predict_scoped(images, "food101")
         import torch
         tensor = torch.stack([self.transform(image) for image in images]).to(self.device)
         with self.lock, torch.inference_mode():
@@ -515,7 +546,7 @@ class FoodApp:
         if version in ("chinese_food_v1", "open_food_v1"):
             classes = classes + list(self.menu_entries)
         if version == "chinese_food_v1":
-            classes = classes + [food["id"] for food in self._chinese_catalog()]
+            classes = classes + [food["id"] for food in self._chinese_catalog() + self.legacy_chinese_classes]
         if version == "open_food_v1":
             from .open_food import validate_catalog
             document = dict(document)
@@ -642,16 +673,18 @@ class FoodApp:
 
     def predict(self, payload):
         profile = self._profile(payload)
+        if profile == "auto":
+            return self._predict_single_dish(payload)
         if profile == "open_food":
             return self._predict_open(payload)
-        if profile == "food101" and self.model is None:
+        if profile == "food101" and not self.course_available:
             raise RuntimeError("菜品模型尚未训练，当前不生成识别结果")
         rgb = self._decode_image(payload)
         regions = validate_regions(payload["regions"], rgb.size) if "regions" in payload else None
         images = ([isolate_region(rgb, region, 224 if profile == "chinese" else self.metadata["input_size"]) for region in regions]
                   if regions is not None else [rgb])
         predictions = self._classify_chinese_images(images) if profile == "chinese" else self._classify_images(images)
-        note = ("中餐114类封闭分类候选，不支持的菜也可能得到高分；请核对。主食请使用多食物定位，不能由此分类器确认。"
+        note = (f"中餐单菜模型从{len(self.chinese_classifier.classes)}类菜品中给出候选。请核对相近做法和菜单外菜品。"
                 if profile == "chinese" else "分类结果请核对；重量由你输入，不能从照片确定。")
         if regions is not None:
             return {"regions": [{**region, "predictions": candidates}
@@ -662,6 +695,45 @@ class FoodApp:
         return {"predictions": predictions[0],
                 "profile": profile, "needs_review": profile == "chinese", "note": note}
 
+    def _predict_single_dish(self, payload):
+        from .single_dish import combine
+        rgb = self._decode_image(payload)
+        regions = validate_regions(payload["regions"], rgb.size) if "regions" in payload else None
+        images = [isolate_region(rgb, region) for region in regions] if regions is not None else [rgb]
+        if self.unified_classifier:
+            predictions = self.unified_classifier.predict_scoped(images, "auto")
+            routing = {"status": "selected", "preferred_profile": "unified", "available_profiles": ["unified"]}
+            response = {"profile": "auto", "routing": routing, "needs_review": True,
+                        "note": "同一个分类模型在180类菜品中给出前三个候选，请核对菜名及做法。"}
+            if regions is not None:
+                return {**response, "regions": [{**region, "predictions": top, "routing": routing, "needs_review": True}
+                                                for region, top in zip(regions, predictions, strict=True)],
+                        "warnings": overlap_warnings(regions)}
+            return {**response, "predictions": predictions[0]}
+        branches = {}
+        failures = []
+        classifiers = (("food101", self.model is not None, self._classify_images),
+                       ("chinese", self.chinese_classifier.available, self._classify_chinese_images))
+        for name, available, classify in classifiers:
+            if not available:
+                continue
+            try:
+                branches[name] = classify(images)
+            except RuntimeError as error:
+                failures.append(error)
+        if not branches:
+            if failures:
+                raise RuntimeError("单菜识别模型未能完成推理，请重试。") from failures[0]
+            raise RuntimeError("单菜识别模型未就绪，请检查本机模型文件。")
+        ranked = [combine({key: batch[index] for key, batch in branches.items()},
+                          self.instance.get("checkpoint_sha256"), self.chinese_classifier.metadata.get("weights_sha256"))
+                  for index in range(len(images))]
+        if regions is not None:
+            return {"profile": "auto", "needs_review": True,
+                    "regions": [{**region, **result} for region, result in zip(regions, ranked)],
+                    "warnings": overlap_warnings(regions), "note": "已按圈选区域给出单菜候选，请分别核对。"}
+        return {"profile": "auto", **ranked[0]}
+
     def detect(self, payload):
         """Locate supported visible foods; never invent a box or a portion."""
         if payload.get("method") == "fpb_portions":
@@ -669,11 +741,13 @@ class FoodApp:
                 raise ValueError("请在开放菜品范围使用 FPB 菜单。")
             return self._detect_fpb_portions(payload)
         profile = self._profile(payload)
+        if profile == "auto":
+            raise ValueError("联合识别用于单道菜品；中餐混盘请使用逐菜估重模式。")
         if profile == "open_food":
             return self._detect_open(payload)
         if profile == "chinese":
             return self._detect_chinese(payload)
-        if self.model is None:
+        if not self.course_available:
             raise RuntimeError("菜品模型尚未训练，当前不生成识别结果")
         if not self.detector.available:
             raise RuntimeError("自动定位模型文件尚未准备好；请手动圈选或添加菜品。")
@@ -931,12 +1005,14 @@ def create_server(app, port=8780):
         "/api/predict", "/api/detect", "/api/estimate-mass",
         "/api/estimate-chinese-plate", "/api/lookup-regional-dish", "/api/estimate-components",
         "/api/named-portion-reference", "/api/ingredient-photo-portion", "/api/ingredient-retrieval-portion",
-        "/api/preview-plate-dishes",
+        "/api/preview-plate-dishes", "/api/estimate-mixed-plate",
         "/api/compare-fused-portion",
     }
 
     assets = {
         "/": ("index.html", "text/html; charset=utf-8"),
+        "/mixed-plate": ("index.html", "text/html; charset=utf-8"),
+        "/mixed-plate.js": ("mixed-plate.js", "text/javascript; charset=utf-8"),
         "/app.js": ("app.js", "text/javascript; charset=utf-8"),
         "/personal-portions.js": ("personal-portions.js", "text/javascript; charset=utf-8"),
         "/weighed-history.js": ("weighed-history.js", "text/javascript; charset=utf-8"),
@@ -949,6 +1025,9 @@ def create_server(app, port=8780):
         "/meal-log-backup.js": ("meal-log-backup.js", "text/javascript; charset=utf-8"),
         "/app.css": ("app.css", "text/css; charset=utf-8"),
         "/meal-example.jpg": ("meal-example.jpg", "image/jpeg"),
+        "/meal-example-pizza.png": ("meal-example-pizza.png", "image/png"),
+        "/meal-example-mixed.png": ("meal-example-mixed.png", "image/png"),
+        "/meal-examples.js": ("meal-examples.js", "text/javascript; charset=utf-8"),
         **app.portion_photo_assets,
     }
 
@@ -999,6 +1078,7 @@ def create_server(app, port=8780):
                        "/api/ingredient-photo-portion": app.estimate_ingredient_portion,
                        "/api/ingredient-retrieval-portion": app.estimate_ingredient_retrieval_portion,
                        "/api/preview-plate-dishes": app.preview_plate_dishes,
+                       "/api/estimate-mixed-plate": app.estimate_mixed_plate,
                        "/api/compare-fused-portion": app.compare_fused_portion,
                        "/api/lookup-regional-dish": app.lookup_regional_dish,
                        "/api/estimate-components": app.estimate_components,

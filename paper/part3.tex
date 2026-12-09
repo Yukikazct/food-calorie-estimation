@@ -1,11 +1,10 @@
-
 \section{Experiments}
 \subsection{Protocol and Metrics}
 All nine runs use the same reviewed manifest, ImageNet initialization and optimization settings. Top-1 accuracy is the proportion of correct predictions, and macro-F1 averages class-level F1 with equal weights. We compute both metrics on the 2,500-image official test split after each seed's training and selection finish. We report per-seed accuracy along with means and sample standard deviations across the three seeds.
 
 Training and evaluation ran on a MacBook Pro with an Apple M5 Pro, 24\,GB of unified memory and macOS 26.5.1 using PyTorch 2.8.0 and torchvision 0.23.0 with the MPS backend. The nine runs took 1,515.1\,s in total, with a mean of 168\,s and a range of 142--207\,s per run. This time covers training and validation.
 
-\subsection{Main Results}
+\subsection{MobileNetV3 Controlled Results}
 Table~\ref{tab:results} reports the aggregate results. Final-block tuning (B) improves mean test accuracy by 0.36 percentage points over the frozen backbone (A), and raises mean macro-F1 from 0.9097 to 0.9134. Adding color jitter (C) yields a similar mean to B on test and the highest mean validation macro-F1 across the three seeds.
 
 \begin{table}[t]
@@ -46,61 +45,113 @@ The spread across seeds in Fig.~\ref{fig:controls} is comparable to the gain fro
 
 In Fig.~\ref{fig:curves}, validation macro-F1 reaches its maximum at epoch 5 for A and epoch 6 for B and C. Training accuracy keeps rising after these checkpoints while validation performance fluctuates. The four-epoch patience rule stops the seed-42 runs at epochs 9, 10 and 10, respectively.
 
-\subsection{Deployed Model and Per-Class Behaviour}
-The deployed checkpoint uses condition B in seed 42. It was chosen by validation macro-F1 (0.87123, compared with 0.86905 for A and 0.87046 for C). On the 2,500 test images it obtains 91.36\% accuracy, 0.9133 macro-F1 and 2,284 correct predictions. The validation rule independently chose C in seeds 43 and 44.
+\subsection{Ten-Class Control and Error Patterns}
+The selected MobileNet control checkpoint uses condition B in seed 42. It was chosen by validation macro-F1 (0.87123, compared with 0.86905 for A and 0.87046 for C). On the 2,500 test images it obtains 91.36\% accuracy, 0.9133 macro-F1 and 2,284 correct predictions. The validation rule independently chose C in seeds 43 and 44.
 
 Per-class recall ranges from 0.832 to 0.968. Pizza (0.968), french fries (0.964) and spaghetti bolognese (0.960) have the highest recall. Hamburger (0.832), hot dog (0.848) and ice cream (0.876) have the lowest. In Fig.~\ref{fig:confusion}, the largest errors are hamburger predicted as french fries or hot dog (16 each), and hot dog predicted as french fries (10) or hamburger (9). The labels include foods that can occur together or share visual features.
 
 \begin{figure}[t]
 \centering
 \includegraphics[width=\columnwidth]{figures/confusion.png}
-\caption{Confusion matrix of the deployed model on the 2,500 official test images. Rows are reference classes, and columns are predicted classes.}
+\caption{Confusion matrix of the selected MobileNet control on the 2,500 official test images. Rows are reference classes, and columns are predicted classes.}
 \label{fig:confusion}
 \end{figure}
 
-Fig.~\ref{fig:examples} shows correct predictions and the highest-confidence errors. The latter are hot dog predicted as fried rice (0.99983), gyoza as hot dog (0.99764), hamburger as hot dog (0.99347) and hot dog as ice cream (0.99200). The first image contains a hot dog partly covered by rice. These examples illustrate why the interface asks users to confirm the dish even when the top candidate has a high softmax score.
-
-\begin{figure*}[t]
-\centering
-\includegraphics[width=\textwidth]{figures/examples.png}
-\caption{Top row, first four correct test predictions ordered by sample ID. Bottom row, four highest-confidence errors. Each panel labels the reference, prediction and softmax score.}
-\label{fig:examples}
-\end{figure*}
-
-\subsection{Efficiency}
-Table~\ref{tab:efficiency} summarizes the deployed model's cost. The network has 1,528,106 parameters. Condition B has 657,546 trainable parameters during fine-tuning, of which 56,448 belong to the unfrozen final projection; condition A trains 601,098. The convolutional and linear layers perform 55,496,640 multiply-accumulate operations for one $224\times224$ image. This count includes Conv2d and Linear layers only: it excludes batch normalization, activations, pooling, biases and the softmax, and it treats one multiply-add as one MAC rather than two floating-point operations. The number is therefore a lower bound for the full forward pass, quoted with its boundary so that it is not compared naively with figures computed under a different convention.
+\subsection{Unified Single-Dish Recognition}
+Validation selected Food-101 weight 2 at epoch 58. The top-1 validation scores were 89.96\% for VIREO and 96.00\% for Food-101. Table~\ref{tab:unified} gives the frozen test results. The unified model retains a single 180-way output space on each domain. For macro-F1 we average over classes with reference labels in that domain. A prediction outside the domain counts as an error for the true class.
 
 \begin{table}[t]
 \centering
-\caption{Deployed model complexity and measured latency on an Apple M5 Pro (MPS). Latency is the mean of 20 validation images after 5 warm-up rounds.}
-\label{tab:efficiency}
+\caption{Unified head evaluated over all 180 outputs. Counts are top-1 correct / all photos.}
+\label{tab:unified}
 \footnotesize
-\begin{tabular}{@{}lr@{}}
+\setlength{\tabcolsep}{3.2pt}
+\begin{tabular}{@{}lrrrr@{}}
 \toprule
-Property & Value \\
+Test images & Count & Top-1 (\%) & Top-3 (\%) & Macro-F1 \\
 \midrule
-Total parameters & 1,528,106 \\
-Trainable, condition A & 601,098 \\
-Trainable, conditions B/C & 657,546 \\
-Conv + Linear MACs & 55,496,640 \\
-Pure forward, mean (ms) & 4.15 \\
-Pure forward, min--max (ms) & 3.82--4.62 \\
-Image to top-3, mean (ms) & 6.70 \\
-Image to top-3, min--max (ms) & 5.66--13.19 \\
+VIREO & 29,397/32,762 & 89.73 & 97.05 & 0.8988 \\
+Food-101 ten & 2,452/2,499 & 98.12 & 99.64 & 0.9865 \\
+External six & 195/210 & 92.86 & 98.10 & --- \\
 \bottomrule
 \end{tabular}
 \end{table}
 
-Pure forward timing uses synchronized MPS calls on preloaded batch-one tensors. Image-to-top-3 timing includes file decoding, preprocessing, device transfer, forward pass, softmax and CPU top-3 extraction. Both timings exclude HTTP, browser rendering and cold startup.
+On the same test members, the VIREO-only head achieves 89.84\% and a Food-101-only DINOv2 head achieves 99.16\%. These are reference systems with different output vocabularies. Among 250 Food-101 fried-rice photos the joint head recognizes 243 as generic fried rice. On three others a specific rice recipe ranks first and is scored as a strict error.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{figures/unified_validation.png}
+\caption{Validation accuracy during training of the 180-way head with Food-101 loss weight 2. The marked epoch maximizes the mean of the two validation scores.}
+\label{fig:joint_curve}
+\end{figure}
+
+On the locked external cohort, the unified and VIREO-only models each score 195/210, with the same 15 top-1 errors. The external ChineseFoodNet ResNet-50 scores 174/210 with all 114 of its classes available. For Kung Pao chicken the counts are 32/33 versus 27/33, and for fish with pickled cabbage 34/34 versus 28/34. Mapo tofu scores 33/35 versus 34/35. Since the ResNet training images were unavailable for visual comparison, its overlap with the external photographs remains unknown.
+
+\subsection{Model Size and Inference Cost}
+The unified model contains 86,718,900 parameters, including 138,420 trainable head parameters. For a $224\times224$ image it performs 23.161\,G multiply-accumulate operations (MACs): 0.116\,G in convolutions, 21.828\,G in linear layers and 1.217\,G in the attention matrix products. One multiply-add counts as one MAC. Normalization, softmax and activation costs are excluded.
+
+On the RTX 4060 Laptop GPU with PyTorch 2.8.0/CUDA 12.6, the encoder uses FP16 autocast and the linear head uses FP32 normalized features. We timed both paths at batch size one on 20 validation photos drawn from both sources, with 20 warm-ups and 100 timed calls per path, synchronizing CUDA at both boundaries. Mean tensor-to-logits time was 7.95\,ms (median 7.36, 95th percentile 11.62). Local file-to-top-three time averaged 10.39\,ms (median 9.98, 95th percentile 14.24), including decoding, preprocessing, transfer and score retrieval. Timings exclude cold start, HTTP and browser rendering. The MobileNet control has 1,528,106 parameters and 55.50\,M Conv/Linear MACs. Its original MPS forward timing was 4.15\,ms on an Apple M5 Pro. The hardware and operation counts differ between these measurements.
 
 \subsection{Calorie Outputs}
-The calorie component is deterministic and is tested separately from the classifier. For each of the ten classes, the table stores the reference food descriptions, FDC identifiers, source URLs and per-100\,g energy values. The range endpoints are the minimum and maximum over those references. A 150\,g pizza slice uses the documented pizza references; a 150\,g hot dog uses four references spanning 271--296\,kcal/100\,g and returns 406.5--444\,kcal. Gyoza has only one approximate composite reference (192\,kcal/100\,g) and is flagged as an approximation rather than given a fabricated uncertainty band.
+With 150\,g entered by the user, the pizza references yield 351.0--430.5\,kcal and the hot-dog references yield 406.5--444.0\,kcal. The range covers the listed reference recipes. The gyoza mapping uses one approximate composite reference of 192\,kcal/100\,g. We verified the arithmetic and links independently of classification.
 
-The interval describes variation among the selected reference recipes, and a canteen portion may be more or less energy-dense than those records. In the ten-class workflow, mass comes from the user. We collected no weighed canteen meals for a calorie-error evaluation.
+\subsection{Evaluation on Weighed Mixed Plates}
+We compared a plate ellipse and a padded rectangular crop on the 158 development and calibration meals. Both reduced energy MAE, inclusive mass error and misses relative to the full-image arm in each split. The ellipse had the lower pooled meal energy MAE (197.68 versus 202.71\,kcal for the rectangle). We fixed that geometry before generating held-out predictions.
 
-\subsection{Synthetic Mixed-Plate Results}
-Each (plate, dish) pair counts as one component. On the original 800 synthetic test plates, the multi-label model achieved component precision $0.658$, recall $0.621$ and F1 $0.639$, with $0.165$ exact-set accuracy. The 411 two-dish plates had F1 $0.682$ and exact-set accuracy $0.219$, compared with $0.606$ and $0.108$ for the 389 three-dish plates. Per-class thresholds gave F1 $0.640$.
+Let $g_{id}$ and $\hat{g}_{id}$ denote the weighed and predicted mass of dish $d$ in meal $i$. A missing entry in either set has zero mass. Inclusive mass error sums $|\hat{g}_{id}-g_{id}|$ over meal--dish pairs and divides by the number of weighed portions. For each meal, we multiply each dish mass by its dataset recipe energy density per gram, then sum the terms. Energy MAE averages the absolute errors of those meal totals. The reference energy uses weighed portions and the same recipe densities as the predictions.
 
-The earlier single-label baseline put a true dish first for 79.4\% of the same plates and covered all reference dishes in its top three for 29.0\%. Evaluated as one predicted class per plate, it had component F1 $0.455$ and zero exact-set accuracy. The multi-label model recovered more components under this protocol, while exact sets remained difficult.
+\begin{table}[t]
+\centering
+\caption{Full-image and ellipse-crop results on 100 held-out DFood-TJ meals with 378 weighed portions.}
+\label{tab:dfood_results}
+\footnotesize
+\begin{tabular}{@{}lrr@{}}
+\toprule
+Metric & Full image & Ellipse crop \\
+\midrule
+Energy MAE (kcal/meal) & 257.61 & 226.40 \\
+Inclusive mass error (g/true portion) & 90.11 & 81.40 \\
+Matched-only MAE (g) & 22.45 & 23.46 \\
+Matched portions & 197 & 231 \\
+Missed / extra dishes & 181 / 45 & 147 / 50 \\
+Exact menus & 21 & 24 \\
+\bottomrule
+\end{tabular}
+\end{table}
 
-The composites lack natural canteen backgrounds, human-reviewed regions and physical occlusion. The original manifest includes same-source pairs identified in the later audit. The figures describe the original synthetic benchmark and may be affected by overlap among source photographs.
+Table~\ref{tab:dfood_results} shows a decrease of 31.21\,kcal/meal. Inclusive mass error falls from 90.11 to 81.40\,g per weighed portion. We obtained paired 95\% intervals of $[-53.28,-6.56]$\,kcal and $[-15.18,-2.05]$\,g by resampling the 12 participants in 4,000 bootstrap draws. The crop recovers 34 more portions and adds five extra detections. Each arm's matched-only MAE is computed on its own set of matched portions. The common mass retrieval attributes the inclusive gain to changes in which dishes were reported.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=.88\columnwidth]{figures/dfood_case_000153.jpg}
+\caption{DFood-TJ V3 holdout photo 000153 \cite{jin2026dfood}. The ellipse arm recovers two dishes missed by the full-image arm and still misses the fried cauliflower.}
+\label{fig:dfood_case}
+\end{figure}
+
+Fig.~\ref{fig:dfood_case} shows a meal with four weighed dishes. The ellipse arm estimates rice at 133\,g (weighed 133\,g), white radish with scallion oil at 119\,g (137\,g) and cucumber with pork at 114\,g (127\,g). It misses 152\,g of fried cauliflower. The full-image arm reports only the rice. The absolute meal energy error falls from 365.71 to 112.19\,kcal. The remaining miss illustrates why model proposals need review before computing a meal total.
+
+\subsection{Calibration and Ten-Photo Energy Check}
+For the selected three-seed ensemble, the 69-meal calibration group has energy MAE of 179.57\,kcal/meal and inclusive mass error of 62.74\,g/portion. The Small ellipse reference gives 215.71\,kcal and 66.97\,g on the same group. The ensemble misses 84 dishes and adds 23, compared with 94 and 22 respectively. Its matched-only mass MAE is 19.04\,g. This last metric excludes misses and extras and uses a different denominator from inclusive error. The selected ensemble has no new result on the 100-meal holdout in Table~\ref{tab:dfood_results}.
+
+\begin{table}[t]
+\centering
+\caption{Ten-photo energy check. Each prediction was locked before joining its energy reference.}
+\label{tab:ten}
+\footnotesize
+\setlength{\tabcolsep}{3.2pt}
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+Image group & Photos & Energy MAE & Inclusive mass error \\
+ & & (kcal/image) & (g/weighed portion) \\
+\midrule
+Chinese mixed plates & 5 & 154.94 & 34.85 \\
+Western single dishes & 5 & 78.19 & --- \\
+All & 10 & 116.57 & --- \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Table~\ref{tab:ten} uses pre-assigned operating modes. Five DFood-TJ meals have separately weighed dish portions and recipe-derived total energy. They are new meals from participants who had appeared in development or calibration. The five single dishes are pizza, hamburger, spaghetti bolognese, fries and ice cream. Their references come from Nutrition5k, two published meal records, and two official menu servings \cite{thames2021nutrition5k,li2024apps,wendysfries,mcdcone}. The Western images use the ten-class DINOv2 model with a fixed USDA serving for the predicted category and the midpoint of the recipe energy range. They were scored before the 180-way model was introduced.
+
+The Western classifier identifies all five dishes, but the hamburger estimate assumes 145\,g versus a 300\,g documented portion, giving a 164.50\,kcal absolute error. On the Chinese plate with the largest error, two of four dishes are missed and the estimate is 392.24\,kcal below its recipe reference. Across the five mixed plates, 697\,g total absolute error over 20 true portions gives 34.85\,g/portion. This small comparison illustrates distinct errors from dish omission and serving-size assumptions.
