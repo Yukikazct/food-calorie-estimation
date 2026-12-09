@@ -159,7 +159,7 @@ try {
   assert.equal(await evaluate("document.querySelector('#grams').value"),'');
   checks.push('switching_food_clears_the_previous_foods_scale_reading');
   await choose('#grams','250','input'); await click('#estimate');
-  await until("document.querySelector('#result').textContent === '145.0–235.0 千卡'");
+  await until("document.querySelector('#singleEnergyRange').innerText.includes('145.0–235.0 千卡')");
   const teaSources = await evaluate("Array.from(document.querySelectorAll('#sources a'), a => ({label:a.textContent,url:a.href}))");
   assert.equal(teaSources.length,2);
   assert(teaSources.every(link => link.url.endsWith('Sugar_and_energy_in_tea_based_beverages.pdf#page=36')));
@@ -183,11 +183,11 @@ try {
   await choose('#grams','100','input'); await click('#estimate');
   await until("document.querySelector('#result').textContent === '191.2 千卡'");
   const recipeSources = await evaluate("Array.from(document.querySelectorAll('#sources a'), a => ({label:a.textContent,url:a.href}))");
-  assert.equal(recipeSources.length,2);
+  assert.equal(recipeSources.length,3);
   assert(recipeSources[0].label.includes('配方 ID 1'));
   assert(recipeSources[0].url.startsWith('https://drive.google.com/'));
-  assert.equal(recipeSources[1].label,'补充出处');
-  assert.equal(recipeSources[1].url,'https://doi.org/10.48550/arXiv.2604.12356');
+  assert(recipeSources.some(link => link.label.startsWith('范围参考') && new URL(link.url).hostname === 'www.cfs.gov.hk'));
+  assert(recipeSources.some(link => link.label === '补充出处' && link.url === 'https://doi.org/10.48550/arXiv.2604.12356'));
   checks.push('branded_and_research_recipes_stay_separate_from_other_recipes_and_keep_their_own_sources');
   checks.push('omnifood_recipe_link_points_to_data_archive_and_paper_has_its_own_label');
   for (const profile of ['open_food','chinese']) {
@@ -196,7 +196,7 @@ try {
     assert.equal(await evaluate("document.querySelector('#food').value"),'pizza');
     assert.equal(await evaluate("document.querySelector('#grams').value"),'');
     await choose('#grams','100','input'); await click('#estimate');
-    await until("document.querySelector('#result').textContent === '234.0–287.0 千卡'");
+    await until("document.querySelector('#singleEnergyRange').innerText.includes('234.0–287.0 千卡')");
     assert((await evaluate("document.querySelector('#sources a').href")).startsWith('https://fdc.nal.usda.gov/'));
   }
   checks.push('single_dish_food101_reference_remains_available_under_both_chinese_profiles');
@@ -206,7 +206,7 @@ try {
   assert.equal(await evaluate("document.querySelector('#uploadStatus').textContent"),photoStatus);
   assert.equal(await evaluate("document.querySelector('#uploadStatus').className"),'muted');
   await choose('#grams','100','input'); await click('#estimate');
-  await until("document.querySelector('#result').textContent === '234.0–287.0 千卡'");
+  await until("document.querySelector('#singleEnergyRange').innerText.includes('234.0–287.0 千卡')");
   assert.equal(await evaluate("document.querySelector('#uploadStatus').textContent"),photoStatus);
   checks.push('invalid_manual_grams_are_reported_without_overwriting_photo_status');
   await click('#singleMenu summary');

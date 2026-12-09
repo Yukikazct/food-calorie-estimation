@@ -75,19 +75,20 @@ def _supported_references(image):
 
 
 def _with_reference_ranges(candidates, gallery, order):
-    """Attach observed bounds only where nine different people's records support a dish."""
+    """Attach the observed span of two to nine distinct participants' same-dish portions."""
     enriched = []
     for item in candidates:
         column = gallery.columns.get(item["food_id"])
         if column is None:
             enriched.append(item)
             continue
-        donors = order[gallery.grams[order, column] > 0]
+        weights = gallery.grams[order, column]
+        donors = order[np.isfinite(weights) & (weights > 0)]
         # Keep the nearest positive weighed serving for each participant, then the nearest nine.
         _, first = np.unique(gallery.people[donors], return_index=True)
         nearest = donors[np.sort(first)[:9]]
         candidate = {**item, "reference_people": len(nearest)}
-        if len(nearest) == 9:
+        if len(nearest) >= 2:
             amounts = gallery.grams[nearest, column]
             low, high = float(amounts.min()), float(amounts.max())
             density = item["kcal_per_100g_reference"]
@@ -145,7 +146,7 @@ def predict_upload(image_bytes):
     if len(selected["candidates"]) < 2:
         return _withhold(sha, "needs_review", "未识别出多道可核对的菜品，无法给出混盘估算。")
     return {**selected, "candidates": _with_reference_ranges(selected["candidates"], *reference),
-            "range_kind": "observed_min_max_nine_distinct_reference_participants",
+            "range_kind": "observed_min_max_distinct_reference_participants",
             "status": "estimated", "image_sha256": sha,
             "nutrition_source": prediction["nutrition_source"],
             "confirmation_required": prediction["confirmation_required"]}

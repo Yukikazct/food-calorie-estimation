@@ -41,6 +41,7 @@ try {
   assert.equal(await evaluate("document.querySelector('#clearMealLog').hidden"), true);
   checks.push('previous_local_date_lists_partial_estimate_and_limits_bulk_delete_to_today');
 
+  await choose('#mode', 'multi');
   await click('#addManualItem');
   await click(first + ' .chinese-menu-search summary');
   await choose(first + ' .menu-query', '米饭', 'input');
@@ -95,6 +96,7 @@ try {
   assert.equal((await stored()).length, 3);
   await click('#mealLog summary');
   await choose('#mealLogDate', legacyDate);
+  await choose('#mode', 'multi');
   await click('#addManualItem');
   await choose(first + ' .item-food', 'waffles');
   await choose(first + ' .item-grams', '55', 'input');
@@ -154,7 +156,7 @@ try {
   assert.equal(await evaluate("document.querySelector('#result').textContent"), '');
   assert.equal(await evaluate("document.querySelector('#saveSingleMeal').disabled"), true);
   await click('#estimate');
-  await until("document.querySelector('#result').textContent === '234.0–287.0 千卡' && !document.querySelector('#saveSingleMeal').disabled");
+  await until("document.querySelector('#singleEnergyRange').innerText.includes('234.0–287.0 千卡') && !document.querySelector('#saveSingleMeal').disabled");
   await saveNewMeal('#saveSingleMeal');
   const changedFood = (await stored()).at(-1);
   assert.deepEqual(changedFood.items.map(item => [item.class_name, item.grams]), [['pizza', 100]]);

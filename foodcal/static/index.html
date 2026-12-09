@@ -173,7 +173,12 @@
 <div id="singleMenu" class="item-extras"></div>
 <label for="grams">食用量（克）</label><input id="grams" type="number" min="0" max="5000" step="any" inputmode="decimal" placeholder="填写实际吃下的克数">
 <div class="actions"><button id="estimate">确认并计算热量</button></div>
-<p id="result" class="result" aria-live="polite"></p><p id="note" class="muted"></p><div id="sources"></div>
+<div id="singleEnergySummary" class="single-energy" aria-live="polite" hidden>
+  <dl><div><dt>估计热量</dt><dd id="result"></dd></div>
+      <div id="singleRange" hidden><dt>热量参考范围</dt><dd id="singleEnergyRange"></dd></div></dl>
+  <p id="singleRangeNote"></p>
+</div>
+<p id="note" class="muted"></p><div id="sources"></div>
 <button id="saveSingleMeal" class="secondary" disabled hidden>保存这一餐</button>
 <div class="item-extras"><div id="singlePersonal"></div></div></div>
 <div id="multiForm" hidden>
@@ -263,7 +268,7 @@
       <div><dt>所选菜品估计热量</dt><dd><span id="mixedEnergy"></span><small>千卡</small></dd></div>
       <div id="mixedRange" class="mixed-range" hidden><dt>参考范围</dt><dd><span id="mixedEnergyRange"></span><small>千卡</small></dd></div>
     </dl>
-    <p id="mixedRangeNote" hidden>每道已选菜品取 9 位参考者同菜实称克数的最低值和最高值，按菜谱换算后分别相加。</p>
+    <p id="mixedRangeNote" aria-live="polite" hidden></p>
     <p id="mixedSelectionHint">请勾选照片中能确认的菜品，查看所选菜品的合计。</p>
     <table class="mixed-table" aria-label="逐菜重量与热量估计">
       <thead><tr><th scope="col">候选菜品</th><th scope="col">估计份量</th><th scope="col">估计热量</th></tr></thead>

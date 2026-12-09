@@ -370,7 +370,10 @@ function uploadError(text) {
 }
 function clearSingle() {
   lastSingleEstimate = null; $('saveSingleMeal').disabled = true; $('saveSingleMeal').hidden = true;
+  $('singleEnergySummary').hidden = $('singleRange').hidden = true;
   $('result').textContent = '';
+  $('singleEnergyRange').textContent = '';
+  $('singleRangeNote').textContent = '';
   $('note').textContent = '';
   $('sources').replaceChildren();
 }
@@ -2144,6 +2147,21 @@ function nutritionNote(result) {
   return (energy ? `参考热量密度 ${energy}。` : '')
     + (result.note || '基于公开营养参考值，配方不同会有差异。');
 }
+function showSingleEnergy(result) {
+  const span = result.kcal_reference_range;
+  $('result').textContent = result.estimated_kcal.toFixed(1) + ' 千卡';
+  $('singleRange').hidden = !span;
+  $('singleEnergyRange').textContent = span ? span.low.toFixed(1) + '–' + span.high.toFixed(1) + ' 千卡' : '';
+  const basisNotes = {
+    listed_reference_foods: '各参考配方均按本次克数换算，估计值取范围中点。',
+    observed_sample_range: '按本次克数换算来源公布的样本上下限，估计值取范围中点。',
+    user_recipe_reference: '按各食材的参考热量和成品重量换算，估计值取范围中点。',
+    same_dish_recipes: '估计值采用所选营养条目，范围列出同一道菜的不同配方在相同克数下的热量。',
+  };
+  $('singleRangeNote').textContent = span ? basisNotes[span.basis]
+    : '现有营养记录只给出一个热量值，暂无可比较的参考范围。';
+  $('singleEnergySummary').hidden = false;
+}
 function addSources(container, result) {
   container.replaceChildren();
   if (result.package_label) {
@@ -2160,6 +2178,12 @@ function addSources(container, result) {
   };
   const references = result.references || [];
   for (const reference of references) append(reference.url, reference.description);
+  if (result.kcal_reference_range?.basis === 'same_dish_recipes') {
+    for (const reference of result.kcal_reference_range.references) {
+      const alreadyListed = references.some(ref => ref.url === reference.url && ref.description === reference.description);
+      if (!alreadyListed) append(reference.url, '范围参考 · ' + reference.description);
+    }
+  }
   for (const ingredient of result.recipe_ingredients || []) {
     container.append(element('p', 'muted recipe-source', `${ingredient.name_zh} · ${gramReading.format(ingredient.grams)} 克 · ${kcal(ingredient)}`));
     if (ingredient.package_label) {
@@ -3374,7 +3398,7 @@ $('estimate').addEventListener('click', async () => {
     const payload = {class_name: name, grams, ...nutritionInput(name)};
     const result = await post('/api/estimate', payload, operation);
     if (!currentOperation(operation)) return;
-    $('result').textContent = kcal(result); $('note').textContent = nutritionNote(result);
+    showSingleEnergy(result); $('note').textContent = nutritionNote(result);
     const draftKey = JSON.stringify([uploadGeneration, payload, portionIdentity(singlePortion)]);
     lastSingleEstimate = mealLogEstimate(result, draftKey);
     addSources($('sources'), result); message('已按输入份量计算。');

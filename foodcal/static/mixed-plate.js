@@ -10,6 +10,7 @@ const mixedPlate = (() => {
     $('mixedTotals').hidden = true;
     $('mixedRange').hidden = $('mixedRangeNote').hidden = true;
     $('mixedEnergyRange').textContent = '';
+    $('mixedRangeNote').textContent = '';
     $('mixedToSingle').hidden = true;
     $('mixedCount').textContent = '';
     $('mixedWeight').textContent = '';
@@ -41,24 +42,43 @@ const mixedPlate = (() => {
     }
     const rows = $('mixedRows');
     function updateTotals() {
-      let grams = 0, kcal = 0, count = 0, lowSum = 0, highSum = 0, rangeCount = 0;
-      dishes.forEach((dish, index) => {
-        if (rows.rows[index].querySelector('input').checked) {
-          count++; grams += dish.estimated_g; kcal += dish.estimated_kcal;
-          const low = dish.kcal_low, high = dish.kcal_high;
-          if (Number.isFinite(low) && Number.isFinite(high) && low >= 0
-              && low <= dish.estimated_kcal && dish.estimated_kcal <= high) {
-            rangeCount++; lowSum += low; highSum += high;
-          }
+      const selected = dishes.filter((dish, index) => rows.rows[index].querySelector('input').checked);
+      const count = selected.length, missing = [];
+      let grams = 0, kcal = 0, lowSum = 0, highSum = 0;
+      for (const dish of selected) {
+        grams += dish.estimated_g;
+        kcal += dish.estimated_kcal;
+        const low = dish.kcal_low, high = dish.kcal_high;
+        if (Number.isFinite(low) && Number.isFinite(high) && low >= 0
+            && low <= dish.estimated_kcal && dish.estimated_kcal <= high) {
+          lowSum += low;
+          highSum += high;
+        } else {
+          missing.push(dish.name);
         }
-      });
+      }
       $('mixedCount').textContent = '计入 ' + count + ' / ' + dishes.length + ' 道候选';
       $('mixedTotals').hidden = !count;
       $('mixedWeight').textContent = count ? String(Math.round(grams * 10) / 10) : '';
       $('mixedEnergy').textContent = count ? kcal.toFixed(2) : '';
-      const hasRange = count > 0 && rangeCount === count;
-      $('mixedRange').hidden = $('mixedRangeNote').hidden = !hasRange;
+      const hasRange = count > 0 && !missing.length;
+      $('mixedRange').hidden = !hasRange;
       $('mixedEnergyRange').textContent = hasRange ? lowSum.toFixed(2) + '–' + highSum.toFixed(2) : '';
+      const note = $('mixedRangeNote');
+      note.hidden = !count;
+      if (!count) {
+        note.textContent = '';
+      } else if (missing.length) {
+        note.textContent = missing.join('、') + '缺少可比较的同菜称重记录，暂无法计算所选菜品的完整范围。';
+      } else {
+        const people = selected.map(dish => dish.reference_people);
+        let sample = '';
+        if (people.every(Number.isInteger)) {
+          sample = new Set(people).size === 1 ? '每道菜参考 ' + people[0] + ' 位参与者的称重记录。'
+            : selected.map(dish => dish.name + ' ' + dish.reference_people + ' 位').join('、') + '。';
+        }
+        note.textContent = sample + '按每道菜实际称重的最小值和最大值换算热量，再分别相加。';
+      }
     }
     for (const dish of dishes) {
       const row = rows.insertRow(), label = document.createElement('label'), input = document.createElement('input');

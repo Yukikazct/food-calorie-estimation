@@ -22,6 +22,19 @@ CFS_SERVING_SOURCE = "https://www.cfs.gov.hk/tc_chi/programme/programme_rafs/fil
 CFS_DIM_SUM_SOURCE = "https://www.cfs.gov.hk/english/programme/programme_rafs/files/20070227_ra_dim_sum_pdf_full_e.pdf"
 OBSERVED_SAMPLE_RANGE = "observed_sample_range"
 
+# Published records with the same dish and preparation. Some search aliases
+# describe only an ingredient or a brand, so they cannot establish a recipe match.
+COMPARABLE_RECIPES = (
+    ("dfood_011", "cfs_f38ec9030ed9"),  # 回锅肉
+    ("dfood_040", "omni_recipe_25"),  # 西红柿炒鸡蛋
+    ("dfood_073", "cfs_167d5997ba8e"),  # 豉汁蒸排骨
+    ("dfood_159", "cfs_7212a2c9511a"),  # 春卷
+    ("cfs_46c61010c721", "omni_recipe_1"),  # 麻婆豆腐
+    ("cfs_regional_d6e55974cb9c", "cfs_regional_d8962d0a7fa0"),  # 菠萝包
+    ("cfs_regional_dbf5cb4c33be", "cfs_regional_4b3311819db5"),  # 鸡尾包
+    ("gyoza", "cfs_689a07589d98"),  # USDA fried dumpling proxy and CFS pan-fried gyoza
+)
+
 
 def _finite(value, description):
     if isinstance(value, bool) or not isinstance(value, (int, float)):
@@ -265,3 +278,34 @@ def estimate_calories(data, class_name, grams):
         "note": entry.get("note", "按参考配方与输入克数估算；配方、油量及份量误差会影响结果。"),
         "mass_source": "user_input",
     }
+
+
+def single_dish_summary(result, entries=None):
+    """Keep the chosen recipe estimate and compare verified recipes at equal mass."""
+    low, high = result["kcal_low"], result["kcal_high"]
+    point = (Decimal(str(low)) + Decimal(str(high))) / 2
+    summary = {**result, "estimated_kcal": float(round(point, 2)), "kcal_reference_range": None}
+    basis = result["range_kind"]
+    references = result.get("references", [])
+    if low == high and entries is not None:
+        selected = result["class_name"]
+        base = entries[selected].get("base_class_name", selected)
+        group = next((group for group in COMPARABLE_RECIPES if base in group), (base,))
+        if selected == base and len(group) == 1:
+            return summary
+        # The selected USDA household measure fixes the mass. Other listed
+        # recipes are evaluated at that same mass, regardless of their own serving sizes.
+        references = [
+            {key: reference[key] for key in ("description", "kcal_per_100g", "url")}
+            for food_id in group if entries.get(food_id, {}).get("status") == "verified_reference"
+            for reference in entries[food_id]["references"]
+        ]
+        if not references:
+            return summary
+        portion = Decimal(str(result["grams"])) / 100
+        energies = [round(Decimal(str(ref["kcal_per_100g"])) * portion, 2) for ref in references]
+        low, high = float(min(energies)), float(max(energies))
+        basis = "same_dish_recipes"
+    if low < high:
+        summary["kcal_reference_range"] = {"low": low, "high": high, "basis": basis, "references": references}
+    return summary

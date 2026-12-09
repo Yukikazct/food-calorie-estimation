@@ -221,6 +221,12 @@ button:disabled { color: #686d70; border-color: var(--line); background: #eef0f1
 .mixed-summary dd small { margin-inline-start: 5px; font-size: 14px; font-weight: 500; letter-spacing: normal; }
 .mixed-summary .mixed-range { grid-column: 1 / -1; display: flex; align-items: baseline; flex-wrap: wrap; gap: 0 10px; margin: 12px clamp(10px, 2vw, 24px) 0; padding: 9px 0 0; border: 0; border-top: 1px solid #668575; }
 .mixed-range dd { margin: 0; font-size: 17px; letter-spacing: 0; }
+.single-energy { margin: 16px 0 10px; padding: 15px 18px; border-radius: 9px; background: #214939; color: white; }
+.single-energy dl { display: flex; flex-wrap: wrap; gap: 8px 26px; align-items: baseline; margin: 0; }
+.single-energy dt { color: #d9e9db; font-size: 14px; }
+.single-energy dd { margin: 4px 0 0; font-size: 19px; font-weight: 600; font-variant-numeric: tabular-nums; }
+.single-energy #result { font-size: 27px; }
+.single-energy p { margin: 10px 0 0; padding-top: 9px; border-top: 1px solid #668575; color: #e4eee6; font-size: 13px; }
 #mixedRangeNote { margin: -8px 0 12px; font-size: 13px; color: var(--muted); }
 .mixed-table { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
 .mixed-table th, .mixed-table td { padding: 12px 6px; text-align: right; border-bottom: 1px solid var(--line); }

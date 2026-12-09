@@ -8,6 +8,17 @@ const url = new URL(process.env.FOOD_APP_URL || 'http://127.0.0.1:8780/');
 const requireUnified = process.env.FOOD_EXPECT_UNIFIED !== '0';
 const browser = await openBrowser('about:blank', {width:1280, height:900});
 const {call, click, choose, evaluate, until, upload} = browser;
+async function checkSingleCalories(point, low, high) {
+  await click('#estimate');
+  await until("document.querySelector('#result').textContent.includes('千卡') && !busy");
+  const [main, bounds, note] = await evaluate(
+    "['#result','#singleEnergyRange','#singleRangeNote'].map(id => document.querySelector(id).innerText)"
+  );
+  assert.ok(await evaluate("!document.querySelector('#singleEnergySummary').hidden && !document.querySelector('#singleRange').hidden"));
+  assert.equal(main, point.toFixed(1) + ' 千卡');
+  assert.equal(bounds, low.toFixed(1) + '–' + high.toFixed(1) + ' 千卡');
+  assert.ok(note.trim(), 'Missing reference basis');
+}
 async function navigate(path) {
   const previousDocument = await evaluate('performance.timeOrigin');
   const navigation = await call('Page.navigate', {url:new URL(path, url).href});
@@ -65,17 +76,31 @@ try {
       await click('#singleMenu .matched-source-use[data-food=cfs_46c61010c721]');
       assert.equal(await evaluate("document.querySelector('#food').value"), 'cfs_46c61010c721');
       await choose('#grams', '100', 'input');
-      await click('#estimate');
-      await until("document.querySelector('#result').textContent === '130.0 千卡' && !busy");
+      await checkSingleCalories(130, 130, 191.2);
       assert.ok(await evaluate("document.querySelectorAll('#sources a').length > 0"));
       const unmapped = await evaluate("info.chinese_classes.find(f => f.id.startsWith('vireo_') && !f.legacy_class && !namedReferences(predictionReferenceNames(f)).length).id");
       await choose('#food', unmapped);
       assert.equal(await evaluate("document.querySelector('#singleMenu .matched-source-use')"), null);
       assert.ok(await evaluate("document.querySelector('#singleMenu .source-matches').textContent.includes('查询参考')"));
       await click('#singleMenu .chinese-menu-search summary');
-      await choose('#food-menu', '麻婆豆腐', 'input');
+      await choose('#food-menu', '红烧豆腐', 'input');
       await click('#singleMenu .menu-choose');
-      assert.equal(await evaluate("document.querySelector('#food').value"), 'cfs_46c61010c721');
+      assert.equal(await evaluate("document.querySelector('#food').value"), 'cfs_ae0c32c0e9f8');
+      await choose('#grams', '150', 'input');
+      await click('#estimate');
+      await until("document.querySelector('#result').textContent === '141.0 千卡' && !busy");
+      assert.ok(await evaluate("document.querySelector('#singleRange').hidden && document.querySelector('#singleRangeNote').innerText.includes('暂无')"));
+    } else {
+      await choose('#grams', '100', 'input');
+      await checkSingleCalories(260.5, 234, 287);
+      await choose('#grams', '200', 'input');
+      assert.ok(await evaluate("document.querySelector('#result').textContent === '' && !document.querySelector('#singleEnergyRange').innerText.trim()"));
+      await checkSingleCalories(521, 468, 574);
+      await choose('#singleMenu .usda-variant', 'fdc_2708615');
+      await choose('#singleMenu .usda-measure', '303671');
+      await click('#singleMenu .usda-serving-use');
+      assert.equal(await evaluate("document.querySelector('#grams').value"), '86');
+      await checkSingleCalories(228.76, 201.24, 246.82);
     }
     if (requireUnified) {
       await choose('#recognitionProfile', label === '麻婆豆腐' ? 'chinese' : 'food101');
@@ -107,8 +132,8 @@ try {
   await evaluate("document.querySelectorAll('#mixedRows input').forEach(input => input.click())");
   assert.equal(await evaluate("document.querySelector('#mixedWeight').textContent"), '513');
   assert.equal(await evaluate("document.querySelector('#mixedEnergy').textContent"), '449.20');
-  // The chicken on this reference plate has seven distinct people. It has a point estimate only.
-  assert.ok(await evaluate("document.querySelector('#mixedRange').hidden && document.querySelector('#mixedEnergyRange').textContent === ''"));
+  assert.equal(await evaluate("document.querySelector('#mixedEnergyRange').innerText"), '374.23–697.97');
+  assert.ok(await evaluate("!document.querySelector('#mixedRange').hidden && !document.querySelector('#mixedRangeNote').hidden && document.querySelector('#mixedRangeNote').innerText.includes('香菇蒸鸡 7 位')"));
   await click('#mixedRows tr:nth-child(4) input');
   assert.equal(await evaluate("document.querySelector('#mixedEnergy').textContent"), '208.86');
   assert.equal(await evaluate("document.querySelector('#mixedEnergyRange').textContent"), '191.64–407.33');
@@ -120,6 +145,7 @@ try {
   await click('#modeMixed');
   assert.equal(await evaluate("document.querySelector('#preview').src"), photo);
   assert.equal(await evaluate("document.querySelector('#mixedEnergy').textContent"), '449.20');
+  assert.equal(await evaluate("document.querySelector('#mixedEnergyRange').innerText"), '374.23–697.97');
   await call('Emulation.setDeviceMetricsOverride', {width:390,height:844,deviceScaleFactor:1,mobile:true});
   assert.ok(await evaluate('document.documentElement.scrollWidth <= 390'));
   await upload('#photo', fileURLToPath(new URL('../foodcal/static/meal-example.jpg', import.meta.url)));
@@ -155,10 +181,11 @@ try {
   assert.equal(await evaluate("document.querySelector('#mixedEnergyRange').textContent"), '20.46–40.21');
   await click('#mixedRows tr:nth-child(3) input');
   assert.equal(await evaluate("document.querySelector('#mixedEnergy').textContent"), '35.00');
-  assert.ok(await evaluate("document.querySelector('#mixedRange').hidden && document.querySelector('#mixedRangeNote').hidden && document.querySelector('#mixedEnergyRange').textContent === ''"));
+  assert.ok(await evaluate("document.querySelector('#mixedRange').hidden && document.querySelector('#mixedEnergyRange').textContent === ''"));
+  assert.ok(await evaluate("!document.querySelector('#mixedRangeNote').hidden && document.querySelector('#mixedRangeNote').innerText.includes('C')"));
   await click('#mixedRows tr:nth-child(3) input');
   assert.equal(await evaluate("document.querySelector('#mixedEnergyRange').textContent"), '20.46–40.21');
   assert.deepEqual(browser.errors, []);
-  console.log('Chinese and course examples, source-backed calorie calculation, mixed-plate scope, mobile layout and single-branch fallback rendering passed. Unified model required:', requireUnified);
+  console.log('Chinese and course examples, single-dish points and ranges at manual and standard portions, mixed-plate selection ranges, scope, mobile layout and fallback passed. Unified model required:', requireUnified);
 } finally { await browser.close(); }
 

@@ -41,7 +41,7 @@ try {
   assert.equal(await evaluate("document.querySelector('#food').value"), 'french_fries');
   assert(await evaluate("document.querySelector('#singleMenu .usda-measures').hidden"));
   await click('#estimate');
-  await until("document.querySelector('#result').textContent === '86.6–182.5 千卡'");
+  await until("document.querySelector('#singleEnergyRange').innerText.includes('86.6–182.5 千卡')");
   checks.push('legacy_generic_range_can_be_restored_with_same_explicit_grams');
   await choose('#food', 'pizza');
   assert.equal(await evaluate("document.querySelector('#grams').value"), '');

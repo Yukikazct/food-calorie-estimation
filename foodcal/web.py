@@ -364,14 +364,14 @@ class FoodApp:
         return read_package_photo(crop_label_photo(self._decode_image(payload), payload.get("crop")))
 
     def estimate(self, payload):
-        from .nutrition import MAX_GRAMS, estimate_calories
+        from .nutrition import MAX_GRAMS, estimate_calories, single_dish_summary
         name = payload.get("class_name")
         if is_packaged_food(name):
             result, _ = package_energy(name, payload.get("package_label"), payload.get("grams"))
-            return result
+            return single_dish_summary(result)
         if is_recipe_food(name):
             result, _ = recipe_energy(self._estimate_data(), name, payload.get("recipe"), payload.get("grams"))
-            return result
+            return single_dish_summary(result)
         if name not in self.config["classes"] and (
             not isinstance(name, str) or (
                 name not in self.menu_entries and name not in self.ingredient_entries and not name.startswith("fdc_")
@@ -387,7 +387,8 @@ class FoodApp:
         # otherwise raise OverflowError inside the nutrition validation.
         if type(grams) not in (int, float) or not 0 < grams <= MAX_GRAMS:
             raise ValueError("请输入大于0且不超过5000克的可食部分重量")
-        return estimate_calories(self._estimate_data(), name, grams)
+        data = self._estimate_data()
+        return single_dish_summary(estimate_calories(data, name, grams), data["entries"])
 
     def estimate_meal(self, payload):
         """Sum only explicitly confirmed, user-weighed food items and sources."""

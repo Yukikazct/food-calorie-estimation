@@ -18,6 +18,39 @@ from foodcal.web import FoodApp, create_server
 
 
 class FoodWebTests(unittest.TestCase):
+    def test_single_dish_reference_range_preserves_the_chosen_recipe_and_mass(self):
+        app = FoodApp(checkpoint="models/nonexistent-range-test.pt")
+        for food, grams, point, bounds, basis in (
+            ("pizza", 86, 224.03, (201.24, 246.82), "listed_reference_foods"),
+            ("fdc_2708615", 86, 228.76, (201.24, 246.82), "same_dish_recipes"),
+            ("fdc_2708615", 43, 114.38, (100.62, 123.41), "same_dish_recipes"),
+            ("cfs_46c61010c721", 100, 130, (130, 191.2), "same_dish_recipes"),
+            ("omni_recipe_1", 100, 191.2, (130, 191.2), "same_dish_recipes"),
+            ("gyoza", 100, 192, (192, 240), "same_dish_recipes"),
+        ):
+            with self.subTest(food=food, grams=grams):
+                result = app.estimate({"class_name": food, "grams": grams})
+                comparison = result["kcal_reference_range"]
+                self.assertEqual(result["estimated_kcal"], point)
+                self.assertEqual((comparison["low"], comparison["high"]), bounds)
+                self.assertEqual(comparison["basis"], basis)
+                self.assertGreaterEqual(len(comparison["references"]), 2)
+                self.assertTrue(all(ref["url"].startswith("https://") for ref in comparison["references"]))
+                if basis == "same_dish_recipes":
+                    self.assertEqual((result["kcal_low"], result["kcal_high"]), (point, point))
+
+    def test_single_recipe_without_comparable_records_retains_only_its_point(self):
+        app = FoodApp(checkpoint="models/nonexistent-range-test.pt")
+        for payload, point in (
+            ({"class_name": "cfs_ae0c32c0e9f8", "grams": 150}, 141),  # 红烧豆腐
+            ({"class_name": "label_" + "2" * 32, "grams": 150,
+              "package_label": {"name": "测试标签", "unit": "kcal", "energy": 80, "basis_grams": 100}}, 120),
+        ):
+            with self.subTest(food=payload["class_name"]):
+                result = app.estimate(payload)
+                self.assertEqual(result["estimated_kcal"], point)
+                self.assertIsNone(result["kcal_reference_range"])
+
     def test_recipe_rounds_the_same_portion_consistently_in_a_meal(self):
         app = FoodApp(checkpoint="models/nonexistent-recipe-test.pt")
         payload = {"class_name": "recipe_" + "2" * 32, "grams": 135, "recipe": {
