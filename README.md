@@ -6,6 +6,8 @@
 
 [课程答辩 PPT](reports/course_submission/校园食堂菜品识别与热量估算答辩.pptx) · [英文 IEEE 论文](paper/main.pdf) · [课程实验结果](reports/course_submission/README.md)
 
+[训练 Notebook](notebooks/train_unified_dishes.ipynb) 保留了 180 类分类头两组各 60 轮的实际训练输出、损失与验证曲线，以及锁定权重后的测试结果。运行网页后，可上传[十张课程测试照片](reports/course_submission/test_photos/README.md)，按编号与逐图参考答案核对。正式留出测试的图片路径、哈希和逐图预测见[评估清单](reports/course_submission/evaluation_manifests/README.md)。
+
 **截至 2026 年 11 月 26 日**，Food-101 十类分类已完成九组训练和官方测试；多菜同盘已支持逐框估重、份量确认、热量合计和本地饮食记录。在 FPB 官方测试中，双方都认对菜名和位置的 2,065 份菜上，网页把重量平均绝对误差从 90.14 克降到了 **82.95 克**。计入漏菜和多报后，每份克差为 139.08 克，漏检仍是影响整餐结果的主要问题。[课程论文 PDF](paper/main.pdf) · [逐菜估重对照](docs/FPB官方测试共同实称对照.md)
 
 ## 启动与使用

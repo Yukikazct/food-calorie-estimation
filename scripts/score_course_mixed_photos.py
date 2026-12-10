@@ -42,6 +42,7 @@ def summarize(rows):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("directory", type=Path)
+    parser.add_argument("--output-dir", type=Path, help="Where to write the CSV and JSON (default: the input directory)")
     args = parser.parse_args()
     root = args.directory
     chinese = locked(root, "中餐盲测预测.json")
@@ -104,8 +105,10 @@ def main():
     groups["西餐"]["correct_top1"] = sum(r.get("top1_correct", False) for r in rows)
     groups["西餐"]["correct_top3"] = sum(r.get("top3_correct", False) for r in rows)
     result = {"groups": groups, "all": summarize(rows), "rows": rows}
-    (root / "十图实测结果.json").write_text(json.dumps(result, indent=2, ensure_ascii=False, allow_nan=False), encoding="utf-8")
-    with (root / "十图实测结果.csv").open("w", encoding="utf-8-sig", newline="") as file:
+    output = args.output_dir or root
+    output.mkdir(parents=True, exist_ok=True)
+    (output / "十图实测结果.json").write_text(json.dumps(result, indent=2, ensure_ascii=False, allow_nan=False), encoding="utf-8")
+    with (output / "十图实测结果.csv").open("w", encoding="utf-8-sig", newline="") as file:
         writer = csv.writer(file)
         writer.writerow(("编号", "菜系", "图片", "来源菜名", "模型菜名", "份量依据", "采用克数 g", "参考千卡",
                          "预测千卡", "绝对误差 kcal", "旧模型千卡", "参考值口径", "资料来源"))

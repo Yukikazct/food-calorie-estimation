@@ -1,0 +1,181 @@
+{
+  "model": "dino_base",
+  "selection_sha256": "2e229d5b56e236afbfefdaf300f047fab48d1c37c9bd224afef9503a5c03a945",
+  "food10_weights_sha256": "f4f93f7d2344e2a95308039af1d1fd71aea8699446c394bbad75db0edb4e2274",
+  "recipe_range_source_sha256": "eb38562d90f752cbbcc03b13fa315571299c65620035653abbd1530af41454f1",
+  "servings_source_sha256": "637c015de03a4bf657b9bdf0f3965bdfd11e2e49111925a0671e0e4ebc93c20b",
+  "method": "Image top-1 class; fixed USDA household serving for that class; midpoint of kcal range for that mass.",
+  "rows": [
+    {
+      "file": "01.png",
+      "image_sha256": "fc3120aba80b5305b10ceb95d91a04c88cfb4a420a76f1ad5241e8a816453676",
+      "top3": [
+        {
+          "class_name": "pizza",
+          "name_zh": "披萨",
+          "score": 0.9736548662185669
+        },
+        {
+          "class_name": "sushi",
+          "name_zh": "寿司",
+          "score": 0.007151021156460047
+        },
+        {
+          "class_name": "spaghetti_bolognese",
+          "name_zh": "肉酱意大利面",
+          "score": 0.005417052656412125
+        }
+      ],
+      "reference_serving_g": 63.0,
+      "reference_serving_label": "中号披萨 1 片",
+      "reference_serving_url": "https://fdc.nal.usda.gov/food-details/2708615/nutrients",
+      "reference_density_urls": [
+        "https://fdc.nal.usda.gov/food-details/2708615/nutrients",
+        "https://fdc.nal.usda.gov/food-details/2708617/nutrients",
+        "https://fdc.nal.usda.gov/food-details/2708626/nutrients",
+        "https://fdc.nal.usda.gov/food-details/2708641/nutrients"
+      ],
+      "estimated_kcal": 164.115,
+      "recipe_interval_kcal": [
+        147.42,
+        180.81
+      ]
+    },
+    {
+      "file": "02.png",
+      "image_sha256": "e506f5dc06e466a86b9ad1edf024cc8ffbdbe007caecde815ecda3db02554cb5",
+      "top3": [
+        {
+          "class_name": "hamburger",
+          "name_zh": "汉堡",
+          "score": 0.7147335410118103
+        },
+        {
+          "class_name": "pizza",
+          "name_zh": "披萨",
+          "score": 0.08364596217870712
+        },
+        {
+          "class_name": "hot_dog",
+          "name_zh": "热狗",
+          "score": 0.05398614704608917
+        }
+      ],
+      "reference_serving_g": 145.0,
+      "reference_serving_label": "汉堡 1 个",
+      "reference_serving_url": "https://fdc.nal.usda.gov/food-details/2706920/nutrients",
+      "reference_density_urls": [
+        "https://fdc.nal.usda.gov/food-details/2706920/nutrients",
+        "https://fdc.nal.usda.gov/food-details/2706924/nutrients",
+        "https://fdc.nal.usda.gov/food-details/2706922/nutrients",
+        "https://fdc.nal.usda.gov/food-details/2706925/nutrients"
+      ],
+      "estimated_kcal": 384.975,
+      "recipe_interval_kcal": [
+        352.35,
+        417.6
+      ]
+    },
+    {
+      "file": "03.png",
+      "image_sha256": "d983fd7e05a5f07f27e9f25c4420a5afb015fd34fec68ae09943b89e4fa74085",
+      "top3": [
+        {
+          "class_name": "spaghetti_bolognese",
+          "name_zh": "肉酱意大利面",
+          "score": 0.6978106498718262
+        },
+        {
+          "class_name": "gyoza",
+          "name_zh": "煎饺",
+          "score": 0.06414184719324112
+        },
+        {
+          "class_name": "fried_rice",
+          "name_zh": "炒饭",
+          "score": 0.061391379684209824
+        }
+      ],
+      "reference_serving_g": 250.0,
+      "reference_serving_label": "量杯 1 杯",
+      "reference_serving_url": "https://fdc.nal.usda.gov/food-details/2708825/nutrients",
+      "reference_density_urls": [
+        "https://fdc.nal.usda.gov/food-details/2708825/nutrients",
+        "https://fdc.nal.usda.gov/food-details/2708839/nutrients"
+      ],
+      "estimated_kcal": 357.5,
+      "recipe_interval_kcal": [
+        347.5,
+        367.5
+      ]
+    },
+    {
+      "file": "04.png",
+      "image_sha256": "47b091bb34a88085254611246ab8101f39597bc9335332f03c7957a8bdebd6ff",
+      "top3": [
+        {
+          "class_name": "french_fries",
+          "name_zh": "薯条",
+          "score": 0.9331274628639221
+        },
+        {
+          "class_name": "spaghetti_bolognese",
+          "name_zh": "肉酱意大利面",
+          "score": 0.01603277586400509
+        },
+        {
+          "class_name": "waffles",
+          "name_zh": "华夫饼",
+          "score": 0.0132877416908741
+        }
+      ],
+      "reference_serving_g": 117.0,
+      "reference_serving_label": "中份 1 份",
+      "reference_serving_url": "https://fdc.nal.usda.gov/food-details/170698/nutrients",
+      "reference_density_urls": [
+        "https://fdc.nal.usda.gov/food-details/170698/nutrients",
+        "https://fdc.nal.usda.gov/food-details/168445/nutrients"
+      ],
+      "estimated_kcal": 269.1,
+      "recipe_interval_kcal": [
+        173.16,
+        365.04
+      ]
+    },
+    {
+      "file": "05.png",
+      "image_sha256": "c86d1660767f9e2705193cd6afd13fc18a87658b9f9c021a87f43b67082f7f1d",
+      "top3": [
+        {
+          "class_name": "ice_cream",
+          "name_zh": "冰淇淋",
+          "score": 0.7090422511100769
+        },
+        {
+          "class_name": "pizza",
+          "name_zh": "披萨",
+          "score": 0.061343125998973846
+        },
+        {
+          "class_name": "french_fries",
+          "name_zh": "薯条",
+          "score": 0.049335312098264694
+        }
+      ],
+      "reference_serving_g": 66.0,
+      "reference_serving_label": "量杯 1/2 杯",
+      "reference_serving_url": "https://fdc.nal.usda.gov/food-details/167575/nutrients",
+      "reference_density_urls": [
+        "https://fdc.nal.usda.gov/food-details/167575/nutrients",
+        "https://fdc.nal.usda.gov/food-details/167572/nutrients",
+        "https://fdc.nal.usda.gov/food-details/167573/nutrients",
+        "https://fdc.nal.usda.gov/food-details/167981/nutrients"
+      ],
+      "estimated_kcal": 141.57,
+      "recipe_interval_kcal": [
+        118.8,
+        164.34
+      ]
+    }
+  ]
+}

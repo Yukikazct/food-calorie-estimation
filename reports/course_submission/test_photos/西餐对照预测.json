@@ -1,0 +1,182 @@
+{
+  "model": "mobilenet",
+  "selection_sha256": "2e229d5b56e236afbfefdaf300f047fab48d1c37c9bd224afef9503a5c03a945",
+  "food10_weights_sha256": "d0926cb57b28a39c859d17ec1103823dcc726eb53d9f6fb188964eeba82b8422",
+  "recipe_range_source_sha256": "eb38562d90f752cbbcc03b13fa315571299c65620035653abbd1530af41454f1",
+  "servings_source_sha256": "637c015de03a4bf657b9bdf0f3965bdfd11e2e49111925a0671e0e4ebc93c20b",
+  "method": "Image top-1 class; fixed USDA household serving for that class; midpoint of kcal range for that mass.",
+  "rows": [
+    {
+      "file": "01.png",
+      "image_sha256": "fc3120aba80b5305b10ceb95d91a04c88cfb4a420a76f1ad5241e8a816453676",
+      "top3": [
+        {
+          "class_name": "pizza",
+          "name_zh": "披萨",
+          "score": 0.9822019934654236
+        },
+        {
+          "class_name": "waffles",
+          "name_zh": "华夫饼",
+          "score": 0.0175018273293972
+        },
+        {
+          "class_name": "gyoza",
+          "name_zh": "煎饺",
+          "score": 0.0001748330978443846
+        }
+      ],
+      "reference_serving_g": 63.0,
+      "reference_serving_label": "中号披萨 1 片",
+      "reference_serving_url": "https://fdc.nal.usda.gov/food-details/2708615/nutrients",
+      "reference_density_urls": [
+        "https://fdc.nal.usda.gov/food-details/2708615/nutrients",
+        "https://fdc.nal.usda.gov/food-details/2708617/nutrients",
+        "https://fdc.nal.usda.gov/food-details/2708626/nutrients",
+        "https://fdc.nal.usda.gov/food-details/2708641/nutrients"
+      ],
+      "estimated_kcal": 164.115,
+      "recipe_interval_kcal": [
+        147.42,
+        180.81
+      ]
+    },
+    {
+      "file": "02.png",
+      "image_sha256": "e506f5dc06e466a86b9ad1edf024cc8ffbdbe007caecde815ecda3db02554cb5",
+      "top3": [
+        {
+          "class_name": "sushi",
+          "name_zh": "寿司",
+          "score": 0.5741314888000488
+        },
+        {
+          "class_name": "waffles",
+          "name_zh": "华夫饼",
+          "score": 0.12824928760528564
+        },
+        {
+          "class_name": "ice_cream",
+          "name_zh": "冰淇淋",
+          "score": 0.12106043845415115
+        }
+      ],
+      "reference_serving_g": 150.0,
+      "reference_serving_label": "量杯 1 杯",
+      "reference_serving_url": "https://fdc.nal.usda.gov/food-details/2708961/nutrients",
+      "reference_density_urls": [
+        "https://fdc.nal.usda.gov/food-details/2708972/nutrients",
+        "https://fdc.nal.usda.gov/food-details/2708961/nutrients",
+        "https://fdc.nal.usda.gov/food-details/2708971/nutrients",
+        "https://fdc.nal.usda.gov/food-details/2708960/nutrients",
+        "https://fdc.nal.usda.gov/food-details/2708963/nutrients"
+      ],
+      "estimated_kcal": 159.0,
+      "recipe_interval_kcal": [
+        139.5,
+        178.5
+      ]
+    },
+    {
+      "file": "03.png",
+      "image_sha256": "d983fd7e05a5f07f27e9f25c4420a5afb015fd34fec68ae09943b89e4fa74085",
+      "top3": [
+        {
+          "class_name": "spaghetti_bolognese",
+          "name_zh": "肉酱意大利面",
+          "score": 0.9628729820251465
+        },
+        {
+          "class_name": "french_fries",
+          "name_zh": "薯条",
+          "score": 0.016095248982310295
+        },
+        {
+          "class_name": "waffles",
+          "name_zh": "华夫饼",
+          "score": 0.013153139501810074
+        }
+      ],
+      "reference_serving_g": 250.0,
+      "reference_serving_label": "量杯 1 杯",
+      "reference_serving_url": "https://fdc.nal.usda.gov/food-details/2708825/nutrients",
+      "reference_density_urls": [
+        "https://fdc.nal.usda.gov/food-details/2708825/nutrients",
+        "https://fdc.nal.usda.gov/food-details/2708839/nutrients"
+      ],
+      "estimated_kcal": 357.5,
+      "recipe_interval_kcal": [
+        347.5,
+        367.5
+      ]
+    },
+    {
+      "file": "04.png",
+      "image_sha256": "47b091bb34a88085254611246ab8101f39597bc9335332f03c7957a8bdebd6ff",
+      "top3": [
+        {
+          "class_name": "french_fries",
+          "name_zh": "薯条",
+          "score": 0.9956057667732239
+        },
+        {
+          "class_name": "hot_dog",
+          "name_zh": "热狗",
+          "score": 0.004385204054415226
+        },
+        {
+          "class_name": "gyoza",
+          "name_zh": "煎饺",
+          "score": 4.517683919402771e-06
+        }
+      ],
+      "reference_serving_g": 117.0,
+      "reference_serving_label": "中份 1 份",
+      "reference_serving_url": "https://fdc.nal.usda.gov/food-details/170698/nutrients",
+      "reference_density_urls": [
+        "https://fdc.nal.usda.gov/food-details/170698/nutrients",
+        "https://fdc.nal.usda.gov/food-details/168445/nutrients"
+      ],
+      "estimated_kcal": 269.1,
+      "recipe_interval_kcal": [
+        173.16,
+        365.04
+      ]
+    },
+    {
+      "file": "05.png",
+      "image_sha256": "c86d1660767f9e2705193cd6afd13fc18a87658b9f9c021a87f43b67082f7f1d",
+      "top3": [
+        {
+          "class_name": "ice_cream",
+          "name_zh": "冰淇淋",
+          "score": 0.9986711740493774
+        },
+        {
+          "class_name": "french_fries",
+          "name_zh": "薯条",
+          "score": 0.0011786887189373374
+        },
+        {
+          "class_name": "waffles",
+          "name_zh": "华夫饼",
+          "score": 0.00014760512567590922
+        }
+      ],
+      "reference_serving_g": 66.0,
+      "reference_serving_label": "量杯 1/2 杯",
+      "reference_serving_url": "https://fdc.nal.usda.gov/food-details/167575/nutrients",
+      "reference_density_urls": [
+        "https://fdc.nal.usda.gov/food-details/167575/nutrients",
+        "https://fdc.nal.usda.gov/food-details/167572/nutrients",
+        "https://fdc.nal.usda.gov/food-details/167573/nutrients",
+        "https://fdc.nal.usda.gov/food-details/167981/nutrients"
+      ],
+      "estimated_kcal": 141.57,
+      "recipe_interval_kcal": [
+        118.8,
+        164.34
+      ]
+    }
+  ]
+}

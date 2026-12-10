@@ -1,0 +1,298 @@
+{
+  "evaluated_at_utc": "2026-12-10T03:37:04+00:00",
+  "single_model": {
+    "model_id": "unified-dishes180-dinov2-base",
+    "class_count": 180,
+    "device": "cpu",
+    "weights_sha256": "3ddfd6346f88f220e24a7a6d94df123c268743243c80d601f6fcab9b19d8289b",
+    "encoder_sha256": "d73036b56966966d07975d696bde331762f37297e2f095de8cea0040c3aa0841"
+  },
+  "server_implementation_sha256": "791ceb400f113cc03792e50dd23deebe7ab47b8730c95e54bcb4fab57ff6e6b9",
+  "protocol": "Preassigned mode. Mixed plates include all API candidates. For single dishes the 180-way top-1 class determines the fixed USDA serving. Coverage uses unrounded range endpoints and all photos as denominator. MAE uses reported points only.",
+  "groups": {
+    "中餐": {
+      "photos": 5,
+      "points_reported": 5,
+      "ranges_reported": 5,
+      "references_in_range": 2,
+      "coverage_over_all_photos": 0.4,
+      "mae_kcal_on_reported_points": 154.9441
+    },
+    "西餐": {
+      "photos": 5,
+      "points_reported": 5,
+      "ranges_reported": 5,
+      "references_in_range": 3,
+      "coverage_over_all_photos": 0.6,
+      "mae_kcal_on_reported_points": 78.18892905430211
+    }
+  },
+  "all": {
+    "photos": 10,
+    "points_reported": 10,
+    "ranges_reported": 10,
+    "references_in_range": 5,
+    "coverage_over_all_photos": 0.5,
+    "mae_kcal_on_reported_points": 116.56651452715106
+  },
+  "rows": [
+    {
+      "id": "CN01",
+      "path": "中餐/01.png",
+      "cuisine": "中餐",
+      "image_sha256": "6756218eed89fa01475e61526ba308965e6cf5f7e94e6c7258f4d950796e7bef",
+      "status": "estimated",
+      "dishes": [
+        "杂粮饭",
+        "黄瓜炒肉",
+        "清蒸鱼片",
+        "葱油白萝卜"
+      ],
+      "grams": 507.0,
+      "estimated_kcal": 568.3384,
+      "reference_range_kcal": [
+        498.04409999999996,
+        837.7468
+      ],
+      "missing_dish_ranges": [],
+      "reference_kcal": 514.5027,
+      "abs_error_kcal": 53.835699999999974,
+      "reference_in_range": true
+    },
+    {
+      "id": "CN02",
+      "path": "中餐/02.png",
+      "cuisine": "中餐",
+      "image_sha256": "5a3f1e58527bb7a34fb6429036acc39cdf3f977a248a82d043f6ca56002a8ae3",
+      "status": "estimated",
+      "dishes": [
+        "米饭",
+        "肉糜茄子",
+        "胡萝卜烩小排",
+        "青菜",
+        "白萝卜烧肉"
+      ],
+      "grams": 696.0,
+      "estimated_kcal": 1205.3195,
+      "reference_range_kcal": [
+        1030.6796,
+        1366.0002
+      ],
+      "missing_dish_ranges": [],
+      "reference_kcal": 1024.7936,
+      "abs_error_kcal": 180.5259000000001,
+      "reference_in_range": false
+    },
+    {
+      "id": "CN03",
+      "path": "中餐/03.png",
+      "cuisine": "中餐",
+      "image_sha256": "bb3753ff933932f083626f11d9587bb25d86694eed96197f47a5669d7bb9c184",
+      "status": "estimated",
+      "dishes": [
+        "杂粮饭",
+        "青菜",
+        "葱油冬瓜",
+        "香菇蒸鸡"
+      ],
+      "grams": 513.0,
+      "estimated_kcal": 449.1999,
+      "reference_range_kcal": [
+        374.226,
+        697.9742
+      ],
+      "missing_dish_ranges": [],
+      "reference_kcal": 469.1553,
+      "abs_error_kcal": 19.955399999999997,
+      "reference_in_range": true
+    },
+    {
+      "id": "CN04",
+      "path": "中餐/04.png",
+      "cuisine": "中餐",
+      "image_sha256": "ed361ddde1795cdb57f4254546116fe850a6b1ad46644b67f4e373ff575468ce",
+      "status": "estimated",
+      "dishes": [
+        "青菜",
+        "杂粮饭"
+      ],
+      "grams": 280.0,
+      "estimated_kcal": 209.6,
+      "reference_range_kcal": [
+        169.575,
+        292.47499999999997
+      ],
+      "missing_dish_ranges": [],
+      "reference_kcal": 601.8438,
+      "abs_error_kcal": 392.24379999999996,
+      "reference_in_range": false
+    },
+    {
+      "id": "CN05",
+      "path": "中餐/05.png",
+      "cuisine": "中餐",
+      "image_sha256": "d208e2b9134a13a317332b131b9981ef6df393d0f2b9471401cbdcbd01751c26",
+      "status": "estimated",
+      "dishes": [
+        "杂粮饭",
+        "白菜",
+        "炒西葫芦"
+      ],
+      "grams": 459.0,
+      "estimated_kcal": 336.5675,
+      "reference_range_kcal": [
+        312.3583,
+        365.9316
+      ],
+      "missing_dish_ranges": [],
+      "reference_kcal": 464.7272,
+      "abs_error_kcal": 128.1597,
+      "reference_in_range": false
+    },
+    {
+      "id": "WE01",
+      "path": "西餐/01.png",
+      "cuisine": "西餐",
+      "image_sha256": "fc3120aba80b5305b10ceb95d91a04c88cfb4a420a76f1ad5241e8a816453676",
+      "top3_class_ids": [
+        "pizza",
+        "waffles",
+        "hot_dog"
+      ],
+      "top3_names": [
+        "披萨",
+        "华夫饼",
+        "热狗"
+      ],
+      "status": "estimated",
+      "grams": 63.0,
+      "serving": "中号披萨 1 片",
+      "estimated_kcal": 164.12,
+      "reference_range_kcal": [
+        147.42,
+        180.81
+      ],
+      "range_basis": "listed_reference_foods",
+      "reference_kcal": 293.279999,
+      "abs_error_kcal": 129.15999899999997,
+      "reference_in_range": false,
+      "top1_correct": true
+    },
+    {
+      "id": "WE02",
+      "path": "西餐/02.png",
+      "cuisine": "西餐",
+      "image_sha256": "e506f5dc06e466a86b9ad1edf024cc8ffbdbe007caecde815ecda3db02554cb5",
+      "top3_class_ids": [
+        "hamburger",
+        "hot_dog",
+        "vireo_141"
+      ],
+      "top3_names": [
+        "汉堡",
+        "热狗",
+        "肉夹馍"
+      ],
+      "status": "estimated",
+      "grams": 145.0,
+      "serving": "汉堡 1 个",
+      "estimated_kcal": 384.98,
+      "reference_range_kcal": [
+        352.35,
+        417.6
+      ],
+      "range_basis": "listed_reference_foods",
+      "reference_kcal": 549.4741873804971,
+      "abs_error_kcal": 164.49418738049712,
+      "reference_in_range": false,
+      "top1_correct": true
+    },
+    {
+      "id": "WE03",
+      "path": "西餐/03.png",
+      "cuisine": "西餐",
+      "image_sha256": "d983fd7e05a5f07f27e9f25c4420a5afb015fd34fec68ae09943b89e4fa74085",
+      "top3_class_ids": [
+        "spaghetti_bolognese",
+        "vireo_134",
+        "vireo_011"
+      ],
+      "top3_names": [
+        "肉酱意大利面",
+        "热干面",
+        "蚂蚁上树"
+      ],
+      "status": "estimated",
+      "grams": 250.0,
+      "serving": "量杯 1 杯",
+      "estimated_kcal": 357.5,
+      "reference_range_kcal": [
+        347.5,
+        367.5
+      ],
+      "range_basis": "listed_reference_foods",
+      "reference_kcal": 355.8795411089866,
+      "abs_error_kcal": 1.6204588910134134,
+      "reference_in_range": true,
+      "top1_correct": true
+    },
+    {
+      "id": "WE04",
+      "path": "西餐/04.png",
+      "cuisine": "西餐",
+      "image_sha256": "47b091bb34a88085254611246ab8101f39597bc9335332f03c7957a8bdebd6ff",
+      "top3_class_ids": [
+        "french_fries",
+        "hamburger",
+        "hot_dog"
+      ],
+      "top3_names": [
+        "薯条",
+        "汉堡",
+        "热狗"
+      ],
+      "status": "estimated",
+      "grams": 117.0,
+      "serving": "中份 1 份",
+      "estimated_kcal": 269.1,
+      "reference_range_kcal": [
+        173.16,
+        365.04
+      ],
+      "range_basis": "listed_reference_foods",
+      "reference_kcal": 176.0,
+      "abs_error_kcal": 93.10000000000002,
+      "reference_in_range": true,
+      "top1_correct": true
+    },
+    {
+      "id": "WE05",
+      "path": "西餐/05.png",
+      "cuisine": "西餐",
+      "image_sha256": "c86d1660767f9e2705193cd6afd13fc18a87658b9f9c021a87f43b67082f7f1d",
+      "top3_class_ids": [
+        "ice_cream",
+        "waffles",
+        "hot_dog"
+      ],
+      "top3_names": [
+        "冰淇淋",
+        "华夫饼",
+        "热狗"
+      ],
+      "status": "estimated",
+      "grams": 66.0,
+      "serving": "量杯 1/2 杯",
+      "estimated_kcal": 141.57,
+      "reference_range_kcal": [
+        118.8,
+        164.34
+      ],
+      "range_basis": "listed_reference_foods",
+      "reference_kcal": 139.0,
+      "abs_error_kcal": 2.569999999999993,
+      "reference_in_range": true,
+      "top1_correct": true
+    }
+  ]
+}

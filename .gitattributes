@@ -5,6 +5,8 @@
 # The recorded training and release digests depend on the archived byte sequences.
 /models/unified-dishes/class_ids.json -text
 /reports/course_submission/*.json -text
+/reports/course_submission/evaluation_manifests/*.csv text eol=lf
+/notebooks/data/*.csv.gz binary
 /scripts/audit_unified_dish_splits.py -text
 /scripts/study_dfood_gpu_capacity.py -text
 /scripts/study_dfood_gpu_ensemble.py -text

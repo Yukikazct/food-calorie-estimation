@@ -1,0 +1,2 @@
+# Preserve the byte sequences recorded in the prediction locks on every platform.
+*.json -text whitespace=trailing-space,space-before-tab,cr-at-eol

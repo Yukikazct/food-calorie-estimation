@@ -1,0 +1,663 @@
+{
+  "scope": "DFood-TJ Chinese dish vocabulary and recipe reference; photo estimates require confirmation.",
+  "nutrition_source": "https://doi.org/10.57760/sciencedb.28012",
+  "confirmation_required": true,
+  "selection_sha256": "c5c1248ba50528f9ce0f93b78f7a5d07b4673a7311e52354833e7342178404bd",
+  "selected": "base_ensemble_recall",
+  "rows": [
+    {
+      "image_path": "F:\\神经网络大作业\\food-calorie-estimation\\runs\\course_test10_20261209\\中餐\\01.png",
+      "image_sha256": "6756218eed89fa01475e61526ba308965e6cf5f7e94e6c7258f4d950796e7bef",
+      "plate_box": [
+        0.2536197304725647,
+        0.019504427909851074,
+        0.7173752188682556,
+        0.9632120132446289
+      ],
+      "predictions": {
+        "selected": {
+          "arm": "base_ensemble_recall",
+          "candidates": [
+            {
+              "food_id": 15,
+              "estimated_g": 139.0,
+              "score": 0.6816399693489075,
+              "name": "杂粮饭",
+              "name_en": "Coarse grain",
+              "kcal_per_100g_reference": 117.5,
+              "estimated_kcal": 163.325
+            },
+            {
+              "food_id": 21,
+              "estimated_g": 114.0,
+              "score": 0.5924790501594543,
+              "name": "黄瓜炒肉",
+              "name_en": "Cucumber fried pork",
+              "kcal_per_100g_reference": 175.79,
+              "estimated_kcal": 200.40059999999997
+            },
+            {
+              "food_id": 53,
+              "estimated_g": 134.0,
+              "score": 0.5570899248123169,
+              "name": "清蒸鱼片",
+              "name_en": "Steamed Perch",
+              "kcal_per_100g_reference": 112.72,
+              "estimated_kcal": 151.0448
+            },
+            {
+              "food_id": 67,
+              "estimated_g": 120.0,
+              "score": 0.4782222807407379,
+              "name": "葱油白萝卜",
+              "name_en": "White radish with scallion oil",
+              "kcal_per_100g_reference": 44.64,
+              "estimated_kcal": 53.568000000000005
+            }
+          ],
+          "candidate_sum_kcal": 568.3384
+        },
+        "incumbent_small": {
+          "arm": "incumbent_small",
+          "candidates": [
+            {
+              "food_id": 21,
+              "estimated_g": 114.0,
+              "score": 0.8588458299636841,
+              "name": "黄瓜炒肉",
+              "name_en": "Cucumber fried pork",
+              "kcal_per_100g_reference": 175.79,
+              "estimated_kcal": 200.40059999999997
+            },
+            {
+              "food_id": 67,
+              "estimated_g": 120.0,
+              "score": 0.7465998530387878,
+              "name": "葱油白萝卜",
+              "name_en": "White radish with scallion oil",
+              "kcal_per_100g_reference": 44.64,
+              "estimated_kcal": 53.568000000000005
+            },
+            {
+              "food_id": 15,
+              "estimated_g": 139.0,
+              "score": 0.5740759968757629,
+              "name": "杂粮饭",
+              "name_en": "Coarse grain",
+              "kcal_per_100g_reference": 117.5,
+              "estimated_kcal": 163.325
+            },
+            {
+              "food_id": 53,
+              "estimated_g": 134.0,
+              "score": 0.5242896676063538,
+              "name": "清蒸鱼片",
+              "name_en": "Steamed Perch",
+              "kcal_per_100g_reference": 112.72,
+              "estimated_kcal": 151.0448
+            }
+          ],
+          "candidate_sum_kcal": 568.3384
+        },
+        "base_single": {
+          "arm": "base_single",
+          "candidates": [
+            {
+              "food_id": 15,
+              "estimated_g": 139.0,
+              "score": 0.9724955558776855,
+              "name": "杂粮饭",
+              "name_en": "Coarse grain",
+              "kcal_per_100g_reference": 117.5,
+              "estimated_kcal": 163.325
+            },
+            {
+              "food_id": 21,
+              "estimated_g": 114.0,
+              "score": 0.6111668348312378,
+              "name": "黄瓜炒肉",
+              "name_en": "Cucumber fried pork",
+              "kcal_per_100g_reference": 175.79,
+              "estimated_kcal": 200.40059999999997
+            },
+            {
+              "food_id": 53,
+              "estimated_g": 134.0,
+              "score": 0.528885006904602,
+              "name": "清蒸鱼片",
+              "name_en": "Steamed Perch",
+              "kcal_per_100g_reference": 112.72,
+              "estimated_kcal": 151.0448
+            }
+          ],
+          "candidate_sum_kcal": 514.7704
+        }
+      }
+    },
+    {
+      "image_path": "F:\\神经网络大作业\\food-calorie-estimation\\runs\\course_test10_20261209\\中餐\\02.png",
+      "image_sha256": "5a3f1e58527bb7a34fb6429036acc39cdf3f977a248a82d043f6ca56002a8ae3",
+      "plate_box": [
+        0.1953219175338745,
+        0.029999881982803345,
+        0.8412531614303589,
+        0.9823629558086395
+      ],
+      "predictions": {
+        "selected": {
+          "arm": "base_ensemble_recall",
+          "candidates": [
+            {
+              "food_id": 0,
+              "estimated_g": 133.0,
+              "score": 0.9775250554084778,
+              "name": "米饭",
+              "name_en": "Rice",
+              "kcal_per_100g_reference": 116.0,
+              "estimated_kcal": 154.28
+            },
+            {
+              "food_id": 26,
+              "estimated_g": 132.0,
+              "score": 0.9428504109382629,
+              "name": "肉糜茄子",
+              "name_en": "Eggplant with mince pork",
+              "kcal_per_100g_reference": 158.28,
+              "estimated_kcal": 208.9296
+            },
+            {
+              "food_id": 28,
+              "estimated_g": 151.0,
+              "score": 0.8444738984107971,
+              "name": "胡萝卜烩小排",
+              "name_en": "Carrot Braised Short Ribs",
+              "kcal_per_100g_reference": 99.33,
+              "estimated_kcal": 149.9883
+            },
+            {
+              "food_id": 18,
+              "estimated_g": 124.0,
+              "score": 0.718095064163208,
+              "name": "青菜",
+              "name_en": "Sauteed vegetable",
+              "kcal_per_100g_reference": 18.0,
+              "estimated_kcal": 22.32
+            },
+            {
+              "food_id": 36,
+              "estimated_g": 156.0,
+              "score": 0.5434980988502502,
+              "name": "白萝卜烧肉",
+              "name_en": "Roast meat with white radish",
+              "kcal_per_100g_reference": 429.36,
+              "estimated_kcal": 669.8016
+            }
+          ],
+          "candidate_sum_kcal": 1205.3195
+        },
+        "incumbent_small": {
+          "arm": "incumbent_small",
+          "candidates": [
+            {
+              "food_id": 18,
+              "estimated_g": 124.0,
+              "score": 0.9244787693023682,
+              "name": "青菜",
+              "name_en": "Sauteed vegetable",
+              "kcal_per_100g_reference": 18.0,
+              "estimated_kcal": 22.32
+            },
+            {
+              "food_id": 26,
+              "estimated_g": 132.0,
+              "score": 0.8914751410484314,
+              "name": "肉糜茄子",
+              "name_en": "Eggplant with mince pork",
+              "kcal_per_100g_reference": 158.28,
+              "estimated_kcal": 208.9296
+            },
+            {
+              "food_id": 28,
+              "estimated_g": 151.0,
+              "score": 0.5912418365478516,
+              "name": "胡萝卜烩小排",
+              "name_en": "Carrot Braised Short Ribs",
+              "kcal_per_100g_reference": 99.33,
+              "estimated_kcal": 149.9883
+            },
+            {
+              "food_id": 0,
+              "estimated_g": 133.0,
+              "score": 0.5899295806884766,
+              "name": "米饭",
+              "name_en": "Rice",
+              "kcal_per_100g_reference": 116.0,
+              "estimated_kcal": 154.28
+            }
+          ],
+          "candidate_sum_kcal": 535.5179
+        },
+        "base_single": {
+          "arm": "base_single",
+          "candidates": [
+            {
+              "food_id": 26,
+              "estimated_g": 132.0,
+              "score": 0.9876807928085327,
+              "name": "肉糜茄子",
+              "name_en": "Eggplant with mince pork",
+              "kcal_per_100g_reference": 158.28,
+              "estimated_kcal": 208.9296
+            },
+            {
+              "food_id": 0,
+              "estimated_g": 133.0,
+              "score": 0.9739504456520081,
+              "name": "米饭",
+              "name_en": "Rice",
+              "kcal_per_100g_reference": 116.0,
+              "estimated_kcal": 154.28
+            },
+            {
+              "food_id": 18,
+              "estimated_g": 124.0,
+              "score": 0.7881722450256348,
+              "name": "青菜",
+              "name_en": "Sauteed vegetable",
+              "kcal_per_100g_reference": 18.0,
+              "estimated_kcal": 22.32
+            },
+            {
+              "food_id": 28,
+              "estimated_g": 151.0,
+              "score": 0.7056245803833008,
+              "name": "胡萝卜烩小排",
+              "name_en": "Carrot Braised Short Ribs",
+              "kcal_per_100g_reference": 99.33,
+              "estimated_kcal": 149.9883
+            },
+            {
+              "food_id": 36,
+              "estimated_g": 156.0,
+              "score": 0.6002978086471558,
+              "name": "白萝卜烧肉",
+              "name_en": "Roast meat with white radish",
+              "kcal_per_100g_reference": 429.36,
+              "estimated_kcal": 669.8016
+            }
+          ],
+          "candidate_sum_kcal": 1205.3195
+        }
+      }
+    },
+    {
+      "image_path": "F:\\神经网络大作业\\food-calorie-estimation\\runs\\course_test10_20261209\\中餐\\03.png",
+      "image_sha256": "bb3753ff933932f083626f11d9587bb25d86694eed96197f47a5669d7bb9c184",
+      "plate_box": [
+        0.2468932718038559,
+        0.02441045641899109,
+        0.655244842171669,
+        0.9759974777698517
+      ],
+      "predictions": {
+        "selected": {
+          "arm": "base_ensemble_recall",
+          "candidates": [
+            {
+              "food_id": 15,
+              "estimated_g": 132.0,
+              "score": 0.8518002033233643,
+              "name": "杂粮饭",
+              "name_en": "Coarse grain",
+              "kcal_per_100g_reference": 117.5,
+              "estimated_kcal": 155.1
+            },
+            {
+              "food_id": 18,
+              "estimated_g": 127.0,
+              "score": 0.8280539512634277,
+              "name": "青菜",
+              "name_en": "Sauteed vegetable",
+              "kcal_per_100g_reference": 18.0,
+              "estimated_kcal": 22.86
+            },
+            {
+              "food_id": 30,
+              "estimated_g": 125.0,
+              "score": 0.666351854801178,
+              "name": "葱油冬瓜",
+              "name_en": "Scallion oil winter melon",
+              "kcal_per_100g_reference": 24.72,
+              "estimated_kcal": 30.9
+            },
+            {
+              "food_id": 45,
+              "estimated_g": 129.0,
+              "score": 0.488789439201355,
+              "name": "香菇蒸鸡",
+              "name_en": "Steamed Chicken with Mushroom",
+              "kcal_per_100g_reference": 186.31,
+              "estimated_kcal": 240.33990000000003
+            }
+          ],
+          "candidate_sum_kcal": 449.1999
+        },
+        "incumbent_small": {
+          "arm": "incumbent_small",
+          "candidates": [
+            {
+              "food_id": 15,
+              "estimated_g": 132.0,
+              "score": 0.9770238399505615,
+              "name": "杂粮饭",
+              "name_en": "Coarse grain",
+              "kcal_per_100g_reference": 117.5,
+              "estimated_kcal": 155.1
+            },
+            {
+              "food_id": 18,
+              "estimated_g": 127.0,
+              "score": 0.8468152284622192,
+              "name": "青菜",
+              "name_en": "Sauteed vegetable",
+              "kcal_per_100g_reference": 18.0,
+              "estimated_kcal": 22.86
+            },
+            {
+              "food_id": 30,
+              "estimated_g": 125.0,
+              "score": 0.6143492460250854,
+              "name": "葱油冬瓜",
+              "name_en": "Scallion oil winter melon",
+              "kcal_per_100g_reference": 24.72,
+              "estimated_kcal": 30.9
+            }
+          ],
+          "candidate_sum_kcal": 208.85999999999999
+        },
+        "base_single": {
+          "arm": "base_single",
+          "candidates": [
+            {
+              "food_id": 18,
+              "estimated_g": 127.0,
+              "score": 0.9192838072776794,
+              "name": "青菜",
+              "name_en": "Sauteed vegetable",
+              "kcal_per_100g_reference": 18.0,
+              "estimated_kcal": 22.86
+            },
+            {
+              "food_id": 45,
+              "estimated_g": 129.0,
+              "score": 0.6199045181274414,
+              "name": "香菇蒸鸡",
+              "name_en": "Steamed Chicken with Mushroom",
+              "kcal_per_100g_reference": 186.31,
+              "estimated_kcal": 240.33990000000003
+            },
+            {
+              "food_id": 15,
+              "estimated_g": 132.0,
+              "score": 0.5771875381469727,
+              "name": "杂粮饭",
+              "name_en": "Coarse grain",
+              "kcal_per_100g_reference": 117.5,
+              "estimated_kcal": 155.1
+            },
+            {
+              "food_id": 42,
+              "estimated_g": 127.0,
+              "score": 0.5693181157112122,
+              "name": "白菜",
+              "name_en": "Chinese cabbage",
+              "kcal_per_100g_reference": 45.49,
+              "estimated_kcal": 57.7723
+            },
+            {
+              "food_id": 30,
+              "estimated_g": 125.0,
+              "score": 0.5430974364280701,
+              "name": "葱油冬瓜",
+              "name_en": "Scallion oil winter melon",
+              "kcal_per_100g_reference": 24.72,
+              "estimated_kcal": 30.9
+            }
+          ],
+          "candidate_sum_kcal": 506.97220000000004
+        }
+      }
+    },
+    {
+      "image_path": "F:\\神经网络大作业\\food-calorie-estimation\\runs\\course_test10_20261209\\中餐\\04.png",
+      "image_sha256": "ed361ddde1795cdb57f4254546116fe850a6b1ad46644b67f4e373ff575468ce",
+      "plate_box": [
+        0.29253509640693665,
+        0.06156030297279358,
+        0.848037451505661,
+        0.9391327798366547
+      ],
+      "predictions": {
+        "selected": {
+          "arm": "base_ensemble_recall",
+          "candidates": [
+            {
+              "food_id": 18,
+              "estimated_g": 120.0,
+              "score": 0.9182279109954834,
+              "name": "青菜",
+              "name_en": "Sauteed vegetable",
+              "kcal_per_100g_reference": 18.0,
+              "estimated_kcal": 21.6
+            },
+            {
+              "food_id": 15,
+              "estimated_g": 160.0,
+              "score": 0.7339903712272644,
+              "name": "杂粮饭",
+              "name_en": "Coarse grain",
+              "kcal_per_100g_reference": 117.5,
+              "estimated_kcal": 188.0
+            }
+          ],
+          "candidate_sum_kcal": 209.6
+        },
+        "incumbent_small": {
+          "arm": "incumbent_small",
+          "candidates": [
+            {
+              "food_id": 15,
+              "estimated_g": 160.0,
+              "score": 0.8889699578285217,
+              "name": "杂粮饭",
+              "name_en": "Coarse grain",
+              "kcal_per_100g_reference": 117.5,
+              "estimated_kcal": 188.0
+            },
+            {
+              "food_id": 26,
+              "estimated_g": 119.0,
+              "score": 0.675636887550354,
+              "name": "肉糜茄子",
+              "name_en": "Eggplant with mince pork",
+              "kcal_per_100g_reference": 158.28,
+              "estimated_kcal": 188.3532
+            },
+            {
+              "food_id": 41,
+              "estimated_g": 127.0,
+              "score": 0.5766018033027649,
+              "name": "清炒虾仁",
+              "name_en": "Sauteed Shrimp meat",
+              "kcal_per_100g_reference": 208.72,
+              "estimated_kcal": 265.07439999999997
+            },
+            {
+              "food_id": 18,
+              "estimated_g": 120.0,
+              "score": 0.5415894985198975,
+              "name": "青菜",
+              "name_en": "Sauteed vegetable",
+              "kcal_per_100g_reference": 18.0,
+              "estimated_kcal": 21.6
+            }
+          ],
+          "candidate_sum_kcal": 663.0276
+        },
+        "base_single": {
+          "arm": "base_single",
+          "candidates": [
+            {
+              "food_id": 18,
+              "estimated_g": 120.0,
+              "score": 0.9480835199356079,
+              "name": "青菜",
+              "name_en": "Sauteed vegetable",
+              "kcal_per_100g_reference": 18.0,
+              "estimated_kcal": 21.6
+            },
+            {
+              "food_id": 26,
+              "estimated_g": 119.0,
+              "score": 0.8928216695785522,
+              "name": "肉糜茄子",
+              "name_en": "Eggplant with mince pork",
+              "kcal_per_100g_reference": 158.28,
+              "estimated_kcal": 188.3532
+            },
+            {
+              "food_id": 15,
+              "estimated_g": 160.0,
+              "score": 0.7746889591217041,
+              "name": "杂粮饭",
+              "name_en": "Coarse grain",
+              "kcal_per_100g_reference": 117.5,
+              "estimated_kcal": 188.0
+            }
+          ],
+          "candidate_sum_kcal": 397.9532
+        }
+      }
+    },
+    {
+      "image_path": "F:\\神经网络大作业\\food-calorie-estimation\\runs\\course_test10_20261209\\中餐\\05.png",
+      "image_sha256": "d208e2b9134a13a317332b131b9981ef6df393d0f2b9471401cbdcbd01751c26",
+      "plate_box": [
+        0.000726550817489624,
+        0.036375850439071655,
+        0.9993728697299957,
+        0.9063719809055328
+      ],
+      "predictions": {
+        "selected": {
+          "arm": "base_ensemble_recall",
+          "candidates": [
+            {
+              "food_id": 15,
+              "estimated_g": 196.0,
+              "score": 0.9344508051872253,
+              "name": "杂粮饭",
+              "name_en": "Coarse grain",
+              "kcal_per_100g_reference": 117.5,
+              "estimated_kcal": 230.3
+            },
+            {
+              "food_id": 42,
+              "estimated_g": 126.0,
+              "score": 0.9000126719474792,
+              "name": "白菜",
+              "name_en": "Chinese cabbage",
+              "kcal_per_100g_reference": 45.49,
+              "estimated_kcal": 57.317400000000006
+            },
+            {
+              "food_id": 29,
+              "estimated_g": 137.0,
+              "score": 0.8564566969871521,
+              "name": "炒西葫芦",
+              "name_en": "Squash",
+              "kcal_per_100g_reference": 35.73,
+              "estimated_kcal": 48.95009999999999
+            }
+          ],
+          "candidate_sum_kcal": 336.5675
+        },
+        "incumbent_small": {
+          "arm": "incumbent_small",
+          "candidates": [
+            {
+              "food_id": 29,
+              "estimated_g": 137.0,
+              "score": 0.9977353811264038,
+              "name": "炒西葫芦",
+              "name_en": "Squash",
+              "kcal_per_100g_reference": 35.73,
+              "estimated_kcal": 48.95009999999999
+            },
+            {
+              "food_id": 42,
+              "estimated_g": 126.0,
+              "score": 0.9578348398208618,
+              "name": "白菜",
+              "name_en": "Chinese cabbage",
+              "kcal_per_100g_reference": 45.49,
+              "estimated_kcal": 57.317400000000006
+            },
+            {
+              "food_id": 17,
+              "estimated_g": 147.0,
+              "score": 0.9453784227371216,
+              "name": "莴笋肉丝",
+              "name_en": "Lettuce shredded meat",
+              "kcal_per_100g_reference": 76.56,
+              "estimated_kcal": 112.5432
+            },
+            {
+              "food_id": 15,
+              "estimated_g": 196.0,
+              "score": 0.9440315961837769,
+              "name": "杂粮饭",
+              "name_en": "Coarse grain",
+              "kcal_per_100g_reference": 117.5,
+              "estimated_kcal": 230.3
+            }
+          ],
+          "candidate_sum_kcal": 449.1107
+        },
+        "base_single": {
+          "arm": "base_single",
+          "candidates": [
+            {
+              "food_id": 15,
+              "estimated_g": 196.0,
+              "score": 0.9994816780090332,
+              "name": "杂粮饭",
+              "name_en": "Coarse grain",
+              "kcal_per_100g_reference": 117.5,
+              "estimated_kcal": 230.3
+            },
+            {
+              "food_id": 42,
+              "estimated_g": 126.0,
+              "score": 0.8922162055969238,
+              "name": "白菜",
+              "name_en": "Chinese cabbage",
+              "kcal_per_100g_reference": 45.49,
+              "estimated_kcal": 57.317400000000006
+            },
+            {
+              "food_id": 29,
+              "estimated_g": 137.0,
+              "score": 0.8610056042671204,
+              "name": "炒西葫芦",
+              "name_en": "Squash",
+              "kcal_per_100g_reference": 35.73,
+              "estimated_kcal": 48.95009999999999
+            }
+          ],
+          "candidate_sum_kcal": 336.5675
+        }
+      }
+    }
+  ]
+}

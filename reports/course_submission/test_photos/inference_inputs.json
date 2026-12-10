@@ -1,0 +1,52 @@
+[
+  {
+    "id": "CN01",
+    "path": "中餐/01.png",
+    "cuisine": "中餐"
+  },
+  {
+    "id": "CN02",
+    "path": "中餐/02.png",
+    "cuisine": "中餐"
+  },
+  {
+    "id": "CN03",
+    "path": "中餐/03.png",
+    "cuisine": "中餐"
+  },
+  {
+    "id": "CN04",
+    "path": "中餐/04.png",
+    "cuisine": "中餐"
+  },
+  {
+    "id": "CN05",
+    "path": "中餐/05.png",
+    "cuisine": "中餐"
+  },
+  {
+    "id": "WE01",
+    "path": "西餐/01.png",
+    "cuisine": "西餐"
+  },
+  {
+    "id": "WE02",
+    "path": "西餐/02.png",
+    "cuisine": "西餐"
+  },
+  {
+    "id": "WE03",
+    "path": "西餐/03.png",
+    "cuisine": "西餐"
+  },
+  {
+    "id": "WE04",
+    "path": "西餐/04.png",
+    "cuisine": "西餐"
+  },
+  {
+    "id": "WE05",
+    "path": "西餐/05.png",
+    "cuisine": "西餐"
+  }
+]
