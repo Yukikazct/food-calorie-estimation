@@ -1,0 +1,16 @@
+{
+  "selected": "dino_base",
+  "head_sha256": "18578ea5ab52e8c28f4d466bf22cc95345072b29b5886dc417c2ce6cec426ea9",
+  "train_count": 5994,
+  "validation_count": 1500,
+  "validation_accuracy_f1": [
+    0.9806666666666667,
+    0.9806471528849563
+  ],
+  "incumbent_validation_accuracy_f1": [
+    0.8713333333333333,
+    0.8712263285784061
+  ],
+  "trainable_parameters": 15370,
+  "frozen_parameters": 86580480
+}

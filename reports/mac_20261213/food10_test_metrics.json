@@ -1,0 +1,238 @@
+{
+  "class_names": [
+    "pizza",
+    "hamburger",
+    "french_fries",
+    "hot_dog",
+    "fried_rice",
+    "gyoza",
+    "sushi",
+    "ice_cream",
+    "waffles",
+    "spaghetti_bolognese"
+  ],
+  "sample_count": 2500,
+  "accuracy": 0.9916,
+  "macro_f1": 0.9916101863992756,
+  "macro_f1_present_classes": 0.9916101863992756,
+  "per_class_recall": [
+    0.996,
+    0.988,
+    0.988,
+    0.988,
+    1.0,
+    0.988,
+    0.996,
+    0.992,
+    0.992,
+    0.988
+  ],
+  "support": [
+    250,
+    250,
+    250,
+    250,
+    250,
+    250,
+    250,
+    250,
+    250,
+    250
+  ],
+  "confusion_matrix": [
+    [
+      249,
+      1,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      247,
+      2,
+      1,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      3,
+      247,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      3,
+      0,
+      247,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      0,
+      0,
+      250,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      0,
+      0,
+      0,
+      247,
+      3,
+      0,
+      0,
+      0
+    ],
+    [
+      1,
+      0,
+      0,
+      0,
+      0,
+      0,
+      249,
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      248,
+      2,
+      0
+    ],
+    [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      2,
+      248,
+      0
+    ],
+    [
+      2,
+      0,
+      0,
+      0,
+      1,
+      0,
+      0,
+      0,
+      0,
+      247
+    ]
+  ],
+  "per_class": {
+    "pizza": {
+      "support": 250,
+      "predicted": 252,
+      "precision": 0.9880952380952381,
+      "recall": 0.996,
+      "f1": 0.9920318725099602
+    },
+    "hamburger": {
+      "support": 250,
+      "predicted": 254,
+      "precision": 0.9724409448818898,
+      "recall": 0.988,
+      "f1": 0.9801587301587301
+    },
+    "french_fries": {
+      "support": 250,
+      "predicted": 249,
+      "precision": 0.9919678714859438,
+      "recall": 0.988,
+      "f1": 0.9899799599198397
+    },
+    "hot_dog": {
+      "support": 250,
+      "predicted": 248,
+      "precision": 0.9959677419354839,
+      "recall": 0.988,
+      "f1": 0.9919678714859438
+    },
+    "fried_rice": {
+      "support": 250,
+      "predicted": 251,
+      "precision": 0.9960159362549801,
+      "recall": 1.0,
+      "f1": 0.998003992015968
+    },
+    "gyoza": {
+      "support": 250,
+      "predicted": 247,
+      "precision": 1.0,
+      "recall": 0.988,
+      "f1": 0.993963782696177
+    },
+    "sushi": {
+      "support": 250,
+      "predicted": 252,
+      "precision": 0.9880952380952381,
+      "recall": 0.996,
+      "f1": 0.9920318725099602
+    },
+    "ice_cream": {
+      "support": 250,
+      "predicted": 250,
+      "precision": 0.992,
+      "recall": 0.992,
+      "f1": 0.992
+    },
+    "waffles": {
+      "support": 250,
+      "predicted": 250,
+      "precision": 0.992,
+      "recall": 0.992,
+      "f1": 0.992
+    },
+    "spaghetti_bolognese": {
+      "support": 250,
+      "predicted": 247,
+      "precision": 1.0,
+      "recall": 0.988,
+      "f1": 0.993963782696177
+    }
+  },
+  "macro_f1_policy": "All configured classes; undefined class F1 is zero; absent-class recall is null",
+  "top3_accuracy": 0.9991999864578247
+}

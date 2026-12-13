@@ -1,0 +1,24 @@
+{
+  "source": {
+    "dataset": "VIREO Food-172",
+    "archive": "splitedDataset.zip",
+    "author_project": "https://aistudio.baidu.com/projectdetail/3395323",
+    "dataset_url": "https://aistudio.baidu.com/datasetdetail/124758",
+    "file_id": 718007,
+    "bytes": 1195415207,
+    "sha256": "10a71456d796254ccc0f9baae277eff5e1e639d6bac4f2ff020a892bd9c5cff9"
+  },
+  "raw_counts": {
+    "train": 66071,
+    "val": 11016,
+    "test": 33154
+  },
+  "all_photos": 110241,
+  "all_course_sha256_matched": 106401,
+  "verified_splits": {
+    "train": 62897,
+    "val": 10742,
+    "test": 32762
+  },
+  "archive_folder": "data/raw/vireofood172/splitedDataset"
+}

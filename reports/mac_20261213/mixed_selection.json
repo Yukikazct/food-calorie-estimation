@@ -1,0 +1,11 @@
+{
+  "selected": "base_ensemble_recall",
+  "seconds": 59.96131904202048,
+  "parameters": 1224291,
+  "sha256": {
+    "protocol.json": "8e694186f8845846854137fdf615a32c89be75f34bb7d9e65d6cb1315be95b7b",
+    "heads.safetensors": "c5dbe8997e438c11aded5e8fad03315fbe9743d16ca93bf1de0864f4bcbd39ae",
+    "metrics.json": "6804b7837473184b2b3a869b7883b210af677956382d9a64fe125cf392aab125",
+    "prediction_lock.json": "f23af3a91db2d19702bead1225df8a3e7e6e9a030c155f352e68567ef0cdcd43"
+  }
+}

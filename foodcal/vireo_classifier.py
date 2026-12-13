@@ -27,6 +27,7 @@ class VireoFoodClassifier:
     head_digest = HEAD_SHA256
     output_count = 172
     model_id = "vireofood172-dinov2-base"
+    mps_autocast = False
 
     def __init__(self, device="cpu", *, head_file=HEAD_FILE, encoder_dir=ENCODER_DIR):
         self.device = device
@@ -94,7 +95,8 @@ class VireoFoodClassifier:
                 self._load()
                 pixels = torch.stack([letterbox_tensor(ImageOps.exif_transpose(im).convert("RGB"))
                                       for im in images]).to(self.device)
-                with torch.autocast("cuda", dtype=torch.float16, enabled=self.device.type == "cuda"):
+                use_amp = self.device.type == "cuda" or (self.device.type == "mps" and self.mps_autocast)
+                with torch.autocast(self.device.type, dtype=torch.float16, enabled=use_amp):
                     tokens = self.encoder(pixel_values=pixels).last_hidden_state
                 # The training cache stored normalized CLS vectors at float16 precision.
                 features = F.normalize(tokens[:, 0].float(), dim=1).half().float()

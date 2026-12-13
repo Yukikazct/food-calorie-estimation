@@ -16,15 +16,15 @@ from transformers import AutoModel
 
 from foodcal.metrics import classification_metrics
 from foodcal.dino_classifier import pooled_features
-from foodcal.model import NORMALIZATION
+from foodcal.model import NORMALIZATION, resolve_device
 from foodcal.training import FoodDataset, ROOT, _sha, _write_json, read_manifest
+from foodcal.vireo_classifier import CONFIG_SHA256, ENCODER_SHA256 as ENCODER_SHA
 
 
 ENCODER = ROOT / "models/dinov2-base"
 INCUMBENT = ROOT / "runs/food10_windows_recovery_20261129"
 MANIFEST = ROOT / "data/processed/food101_10_clean_v2/manifest.csv"
 CONFIG = ROOT / "configs/clean_v2.json"
-ENCODER_SHA = "d73036b56966966d07975d696bde331762f37297e2f095de8cea0040c3aa0841"
 
 
 def read(path):
@@ -32,8 +32,8 @@ def read(path):
 
 
 def load_encoder(device):
-    if _sha(ENCODER / "model.safetensors") != ENCODER_SHA:
-        raise ValueError("Unexpected DINOv2 Base weights")
+    if _sha(ENCODER / "model.safetensors") != ENCODER_SHA or _sha(ENCODER / "config.json") != CONFIG_SHA256:
+        raise ValueError("Unexpected DINOv2 Base weights or config")
     return AutoModel.from_pretrained(ENCODER, local_files_only=True, use_safetensors=True).to(device).eval().requires_grad_(False)
 
 
@@ -113,6 +113,9 @@ def export_checkpoint(run, destination):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--output", type=Path, required=True)
+    parser.add_argument("--device", choices=("cuda", "mps", "cpu", "auto"), default="cuda")
+    parser.add_argument("--incumbent", type=Path, default=INCUMBENT,
+                        help="Validation run directory with MobileNet summary.json and checkpoint.pt")
     parser.add_argument("--export-checkpoint", type=Path, help="Package an existing selected run at --output")
     args = parser.parse_args()
     out = args.output.resolve()
@@ -120,24 +123,30 @@ def main():
         export_checkpoint(out, args.export_checkpoint)
         return
     classes = read(CONFIG)["classes"]
-    baseline = read(INCUMBENT / "summary.json")
+    incumbent = args.incumbent.resolve()
+    baseline = read(incumbent / "summary.json")
     manifest_sha = _sha(MANIFEST)
-    checkpoint_sha = _sha(INCUMBENT / "checkpoint.pt")
-    if manifest_sha != baseline["manifest_sha256"] or classes != baseline["class_names"]:
+    checkpoint_sha = _sha(incumbent / "checkpoint.pt")
+    checkpoint = torch.load(incumbent / "checkpoint.pt", map_location="cpu", weights_only=True)
+    if (any(record.get("manifest_sha256") != manifest_sha or record.get("class_names") != classes
+            or record.get("test_evaluated") for record in (baseline, checkpoint))
+            or checkpoint.get("architecture") != "mobilenet_v3_small"
+            or checkpoint.get("validation_macro_f1") != baseline["macro_f1"]):
         raise ValueError("Incumbent belongs to a different split or checkpoint")
+    device = resolve_device(args.device)
     out.mkdir(parents=True, exist_ok=True)
     if any(out.iterdir()):
         raise FileExistsError("Choose a new or empty experiment directory")
-    device = torch.device("cuda")
     torch.manual_seed(42)
     torch.set_num_threads(3)
     _write_json(out / "protocol.json", {
-        "seed": 42, "gpu": torch.cuda.get_device_name(), "manifest_sha256": manifest_sha,
+        "seed": 42, "device": str(device), "gpu": torch.cuda.get_device_name() if device.type == "cuda" else str(device),
+        "manifest_sha256": manifest_sha, "incumbent": str(args.incumbent),
         "encoder_sha256": ENCODER_SHA, "incumbent_sha256": checkpoint_sha,
         "classes": classes, "preprocess": "original FoodDataset RGB, 256 resize, 224 center crop",
         "features": "frozen DINOv2-base CLS and mean patch tokens, standardized using train only",
         "head": "linear, AdamW lr .001, decay .03, 25 epochs, batch 256, label smoothing .05",
-        "selection": "single candidate must improve both validation accuracy and macro-F1 over recorded Windows MobileNet",
+        "selection": "single candidate must improve both validation accuracy and macro-F1 over recorded MobileNet",
         "test": "evaluate locked candidate once on historical official test only if selected; ten external photos are separate",
     })
     start = perf_counter()
@@ -149,7 +158,7 @@ def main():
     weights = fit(train, targets, classes)
     path = out / "head.safetensors"
     save_file({k: v.contiguous().cpu() for k, v in weights.items()}, str(path))
-    weights = load_file(str(path), device="cuda:0")
+    weights = {key: value.to(device) for key, value in load_file(str(path)).items()}
     val_rows = [r for r in rows if r["split"] == "val"]
     val, labels = features(val_rows, encoder, device)
     metrics = score(val_rows, labels, predict_head(val, weights), classes, out, "val")

@@ -16,6 +16,8 @@ STUDY = ROOT / "runs/dfood_gpu_ensemble_20261209_v2"
 CLI = ROOT / "scripts/study_dfood_gpu_ensemble.py"
 CUDA_RUNTIME = ROOT / "runs/dfood_gpu_cuda126_python312"
 GALLERY = ROOT / "runs/dfood_energy_public_676/gallery.npz"
+LOCAL_RUN = ROOT / "runs/dfood_local_base_v1"
+MENU = ROOT / "data/processed/dfood_energy_public_676/menu.json"
 SCOPE_LOCK = Lock()
 
 
@@ -74,6 +76,13 @@ def _supported_references(image):
     return gallery, order
 
 
+def _nearest_portions(gallery, order, column):
+    weights = gallery.grams[order, column]
+    donors = order[np.isfinite(weights) & (weights > 0)]
+    _, first = np.unique(gallery.people[donors], return_index=True)
+    return gallery.grams[donors[np.sort(first)[:9]], column]
+
+
 def _with_reference_ranges(candidates, gallery, order):
     """Attach the observed span of two to nine distinct participants' same-dish portions."""
     enriched = []
@@ -82,14 +91,9 @@ def _with_reference_ranges(candidates, gallery, order):
         if column is None:
             enriched.append(item)
             continue
-        weights = gallery.grams[order, column]
-        donors = order[np.isfinite(weights) & (weights > 0)]
-        # Keep the nearest positive weighed serving for each participant, then the nearest nine.
-        _, first = np.unique(gallery.people[donors], return_index=True)
-        nearest = donors[np.sort(first)[:9]]
-        candidate = {**item, "reference_people": len(nearest)}
-        if len(nearest) >= 2:
-            amounts = gallery.grams[nearest, column]
+        amounts = _nearest_portions(gallery, order, column)
+        candidate = {**item, "reference_people": len(amounts)}
+        if len(amounts) >= 2:
             low, high = float(amounts.min()), float(amounts.max())
             density = item["kcal_per_100g_reference"]
             if np.isfinite([low, high, density]).all() and 0 < low <= item["estimated_g"] <= high and density >= 0:
@@ -105,13 +109,112 @@ def _withhold(sha, status, message):
             "candidates": [], "candidate_sum_kcal": None, "confirmation_required": True}
 
 
-def predict_upload(image_bytes):
+def mixed_backend():
+    """Prefer the original release where installed, otherwise use the local refit."""
+    if not GALLERY.is_file() or not GALLERY.with_name("model.json").is_file():
+        return None
+    if (STUDY / "selection.json").is_file() and CLI.is_file() and sys.platform != "darwin":
+        return "course_cuda"
+    if (all((LOCAL_RUN / filename).is_file() for filename in
+            ("selection.json", "protocol.json", "heads.safetensors", "metrics.json", "prediction_lock.json"))
+            and MENU.is_file() and all((ROOT / "models" / name / "model.safetensors").is_file()
+                                      for name in ("dinov2-small", "dinov2-base", "grounding-dino-tiny"))):
+        try:
+            selection = json.loads((LOCAL_RUN / "selection.json").read_text(encoding="utf-8"))
+        except (OSError, ValueError):
+            return None
+        if isinstance(selection, dict) and selection.get("selected") == "base_ensemble_recall":
+            return "local_base"
+    return None
+
+
+@lru_cache(maxsize=1)
+def _local_assets(device):
+    from safetensors.torch import load_file
+    from torch import nn
+    from transformers import AutoModel
+    from .chinese_portions import PlateLocator
+    from .local_plate import SEEDS, THRESHOLD, base_head
+    from .public_dfood_preview import require_digest
+    from .vireo_classifier import CONFIG_SHA256, ENCODER_DIR, ENCODER_SHA256
+
+    selection = json.loads((LOCAL_RUN / "selection.json").read_text(encoding="utf-8"))
+    if selection["selected"] != "base_ensemble_recall":
+        raise RuntimeError("本机混盘模型未通过开发和校准复核。")
+    for name in ("protocol.json", "heads.safetensors", "metrics.json", "prediction_lock.json"):
+        require_digest(LOCAL_RUN / name, selection["sha256"][name])
+    protocol = json.loads((LOCAL_RUN / "protocol.json").read_text(encoding="utf-8"))
+    if (tuple(protocol["seeds"]) != SEEDS or protocol["threshold"] != THRESHOLD
+            or protocol["base_upstream"]["weights_sha256"] != ENCODER_SHA256):
+        raise ValueError("混盘识别配置与训练记录不符。")
+    for path in (MENU, GALLERY, GALLERY.with_name("model.json")):
+        require_digest(path, protocol["sha256"][path.relative_to(ROOT).as_posix()])
+    require_digest(ENCODER_DIR / "config.json", CONFIG_SHA256)
+    require_digest(ENCODER_DIR / "model.safetensors", ENCODER_SHA256)
+    codes = protocol["codes"]
+    if codes != list(_scope_assets()[1].columns):
+        raise ValueError("混盘分类头与参考图库的菜品顺序不符。")
+    menu = {item["id"]: item for item in json.loads(MENU.read_text(encoding="utf-8"))}
+    heads = nn.ModuleList(nn.ModuleDict({k: base_head(k, len(codes)) for k in ("region", "set")})
+                          for _ in SEEDS)
+    heads.load_state_dict(load_file(str(LOCAL_RUN / "heads.safetensors")))
+    encoder = AutoModel.from_pretrained(ENCODER_DIR, local_files_only=True, use_safetensors=True)
+    locator = PlateLocator(model_dir=ROOT / "models/grounding-dino-tiny", device="cpu")
+    return locator, encoder.to(device).eval(), heads.to(device).eval(), codes, menu
+
+
+def _local_prediction(image, sha, reference, device):
+    import torch
+    from .chinese_portions import plate_box
+    from .context_mass import letterbox_tensor
+    from .local_plate import THRESHOLD, encode_crops, scores
+    from .model import resolve_device
+    from .public_dfood_preview import NUTRITION_SOURCE, ellipse_view, redact_scale
+
+    device = resolve_device(device)
+    gallery, order = reference
+    with SCOPE_LOCK, torch.inference_mode():
+        locator, encoder, heads, codes, menu = _local_assets(device)
+        box = plate_box(image, locator)
+        if box is None:
+            return _withhold(sha, "needs_review", "未能定位到单个清晰的餐盘，无法估算盘中各菜份量。")
+        pixels = letterbox_tensor(redact_scale(ellipse_view(image, box)))[None].to(device)
+        values = scores(heads, encode_crops(encoder, pixels).to(device))[0]
+    items = []
+    for j in np.argsort(-values, kind="stable"):
+        if values[j] < THRESHOLD:
+            break
+        amounts = _nearest_portions(gallery, order, j)
+        if not len(amounts):
+            continue
+        grams = float(np.median(amounts))
+        entry = menu[codes[j]]
+        density = entry["kcal_per_100g"]
+        items.append({"food_id": codes[j], "name": entry["name"], "name_en": entry["name_en"],
+                      "estimated_g": grams, "score": float(values[j]),
+                      "kcal_per_100g_reference": density, "estimated_kcal": grams * density / 100})
+    selected = {"arm": "base_ensemble_recall", "candidates": items,
+                "candidate_sum_kcal": sum(item["estimated_kcal"] for item in items)}
+    return _result(sha, selected, reference, NUTRITION_SOURCE, True)
+
+
+def _result(sha, selected, reference, source, confirmation):
+    if len(selected["candidates"]) < 2:
+        return _withhold(sha, "needs_review", "未识别出多道可核对的菜品，无法给出混盘估算。")
+    return {**selected, "candidates": _with_reference_ranges(selected["candidates"], *reference),
+            "range_kind": "observed_min_max_distinct_reference_participants",
+            "status": "estimated", "image_sha256": sha,
+            "nutrition_source": source, "confirmation_required": confirmation}
+
+
+def predict_upload(image_bytes, device="auto"):
     from .public_dfood_preview import MAX_PHOTO_BYTES, read_photo
 
     if not 0 < len(image_bytes) <= MAX_PHOTO_BYTES:
         raise ValueError("请选择 8 MB 以内的餐盘照片。")
-    if not (STUDY / "selection.json").is_file() or not CLI.is_file():
-        raise RuntimeError("本机尚未安装课程混盘模型。")
+    backend = mixed_backend()
+    if not backend:
+        raise RuntimeError("本机尚未安装混盘模型或称重参考库，请按 README 准备本地资产。")
     env = os.environ.copy()
     paths = [str(CUDA_RUNTIME)] if CUDA_RUNTIME.is_dir() else []
     paths.append(str(ROOT))
@@ -126,6 +229,8 @@ def predict_upload(image_bytes):
         reference = _supported_references(image)
         if reference is None:
             return _withhold(sha, "out_of_scope", "这张照片与实称餐盘参考图库差异较大，无法可靠估重。如果照片中只有一道菜，可切换到单菜识别。")
+        if backend == "local_base":
+            return _local_prediction(image, sha, reference, device)
         try:
             subprocess.run(
                 [sys.executable, "-B", "-X", "utf8", str(CLI), "predict", "--run", str(STUDY),
@@ -142,11 +247,5 @@ def predict_upload(image_bytes):
         raise RuntimeError("模型未能读取当前照片。")
     if row.get("plate_box") is None:
         return _withhold(sha, "needs_review", "未能定位到单个清晰的餐盘，无法估算盘中各菜份量。")
-    selected = row["predictions"]["selected"]
-    if len(selected["candidates"]) < 2:
-        return _withhold(sha, "needs_review", "未识别出多道可核对的菜品，无法给出混盘估算。")
-    return {**selected, "candidates": _with_reference_ranges(selected["candidates"], *reference),
-            "range_kind": "observed_min_max_distinct_reference_participants",
-            "status": "estimated", "image_sha256": sha,
-            "nutrition_source": prediction["nutrition_source"],
-            "confirmation_required": prediction["confirmation_required"]}
+    return _result(sha, row["predictions"]["selected"], reference,
+                   prediction["nutrition_source"], prediction["confirmation_required"])

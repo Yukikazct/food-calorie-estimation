@@ -1,24 +1,24 @@
 \section{Discussion}
-\subsection{Recognition across Different Vocabularies}
-The MobileNet controls isolate changes in trainable scope and color augmentation. Final-block tuning improves accuracy for every seed relative to freezing. The two fine-tuned test means differ by only 0.03 percentage points. The compact baseline and the 180-class DINOv2 model differ in data, representation and vocabulary, so their scores do not isolate the effect of backbone size. On the domain-specific tests, the top-1 accuracy of the unified head is 0.11 percentage points below the VIREO specialist and 1.04 points below the ten-class specialist on their respective test images. The joint model gives users access to both vocabularies without requiring a cuisine choice for a single dish.
+\subsection{Recognition across Vocabularies}
+Final-block tuning improved MobileNet accuracy for every seed, with a mean gain of 0.36 percentage points. Adding color jitter changed the mean by only $-0.03$ points. These controls isolate the extent of fine-tuning and the augmentation choice. The comparison with DINOv2 changes the data, representation and vocabulary simultaneously, so the difference cannot be attributed to backbone size alone.
 
-The external cohort contains six recognizable dish categories. Its largest gain over the 114-class ResNet is seven additional correct images for Yuxiang shredded pork (42/43 versus 35/43). Dish-specific performance varies. Only 21 of 28 Sichuan-style boiled fish photos are correct with the unified model. The external score describes this cohort and should not be extrapolated to unrepresented recipes.
+The unified model lets the user consider both cuisines in one ranking. On the same images, the two archived specialists achieve slightly higher accuracy than the MPS fit. The gaps are 0.10 percentage points on VIREO and 1.04 on Food-101. A recipe can also be visually plausible yet fail strict evaluation. Of 250 Food-101 fried-rice photos, 243 receive the generic label, and three receive a more specific rice recipe. The external evaluation covers just six dishes and applies to the earlier CUDA head.
 
-\subsection{Interpreting Portion and Energy Errors}
-Energy error combines the choice of dish, the amount assigned and the recipe's energy density. In the crop experiment both arms use identical gram retrieval for any commonly reported dish. Much of the gain in inclusive error comes from recovering omitted portions. Even with correct dish names, a standard Western serving can differ substantially from the pictured item. The photographed serving, published brand serving and a directly weighed portion have different evidential value.
+\subsection{Limits of the Energy Ranges}
+The crop comparison shows why mass error on matched dishes alone can be misleading. A crop can recover a difficult dish and raise the average error on the matched subset while lowering total meal error. Similarly, a precise reference for one food cannot compensate for an omitted dish. For single dishes, varying energy density across recipes leaves the assumed serving unchanged. A useful next experiment would compare preset and measured servings for the same images and recipes on a larger, participant-disjoint sample.
 
-The calorie interval spans the selected reference recipes for a user-confirmed mass. Its coverage of an unseen recipe has not been measured. Food preparation changes energy density, and a single RGB view rarely supplies a physical length or depth reference. Exact and near-duplicate screening covers the specified transformations. Separate views, substantial crops and unknown overlaps in backbone pretraining can remain. The reported results are limited to the named public datasets, reference servings and test conditions.
+The ten-photo inclusion counts are descriptive. The underlying references mix weighed portions, published records and branded servings. Their accuracy and comparability vary. For mixed plates, using the same recipe densities on both sides isolates dish and portion errors while leaving recipe mismatch unmeasured. Crops, alternate views and overlap with pretraining images can also escape our duplicate checks.
 
 \section{Reproducibility}
-The experiment records include the source image and split hashes, label order, frozen encoder and selected head hashes, validation curves, and per-image predictions. The joint classification head was selected using validation scores before either labeled test set or the external cohort was evaluated. The external screen also compared the retained photos against all 9,994 Food-101 source images. The 100-meal historical comparison, the later calibration group and the ten-photo check have separate prediction and scoring records. The project provides local single-dish inference and a mixed-plate workflow for reviewing retrieved gram values and recipe-derived calories.
+The repository includes the splits, model hashes and validation log. Combining the original predictions with the MPS ranking changes by image hash reconstructs Table~\ref{tab:unified}. We also provide per-call timings and the web evaluation records. Inference requires local encoders and a weighed gallery. Retraining also requires the source images.
 
 \section{Conclusion}
-The 180-way classifier achieves 89.73\% top-1 accuracy on VIREO and 98.12\% on the ten Food-101 classes. It matches the VIREO specialist on the 210 external photos and returns three candidates in 10.39\,ms per local file. The mixed-plate ensemble's inclusive mass error is 62.74\,g per weighed portion on 69 calibration meals. In the ten-photo demonstration, missed dishes account for the largest mixed-plate error, and an undersized reference serving accounts for the largest single-dish error.
+The Apple Silicon refit reached 89.74\% top-1 accuracy on VIREO and 98.12\% on Food-101 while ranking all 180 classes. Returning three candidates from a local file took 10.28\,ms on average. On 69 calibration meals, the mixed-plate ensemble achieved 179.57\,kcal mean absolute error per meal. The ten-photo replay identified two practical checks for users. Review the list of dishes for omissions and confirm the edible mass whenever a measurement is available.
 
 \section*{Acknowledgment}
 The author thanks the course staff and the publishers of Food-101, VIREO Food-172, DFood-TJ, Nutrition5k, the external dish photographs and the nutrition references.
 
-\IEEEtriggeratref{12}
+\IEEEtriggeratref{9}
 \bibliographystyle{IEEEtran}
 \bibliography{references}
 \end{document}

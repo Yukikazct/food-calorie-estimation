@@ -2,10 +2,12 @@
 import json
 from pathlib import Path
 
-from .vireo_classifier import ROOT, VireoFoodClassifier
+from .runtime import file_sha256
+from .vireo_classifier import ENCODER_SHA256, ROOT, VireoFoodClassifier
 
 
 MODEL_DIR = ROOT / "models/unified-dishes"
+LOCAL_DIR = ROOT / "models/unified-dishes-local"
 COURSE_SHARED = {"vireo_128": "gyoza", "vireo_169": "spaghetti_bolognese"}
 COURSE_EXTRAS = ("pizza", "hamburger", "french_fries", "hot_dog", "fried_rice", "sushi", "ice_cream", "waffles")
 CLASS_IDS = [f"vireo_{i:03d}" for i in range(1, 173)] + list(COURSE_EXTRAS)
@@ -15,6 +17,28 @@ class UnifiedDishClassifier(VireoFoodClassifier):
     output_count = len(CLASS_IDS)
     model_id = "unified-dishes180-dinov2-base"
     head_digest = "3ddfd6346f88f220e24a7a6d94df123c268743243c80d601f6fcab9b19d8289b"
+
+    @classmethod
+    def for_web(cls, course_config, device="cpu"):
+        """An explicitly installed local refit leaves the published model and benchmarks intact."""
+        if set(course_config["classes"]) != set(COURSE_EXTRAS) | set(COURSE_SHARED.values()):
+            return None
+        if not (LOCAL_DIR / "selection.json").is_file():
+            return cls(course_config, device)
+        selected = json.loads((LOCAL_DIR / "selection.json").read_text(encoding="utf-8"))
+        for name, key in (("protocol.json", "protocol_sha256"), ("class_ids.json", "class_ids_sha256"),
+                          ("head.safetensors", "head_sha256"), ("validation.json", "validation_sha256")):
+            if not (LOCAL_DIR / name).is_file() or file_sha256(LOCAL_DIR / name) != selected.get(key):
+                raise ValueError(f"本机单菜模型文件与选模记录不一致：{name}")
+        protocol = json.loads((LOCAL_DIR / "protocol.json").read_text(encoding="utf-8"))
+        if (protocol.get("encoder_sha256") != ENCODER_SHA256 or protocol.get("encoder_dtype") != "torch.float32"
+                or json.loads((LOCAL_DIR / "class_ids.json").read_text(encoding="utf-8")) != CLASS_IDS):
+            raise ValueError("本机单菜模型与 180 类菜名或骨干不匹配。")
+        model = cls(course_config, device, model_dir=LOCAL_DIR)
+        model.head_digest = selected["head_sha256"]
+        model.model_id = "unified-dishes180-dinov2-base-local"
+        model.mps_autocast = protocol.get("mps_autocast") is True
+        return model
 
     def __init__(self, course_config, device="cpu", *, model_dir=MODEL_DIR):
         super().__init__(device, head_file=Path(model_dir) / "head.safetensors")

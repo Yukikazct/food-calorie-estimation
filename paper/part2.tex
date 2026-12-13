@@ -4,17 +4,17 @@ Let $x$ denote a preprocessed image and $K$ the number of output classes. The un
 \begin{equation}
 p_k(x)=\frac{\exp(z_k)}{\sum_{j=1}^{K}\exp(z_j)},\qquad k=1,\dots,K .
 \end{equation}
-The interface displays the three classes with the largest $p_k$. For a confirmed dish with a suitable recipe reference, let $m$ denote its edible mass in grams. The nutrition table gives the low and high reference energy densities, $e_d^{\min}$ and $e_d^{\max}$, in kcal per 100\,g. The returned interval is
+The interface displays the three classes with the largest $p_k$. For a confirmed dish with a suitable recipe reference, let $m$ denote its edible mass in grams. The nutrition table gives the low and high reference energy densities, $e_d^{\min}$ and $e_d^{\max}$, in kcal per 100\,g. The reference interval is
 \begin{equation}
 \hat{E}_d(m)=\left[\frac{m}{100}\,e_d^{\min},\;\frac{m}{100}\,e_d^{\max}\right].
 \label{eq:energy}
 \end{equation}
-The softmax scores rank candidate dishes. The energy bounds express the observed variation across the documented recipe references at the entered mass.
+The bounds reflect variation across documented recipes at the entered mass.
 
 \subsection{MobileNetV3 Control Conditions}
-We use torchvision's MobileNetV3-Small \cite{howard2019searching,marcel2010torchvision} initialized with the official ImageNet weights, loaded from a local file whose SHA-256 is recorded. The original 1,000-way classifier is replaced by a linear layer mapping the 1,024-dimensional penultimate representation to ten classes. The model has 1,528,106 parameters in total.
+We use torchvision's MobileNetV3-Small \cite{howard2019searching,marcel2010torchvision} initialized with the official ImageNet weights, loaded from a local file whose SHA-256 is recorded. We replace its final 1,000-way layer with a linear map from the 1,024-dimensional penultimate representation to ten classes. The model has 1,528,106 parameters in total.
 
-Three conditions are compared (Table~\ref{tab:conditions}). In condition A, all feature parameters are frozen, including batch-normalization running statistics, and only the classifier is optimized (601,098 trainable parameters). In condition B, the final feature projection is also unfrozen: this is the $1\times1$ convolution mapping 96 to 576 channels together with its batch normalization (657,546 trainable parameters). Its batch-normalization statistics are updated in training mode, while all earlier feature blocks remain in evaluation mode. Condition C is identical to B except that color jitter with brightness, contrast and saturation factors of 0.2 and a hue factor of 0.02 is applied to training images.
+Three conditions are compared (Table~\ref{tab:conditions}). In condition A, all feature parameters are frozen, including batch-normalization running statistics, and only the classifier is optimized (601,098 trainable parameters). In condition B, we also unfreeze the final $1\times1$ convolution from 96 to 576 channels and its batch normalization (657,546 trainable parameters). Its batch-normalization statistics are updated in training mode, while all earlier feature blocks remain in evaluation mode. Condition C is identical to B except that color jitter with brightness, contrast and saturation factors of 0.2 and a hue factor of 0.02 is applied to training images.
 
 \begin{table}[t]
 \centering
@@ -32,28 +32,38 @@ C: tuning + color & 657,546 & yes \\
 \end{tabular}
 \end{table}
 
-\subsection{Optimization}
+\subsection{Optimization of the MobileNet Controls}
 We optimize cross-entropy with AdamW and decoupled weight decay $10^{-4}$. The classifier uses a learning rate of $10^{-3}$ and the unfrozen projection uses $10^{-4}$. The batch size is 32 and the maximum number of epochs is 12. We keep the earliest checkpoint attaining the highest validation macro-F1 and stop after four consecutive epochs without improvement. No learning-rate schedule is used. Random seeds are set for Python, NumPy and PyTorch, and the data loader uses a seeded generator. Seeds 42, 43 and 44 vary training randomness with the manifest, split, pretrained initialization, hyperparameters and architecture held fixed.
 
-For each seed, all three conditions are trained. Selection of the MobileNet reference checkpoint is performed within seed 42 by comparing validation macro-F1 only, and the selected condition is written to a selection record before any test metric is read. Test evaluation then runs once for every fixed condition. We report results for all nine runs at their pre-specified settings.
+We select the MobileNet reference by comparing validation macro-F1 across conditions within seed 42. After recording that choice, we evaluate each of the nine fixed runs on the test set.
 
 \subsection{One Classifier for 180 Dishes}
 A pretrained DINOv2-Base vision transformer \cite{oquab2024dinov2} encodes a centered $224\times224$ RGB letterbox with ImageNet channel normalization. We freeze the encoder and normalize its 768-dimensional class token to unit length. The trainable head is one linear layer with 180 logits. All outputs compete in a single softmax in the default web mode. The two merged dishes occupy the same rows regardless of which dataset supplied the image.
 
-We train with weighted cross-entropy and AdamW (learning rate 0.002, weight decay 0.01, batch size 256, 60 epochs) on an NVIDIA GeForce RTX 4060 Laptop GPU. We compare Food-101 example weights 1 and 2 with the VIREO weight fixed at 1. Each epoch is scored by the unweighted mean of the two sources' validation top-1 accuracies. Ties favor the earliest epoch, then the lower Food-101 weight. This balances the validation sources even though VIREO supplies more photographs. Neither source's test labels nor external images enter this choice.
+We train the head using AdamW with learning rate 0.002, weight decay 0.01, batches of 256 and seed 1209180. We fit two 60-epoch runs with Food-101 sample weight $w\in\{1,2\}$ and VIREO weight 1. Each batch minimizes the weighted sum of cross-entropies divided by its total weight. We select the largest unweighted mean of the two validation accuracies, breaking ties by earlier epoch and then smaller $w$. This gives the two sources equal influence on selection despite their unequal training sizes. We lock the head before scoring either test set.
+
+The original release used an RTX 4060 Laptop GPU. The refit keeps the same manifests and training rule on Apple's Metal Performance Shaders (MPS) backend. In an initial run, casting the full encoder to FP16 yielded only 74.58\% mean validation accuracy. We stopped that run during test feature extraction, before computing test scores. For the refit, we retain FP32 weights and use FP16 autocasting for eligible operations. On the first batch of each split, we require cosine similarity above 0.999 to FP32 for each of eight feature vectors. We cache unit-normalized vectors in FP16 and convert them to FP32 for the linear head.
 
 \subsection{Calorie Lookup and Interface}
-The Food-101 portion of the nutrition table contains ten entries backed by 34 USDA FoodData Central records (SR Legacy and FNDDS), using energy nutrient 1008 in kcal per 100\,g of edible portion \cite{usda_fdc}. Each entry stores the specific food descriptions, FDC identifiers, publication dates and source URLs. A separate cross-check retrieves four records through the food-detail endpoint and confirms the same energy values. For a dish category, the point estimate is the midpoint of the energy bounds for its listed recipes. Selecting a specific recipe uses that entry's energy density. At the same edible mass, the interface also shows the lowest and highest energy among comparable records when these differ. With a single value it reports the point alone.
+The ten Food-101 categories draw on 34 USDA FoodData Central records (SR Legacy and FNDDS, nutrient 1008) \cite{usda_fdc}. Each record identifies the food and energy per 100\,g. The category estimate uses the midpoint of the recipe range. Selecting a particular recipe uses its energy density. The interface shows the range across comparable records at the entered mass when multiple values are available.
 
-\subsection{Reviewing Predictions in the Interface}
-The default single-dish mode presents the three largest scores across all 180 classes from the same image. A user can correct the dish or enter a measured edible mass before calculating energy. Nutrition lookup requires a compatible recipe and portion. For mixed plates, candidates remain editable because a missed dish can change the meal total appreciably.
+For a mixed plate let $S$ denote the dishes selected by the user, $G_d$ the retrieved masses for dish $d$, and $e_d$ its recipe energy in kcal per 100\,g. The estimated meal energy is
+\begin{equation}
+\hat E(S)=\sum_{d\in S} \frac{e_d}{100}\,\operatorname{median}(G_d).
+\label{eq:plate}
+\end{equation}
+Replacing each median by its minimum or maximum gives the two meal bounds when each selected dish has at least two reference participants. Equation~\eqref{eq:energy} varies recipes at fixed mass. Equation~\eqref{eq:plate} varies mass at fixed recipe. Neither range has a prescribed coverage probability.
 
 \subsection{Mixed-Plate Recognition and Mass Retrieval}
 The historical crop comparison uses a frozen DINOv2-S encoder \cite{oquab2024dinov2}. A region head learns dish scores from patch tokens under meal-level supervision \cite{bilen2016weakly}. A second head predicts an unordered set of dishes through bipartite matching during training \cite{carion2020detr}. At inference, we average the two scores per dish and report labels scoring at least 0.50.
 
 For dish recognition, the baseline reads the full RGB image. The other arm uses a plate box proposed by frozen Grounding DINO Tiny \cite{liu2023grounding,groundingdino_model}. It retains the pixels inside an ellipse fitted to the box and fills the remaining crop with a neutral color. If a single plate cannot be located, that arm uses the full image. Both arms train the same two heads on their respective views, using identical initialization seeds, encoder, labels, training recipe and decision threshold. The region and set heads train for 36 and 56 epochs, respectively.
 
-For mass retrieval, both arms use the same full-image embedding and the same training gallery. For each reported dish, we rank gallery meals containing that dish by cosine similarity. We keep the most similar meal per participant and take the median of the weighed portions from up to nine distinct participants. A dish reported by both arms in the same meal therefore receives identical grams. With two to nine distinct participants, we use the smallest and largest retrieved portions as the observed range and scale each endpoint by the recipe energy density. The interface sums the bounds when every selected dish has a valid range containing its point estimate.
+For mass retrieval, both arms use the same full-image embedding and the same training gallery. For each reported dish, we rank gallery meals containing that dish by cosine similarity. We keep each participant's closest match and take up to nine distinct participants. Both arms therefore assign the same mass to any dish they report in common.
 
 \subsection{Three-Seed Ensemble for Mixed Plates}
-The later mixed-plate model uses the same ellipse view with DINOv2-Base for recognition. It averages dish-presence scores from three independently trained pairs of region and set heads. The portion estimator still retrieves measured grams from the frozen Small-encoder gallery. We compare a 0.50 presence cutoff, a 0.45 cutoff and an alternative combining retrieval and a learned mass correction. Among candidates satisfying the pre-specified recall and inclusive-mass constraints, the 89-meal development set selects the 0.45 cutoff by energy MAE. We then check that choice on the separate 69-meal calibration group. The historical 100-meal comparison retains its pre-existing models and thresholds.
+The current model uses a frozen DINOv2-Base encoder on the ellipse crop. We pool its $16\times16$ patch grid to $8\times8$ and retain the global token. We train two heads per seed with AdamW, sampling meals inversely to the number contributed by each participant. The region head uses binary cross-entropy for dish presence (36 epochs, batch 48, learning rate 0.003). The set head uses Hungarian matching between predicted slots and dish labels, with a weight of 0.25 on empty slots (56 epochs, batch 40, learning rate 0.0025). We average the two heads' scores within each seed, then average over seeds 26112615--26112617.
+
+The original development study selected a threshold of 0.45 on 89 meals. We fixed this value for the MPS refit and retained the Small encoder for full-image portion retrieval. We compared all candidates with weighed menus on the development and calibration groups. The earlier 100-meal holdout experiment covers only the Small-encoder crop comparison.
+
+The web application checks whether the input resembles the training gallery. Its minimum similarity is the first percentile of each training meal's best cosine similarity to a meal from a different participant. It withholds a mixed-plate total when this check fails, a single plate cannot be located or fewer than two candidate dishes remain. The user reviews the selected dishes before interpreting the sum.

@@ -1,0 +1,2522 @@
+[
+  {
+    "course_weight": 1.0,
+    "epoch": 1,
+    "balanced_top1": 0.8187276112455781,
+    "domains": {
+      "food101": {
+        "n": 1500,
+        "top1_correct": 1398,
+        "top3_correct": 1467,
+        "top1": 0.932,
+        "top3": 0.978
+      },
+      "vireo": {
+        "n": 10742,
+        "top1_correct": 7578,
+        "top3_correct": 9289,
+        "top1": 0.7054552224911562,
+        "top3": 0.86473654812884
+      }
+    }
+  },
+  {
+    "course_weight": 1.0,
+    "epoch": 2,
+    "balanced_top1": 0.8645051200893689,
+    "domains": {
+      "food101": {
+        "n": 1500,
+        "top1_correct": 1401,
+        "top3_correct": 1464,
+        "top1": 0.934,
+        "top3": 0.976
+      },
+      "vireo": {
+        "n": 10742,
+        "top1_correct": 8540,
+        "top3_correct": 9860,
+        "top1": 0.7950102401787377,
+        "top3": 0.9178923850307206
+      }
+    }
+  },
+  {
+    "course_weight": 1.0,
+    "epoch": 3,
+    "balanced_top1": 0.8801987215292,
+    "domains": {
+      "food101": {
+        "n": 1500,
+        "top1_correct": 1402,
+        "top3_correct": 1463,
+        "top1": 0.9346666666666666,
+        "top3": 0.9753333333333334
+      },
+      "vireo": {
+        "n": 10742,
+        "top1_correct": 8870,
+        "top3_correct": 10031,
+        "top1": 0.8257307763917334,
+        "top3": 0.933811208341091
+      }
+    }
+  },
+  {
+    "course_weight": 1.0,
+    "epoch": 4,
+    "balanced_top1": 0.888770744119655,
+    "domains": {
+      "food101": {
+        "n": 1500,
+        "top1_correct": 1403,
+        "top3_correct": 1464,
+        "top1": 0.9353333333333333,
+        "top3": 0.976
+      },
+      "vireo": {
+        "n": 10742,
+        "top1_correct": 9047,
+        "top3_correct": 10106,
+        "top1": 0.8422081549059766,
+        "top3": 0.9407931483894991
+      }
+    }
+  },
+  {
+    "course_weight": 1.0,
+    "epoch": 5,
+    "balanced_top1": 0.8942542046794514,
+    "domains": {
+      "food101": {
+        "n": 1500,
+        "top1_correct": 1408,
+        "top3_correct": 1467,
+        "top1": 0.9386666666666666,
+        "top3": 0.978
+      },
+      "vireo": {
+        "n": 10742,
+        "top1_correct": 9129,
+        "top3_correct": 10154,
+        "top1": 0.8498417426922361,
+        "top3": 0.9452615900204804
+      }
+    }
+  },
+  {
+    "course_weight": 1.0,
+    "epoch": 6,
+    "balanced_top1": 0.898039471234407,
+    "domains": {
+      "food101": {
+        "n": 1500,
+        "top1_correct": 1410,
+        "top3_correct": 1466,
+        "top1": 0.94,
+        "top3": 0.9773333333333334
+      },
+      "vireo": {
+        "n": 10742,
+        "top1_correct": 9196,
+        "top3_correct": 10196,
+        "top1": 0.856078942468814,
+        "top3": 0.9491714764475889
+      }
+    }
+  },
+  {
+    "course_weight": 1.0,
+    "epoch": 7,
+    "balanced_top1": 0.9005604791162416,
+    "domains": {
+      "food101": {
+        "n": 1500,
+        "top1_correct": 1411,
+        "top3_correct": 1470,
+        "top1": 0.9406666666666667,
+        "top3": 0.98
+      },
+      "vireo": {
+        "n": 10742,
+        "top1_correct": 9243,
+        "top3_correct": 10226,
+        "top1": 0.8604542915658164,
+        "top3": 0.9519642524669522
+      }
+    }
+  },
+  {
+    "course_weight": 1.0,
+    "epoch": 8,
+    "balanced_top1": 0.9020349407310867,
+    "domains": {
+      "food101": {
+        "n": 1500,
+        "top1_correct": 1409,
+        "top3_correct": 1470,
+        "top1": 0.9393333333333334,
+        "top3": 0.98
+      },
+      "vireo": {
+        "n": 10742,
+        "top1_correct": 9289,
+        "top3_correct": 10240,
+        "top1": 0.86473654812884,
+        "top3": 0.953267547942655
+      }
+    }
+  },
+  {
+    "course_weight": 1.0,
+    "epoch": 9,
+    "balanced_top1": 0.9036640600757153,
+    "domains": {
+      "food101": {
+        "n": 1500,
+        "top1_correct": 1409,
+        "top3_correct": 1469,
+        "top1": 0.9393333333333334,
+        "top3": 0.9793333333333333
+      },
+      "vireo": {
+        "n": 10742,
+        "top1_correct": 9324,
+        "top3_correct": 10266,
+        "top1": 0.8679947868180972,
+        "top3": 0.9556879538261032
+      }
+    }
+  },
+  {
+    "course_weight": 1.0,
+    "epoch": 10,
+    "balanced_top1": 0.9054012908831378,
+    "domains": {
+      "food101": {
+        "n": 1500,
+        "top1_correct": 1411,
+        "top3_correct": 1468,
+        "top1": 0.9406666666666667,
+        "top3": 0.9786666666666667
+      },
+      "vireo": {
+        "n": 10742,
+        "top1_correct": 9347,
+        "top3_correct": 10287,
+        "top1": 0.870135915099609,
+        "top3": 0.9576428970396574
+      }
+    }
+  },
+  {
+    "course_weight": 1.0,
+    "epoch": 11,
+    "balanced_top1": 0.9072631415627133,
+    "domains": {
+      "food101": {
+        "n": 1500,
+        "top1_correct": 1411,
+        "top3_correct": 1468,
+        "top1": 0.9406666666666667,
+        "top3": 0.9786666666666667
+      },
+      "vireo": {
+        "n": 10742,
+        "top1_correct": 9387,
+        "top3_correct": 10303,
+        "top1": 0.87385961645876,
+        "top3": 0.9591323775833178
+      }
+    }
+  },
+  {
+    "course_weight": 1.0,
+    "epoch": 12,
+    "balanced_top1": 0.9105274002358344,
+    "domains": {
+      "food101": {
+        "n": 1500,
+        "top1_correct": 1418,
+        "top3_correct": 1471,
+        "top1": 0.9453333333333334,
+        "top3": 0.9806666666666667
+      },
+      "vireo": {
+        "n": 10742,
+        "top1_correct": 9407,
+        "top3_correct": 10307,
+        "top1": 0.8757214671383355,
+        "top3": 0.9595047477192329
+      }
+    }
+  },
+  {
+    "course_weight": 1.0,
+    "epoch": 13,
+    "balanced_top1": 0.9114583255756221,
+    "domains": {
+      "food101": {
+        "n": 1500,
+        "top1_correct": 1418,
+        "top3_correct": 1473,
+        "top1": 0.9453333333333334,
+        "top3": 0.982
+      },
+      "vireo": {
+        "n": 10742,
+        "top1_correct": 9427,
+        "top3_correct": 10315,
+        "top1": 0.877583317817911,
+        "top3": 0.9602494879910631
+      }
+    }
+  },
+  {
+    "course_weight": 1.0,
+    "epoch": 14,
+    "balanced_top1": 0.9117150747843357,
+    "domains": {
+      "food101": {
+        "n": 1500,
+        "top1_correct": 1415,
+        "top3_correct": 1475,
+        "top1": 0.9433333333333334,
+        "top3": 0.9833333333333333
+      },
+      "vireo": {
+        "n": 10742,
+        "top1_correct": 9454,
+        "top3_correct": 10329,
+        "top1": 0.880096816235338,
+        "top3": 0.961552783466766
+      }
+    }
+  },
+  {
+    "course_weight": 1.0,
+    "epoch": 15,
+    "balanced_top1": 0.9126144727859492,
+    "domains": {
+      "food101": {
+        "n": 1500,
+        "top1_correct": 1417,
+        "top3_correct": 1474,
+        "top1": 0.9446666666666667,
+        "top3": 0.9826666666666667
+      },
+      "vireo": {
+        "n": 10742,
+        "top1_correct": 9459,
+        "top3_correct": 10334,
+        "top1": 0.8805622789052318,
+        "top3": 0.9620182461366599
+      }
+    }
+  },
+  {
+    "course_weight": 1.0,
+    "epoch": 16,
+    "balanced_top1": 0.9144913423943399,
+    "domains": {
+      "food101": {
+        "n": 1500,
+        "top1_correct": 1419,
+        "top3_correct": 1475,
+        "top1": 0.946,
+        "top3": 0.9833333333333333
+      },
+      "vireo": {
+        "n": 10742,
+        "top1_correct": 9485,
+        "top3_correct": 10344,
+        "top1": 0.8829826847886799,
+        "top3": 0.9629491714764475
+      }
+    }
+  },
+  {
+    "course_weight": 1.0,
+    "epoch": 17,
+    "balanced_top1": 0.9162360826661702,
+    "domains": {
+      "food101": {
+        "n": 1500,
+        "top1_correct": 1422,
+        "top3_correct": 1476,
+        "top1": 0.948,
+        "top3": 0.984
+      },
+      "vireo": {
+        "n": 10742,
+        "top1_correct": 9501,
+        "top3_correct": 10351,
+        "top1": 0.8844721653323403,
+        "top3": 0.963600819214299
+      }
+    }
+  },
+  {
+    "course_weight": 1.0,
+    "epoch": 18,
+    "balanced_top1": 0.9186009433376776,
+    "domains": {
+      "food101": {
+        "n": 1500,
+        "top1_correct": 1427,
+        "top3_correct": 1476,
+        "top1": 0.9513333333333334,
+        "top3": 0.984
+      },
+      "vireo": {
+        "n": 10742,
+        "top1_correct": 9516,
+        "top3_correct": 10351,
+        "top1": 0.885868553342022,
+        "top3": 0.963600819214299
+      }
+    }
+  },
+  {
+    "course_weight": 1.0,
+    "epoch": 19,
+    "balanced_top1": 0.9187330726742382,
+    "domains": {
+      "food101": {
+        "n": 1500,
+        "top1_correct": 1426,
+        "top3_correct": 1476,
+        "top1": 0.9506666666666667,
+        "top3": 0.984
+      },
+      "vireo": {
+        "n": 10742,
+        "top1_correct": 9526,
+        "top3_correct": 10358,
+        "top1": 0.8867994786818097,
+        "top3": 0.9642524669521504
+      }
+    }
+  },
+  {
+    "course_weight": 1.0,
+    "epoch": 20,
+    "balanced_top1": 0.918058896543164,
+    "domains": {
+      "food101": {
+        "n": 1500,
+        "top1_correct": 1423,
+        "top3_correct": 1477,
+        "top1": 0.9486666666666667,
+        "top3": 0.9846666666666667
+      },
+      "vireo": {
+        "n": 10742,
+        "top1_correct": 9533,
+        "top3_correct": 10361,
+        "top1": 0.8874511264196612,
+        "top3": 0.9645317445540867
+      }
+    }
+  },
+  {
+    "course_weight": 1.0,
+    "epoch": 21,
+    "balanced_top1": 0.9182450816111214,
+    "domains": {
+      "food101": {
+        "n": 1500,
+        "top1_correct": 1423,
+        "top3_correct": 1477,
+        "top1": 0.9486666666666667,
+        "top3": 0.9846666666666667
+      },
+      "vireo": {
+        "n": 10742,
+        "top1_correct": 9537,
+        "top3_correct": 10363,
+        "top1": 0.8878234965555762,
+        "top3": 0.9647179296220443
+      }
+    }
+  },
+  {
+    "course_weight": 1.0,
+    "epoch": 22,
+    "balanced_top1": 0.9201760069509092,
+    "domains": {
+      "food101": {
+        "n": 1500,
+        "top1_correct": 1426,
+        "top3_correct": 1478,
+        "top1": 0.9506666666666667,
+        "top3": 0.9853333333333333
+      },
+      "vireo": {
+        "n": 10742,
+        "top1_correct": 9557,
+        "top3_correct": 10364,
+        "top1": 0.8896853472351517,
+        "top3": 0.9648110221560231
+      }
+    }
+  },
+  {
+    "course_weight": 1.0,
+    "epoch": 23,
+    "balanced_top1": 0.9210829144169304,
+    "domains": {
+      "food101": {
+        "n": 1500,
+        "top1_correct": 1429,
+        "top3_correct": 1478,
+        "top1": 0.9526666666666667,
+        "top3": 0.9853333333333333
+      },
+      "vireo": {
+        "n": 10742,
+        "top1_correct": 9555,
+        "top3_correct": 10370,
+        "top1": 0.8894991621671942,
+        "top3": 0.9653695773598957
+      }
+    }
+  },
+  {
+    "course_weight": 1.0,
+    "epoch": 24,
+    "balanced_top1": 0.9214162477502638,
+    "domains": {
+      "food101": {
+        "n": 1500,
+        "top1_correct": 1430,
+        "top3_correct": 1478,
+        "top1": 0.9533333333333334,
+        "top3": 0.9853333333333333
+      },
+      "vireo": {
+        "n": 10742,
+        "top1_correct": 9555,
+        "top3_correct": 10374,
+        "top1": 0.8894991621671942,
+        "top3": 0.9657419474958109
+      }
+    }
+  },
+  {
+    "course_weight": 1.0,
+    "epoch": 25,
+    "balanced_top1": 0.92187420095575,
+    "domains": {
+      "food101": {
+        "n": 1500,
+        "top1_correct": 1429,
+        "top3_correct": 1479,
+        "top1": 0.9526666666666667,
+        "top3": 0.986
+      },
+      "vireo": {
+        "n": 10742,
+        "top1_correct": 9572,
+        "top3_correct": 10370,
+        "top1": 0.8910817352448334,
+        "top3": 0.9653695773598957
+      }
+    }
+  },
+  {
+    "course_weight": 1.0,
+    "epoch": 26,
+    "balanced_top1": 0.9214868118910197,
+    "domains": {
+      "food101": {
+        "n": 1500,
+        "top1_correct": 1427,
+        "top3_correct": 1479,
+        "top1": 0.9513333333333334,
+        "top3": 0.986
+      },
+      "vireo": {
+        "n": 10742,
+        "top1_correct": 9578,
+        "top3_correct": 10382,
+        "top1": 0.891640290448706,
+        "top3": 0.966486687767641
+      }
+    }
+  },
+  {
+    "course_weight": 1.0,
+    "epoch": 27,
+    "balanced_top1": 0.9220528765592999,
+    "domains": {
+      "food101": {
+        "n": 1500,
+        "top1_correct": 1428,
+        "top3_correct": 1479,
+        "top1": 0.952,
+        "top3": 0.986
+      },
+      "vireo": {
+        "n": 10742,
+        "top1_correct": 9583,
+        "top3_correct": 10376,
+        "top1": 0.8921057531185999,
+        "top3": 0.9659281325637684
+      }
+    }
+  },
+  {
+    "course_weight": 1.0,
+    "epoch": 28,
+    "balanced_top1": 0.9241384596288711,
+    "domains": {
+      "food101": {
+        "n": 1500,
+        "top1_correct": 1433,
+        "top3_correct": 1479,
+        "top1": 0.9553333333333334,
+        "top3": 0.986
+      },
+      "vireo": {
+        "n": 10742,
+        "top1_correct": 9592,
+        "top3_correct": 10380,
+        "top1": 0.8929435859244088,
+        "top3": 0.9663005026996835
+      }
+    }
+  },
+  {
+    "course_weight": 1.0,
+    "epoch": 29,
+    "balanced_top1": 0.9243246446968287,
+    "domains": {
+      "food101": {
+        "n": 1500,
+        "top1_correct": 1433,
+        "top3_correct": 1479,
+        "top1": 0.9553333333333334,
+        "top3": 0.986
+      },
+      "vireo": {
+        "n": 10742,
+        "top1_correct": 9596,
+        "top3_correct": 10389,
+        "top1": 0.893315956060324,
+        "top3": 0.9671383355054924
+      }
+    }
+  },
+  {
+    "course_weight": 1.0,
+    "epoch": 30,
+    "balanced_top1": 0.9240378576304846,
+    "domains": {
+      "food101": {
+        "n": 1500,
+        "top1_correct": 1432,
+        "top3_correct": 1479,
+        "top1": 0.9546666666666667,
+        "top3": 0.986
+      },
+      "vireo": {
+        "n": 10742,
+        "top1_correct": 9597,
+        "top3_correct": 10377,
+        "top1": 0.8934090485943027,
+        "top3": 0.9660212250977471
+      }
+    }
+  },
+  {
+    "course_weight": 1.0,
+    "epoch": 31,
+    "balanced_top1": 0.9251699869670452,
+    "domains": {
+      "food101": {
+        "n": 1500,
+        "top1_correct": 1434,
+        "top3_correct": 1479,
+        "top1": 0.956,
+        "top3": 0.986
+      },
+      "vireo": {
+        "n": 10742,
+        "top1_correct": 9607,
+        "top3_correct": 10391,
+        "top1": 0.8943399739340905,
+        "top3": 0.96732452057345
+      }
+    }
+  },
+  {
+    "course_weight": 1.0,
+    "epoch": 32,
+    "balanced_top1": 0.923371190963818,
+    "domains": {
+      "food101": {
+        "n": 1500,
+        "top1_correct": 1430,
+        "top3_correct": 1479,
+        "top1": 0.9533333333333334,
+        "top3": 0.986
+      },
+      "vireo": {
+        "n": 10742,
+        "top1_correct": 9597,
+        "top3_correct": 10388,
+        "top1": 0.8934090485943027,
+        "top3": 0.9670452429715137
+      }
+    }
+  },
+  {
+    "course_weight": 1.0,
+    "epoch": 33,
+    "balanced_top1": 0.9252555700366164,
+    "domains": {
+      "food101": {
+        "n": 1500,
+        "top1_correct": 1433,
+        "top3_correct": 1479,
+        "top1": 0.9553333333333334,
+        "top3": 0.986
+      },
+      "vireo": {
+        "n": 10742,
+        "top1_correct": 9616,
+        "top3_correct": 10393,
+        "top1": 0.8951778067398994,
+        "top3": 0.9675107056414075
+      }
+    }
+  },
+  {
+    "course_weight": 1.0,
+    "epoch": 34,
+    "balanced_top1": 0.9253096257680133,
+    "domains": {
+      "food101": {
+        "n": 1500,
+        "top1_correct": 1434,
+        "top3_correct": 1478,
+        "top1": 0.956,
+        "top3": 0.9853333333333333
+      },
+      "vireo": {
+        "n": 10742,
+        "top1_correct": 9610,
+        "top3_correct": 10389,
+        "top1": 0.8946192515360268,
+        "top3": 0.9671383355054924
+      }
+    }
+  },
+  {
+    "course_weight": 1.0,
+    "epoch": 35,
+    "balanced_top1": 0.925549866567368,
+    "domains": {
+      "food101": {
+        "n": 1500,
+        "top1_correct": 1435,
+        "top3_correct": 1480,
+        "top1": 0.9566666666666667,
+        "top3": 0.9866666666666667
+      },
+      "vireo": {
+        "n": 10742,
+        "top1_correct": 9608,
+        "top3_correct": 10392,
+        "top1": 0.8944330664680693,
+        "top3": 0.9674176131074288
+      }
+    }
+  },
+  {
+    "course_weight": 1.0,
+    "epoch": 36,
+    "balanced_top1": 0.9259687829702725,
+    "domains": {
+      "food101": {
+        "n": 1500,
+        "top1_correct": 1435,
+        "top3_correct": 1480,
+        "top1": 0.9566666666666667,
+        "top3": 0.9866666666666667
+      },
+      "vireo": {
+        "n": 10742,
+        "top1_correct": 9617,
+        "top3_correct": 10393,
+        "top1": 0.8952708992738783,
+        "top3": 0.9675107056414075
+      }
+    }
+  },
+  {
+    "course_weight": 1.0,
+    "epoch": 37,
+    "balanced_top1": 0.9262015143052194,
+    "domains": {
+      "food101": {
+        "n": 1500,
+        "top1_correct": 1435,
+        "top3_correct": 1479,
+        "top1": 0.9566666666666667,
+        "top3": 0.986
+      },
+      "vireo": {
+        "n": 10742,
+        "top1_correct": 9622,
+        "top3_correct": 10392,
+        "top1": 0.8957363619437722,
+        "top3": 0.9674176131074288
+      }
+    }
+  },
+  {
+    "course_weight": 1.0,
+    "epoch": 38,
+    "balanced_top1": 0.9253952088375845,
+    "domains": {
+      "food101": {
+        "n": 1500,
+        "top1_correct": 1433,
+        "top3_correct": 1478,
+        "top1": 0.9553333333333334,
+        "top3": 0.9853333333333333
+      },
+      "vireo": {
+        "n": 10742,
+        "top1_correct": 9619,
+        "top3_correct": 10390,
+        "top1": 0.8954570843418358,
+        "top3": 0.9672314280394713
+      }
+    }
+  },
+  {
+    "course_weight": 1.0,
+    "epoch": 39,
+    "balanced_top1": 0.9258606715074784,
+    "domains": {
+      "food101": {
+        "n": 1500,
+        "top1_correct": 1433,
+        "top3_correct": 1478,
+        "top1": 0.9553333333333334,
+        "top3": 0.9853333333333333
+      },
+      "vireo": {
+        "n": 10742,
+        "top1_correct": 9629,
+        "top3_correct": 10395,
+        "top1": 0.8963880096816236,
+        "top3": 0.9676968907093652
+      }
+    }
+  },
+  {
+    "course_weight": 1.0,
+    "epoch": 40,
+    "balanced_top1": 0.9266669769751132,
+    "domains": {
+      "food101": {
+        "n": 1500,
+        "top1_correct": 1435,
+        "top3_correct": 1478,
+        "top1": 0.9566666666666667,
+        "top3": 0.9853333333333333
+      },
+      "vireo": {
+        "n": 10742,
+        "top1_correct": 9632,
+        "top3_correct": 10393,
+        "top1": 0.8966672872835598,
+        "top3": 0.9675107056414075
+      }
+    }
+  },
+  {
+    "course_weight": 1.0,
+    "epoch": 41,
+    "balanced_top1": 0.9260078197728542,
+    "domains": {
+      "food101": {
+        "n": 1500,
+        "top1_correct": 1434,
+        "top3_correct": 1479,
+        "top1": 0.956,
+        "top3": 0.986
+      },
+      "vireo": {
+        "n": 10742,
+        "top1_correct": 9625,
+        "top3_correct": 10393,
+        "top1": 0.8960156395457084,
+        "top3": 0.9675107056414075
+      }
+    }
+  },
+  {
+    "course_weight": 1.0,
+    "epoch": 42,
+    "balanced_top1": 0.9257210327065103,
+    "domains": {
+      "food101": {
+        "n": 1500,
+        "top1_correct": 1433,
+        "top3_correct": 1478,
+        "top1": 0.9553333333333334,
+        "top3": 0.9853333333333333
+      },
+      "vireo": {
+        "n": 10742,
+        "top1_correct": 9626,
+        "top3_correct": 10395,
+        "top1": 0.8961087320796872,
+        "top3": 0.9676968907093652
+      }
+    }
+  },
+  {
+    "course_weight": 1.0,
+    "epoch": 43,
+    "balanced_top1": 0.9273726804443617,
+    "domains": {
+      "food101": {
+        "n": 1500,
+        "top1_correct": 1436,
+        "top3_correct": 1479,
+        "top1": 0.9573333333333334,
+        "top3": 0.986
+      },
+      "vireo": {
+        "n": 10742,
+        "top1_correct": 9640,
+        "top3_correct": 10405,
+        "top1": 0.8974120275553901,
+        "top3": 0.9686278160491528
+      }
+    }
+  },
+  {
+    "course_weight": 1.0,
+    "epoch": 44,
+    "balanced_top1": 0.9255738844411345,
+    "domains": {
+      "food101": {
+        "n": 1500,
+        "top1_correct": 1432,
+        "top3_correct": 1478,
+        "top1": 0.9546666666666667,
+        "top3": 0.9853333333333333
+      },
+      "vireo": {
+        "n": 10742,
+        "top1_correct": 9630,
+        "top3_correct": 10408,
+        "top1": 0.8964811022156023,
+        "top3": 0.9689070936510892
+      }
+    }
+  },
+  {
+    "course_weight": 1.0,
+    "epoch": 45,
+    "balanced_top1": 0.927706013777695,
+    "domains": {
+      "food101": {
+        "n": 1500,
+        "top1_correct": 1437,
+        "top3_correct": 1478,
+        "top1": 0.958,
+        "top3": 0.9853333333333333
+      },
+      "vireo": {
+        "n": 10742,
+        "top1_correct": 9640,
+        "top3_correct": 10395,
+        "top1": 0.8974120275553901,
+        "top3": 0.9676968907093652
+      }
+    }
+  },
+  {
+    "course_weight": 1.0,
+    "epoch": 46,
+    "balanced_top1": 0.9267525600446844,
+    "domains": {
+      "food101": {
+        "n": 1500,
+        "top1_correct": 1434,
+        "top3_correct": 1477,
+        "top1": 0.956,
+        "top3": 0.9846666666666667
+      },
+      "vireo": {
+        "n": 10742,
+        "top1_correct": 9641,
+        "top3_correct": 10399,
+        "top1": 0.8975051200893688,
+        "top3": 0.9680692608452802
+      }
+    }
+  },
+  {
+    "course_weight": 1.0,
+    "epoch": 47,
+    "balanced_top1": 0.926706013777695,
+    "domains": {
+      "food101": {
+        "n": 1500,
+        "top1_correct": 1434,
+        "top3_correct": 1477,
+        "top1": 0.956,
+        "top3": 0.9846666666666667
+      },
+      "vireo": {
+        "n": 10742,
+        "top1_correct": 9640,
+        "top3_correct": 10393,
+        "top1": 0.8974120275553901,
+        "top3": 0.9675107056414075
+      }
+    }
+  },
+  {
+    "course_weight": 1.0,
+    "epoch": 48,
+    "balanced_top1": 0.9269928008440389,
+    "domains": {
+      "food101": {
+        "n": 1500,
+        "top1_correct": 1435,
+        "top3_correct": 1477,
+        "top1": 0.9566666666666667,
+        "top3": 0.9846666666666667
+      },
+      "vireo": {
+        "n": 10742,
+        "top1_correct": 9639,
+        "top3_correct": 10399,
+        "top1": 0.8973189350214112,
+        "top3": 0.9680692608452802
+      }
+    }
+  },
+  {
+    "course_weight": 1.0,
+    "epoch": 49,
+    "balanced_top1": 0.9272105132501707,
+    "domains": {
+      "food101": {
+        "n": 1500,
+        "top1_correct": 1433,
+        "top3_correct": 1477,
+        "top1": 0.9553333333333334,
+        "top3": 0.9846666666666667
+      },
+      "vireo": {
+        "n": 10742,
+        "top1_correct": 9658,
+        "top3_correct": 10398,
+        "top1": 0.899087693167008,
+        "top3": 0.9679761683113014
+      }
+    }
+  },
+  {
+    "course_weight": 1.0,
+    "epoch": 50,
+    "balanced_top1": 0.9274117172469434,
+    "domains": {
+      "food101": {
+        "n": 1500,
+        "top1_correct": 1435,
+        "top3_correct": 1477,
+        "top1": 0.9566666666666667,
+        "top3": 0.9846666666666667
+      },
+      "vireo": {
+        "n": 10742,
+        "top1_correct": 9648,
+        "top3_correct": 10403,
+        "top1": 0.8981567678272202,
+        "top3": 0.9684416309811953
+      }
+    }
+  },
+  {
+    "course_weight": 1.0,
+    "epoch": 51,
+    "balanced_top1": 0.9274042077825357,
+    "domains": {
+      "food101": {
+        "n": 1500,
+        "top1_correct": 1434,
+        "top3_correct": 1478,
+        "top1": 0.956,
+        "top3": 0.9853333333333333
+      },
+      "vireo": {
+        "n": 10742,
+        "top1_correct": 9655,
+        "top3_correct": 10408,
+        "top1": 0.8988084155650716,
+        "top3": 0.9689070936510892
+      }
+    }
+  },
+  {
+    "course_weight": 1.0,
+    "epoch": 52,
+    "balanced_top1": 0.9273651709799541,
+    "domains": {
+      "food101": {
+        "n": 1500,
+        "top1_correct": 1435,
+        "top3_correct": 1477,
+        "top1": 0.9566666666666667,
+        "top3": 0.9846666666666667
+      },
+      "vireo": {
+        "n": 10742,
+        "top1_correct": 9647,
+        "top3_correct": 10407,
+        "top1": 0.8980636752932415,
+        "top3": 0.9688140011171104
+      }
+    }
+  },
+  {
+    "course_weight": 1.0,
+    "epoch": 53,
+    "balanced_top1": 0.9272720784459754,
+    "domains": {
+      "food101": {
+        "n": 1500,
+        "top1_correct": 1435,
+        "top3_correct": 1476,
+        "top1": 0.9566666666666667,
+        "top3": 0.984
+      },
+      "vireo": {
+        "n": 10742,
+        "top1_correct": 9645,
+        "top3_correct": 10410,
+        "top1": 0.897877490225284,
+        "top3": 0.9690932787190467
+      }
+    }
+  },
+  {
+    "course_weight": 1.0,
+    "epoch": 54,
+    "balanced_top1": 0.9281249301805995,
+    "domains": {
+      "food101": {
+        "n": 1500,
+        "top1_correct": 1437,
+        "top3_correct": 1477,
+        "top1": 0.958,
+        "top3": 0.9846666666666667
+      },
+      "vireo": {
+        "n": 10742,
+        "top1_correct": 9649,
+        "top3_correct": 10411,
+        "top1": 0.898249860361199,
+        "top3": 0.9691863712530255
+      }
+    }
+  },
+  {
+    "course_weight": 1.0,
+    "epoch": 55,
+    "balanced_top1": 0.9273726804443617,
+    "domains": {
+      "food101": {
+        "n": 1500,
+        "top1_correct": 1436,
+        "top3_correct": 1475,
+        "top1": 0.9573333333333334,
+        "top3": 0.9833333333333333
+      },
+      "vireo": {
+        "n": 10742,
+        "top1_correct": 9640,
+        "top3_correct": 10412,
+        "top1": 0.8974120275553901,
+        "top3": 0.9692794637870042
+      }
+    }
+  },
+  {
+    "course_weight": 1.0,
+    "epoch": 56,
+    "balanced_top1": 0.9275048097809222,
+    "domains": {
+      "food101": {
+        "n": 1500,
+        "top1_correct": 1435,
+        "top3_correct": 1475,
+        "top1": 0.9566666666666667,
+        "top3": 0.9833333333333333
+      },
+      "vireo": {
+        "n": 10742,
+        "top1_correct": 9650,
+        "top3_correct": 10417,
+        "top1": 0.8983429528951778,
+        "top3": 0.9697449264568981
+      }
+    }
+  },
+  {
+    "course_weight": 1.0,
+    "epoch": 57,
+    "balanced_top1": 0.9270318376466207,
+    "domains": {
+      "food101": {
+        "n": 1500,
+        "top1_correct": 1434,
+        "top3_correct": 1476,
+        "top1": 0.956,
+        "top3": 0.984
+      },
+      "vireo": {
+        "n": 10742,
+        "top1_correct": 9647,
+        "top3_correct": 10409,
+        "top1": 0.8980636752932415,
+        "top3": 0.969000186185068
+      }
+    }
+  },
+  {
+    "course_weight": 1.0,
+    "epoch": 58,
+    "balanced_top1": 0.9280093092533979,
+    "domains": {
+      "food101": {
+        "n": 1500,
+        "top1_correct": 1434,
+        "top3_correct": 1477,
+        "top1": 0.956,
+        "top3": 0.9846666666666667
+      },
+      "vireo": {
+        "n": 10742,
+        "top1_correct": 9668,
+        "top3_correct": 10413,
+        "top1": 0.9000186185067958,
+        "top3": 0.9693725563209831
+      }
+    }
+  },
+  {
+    "course_weight": 1.0,
+    "epoch": 59,
+    "balanced_top1": 0.9273966983181282,
+    "domains": {
+      "food101": {
+        "n": 1500,
+        "top1_correct": 1433,
+        "top3_correct": 1476,
+        "top1": 0.9553333333333334,
+        "top3": 0.984
+      },
+      "vireo": {
+        "n": 10742,
+        "top1_correct": 9662,
+        "top3_correct": 10406,
+        "top1": 0.899460063302923,
+        "top3": 0.9687209085831316
+      }
+    }
+  },
+  {
+    "course_weight": 1.0,
+    "epoch": 60,
+    "balanced_top1": 0.926651958046298,
+    "domains": {
+      "food101": {
+        "n": 1500,
+        "top1_correct": 1433,
+        "top3_correct": 1478,
+        "top1": 0.9553333333333334,
+        "top3": 0.9853333333333333
+      },
+      "vireo": {
+        "n": 10742,
+        "top1_correct": 9646,
+        "top3_correct": 10416,
+        "top1": 0.8979705827592627,
+        "top3": 0.9696518339229194
+      }
+    }
+  },
+  {
+    "course_weight": 2.0,
+    "epoch": 1,
+    "balanced_top1": 0.8211630981195308,
+    "domains": {
+      "food101": {
+        "n": 1500,
+        "top1_correct": 1431,
+        "top3_correct": 1471,
+        "top1": 0.954,
+        "top3": 0.9806666666666667
+      },
+      "vireo": {
+        "n": 10742,
+        "top1_correct": 7394,
+        "top3_correct": 9236,
+        "top1": 0.6883261962390617,
+        "top3": 0.859802643827965
+      }
+    }
+  },
+  {
+    "course_weight": 2.0,
+    "epoch": 2,
+    "balanced_top1": 0.8678910196735555,
+    "domains": {
+      "food101": {
+        "n": 1500,
+        "top1_correct": 1418,
+        "top3_correct": 1468,
+        "top1": 0.9453333333333334,
+        "top3": 0.9786666666666667
+      },
+      "vireo": {
+        "n": 10742,
+        "top1_correct": 8491,
+        "top3_correct": 9854,
+        "top1": 0.7904487060137777,
+        "top3": 0.9173338298268479
+      }
+    }
+  },
+  {
+    "course_weight": 2.0,
+    "epoch": 3,
+    "balanced_top1": 0.8852212499224229,
+    "domains": {
+      "food101": {
+        "n": 1500,
+        "top1_correct": 1420,
+        "top3_correct": 1468,
+        "top1": 0.9466666666666667,
+        "top3": 0.9786666666666667
+      },
+      "vireo": {
+        "n": 10742,
+        "top1_correct": 8849,
+        "top3_correct": 10024,
+        "top1": 0.8237758331781792,
+        "top3": 0.9331595606032396
+      }
+    }
+  },
+  {
+    "course_weight": 2.0,
+    "epoch": 4,
+    "balanced_top1": 0.8937392167814808,
+    "domains": {
+      "food101": {
+        "n": 1500,
+        "top1_correct": 1420,
+        "top3_correct": 1470,
+        "top1": 0.9466666666666667,
+        "top3": 0.98
+      },
+      "vireo": {
+        "n": 10742,
+        "top1_correct": 9032,
+        "top3_correct": 10097,
+        "top1": 0.8408117668962949,
+        "top3": 0.9399553155836902
+      }
+    }
+  },
+  {
+    "course_weight": 2.0,
+    "epoch": 5,
+    "balanced_top1": 0.897369825606653,
+    "domains": {
+      "food101": {
+        "n": 1500,
+        "top1_correct": 1420,
+        "top3_correct": 1472,
+        "top1": 0.9466666666666667,
+        "top3": 0.9813333333333333
+      },
+      "vireo": {
+        "n": 10742,
+        "top1_correct": 9110,
+        "top3_correct": 10152,
+        "top1": 0.8480729845466394,
+        "top3": 0.9450754049525228
+      }
+    }
+  },
+  {
+    "course_weight": 2.0,
+    "epoch": 6,
+    "balanced_top1": 0.9016746105628994,
+    "domains": {
+      "food101": {
+        "n": 1500,
+        "top1_correct": 1423,
+        "top3_correct": 1472,
+        "top1": 0.9486666666666667,
+        "top3": 0.9813333333333333
+      },
+      "vireo": {
+        "n": 10742,
+        "top1_correct": 9181,
+        "top3_correct": 10194,
+        "top1": 0.8546825544591323,
+        "top3": 0.9489852913796314
+      }
+    }
+  },
+  {
+    "course_weight": 2.0,
+    "epoch": 7,
+    "balanced_top1": 0.9034358592440885,
+    "domains": {
+      "food101": {
+        "n": 1500,
+        "top1_correct": 1422,
+        "top3_correct": 1472,
+        "top1": 0.948,
+        "top3": 0.9813333333333333
+      },
+      "vireo": {
+        "n": 10742,
+        "top1_correct": 9226,
+        "top3_correct": 10221,
+        "top1": 0.8588717184881772,
+        "top3": 0.9514987897970583
+      }
+    }
+  },
+  {
+    "course_weight": 2.0,
+    "epoch": 8,
+    "balanced_top1": 0.9059103208589337,
+    "domains": {
+      "food101": {
+        "n": 1500,
+        "top1_correct": 1423,
+        "top3_correct": 1474,
+        "top1": 0.9486666666666667,
+        "top3": 0.9826666666666667
+      },
+      "vireo": {
+        "n": 10742,
+        "top1_correct": 9272,
+        "top3_correct": 10237,
+        "top1": 0.8631539750512008,
+        "top3": 0.9529882703407186
+      }
+    }
+  },
+  {
+    "course_weight": 2.0,
+    "epoch": 9,
+    "balanced_top1": 0.9072451436728108,
+    "domains": {
+      "food101": {
+        "n": 1500,
+        "top1_correct": 1421,
+        "top3_correct": 1474,
+        "top1": 0.9473333333333334,
+        "top3": 0.9826666666666667
+      },
+      "vireo": {
+        "n": 10742,
+        "top1_correct": 9315,
+        "top3_correct": 10263,
+        "top1": 0.8671569540122882,
+        "top3": 0.9554086762241668
+      }
+    }
+  },
+  {
+    "course_weight": 2.0,
+    "epoch": 10,
+    "balanced_top1": 0.9088892819462546,
+    "domains": {
+      "food101": {
+        "n": 1500,
+        "top1_correct": 1423,
+        "top3_correct": 1474,
+        "top1": 0.9486666666666667,
+        "top3": 0.9826666666666667
+      },
+      "vireo": {
+        "n": 10742,
+        "top1_correct": 9336,
+        "top3_correct": 10281,
+        "top1": 0.8691118972258425,
+        "top3": 0.9570843418357847
+      }
+    }
+  },
+  {
+    "course_weight": 2.0,
+    "epoch": 11,
+    "balanced_top1": 0.9118517346242165,
+    "domains": {
+      "food101": {
+        "n": 1500,
+        "top1_correct": 1427,
+        "top3_correct": 1476,
+        "top1": 0.9513333333333334,
+        "top3": 0.984
+      },
+      "vireo": {
+        "n": 10742,
+        "top1_correct": 9371,
+        "top3_correct": 10298,
+        "top1": 0.8723701359150996,
+        "top3": 0.9586669149134239
+      }
+    }
+  },
+  {
+    "course_weight": 2.0,
+    "epoch": 12,
+    "balanced_top1": 0.9145814559672314,
+    "domains": {
+      "food101": {
+        "n": 1500,
+        "top1_correct": 1431,
+        "top3_correct": 1477,
+        "top1": 0.954,
+        "top3": 0.9846666666666667
+      },
+      "vireo": {
+        "n": 10742,
+        "top1_correct": 9401,
+        "top3_correct": 10302,
+        "top1": 0.8751629119344628,
+        "top3": 0.959039285049339
+      }
+    }
+  },
+  {
+    "course_weight": 2.0,
+    "epoch": 13,
+    "balanced_top1": 0.9162721405076646,
+    "domains": {
+      "food101": {
+        "n": 1500,
+        "top1_correct": 1433,
+        "top3_correct": 1477,
+        "top1": 0.9553333333333334,
+        "top3": 0.9846666666666667
+      },
+      "vireo": {
+        "n": 10742,
+        "top1_correct": 9423,
+        "top3_correct": 10315,
+        "top1": 0.8772109476819959,
+        "top3": 0.9602494879910631
+      }
+    }
+  },
+  {
+    "course_weight": 2.0,
+    "epoch": 14,
+    "balanced_top1": 0.9165754359833675,
+    "domains": {
+      "food101": {
+        "n": 1500,
+        "top1_correct": 1430,
+        "top3_correct": 1478,
+        "top1": 0.9533333333333334,
+        "top3": 0.9853333333333333
+      },
+      "vireo": {
+        "n": 10742,
+        "top1_correct": 9451,
+        "top3_correct": 10326,
+        "top1": 0.8798175386334016,
+        "top3": 0.9612735058648296
+      }
+    }
+  },
+  {
+    "course_weight": 2.0,
+    "epoch": 15,
+    "balanced_top1": 0.918048408117669,
+    "domains": {
+      "food101": {
+        "n": 1500,
+        "top1_correct": 1434,
+        "top3_correct": 1480,
+        "top1": 0.956,
+        "top3": 0.9866666666666667
+      },
+      "vireo": {
+        "n": 10742,
+        "top1_correct": 9454,
+        "top3_correct": 10330,
+        "top1": 0.880096816235338,
+        "top3": 0.9616458760007447
+      }
+    }
+  },
+  {
+    "course_weight": 2.0,
+    "epoch": 16,
+    "balanced_top1": 0.9189252777260597,
+    "domains": {
+      "food101": {
+        "n": 1500,
+        "top1_correct": 1433,
+        "top3_correct": 1480,
+        "top1": 0.9553333333333334,
+        "top3": 0.9866666666666667
+      },
+      "vireo": {
+        "n": 10742,
+        "top1_correct": 9480,
+        "top3_correct": 10342,
+        "top1": 0.882517222118786,
+        "top3": 0.96276298640849
+      }
+    }
+  },
+  {
+    "course_weight": 2.0,
+    "epoch": 17,
+    "balanced_top1": 0.9199102587972444,
+    "domains": {
+      "food101": {
+        "n": 1500,
+        "top1_correct": 1434,
+        "top3_correct": 1480,
+        "top1": 0.956,
+        "top3": 0.9866666666666667
+      },
+      "vireo": {
+        "n": 10742,
+        "top1_correct": 9494,
+        "top3_correct": 10347,
+        "top1": 0.8838205175944889,
+        "top3": 0.9632284490783839
+      }
+    }
+  },
+  {
+    "course_weight": 2.0,
+    "epoch": 18,
+    "balanced_top1": 0.9205619065350958,
+    "domains": {
+      "food101": {
+        "n": 1500,
+        "top1_correct": 1434,
+        "top3_correct": 1481,
+        "top1": 0.956,
+        "top3": 0.9873333333333333
+      },
+      "vireo": {
+        "n": 10742,
+        "top1_correct": 9508,
+        "top3_correct": 10351,
+        "top1": 0.8851238130701917,
+        "top3": 0.963600819214299
+      }
+    }
+  },
+  {
+    "course_weight": 2.0,
+    "epoch": 19,
+    "balanced_top1": 0.9207405821386458,
+    "domains": {
+      "food101": {
+        "n": 1500,
+        "top1_correct": 1433,
+        "top3_correct": 1480,
+        "top1": 0.9553333333333334,
+        "top3": 0.9866666666666667
+      },
+      "vireo": {
+        "n": 10742,
+        "top1_correct": 9519,
+        "top3_correct": 10356,
+        "top1": 0.8861478309439583,
+        "top3": 0.9640662818841929
+      }
+    }
+  },
+  {
+    "course_weight": 2.0,
+    "epoch": 20,
+    "balanced_top1": 0.921539378141873,
+    "domains": {
+      "food101": {
+        "n": 1500,
+        "top1_correct": 1434,
+        "top3_correct": 1480,
+        "top1": 0.956,
+        "top3": 0.9866666666666667
+      },
+      "vireo": {
+        "n": 10742,
+        "top1_correct": 9529,
+        "top3_correct": 10358,
+        "top1": 0.887078756283746,
+        "top3": 0.9642524669521504
+      }
+    }
+  },
+  {
+    "course_weight": 2.0,
+    "epoch": 21,
+    "balanced_top1": 0.9221054428101533,
+    "domains": {
+      "food101": {
+        "n": 1500,
+        "top1_correct": 1435,
+        "top3_correct": 1480,
+        "top1": 0.9566666666666667,
+        "top3": 0.9866666666666667
+      },
+      "vireo": {
+        "n": 10742,
+        "top1_correct": 9534,
+        "top3_correct": 10361,
+        "top1": 0.8875442189536399,
+        "top3": 0.9645317445540867
+      }
+    }
+  },
+  {
+    "course_weight": 2.0,
+    "epoch": 22,
+    "balanced_top1": 0.923323155216285,
+    "domains": {
+      "food101": {
+        "n": 1500,
+        "top1_correct": 1436,
+        "top3_correct": 1481,
+        "top1": 0.9573333333333334,
+        "top3": 0.9873333333333333
+      },
+      "vireo": {
+        "n": 10742,
+        "top1_correct": 9553,
+        "top3_correct": 10359,
+        "top1": 0.8893129770992366,
+        "top3": 0.9643455594861292
+      }
+    }
+  },
+  {
+    "course_weight": 2.0,
+    "epoch": 23,
+    "balanced_top1": 0.9237495810835971,
+    "domains": {
+      "food101": {
+        "n": 1500,
+        "top1_correct": 1437,
+        "top3_correct": 1481,
+        "top1": 0.958,
+        "top3": 0.9873333333333333
+      },
+      "vireo": {
+        "n": 10742,
+        "top1_correct": 9555,
+        "top3_correct": 10366,
+        "top1": 0.8894991621671942,
+        "top3": 0.9649972072239806
+      }
+    }
+  },
+  {
+    "course_weight": 2.0,
+    "epoch": 24,
+    "balanced_top1": 0.9227570905480047,
+    "domains": {
+      "food101": {
+        "n": 1500,
+        "top1_correct": 1435,
+        "top3_correct": 1481,
+        "top1": 0.9566666666666667,
+        "top3": 0.9873333333333333
+      },
+      "vireo": {
+        "n": 10742,
+        "top1_correct": 9548,
+        "top3_correct": 10370,
+        "top1": 0.8888475144293427,
+        "top3": 0.9653695773598957
+      }
+    }
+  },
+  {
+    "course_weight": 2.0,
+    "epoch": 25,
+    "balanced_top1": 0.9240678954881152,
+    "domains": {
+      "food101": {
+        "n": 1500,
+        "top1_correct": 1436,
+        "top3_correct": 1481,
+        "top1": 0.9573333333333334,
+        "top3": 0.9873333333333333
+      },
+      "vireo": {
+        "n": 10742,
+        "top1_correct": 9569,
+        "top3_correct": 10367,
+        "top1": 0.890802457642897,
+        "top3": 0.9650902997579595
+      }
+    }
+  },
+  {
+    "course_weight": 2.0,
+    "epoch": 26,
+    "balanced_top1": 0.9246339601563954,
+    "domains": {
+      "food101": {
+        "n": 1500,
+        "top1_correct": 1437,
+        "top3_correct": 1481,
+        "top1": 0.958,
+        "top3": 0.9873333333333333
+      },
+      "vireo": {
+        "n": 10742,
+        "top1_correct": 9574,
+        "top3_correct": 10375,
+        "top1": 0.8912679203127909,
+        "top3": 0.9658350400297896
+      }
+    }
+  },
+  {
+    "course_weight": 2.0,
+    "epoch": 27,
+    "balanced_top1": 0.9236805064233848,
+    "domains": {
+      "food101": {
+        "n": 1500,
+        "top1_correct": 1434,
+        "top3_correct": 1481,
+        "top1": 0.956,
+        "top3": 0.9873333333333333
+      },
+      "vireo": {
+        "n": 10742,
+        "top1_correct": 9575,
+        "top3_correct": 10372,
+        "top1": 0.8913610128467697,
+        "top3": 0.9655557624278532
+      }
+    }
+  },
+  {
+    "course_weight": 2.0,
+    "epoch": 28,
+    "balanced_top1": 0.925192515360268,
+    "domains": {
+      "food101": {
+        "n": 1500,
+        "top1_correct": 1437,
+        "top3_correct": 1481,
+        "top1": 0.958,
+        "top3": 0.9873333333333333
+      },
+      "vireo": {
+        "n": 10742,
+        "top1_correct": 9586,
+        "top3_correct": 10379,
+        "top1": 0.8923850307205362,
+        "top3": 0.9662074101657047
+      }
+    }
+  },
+  {
+    "course_weight": 2.0,
+    "epoch": 29,
+    "balanced_top1": 0.9256114317631725,
+    "domains": {
+      "food101": {
+        "n": 1500,
+        "top1_correct": 1437,
+        "top3_correct": 1481,
+        "top1": 0.958,
+        "top3": 0.9873333333333333
+      },
+      "vireo": {
+        "n": 10742,
+        "top1_correct": 9595,
+        "top3_correct": 10383,
+        "top1": 0.8932228635263452,
+        "top3": 0.9665797803016198
+      }
+    }
+  },
+  {
+    "course_weight": 2.0,
+    "epoch": 30,
+    "balanced_top1": 0.9256579780301619,
+    "domains": {
+      "food101": {
+        "n": 1500,
+        "top1_correct": 1437,
+        "top3_correct": 1481,
+        "top1": 0.958,
+        "top3": 0.9873333333333333
+      },
+      "vireo": {
+        "n": 10742,
+        "top1_correct": 9596,
+        "top3_correct": 10376,
+        "top1": 0.893315956060324,
+        "top3": 0.9659281325637684
+      }
+    }
+  },
+  {
+    "course_weight": 2.0,
+    "epoch": 31,
+    "balanced_top1": 0.9264567740333891,
+    "domains": {
+      "food101": {
+        "n": 1500,
+        "top1_correct": 1438,
+        "top3_correct": 1482,
+        "top1": 0.9586666666666667,
+        "top3": 0.988
+      },
+      "vireo": {
+        "n": 10742,
+        "top1_correct": 9606,
+        "top3_correct": 10388,
+        "top1": 0.8942468814001117,
+        "top3": 0.9670452429715137
+      }
+    }
+  },
+  {
+    "course_weight": 2.0,
+    "epoch": 32,
+    "balanced_top1": 0.9251850058958605,
+    "domains": {
+      "food101": {
+        "n": 1500,
+        "top1_correct": 1436,
+        "top3_correct": 1482,
+        "top1": 0.9573333333333334,
+        "top3": 0.988
+      },
+      "vireo": {
+        "n": 10742,
+        "top1_correct": 9593,
+        "top3_correct": 10386,
+        "top1": 0.8930366784583876,
+        "top3": 0.9668590579035561
+      }
+    }
+  },
+  {
+    "course_weight": 2.0,
+    "epoch": 33,
+    "balanced_top1": 0.926922236703283,
+    "domains": {
+      "food101": {
+        "n": 1500,
+        "top1_correct": 1438,
+        "top3_correct": 1481,
+        "top1": 0.9586666666666667,
+        "top3": 0.9873333333333333
+      },
+      "vireo": {
+        "n": 10742,
+        "top1_correct": 9616,
+        "top3_correct": 10385,
+        "top1": 0.8951778067398994,
+        "top3": 0.9667659653695774
+      }
+    }
+  },
+  {
+    "course_weight": 2.0,
+    "epoch": 34,
+    "balanced_top1": 0.9261774964314529,
+    "domains": {
+      "food101": {
+        "n": 1500,
+        "top1_correct": 1438,
+        "top3_correct": 1482,
+        "top1": 0.9586666666666667,
+        "top3": 0.988
+      },
+      "vireo": {
+        "n": 10742,
+        "top1_correct": 9600,
+        "top3_correct": 10380,
+        "top1": 0.8936883261962391,
+        "top3": 0.9663005026996835
+      }
+    }
+  },
+  {
+    "course_weight": 2.0,
+    "epoch": 35,
+    "balanced_top1": 0.9267435610997332,
+    "domains": {
+      "food101": {
+        "n": 1500,
+        "top1_correct": 1439,
+        "top3_correct": 1480,
+        "top1": 0.9593333333333334,
+        "top3": 0.9866666666666667
+      },
+      "vireo": {
+        "n": 10742,
+        "top1_correct": 9605,
+        "top3_correct": 10386,
+        "top1": 0.894153788866133,
+        "top3": 0.9668590579035561
+      }
+    }
+  },
+  {
+    "course_weight": 2.0,
+    "epoch": 36,
+    "balanced_top1": 0.9268291441693043,
+    "domains": {
+      "food101": {
+        "n": 1500,
+        "top1_correct": 1438,
+        "top3_correct": 1481,
+        "top1": 0.9586666666666667,
+        "top3": 0.9873333333333333
+      },
+      "vireo": {
+        "n": 10742,
+        "top1_correct": 9614,
+        "top3_correct": 10388,
+        "top1": 0.8949916216719419,
+        "top3": 0.9670452429715137
+      }
+    }
+  },
+  {
+    "course_weight": 2.0,
+    "epoch": 37,
+    "balanced_top1": 0.9270153292372618,
+    "domains": {
+      "food101": {
+        "n": 1500,
+        "top1_correct": 1438,
+        "top3_correct": 1481,
+        "top1": 0.9586666666666667,
+        "top3": 0.9873333333333333
+      },
+      "vireo": {
+        "n": 10742,
+        "top1_correct": 9618,
+        "top3_correct": 10384,
+        "top1": 0.895363991807857,
+        "top3": 0.9666728728355986
+      }
+    }
+  },
+  {
+    "course_weight": 2.0,
+    "epoch": 38,
+    "balanced_top1": 0.926922236703283,
+    "domains": {
+      "food101": {
+        "n": 1500,
+        "top1_correct": 1438,
+        "top3_correct": 1481,
+        "top1": 0.9586666666666667,
+        "top3": 0.9873333333333333
+      },
+      "vireo": {
+        "n": 10742,
+        "top1_correct": 9616,
+        "top3_correct": 10387,
+        "top1": 0.8951778067398994,
+        "top3": 0.9669521504375349
+      }
+    }
+  },
+  {
+    "course_weight": 2.0,
+    "epoch": 39,
+    "balanced_top1": 0.9276744864395209,
+    "domains": {
+      "food101": {
+        "n": 1500,
+        "top1_correct": 1439,
+        "top3_correct": 1482,
+        "top1": 0.9593333333333334,
+        "top3": 0.988
+      },
+      "vireo": {
+        "n": 10742,
+        "top1_correct": 9625,
+        "top3_correct": 10389,
+        "top1": 0.8960156395457084,
+        "top3": 0.9671383355054924
+      }
+    }
+  },
+  {
+    "course_weight": 2.0,
+    "epoch": 40,
+    "balanced_top1": 0.9281940048408117,
+    "domains": {
+      "food101": {
+        "n": 1500,
+        "top1_correct": 1440,
+        "top3_correct": 1482,
+        "top1": 0.96,
+        "top3": 0.988
+      },
+      "vireo": {
+        "n": 10742,
+        "top1_correct": 9629,
+        "top3_correct": 10391,
+        "top1": 0.8963880096816236,
+        "top3": 0.96732452057345
+      }
+    }
+  },
+  {
+    "course_weight": 2.0,
+    "epoch": 41,
+    "balanced_top1": 0.9274417551045739,
+    "domains": {
+      "food101": {
+        "n": 1500,
+        "top1_correct": 1439,
+        "top3_correct": 1481,
+        "top1": 0.9593333333333334,
+        "top3": 0.9873333333333333
+      },
+      "vireo": {
+        "n": 10742,
+        "top1_correct": 9620,
+        "top3_correct": 10394,
+        "top1": 0.8955501768758145,
+        "top3": 0.9676037981753863
+      }
+    }
+  },
+  {
+    "course_weight": 2.0,
+    "epoch": 42,
+    "balanced_top1": 0.9274807919071557,
+    "domains": {
+      "food101": {
+        "n": 1500,
+        "top1_correct": 1438,
+        "top3_correct": 1481,
+        "top1": 0.9586666666666667,
+        "top3": 0.9873333333333333
+      },
+      "vireo": {
+        "n": 10742,
+        "top1_correct": 9628,
+        "top3_correct": 10393,
+        "top1": 0.8962949171476448,
+        "top3": 0.9675107056414075
+      }
+    }
+  },
+  {
+    "course_weight": 2.0,
+    "epoch": 43,
+    "balanced_top1": 0.9280934028424254,
+    "domains": {
+      "food101": {
+        "n": 1500,
+        "top1_correct": 1439,
+        "top3_correct": 1481,
+        "top1": 0.9593333333333334,
+        "top3": 0.9873333333333333
+      },
+      "vireo": {
+        "n": 10742,
+        "top1_correct": 9634,
+        "top3_correct": 10403,
+        "top1": 0.8968534723515174,
+        "top3": 0.9684416309811953
+      }
+    }
+  },
+  {
+    "course_weight": 2.0,
+    "epoch": 44,
+    "balanced_top1": 0.9281009123068329,
+    "domains": {
+      "food101": {
+        "n": 1500,
+        "top1_correct": 1440,
+        "top3_correct": 1481,
+        "top1": 0.96,
+        "top3": 0.9873333333333333
+      },
+      "vireo": {
+        "n": 10742,
+        "top1_correct": 9627,
+        "top3_correct": 10407,
+        "top1": 0.8962018246136659,
+        "top3": 0.9688140011171104
+      }
+    }
+  },
+  {
+    "course_weight": 2.0,
+    "epoch": 45,
+    "balanced_top1": 0.9285198287097375,
+    "domains": {
+      "food101": {
+        "n": 1500,
+        "top1_correct": 1440,
+        "top3_correct": 1480,
+        "top1": 0.96,
+        "top3": 0.9866666666666667
+      },
+      "vireo": {
+        "n": 10742,
+        "top1_correct": 9636,
+        "top3_correct": 10392,
+        "top1": 0.897039657419475,
+        "top3": 0.9674176131074288
+      }
+    }
+  },
+  {
+    "course_weight": 2.0,
+    "epoch": 46,
+    "balanced_top1": 0.9285198287097375,
+    "domains": {
+      "food101": {
+        "n": 1500,
+        "top1_correct": 1440,
+        "top3_correct": 1480,
+        "top1": 0.96,
+        "top3": 0.9866666666666667
+      },
+      "vireo": {
+        "n": 10742,
+        "top1_correct": 9636,
+        "top3_correct": 10396,
+        "top1": 0.897039657419475,
+        "top3": 0.9677899832433439
+      }
+    }
+  },
+  {
+    "course_weight": 2.0,
+    "epoch": 47,
+    "balanced_top1": 0.9285198287097375,
+    "domains": {
+      "food101": {
+        "n": 1500,
+        "top1_correct": 1440,
+        "top3_correct": 1481,
+        "top1": 0.96,
+        "top3": 0.9873333333333333
+      },
+      "vireo": {
+        "n": 10742,
+        "top1_correct": 9636,
+        "top3_correct": 10392,
+        "top1": 0.897039657419475,
+        "top3": 0.9674176131074288
+      }
+    }
+  },
+  {
+    "course_weight": 2.0,
+    "epoch": 48,
+    "balanced_top1": 0.928706013777695,
+    "domains": {
+      "food101": {
+        "n": 1500,
+        "top1_correct": 1440,
+        "top3_correct": 1480,
+        "top1": 0.96,
+        "top3": 0.9866666666666667
+      },
+      "vireo": {
+        "n": 10742,
+        "top1_correct": 9640,
+        "top3_correct": 10399,
+        "top1": 0.8974120275553901,
+        "top3": 0.9680692608452802
+      }
+    }
+  },
+  {
+    "course_weight": 2.0,
+    "epoch": 49,
+    "balanced_top1": 0.9292645689815677,
+    "domains": {
+      "food101": {
+        "n": 1500,
+        "top1_correct": 1440,
+        "top3_correct": 1480,
+        "top1": 0.96,
+        "top3": 0.9866666666666667
+      },
+      "vireo": {
+        "n": 10742,
+        "top1_correct": 9652,
+        "top3_correct": 10397,
+        "top1": 0.8985291379631354,
+        "top3": 0.9678830757773227
+      }
+    }
+  },
+  {
+    "course_weight": 2.0,
+    "epoch": 50,
+    "balanced_top1": 0.92851231924533,
+    "domains": {
+      "food101": {
+        "n": 1500,
+        "top1_correct": 1439,
+        "top3_correct": 1480,
+        "top1": 0.9593333333333334,
+        "top3": 0.9866666666666667
+      },
+      "vireo": {
+        "n": 10742,
+        "top1_correct": 9643,
+        "top3_correct": 10403,
+        "top1": 0.8976913051573264,
+        "top3": 0.9684416309811953
+      }
+    }
+  },
+  {
+    "course_weight": 2.0,
+    "epoch": 51,
+    "balanced_top1": 0.9290243281822131,
+    "domains": {
+      "food101": {
+        "n": 1500,
+        "top1_correct": 1439,
+        "top3_correct": 1480,
+        "top1": 0.9593333333333334,
+        "top3": 0.9866666666666667
+      },
+      "vireo": {
+        "n": 10742,
+        "top1_correct": 9654,
+        "top3_correct": 10407,
+        "top1": 0.8987153230310929,
+        "top3": 0.9688140011171104
+      }
+    }
+  },
+  {
+    "course_weight": 2.0,
+    "epoch": 52,
+    "balanced_top1": 0.9288997083100602,
+    "domains": {
+      "food101": {
+        "n": 1500,
+        "top1_correct": 1441,
+        "top3_correct": 1480,
+        "top1": 0.9606666666666667,
+        "top3": 0.9866666666666667
+      },
+      "vireo": {
+        "n": 10742,
+        "top1_correct": 9637,
+        "top3_correct": 10402,
+        "top1": 0.8971327499534537,
+        "top3": 0.9683485384472166
+      }
+    }
+  },
+  {
+    "course_weight": 2.0,
+    "epoch": 53,
+    "balanced_top1": 0.929419226711351,
+    "domains": {
+      "food101": {
+        "n": 1500,
+        "top1_correct": 1442,
+        "top3_correct": 1480,
+        "top1": 0.9613333333333334,
+        "top3": 0.9866666666666667
+      },
+      "vireo": {
+        "n": 10742,
+        "top1_correct": 9641,
+        "top3_correct": 10407,
+        "top1": 0.8975051200893688,
+        "top3": 0.9688140011171104
+      }
+    }
+  },
+  {
+    "course_weight": 2.0,
+    "epoch": 54,
+    "balanced_top1": 0.9296519580462981,
+    "domains": {
+      "food101": {
+        "n": 1500,
+        "top1_correct": 1442,
+        "top3_correct": 1480,
+        "top1": 0.9613333333333334,
+        "top3": 0.9866666666666667
+      },
+      "vireo": {
+        "n": 10742,
+        "top1_correct": 9646,
+        "top3_correct": 10410,
+        "top1": 0.8979705827592627,
+        "top3": 0.9690932787190467
+      }
+    }
+  },
+  {
+    "course_weight": 2.0,
+    "epoch": 55,
+    "balanced_top1": 0.9293726804443617,
+    "domains": {
+      "food101": {
+        "n": 1500,
+        "top1_correct": 1442,
+        "top3_correct": 1480,
+        "top1": 0.9613333333333334,
+        "top3": 0.9866666666666667
+      },
+      "vireo": {
+        "n": 10742,
+        "top1_correct": 9640,
+        "top3_correct": 10408,
+        "top1": 0.8974120275553901,
+        "top3": 0.9689070936510892
+      }
+    }
+  },
+  {
+    "course_weight": 2.0,
+    "epoch": 56,
+    "balanced_top1": 0.9294117172469434,
+    "domains": {
+      "food101": {
+        "n": 1500,
+        "top1_correct": 1441,
+        "top3_correct": 1480,
+        "top1": 0.9606666666666667,
+        "top3": 0.9866666666666667
+      },
+      "vireo": {
+        "n": 10742,
+        "top1_correct": 9648,
+        "top3_correct": 10415,
+        "top1": 0.8981567678272202,
+        "top3": 0.9695587413889406
+      }
+    }
+  },
+  {
+    "course_weight": 2.0,
+    "epoch": 57,
+    "balanced_top1": 0.9293651709799541,
+    "domains": {
+      "food101": {
+        "n": 1500,
+        "top1_correct": 1441,
+        "top3_correct": 1480,
+        "top1": 0.9606666666666667,
+        "top3": 0.9866666666666667
+      },
+      "vireo": {
+        "n": 10742,
+        "top1_correct": 9647,
+        "top3_correct": 10405,
+        "top1": 0.8980636752932415,
+        "top3": 0.9686278160491528
+      }
+    }
+  },
+  {
+    "course_weight": 2.0,
+    "epoch": 58,
+    "balanced_top1": 0.9300168187178055,
+    "domains": {
+      "food101": {
+        "n": 1500,
+        "top1_correct": 1441,
+        "top3_correct": 1480,
+        "top1": 0.9606666666666667,
+        "top3": 0.9866666666666667
+      },
+      "vireo": {
+        "n": 10742,
+        "top1_correct": 9661,
+        "top3_correct": 10411,
+        "top1": 0.8993669707689443,
+        "top3": 0.9691863712530255
+      }
+    }
+  },
+  {
+    "course_weight": 2.0,
+    "epoch": 59,
+    "balanced_top1": 0.9297840873828586,
+    "domains": {
+      "food101": {
+        "n": 1500,
+        "top1_correct": 1441,
+        "top3_correct": 1480,
+        "top1": 0.9606666666666667,
+        "top3": 0.9866666666666667
+      },
+      "vireo": {
+        "n": 10742,
+        "top1_correct": 9656,
+        "top3_correct": 10406,
+        "top1": 0.8989015080990505,
+        "top3": 0.9687209085831316
+      }
+    }
+  },
+  {
+    "course_weight": 2.0,
+    "epoch": 60,
+    "balanced_top1": 0.9286129212437162,
+    "domains": {
+      "food101": {
+        "n": 1500,
+        "top1_correct": 1440,
+        "top3_correct": 1480,
+        "top1": 0.96,
+        "top3": 0.9866666666666667
+      },
+      "vireo": {
+        "n": 10742,
+        "top1_correct": 9638,
+        "top3_correct": 10412,
+        "top1": 0.8972258424874325,
+        "top3": 0.9692794637870042
+      }
+    }
+  }
+]

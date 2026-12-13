@@ -42,8 +42,9 @@ def main():
         from importlib.metadata import PackageNotFoundError, version
         from .detection import FoodDetector
         from .vireo_classifier import VireoFoodClassifier
-        from .unified_classifier import MODEL_DIR as UNIFIED_DIR, UnifiedDishClassifier
+        from .unified_classifier import UnifiedDishClassifier
         from .chinese_plate import ChinesePlateEstimator
+        from .mixed_plate import mixed_backend
         from .named_portion import NamedPortionReference
         from .ingredient_photo_portion import IngredientPhotoPortion
         from .ingredient_retrieval_portion import IngredientRetrievalPortion
@@ -58,6 +59,7 @@ def main():
             transformers_version = None
         config = load_config(args.config)
         chinese = VireoFoodClassifier()
+        unified = UnifiedDishClassifier.for_web(config)
         pretrained = Path(config["model"]["pretrained_weights"])
         menu = chinese_menu_entries()
         plate = ChinesePlateEstimator()
@@ -73,9 +75,8 @@ def main():
                   "chinese_model_assets_exist": chinese.available,
                   "chinese_dish_class_count": len(chinese.classes),
                   "unified_dish_class_count": UnifiedDishClassifier.output_count,
-                  "unified_dish_assets_exist": (chinese.encoder_dir / "model.safetensors").is_file()
-                    and (chinese.encoder_dir / "config.json").is_file()
-                    and all((UNIFIED_DIR / name).is_file() for name in ("head.safetensors", "class_ids.json")),
+                  "unified_dish_assets_exist": bool(unified and unified.available),
+                  "unified_dish_model": unified.model_id if unified and unified.available else None,
                   "chinese_nutrition_references": len(menu),
                   "recipe_ingredient_references": len(load_nutrition(RECIPE_INGREDIENTS_PATH)["entries"]),
                   "published_serving_weights": sum("serving" in entry and not entry["serving"].get("method") for entry in menu.values()),
@@ -88,6 +89,7 @@ def main():
                   "ingredient_retrieval_portion_ready": ingredient_retrieval["ready"],
                   "ingredient_retrieval_portion_food_count": len(ingredient_retrieval["foods"]),
                   "chinese_plate_tasks": plate.info()["tasks"],
+                  "mixed_plate_backend": mixed_backend(),
                   "chinese_plate_named_mass_count": len((plate.config or {}).get("portion_radii", {})),
                   "open_food_assets_exist": OpenFoodRecognizer().available,
                   "open_food_vocabulary": "open_food_names",

@@ -1,0 +1,952 @@
+{
+  "head_sha256": "9cba178b1981b67eba40a2a3b378cfb4476a2afb832faa56694961219bd7b43a",
+  "manifest_sha256": "082f1c3e9282c77d3ff27289b85d2611c5921adc782500455ea1674b02f5f914",
+  "macro_f1_classes": "Labels with ground-truth support in each domain, predictions over all 180.",
+  "ranking_changes": "Only rows whose ordered top three differ from unified_test.csv are listed.",
+  "food101": {
+    "n": 2499,
+    "top1_correct": 2452,
+    "top3_correct": 2490,
+    "top1": 0.9811924769907964,
+    "top3": 0.9963985594237695,
+    "macro_f1": 0.9865008588099021,
+    "classes_present": 10,
+    "cache_sha256": "7da08033ee8c2eee9a99d71bc8f6324c47c4621e75546de83a513d2a7311c948",
+    "changed_first": 0,
+    "changed_rankings": {
+      "57f76c2b38bff3a57538514d61036fd251c7bc0a148a5c42d1671dbac4f10650": [
+        "french_fries",
+        "hamburger",
+        "hot_dog"
+      ],
+      "31c663a1b3d6dc99db30dc4042ecfae19318addd513eb82c644ccb8eaac07932": [
+        "hot_dog",
+        "hamburger",
+        "vireo_084"
+      ],
+      "6b809ef4ddc63dd19487e36769701526e28936b9b137fa7e5c6c198fd9eb4eef": [
+        "vireo_128",
+        "vireo_149",
+        "vireo_117"
+      ],
+      "6c085d075515a44d03b934c5ab0657ba64b7e925c7ff9bf57639e4afbaf1025b": [
+        "sushi",
+        "vireo_054",
+        "vireo_027"
+      ],
+      "bd00c4240bcbcc3ccdb72978d76004323972ea2edc1a6a71def97e83883376d6": [
+        "waffles",
+        "ice_cream",
+        "vireo_056"
+      ],
+      "f275f7f7b8dee60164eada6993121df870a4f82c74891abd9212d33ecf2ff38f": [
+        "waffles",
+        "hamburger",
+        "vireo_128"
+      ],
+      "8130ef490d687b3cc4652588490d6940123fccf21a9afa7505b6c08db3312944": [
+        "waffles",
+        "ice_cream",
+        "vireo_056"
+      ],
+      "1aa2e9d41d8b17b318c707d57da105c7faa129aca6d4d8ee3b8cba0a7bdc20f5": [
+        "vireo_169",
+        "vireo_134",
+        "vireo_062"
+      ],
+      "fab16357d73a35dc738d515d75f63bfffb0fd7809446b85f4a15115e65f788fd": [
+        "vireo_169",
+        "vireo_011",
+        "hamburger"
+      ]
+    }
+  },
+  "vireo": {
+    "n": 32762,
+    "top1_correct": 29400,
+    "top3_correct": 31795,
+    "top1": 0.8973811122642086,
+    "top3": 0.9704840974299493,
+    "macro_f1": 0.8988615929218451,
+    "classes_present": 172,
+    "cache_sha256": "13bbe8a8a62a5eb52e43094e8a7e0d724f3044ce793fb86348ee3866a18d7982",
+    "changed_first": 11,
+    "changed_rankings": {
+      "62ec847a7fb2e9c6eff54ed956cda015831360e9a15345b6f19ca932cbea9d28": [
+        "vireo_001",
+        "vireo_013",
+        "vireo_005"
+      ],
+      "375757f5097fd5d22f3b1892f201da8b4b95ba0e495b62c860100d700f3fe8af": [
+        "vireo_001",
+        "vireo_064",
+        "vireo_171"
+      ],
+      "820047e513371fd257874893e860c401470803ed9252a8fcbb96e1a51b546ed4": [
+        "vireo_002",
+        "vireo_160",
+        "vireo_067"
+      ],
+      "28c287fe08cf302aa74a1dae8426aca1c3057c128decea0bcc09ea4e69e54bad": [
+        "vireo_002",
+        "vireo_006",
+        "vireo_075"
+      ],
+      "dfb4045cf028eac4b4ae9d4d711422f45afa6bbfd188ad0ccd8422daad336a73": [
+        "vireo_053",
+        "vireo_002",
+        "vireo_006"
+      ],
+      "2d9f8ffa1bf2a695dd6999255634492d9227ab7f458095481f89ea7a25d4f186": [
+        "vireo_003",
+        "vireo_010",
+        "vireo_050"
+      ],
+      "56ba2a7d3b8068e602aec55fb7dc022c31599946019ec638f0b02755de75cab4": [
+        "vireo_004",
+        "vireo_158",
+        "vireo_159"
+      ],
+      "3acd3a1f2f86362e9cc1041e812415fc29aa4822dc078fae29964e421a708a9f": [
+        "vireo_004",
+        "vireo_052",
+        "vireo_159"
+      ],
+      "a16e001973e2f81886d5c24f4ab9a49ccc264fb17b4c0e0cc369ba538c746243": [
+        "vireo_005",
+        "vireo_001",
+        "vireo_116"
+      ],
+      "d49c76e30cb295927ccb40edf0318b55cc16f7d0344de8633c480dbcf2d04032": [
+        "vireo_005",
+        "vireo_001",
+        "vireo_065"
+      ],
+      "676650130fbf98e6ad5febc2381cf106e6b8b0ac22793cd42a862c6b707d5b7f": [
+        "vireo_013",
+        "vireo_005",
+        "vireo_109"
+      ],
+      "b4a39c10b5f2125cbea28ed4164280e0cb9cbacb30c722e23d3faff272b59e7e": [
+        "vireo_007",
+        "vireo_023",
+        "vireo_010"
+      ],
+      "4a6bcb1c088dd15ef576e125d128abdbb185439a61b720ab766a6a5d43a6b257": [
+        "vireo_007",
+        "vireo_016",
+        "vireo_160"
+      ],
+      "d6366a73dc987583c902c5862c402713f8ab1656821263391e3c70375dfd3556": [
+        "vireo_007",
+        "vireo_021",
+        "vireo_012"
+      ],
+      "97db1c639e1ccddfba630f4ade6156365c760bfc75319c94ad67fe5bf693d014": [
+        "vireo_008",
+        "vireo_095",
+        "vireo_031"
+      ],
+      "3d5e988ecd8d4ec308551231f3716f43e45a61e8b6549756a757ed0efc17c545": [
+        "vireo_008",
+        "vireo_082",
+        "vireo_046"
+      ],
+      "d591a8d0a9761b5aeecaee36b2b82be9c28741b52fa51ce8492fad4e1722efb1": [
+        "vireo_009",
+        "vireo_003",
+        "vireo_029"
+      ],
+      "cb0e88b6bd56b886fa77d38e8fea579cb61126337af6a0f7739549a122b6612a": [
+        "vireo_010",
+        "vireo_036",
+        "vireo_018"
+      ],
+      "e5f986028d6984976b1b21e6a88f0c66b521e6a1fe633b259622ac0c7bbf638e": [
+        "vireo_010",
+        "vireo_172",
+        "vireo_077"
+      ],
+      "de60bf8942910160305fcb5efaa02ea626e59e75b8eda48aa1f3f0f0f9a6ff9b": [
+        "vireo_003",
+        "vireo_010",
+        "vireo_036"
+      ],
+      "b3c3827d10edea6dee3b295b04aa6025eb2f3f1a67138ddb85fcd8066b5c3bda": [
+        "vireo_010",
+        "vireo_050",
+        "vireo_003"
+      ],
+      "9c6d5d8256825464c14b0a20906c7ca43f72b44a5aecde1d293affc01deeb6f9": [
+        "vireo_012",
+        "vireo_088",
+        "vireo_023"
+      ],
+      "91a4ef5966db44f034bf95dfe3a5679253fd6e628223eca1b0959bae14c55cd8": [
+        "vireo_012",
+        "vireo_007",
+        "vireo_021"
+      ],
+      "6d1466bb8c626d9cc463554d0c67fe27ccfbd78a736f1e3bc44c472b85c8d1b7": [
+        "vireo_002",
+        "vireo_067",
+        "vireo_006"
+      ],
+      "909750ecd59f75456ec81d0c573eb5fa088094191cfa6f67dfa11880c8da4fa5": [
+        "vireo_013",
+        "vireo_001",
+        "vireo_066"
+      ],
+      "925453745acd107020fa74bf4d75f28b897092fd131a58232484f3ec7f6bfc5c": [
+        "vireo_014",
+        "vireo_065",
+        "vireo_005"
+      ],
+      "9a297888c846d2fbba15f3cffaea7b655cc8b855922f03fc2fb6a66b8a37d3a4": [
+        "vireo_035",
+        "vireo_064",
+        "vireo_037"
+      ],
+      "17d3463598337c1f427c3b82a558d661c429111e016e84d1f6d0a527c8b247a8": [
+        "vireo_016",
+        "vireo_035",
+        "vireo_055"
+      ],
+      "a71e1d4d759232f20aa286c5fb0746af27413ae6820849215995f17cec0f6d0b": [
+        "vireo_017",
+        "vireo_029",
+        "vireo_052"
+      ],
+      "d62ca0d4e74c9bd95fc2d9f8ba3bc3eff650df1490756e0777cd34670588fa5c": [
+        "vireo_017",
+        "vireo_047",
+        "vireo_128"
+      ],
+      "f8da285b39919663084ffa697996386d557801f7d78b33efeea8cfe3b3620836": [
+        "vireo_017",
+        "vireo_015",
+        "vireo_029"
+      ],
+      "bbf67113db929f2e3b9b52deb90e74c853417d0a61605216686ea91839fa3134": [
+        "vireo_017",
+        "vireo_042",
+        "vireo_149"
+      ],
+      "cf9d0b3c2c9c7a0c48539a2a83e56eb61a74c9f6e3ef16634c11b82ce6b74de9": [
+        "vireo_018",
+        "vireo_010",
+        "vireo_088"
+      ],
+      "8c751559ca3cb649a6cb0914c32d91f0a7c5fa44a1b3c9c37506ce3a9df5a1bb": [
+        "vireo_020",
+        "vireo_031",
+        "vireo_165"
+      ],
+      "0096ea70e36ae012cc5f965ddefc1e72a1078684e77ca2cca6be6ac4e0ce260e": [
+        "vireo_021",
+        "vireo_023",
+        "vireo_052"
+      ],
+      "a4f6fc12281227431750dbc1ce0e771a121f1c4f670104ac0c948508071ea72e": [
+        "vireo_022",
+        "vireo_033",
+        "vireo_143"
+      ],
+      "d15f6d1bd2d15fc0100d8363602ad40ab9d316c0f815f2b7587b0392d7a2aa8b": [
+        "vireo_164",
+        "vireo_024",
+        "vireo_035"
+      ],
+      "d45f38f25f1edf32c70b507f20c7e2a3df53e22bd47a50c5397ceb626c3ca75e": [
+        "vireo_024",
+        "vireo_027",
+        "vireo_092"
+      ],
+      "49adb188a21a1f42b1b9e103a040db7355b526d335943e1bb4c2b48f042e2ad4": [
+        "vireo_025",
+        "vireo_112",
+        "vireo_002"
+      ],
+      "0648800e945157510b7b4adae1d522c81a6fda249f4ac5ae52a3239b42ec24b9": [
+        "vireo_083",
+        "vireo_025",
+        "vireo_134"
+      ],
+      "b2de23f7caf8905db1e154b6a3cd4a3a9d5983c82e1908ba361b5c50965eac76": [
+        "vireo_026",
+        "vireo_029",
+        "vireo_105"
+      ],
+      "2c322e94b25ea8db4ede1597d74a230240a84fce3e184d9bdcdfebf65d01f553": [
+        "vireo_026",
+        "vireo_029",
+        "vireo_052"
+      ],
+      "3fde559c002a7e31bb69f4d34cbf4e0fd46b5ad6696a505366ab8f123cd101db": [
+        "vireo_026",
+        "vireo_034",
+        "vireo_020"
+      ],
+      "f913bcd2433eca4365175f64d3232367127f3a3fd6f7ed7baebd61e83fd32c5d": [
+        "vireo_027",
+        "vireo_031",
+        "vireo_129"
+      ],
+      "282d1396a60d5a0adc5f4ff751984085e3f4f9a2e5ea74c3e150a22418f0b348": [
+        "vireo_027",
+        "vireo_005",
+        "vireo_004"
+      ],
+      "dac439ef2cc89117ff5b0b22213c31b3655b94bfb0b94a5dce4d8987b82841f8": [
+        "vireo_028",
+        "vireo_064",
+        "vireo_055"
+      ],
+      "1eb97037d391412ce3e1f7fbe0f0451075a0bcc968e8ee9f48ba4967f7943f0f": [
+        "vireo_030",
+        "vireo_014",
+        "vireo_063"
+      ],
+      "f1e0fff43e189561983eb42c04f0ebeaf628269e6ef07a267a0f7b7d618ae58d": [
+        "vireo_031",
+        "vireo_027",
+        "vireo_020"
+      ],
+      "a6939d46ea85fd3166d1735ae258807b81557b2fc8733871a1bb1ac5c7367b9f": [
+        "vireo_031",
+        "vireo_080",
+        "vireo_097"
+      ],
+      "d6e31762eea679a4aff841b54c6eeaafdbc856b9988a1d1ceb9d931298d05f24": [
+        "vireo_032",
+        "vireo_057",
+        "vireo_055"
+      ],
+      "2f7481300acb70394d5aa50602e295117daad98f45ebd4610351df39e6be611c": [
+        "vireo_032",
+        "vireo_062",
+        "vireo_012"
+      ],
+      "1311e54e5cdbd04920d09326dfb6ae59ec4260d1a9281fbbdf6304dd1d3c8c91": [
+        "vireo_034",
+        "vireo_039",
+        "vireo_157"
+      ],
+      "1a08042cb6e75af46c5cac5b2744f495702a44920f356793e3206150d2c5404e": [
+        "vireo_034",
+        "vireo_038",
+        "vireo_040"
+      ],
+      "8faa5ca30f19a7e78eca0d5dd4d0a252e35644782616739a09af9a8d5bf020d4": [
+        "vireo_035",
+        "vireo_053",
+        "vireo_016"
+      ],
+      "4e287b7e2eb1b30f7f5b69b8e3d21d7dd0b63c91067f0d6f092ff10afdf93adb": [
+        "vireo_036",
+        "vireo_050",
+        "vireo_010"
+      ],
+      "3b393a13ac96516060ff35546243a43fa0055800d933557bd58b713e5d29feab": [
+        "vireo_036",
+        "vireo_040",
+        "vireo_039"
+      ],
+      "82ecaf58aa29ab36d2f642cdcab6cc962da6fb2ca5bc6830f0c37528c9f42d07": [
+        "vireo_040",
+        "vireo_036",
+        "vireo_139"
+      ],
+      "9fb3a57642c29a4f78b25bbf7917cec933246264610f6905b667f18fe0699818": [
+        "vireo_040",
+        "vireo_064",
+        "vireo_034"
+      ],
+      "f44f66021cb2a6a80df865615615ca1030d8bcbaf130636cf965b148a98ec04d": [
+        "vireo_042",
+        "waffles",
+        "vireo_069"
+      ],
+      "7672cd8bd5c92ed5e4fe919f0e10b08c262bb399ca1774769b0f6205549edb67": [
+        "vireo_043",
+        "vireo_144",
+        "vireo_005"
+      ],
+      "652346d872e66f2dd63025703a91d332bd77fb4aa91a4e5bdf1a569b9ca116d3": [
+        "vireo_044",
+        "vireo_049",
+        "vireo_160"
+      ],
+      "58d8466dee6a17b2ad72244de40dede07258b7ab8af27b0742a8454fec3b9fc9": [
+        "vireo_044",
+        "vireo_046",
+        "vireo_127"
+      ],
+      "db9995738e6fa246d34189053f1fead496fc47756353ffa7997c45c471c5baf4": [
+        "vireo_044",
+        "vireo_122",
+        "vireo_049"
+      ],
+      "870d7c1e9aa2303ad16cf3224de785c3200fd759e9bce74a9dd094c574405748": [
+        "vireo_045",
+        "vireo_075",
+        "vireo_021"
+      ],
+      "3e7c77b5536296a688158ba1971466fda165b599394a83f333fcfca6c4890725": [
+        "vireo_047",
+        "vireo_064",
+        "vireo_067"
+      ],
+      "645aff7d576706e4de886648db2938c80be54212b48e13cefac52d264740bb52": [
+        "vireo_048",
+        "vireo_065",
+        "vireo_038"
+      ],
+      "1d3721b5ef44df0fe49f6a61b3f559e831a666df9b042a7f21186349592028dd": [
+        "vireo_051",
+        "vireo_012",
+        "vireo_067"
+      ],
+      "41b8c32262f17d2b42d5c572024097aecbbe0e0eb295ead7beb84b60bd55b02c": [
+        "vireo_053",
+        "vireo_112",
+        "vireo_083"
+      ],
+      "e6f6b1e54c1f86b39a5b56ba07e4df830f2e8448367a13fa7d651fd7cdd45b9a": [
+        "vireo_053",
+        "vireo_112",
+        "vireo_162"
+      ],
+      "fd36502a59cff5cc4e6bec9d9881ab197a74cb3ab619cc3654438822fc89ab72": [
+        "vireo_053",
+        "vireo_162",
+        "vireo_030"
+      ],
+      "c324029d0118517989483e845721157fc27e5cd4446a7fd13a87173006981353": [
+        "vireo_054",
+        "vireo_129",
+        "vireo_029"
+      ],
+      "8eccccd9024e5cac5383a8f48abaf91828ca3d741390dacb14db76da6d9fd6aa": [
+        "vireo_059",
+        "vireo_055",
+        "vireo_137"
+      ],
+      "959d422077ae6f133744aa1606331f039c91030d5aaee90d48866618ba6909d7": [
+        "vireo_060",
+        "vireo_106",
+        "vireo_042"
+      ],
+      "8e09c4b79992e29e9cb91dbb6a2eec66e208953cd45a0dd736f6a52dd2d0d914": [
+        "vireo_060",
+        "vireo_026",
+        "vireo_052"
+      ],
+      "e5c5ba52f1bdd5cba9e6dc9f983f711fb548d46ad94be970f6257221f52be3bb": [
+        "vireo_061",
+        "vireo_062",
+        "vireo_126"
+      ],
+      "1c35498547c534dd20f6975ed4a41e989e89eb1bf6b19b682342c15800a1372d": [
+        "vireo_062",
+        "vireo_093",
+        "vireo_056"
+      ],
+      "f184d160b60b028e423b762e56a5bf3f18edd5fdc26b4dbe61e86f74ba79d132": [
+        "vireo_063",
+        "vireo_064",
+        "vireo_016"
+      ],
+      "df81d909911a819ce4e91dc5abee77e5dd8d69dadf95ea2cf2392c7271380be3": [
+        "vireo_064",
+        "vireo_084",
+        "vireo_139"
+      ],
+      "b14d3f0fd552b429b219de20d120c1d9f9c5d03f074a04b68fc90a96892192ac": [
+        "vireo_063",
+        "vireo_064",
+        "vireo_084"
+      ],
+      "d41e8a134ca5fc6fe5316876feea61961546b29aca89445086a39be9112e5c73": [
+        "vireo_036",
+        "vireo_064",
+        "vireo_009"
+      ],
+      "5de9faab4a85ead783036282e8e7d49a02a8f2847618432e4fb7bcb1c91af71c": [
+        "vireo_066",
+        "vireo_073",
+        "vireo_093"
+      ],
+      "c0e0173ac2c01c132b6b74c27a07a6b407fbdd59f01d9549e36d463f28ef17b2": [
+        "vireo_066",
+        "vireo_036",
+        "vireo_048"
+      ],
+      "5d1419d5742aed30d7940ce84903f5840019bb8393bd49dea319446190158a48": [
+        "vireo_066",
+        "vireo_032",
+        "vireo_112"
+      ],
+      "638ac19aa93148c3c6a2d721a33a4c53a4d662d6166287901217f52e4acf8b36": [
+        "vireo_066",
+        "vireo_012",
+        "vireo_028"
+      ],
+      "e431c6dfad7fb7f9148fe0e4b83b3553b5281db58732608bbc735498bc85ac26": [
+        "vireo_077",
+        "vireo_067",
+        "vireo_078"
+      ],
+      "3f8844ef5f42acd783e5ed24967cf1f9b117326cab87807481c34b6ae92d98de": [
+        "vireo_068",
+        "vireo_067",
+        "vireo_072"
+      ],
+      "07d4c60dbb76e0f03ea10fc90447537780f64fc9e864f432016dd3d16309d04a": [
+        "vireo_002",
+        "vireo_067",
+        "vireo_006"
+      ],
+      "a34bea8a3920b56917b2dafeb7e47b1d99fec9dacc895bdefa8ac4b01986eee6": [
+        "vireo_068",
+        "vireo_072",
+        "vireo_097"
+      ],
+      "11df9495cdd37f09aa480dfe14c6b63f8143d6d3361585a29fb865c9c524d02f": [
+        "vireo_044",
+        "vireo_127",
+        "vireo_069"
+      ],
+      "801bcd807599e1c91bc76c9a53c9b8ada85787b3aa47132ea9102269fccfad61": [
+        "vireo_070",
+        "vireo_103",
+        "vireo_136"
+      ],
+      "5b8d9dff257bdcd965725bb11bb3786a184a9c4f6ce594f6caddd802d6592125": [
+        "vireo_070",
+        "vireo_134",
+        "vireo_102"
+      ],
+      "87205353a4aa6055cdb80a7df134cab8e447784ee19fabfdd5de10a98d2a9c60": [
+        "vireo_071",
+        "vireo_080",
+        "vireo_031"
+      ],
+      "734e56f5a7d2b576ce2306c6af1e2edc5024095e5bf75a319acb38d4c470f641": [
+        "vireo_072",
+        "vireo_068",
+        "vireo_093"
+      ],
+      "f54b262d01e1708bbd1b21dec37ffce53374a6e1305ba3703c01f19ee145cb36": [
+        "vireo_072",
+        "vireo_068",
+        "vireo_102"
+      ],
+      "24ba1e5666652f3eefe3b5f46941829bcbe5e2337dcbbff35ae8ea89c95de0b9": [
+        "vireo_048",
+        "vireo_073",
+        "vireo_147"
+      ],
+      "9d4b1a9d58cd5c49938e44492a37249aa6130403c8b8a1cd375126a2147542aa": [
+        "vireo_073",
+        "vireo_131",
+        "vireo_124"
+      ],
+      "45317baa6152c9a4bf4429cabf9f553edd1296c586df7df2059f5c51dab2b78b": [
+        "vireo_076",
+        "vireo_121",
+        "vireo_065"
+      ],
+      "a4bcfc71cf3f2c6cf45db585aef080b1f0b8b0202ea03f0df222c55e128afc13": [
+        "vireo_076",
+        "vireo_070",
+        "vireo_136"
+      ],
+      "f2a17ed55e8090af5f294fe5cb2146ce9df146d04f9dc137945a210cf8ef370b": [
+        "vireo_077",
+        "vireo_049",
+        "vireo_079"
+      ],
+      "f6a9d497bed5c7958610335cf7e2456c194d3b59059d05442f63abb35b70a042": [
+        "vireo_078",
+        "vireo_067",
+        "vireo_072"
+      ],
+      "5eda8ab2b7d0f30e20c432ec26b311214525ba9f259cad455823b5017a9df91a": [
+        "vireo_079",
+        "vireo_031",
+        "vireo_092"
+      ],
+      "a041eef3b023c1a4cd337608e1ae2ef9d502bd12cc20604757c3f72f32fd52c7": [
+        "vireo_081",
+        "vireo_046",
+        "vireo_019"
+      ],
+      "7e966351329a393ea1252e974325a4afb103575ededd20e2fd760829df9e722c": [
+        "vireo_048",
+        "vireo_013",
+        "vireo_073"
+      ],
+      "59efbf13c6270de61701e79738a5641ef5694421698007b6e73288405f6f59bc": [
+        "vireo_083",
+        "vireo_007",
+        "vireo_097"
+      ],
+      "4d58ccac8240a0bf66a5e189997e9abd2ae90841244d2fde73119d31e76d2253": [
+        "vireo_083",
+        "vireo_007",
+        "vireo_097"
+      ],
+      "104182b3b075e6dece48e625aad8ee399773f0671cd1ed62caeecd3704c8b309": [
+        "vireo_097",
+        "vireo_002",
+        "vireo_083"
+      ],
+      "f2472eb177059160beb906fce7ba1ea1274bed248a89977fc159a845bb190796": [
+        "vireo_084",
+        "vireo_105",
+        "vireo_036"
+      ],
+      "981fa4569fd3cf1f1cf6e3ab8aed44e66d25e97aef5ab5bde5f123ef7855b5ae": [
+        "vireo_085",
+        "vireo_046",
+        "vireo_038"
+      ],
+      "c7c1ab5f58c6d311a41b211fba79de41c4527a3254479d681fb64d69100bb272": [
+        "vireo_086",
+        "vireo_069",
+        "vireo_030"
+      ],
+      "14cdc61541a1739c2d1782e1a4de4e6c4eeb0ff0f3997470aab50e623b353dbb": [
+        "vireo_086",
+        "vireo_072",
+        "vireo_109"
+      ],
+      "fdf9b578316e617378ebf429d58b5bf433171c85bb758c7aa3a67374654d1d14": [
+        "vireo_087",
+        "vireo_128",
+        "vireo_065"
+      ],
+      "8f2a60c5ffcb1daf724cf1243a8479709bc895f1f7fadd13ae53adf71358dc69": [
+        "vireo_089",
+        "vireo_090",
+        "vireo_121"
+      ],
+      "96c13eaa27d4af42d9c5574136e21746195c96aef45b409b5ff1afd92815404f": [
+        "vireo_090",
+        "vireo_119",
+        "vireo_142"
+      ],
+      "75268ab162d6d12bac47e0371cc166c85e3c606534323dc43a14211884a304df": [
+        "vireo_090",
+        "vireo_118",
+        "vireo_164"
+      ],
+      "fd54eefc6d02518fa0ad4d5f16617c81f0c2b1331b14792e7c46ef17e26c1e4f": [
+        "vireo_090",
+        "vireo_118",
+        "vireo_057"
+      ],
+      "9bea2131af3d5ae9eeff3c1ceeb11ea01ef981b978c6d3ace313675a5beadfa2": [
+        "vireo_090",
+        "vireo_094",
+        "vireo_142"
+      ],
+      "1b63a1d158e9852b82bfefe8352c95e40efbe2b798ab43beafc418360411fc09": [
+        "vireo_091",
+        "vireo_018",
+        "vireo_023"
+      ],
+      "dc7fd175aab64418f01d5fdbd74437027798b6c01b04dbfe81122bcf73dcc11f": [
+        "vireo_094",
+        "vireo_168",
+        "vireo_093"
+      ],
+      "2db19ebd0c174649311f0ddbe2a0bbf29ee1399da0596436192251ebe5e9cab5": [
+        "vireo_007",
+        "vireo_031",
+        "vireo_095"
+      ],
+      "6eb15fe70fa657e49f32ab3e6a76bea121b3e0e9e7313773ff30fb36034636b1": [
+        "vireo_062",
+        "vireo_007",
+        "vireo_003"
+      ],
+      "b92404d51bee6ef8112a6695dc078d040ce30aa7c9611fc74cc20c7de16e0758": [
+        "vireo_098",
+        "vireo_075",
+        "vireo_163"
+      ],
+      "7ed515af8828bd15fd78ab22d9c1685facc9301f6e810f0227beb30d9bac640d": [
+        "vireo_098",
+        "vireo_068",
+        "vireo_067"
+      ],
+      "afcbcf1d304aa74981c9d7fe2324c12691455a9cc2ad8379b8dd05981b8eb56f": [
+        "vireo_101",
+        "vireo_119",
+        "vireo_056"
+      ],
+      "b7e9455e81ee7fdbffc67cfa2b939c211be0e873561a28c27267570a521bfc98": [
+        "vireo_102",
+        "vireo_142",
+        "vireo_134"
+      ],
+      "3917489ac7d313c835128ae9bb76c9ab888e968fed780f925b18a3ba48f66cb0": [
+        "vireo_104",
+        "vireo_064",
+        "vireo_131"
+      ],
+      "d9abad93b4ae33afaeae3df047608d35c154d9b5294a673034049ca14adb96ae": [
+        "vireo_107",
+        "vireo_158",
+        "vireo_010"
+      ],
+      "cf495888ddcb0106eef3161558f1285ddc11312c13f5b35ad73a981099227887": [
+        "vireo_109",
+        "vireo_064",
+        "vireo_040"
+      ],
+      "279363aa7a6f1177e04dc6d91d75d0f272a2d9ac162f433399152bb29b35d7bb": [
+        "vireo_142",
+        "vireo_016",
+        "vireo_111"
+      ],
+      "32b90463372d80598bc7a0729ba6c5e35ab03ee584b984df1c63118d8a5f631a": [
+        "vireo_111",
+        "vireo_059",
+        "vireo_137"
+      ],
+      "bd182ffb5718f755f5e06ad0f8c26511823fb2ae14ce9ca328ecfac9195ef311": [
+        "vireo_112",
+        "vireo_160",
+        "vireo_025"
+      ],
+      "c7c2024bd77a998ebf287c77d57f7bb10e8233a0b8271369a0055f316ecf5723": [
+        "vireo_115",
+        "vireo_011",
+        "vireo_070"
+      ],
+      "697be44c48a8700da2765b5cf61a6b0e1171d6149d07a5a2b60fe1df198f38b0": [
+        "vireo_116",
+        "vireo_014",
+        "vireo_020"
+      ],
+      "79fea53c3f94be79123b68a34744330045b9b3d640c22603f58335d778112761": [
+        "vireo_120",
+        "vireo_039",
+        "vireo_037"
+      ],
+      "42fc0aa88f51d0d0993d16b57975251a64e4abc9fe3006e98737be1d1b1e8b58": [
+        "vireo_120",
+        "vireo_028",
+        "vireo_164"
+      ],
+      "c4a3e5ea34ca4d73fcccdb1da72d9e4f3f2fc4927dcfec8eab9aaa2e7db6c45f": [
+        "vireo_123",
+        "vireo_032",
+        "vireo_025"
+      ],
+      "bffbbfb3fae0c05d18bb6117e8d0fdb1626543bbd9c458e6dfa079bfcdac319c": [
+        "vireo_123",
+        "vireo_052",
+        "vireo_112"
+      ],
+      "e61369b5be9993151924a043bf74b2b46b4e588a90364fbef2b999f68084c60c": [
+        "vireo_124",
+        "vireo_048",
+        "vireo_157"
+      ],
+      "435e31f4ea7aed5fb1a415bb6b634dda0aa3094464cd5776e01e8939ab27af73": [
+        "vireo_125",
+        "vireo_075",
+        "vireo_072"
+      ],
+      "7cfe54ef7dfeda980cffbd07830341a84e0b580ff6e4fa0845651522da2de189": [
+        "vireo_129",
+        "waffles",
+        "vireo_054"
+      ],
+      "fc7ccc824e33e92f53d5d35f5bd4062d11c8337b8fe6d67634d87d9efb74d49a": [
+        "vireo_129",
+        "waffles",
+        "hot_dog"
+      ],
+      "aeb7a869d693a7a064b30c55c26873127dddffc174add7ba76323672946648a5": [
+        "vireo_129",
+        "vireo_128",
+        "vireo_117"
+      ],
+      "1638fb64c2dcdf9128de213e7b33067efa3f47c0a19e266af4e95380e2d02869": [
+        "vireo_131",
+        "vireo_073",
+        "vireo_052"
+      ],
+      "0985b4a2c33a505d5c0b72a8798e2a43d6b928f0e08a4de6a08fb5d4e303cfc3": [
+        "vireo_131",
+        "vireo_050",
+        "vireo_064"
+      ],
+      "5d6e0ae33a834ed53b97f18f0b6e59c66919be84b02ea5ea4e05bc35dfbd55a7": [
+        "vireo_132",
+        "vireo_023",
+        "vireo_022"
+      ],
+      "5784f3ade6c7436f3e38b33133e13e9426cc0abf1fec45ffee2498186ab8d803": [
+        "vireo_134",
+        "vireo_169",
+        "vireo_011"
+      ],
+      "6fc52bc23e6a8d4c7c7ba39fb8d46c6424f489188d21de79f7a8a73eb87b9c99": [
+        "vireo_136",
+        "vireo_092",
+        "vireo_007"
+      ],
+      "fd344f81b4c991e39b0bd01181eb3ae5282418b22a4969b4da3d9c02fd2bc006": [
+        "vireo_134",
+        "vireo_138",
+        "vireo_059"
+      ],
+      "bdd6314a38d287906d0c36069eb7eed542c1456e2209249d98463542c08f8b38": [
+        "vireo_141",
+        "vireo_167",
+        "hot_dog"
+      ],
+      "26c325ab0e45bd014eb66b7ef5877a1fb9e91bfab5ad673044fdcbdc1ccb08e6": [
+        "vireo_142",
+        "vireo_066",
+        "vireo_123"
+      ],
+      "212eed05aab5933f051d8398c5da7c5716635b5a30734f27aac327b70f16cf12": [
+        "vireo_143",
+        "vireo_159",
+        "vireo_054"
+      ],
+      "29ace0d1b8556ef21b602c1b3f5a161e810fdfd706b7bd85925622a038a82067": [
+        "vireo_143",
+        "vireo_159",
+        "fried_rice"
+      ],
+      "b702c0112ffd7b039da4bca043e20daa0d4a8beb116cf37b13d6ae4555745629": [
+        "vireo_143",
+        "vireo_060",
+        "vireo_065"
+      ],
+      "aa2d79d514f381d2e47681b9b37f43c6f37ac2b2162398ec87268aed4673f7a8": [
+        "vireo_143",
+        "vireo_073",
+        "vireo_125"
+      ],
+      "44662af658cb527a61405d4f8a5978535e837b4c4db9593647e5afa4d53177bf": [
+        "vireo_144",
+        "vireo_022",
+        "vireo_090"
+      ],
+      "1365ad7a91f2c3ddb26e4d8b3161963265e48495c15440c7dff6a9527c2b8ea0": [
+        "vireo_146",
+        "vireo_079",
+        "vireo_159"
+      ],
+      "b94990c7a5252213c0fb3290d5d420d2ef604a3e39b91ea4e1238a6ee23f29e4": [
+        "vireo_146",
+        "vireo_128",
+        "vireo_159"
+      ],
+      "7ef1bf8e48ecae2b16bcb213fcb9685ca9f2f81bd5ea11b08e15ad3bd7fe5444": [
+        "vireo_147",
+        "vireo_028",
+        "vireo_087"
+      ],
+      "9d149a0338ae99c1f8850f45e5f660d909ecd92e8f70a345fdd4a4a5514f50c6": [
+        "vireo_147",
+        "vireo_087",
+        "vireo_025"
+      ],
+      "d65a80eed9d1c444f5d81ca444e56c4dcf62fdd82e5329d50b4acc38068b3586": [
+        "vireo_148",
+        "vireo_156",
+        "fried_rice"
+      ],
+      "297116ac2b4ca3edb2cdc7411d38c1f84afdec66764808e1bf5bfddd1a4e17db": [
+        "vireo_148",
+        "fried_rice",
+        "vireo_156"
+      ],
+      "ff9e729ee53ca4a0f34c55e2d31e9700cb58fcb8b20464e07a3338f778bba3be": [
+        "vireo_149",
+        "vireo_130",
+        "vireo_117"
+      ],
+      "7880060cd62254ca25ca7d629224825277a202405504fe927afead2a225494ef": [
+        "vireo_150",
+        "vireo_019",
+        "vireo_045"
+      ],
+      "7c777fed1010c385985d0e5e4ea78989eac65e86a153d5b4942bb99ce14b1cd2": [
+        "vireo_152",
+        "vireo_154",
+        "vireo_109"
+      ],
+      "8360d3895ee9a102a235cbfe0f9ac0830c67ab2c757b11ec895385ee91fcefdc": [
+        "vireo_158",
+        "vireo_052",
+        "vireo_015"
+      ],
+      "34888897c2ae6aa3c294ad7f76774c98915095feb7c283308d6e0ac1fa687fe3": [
+        "vireo_159",
+        "vireo_004",
+        "fried_rice"
+      ],
+      "8f785be257fc07a26888fc8094d85e71912ff925d837059460148100f9c72ca7": [
+        "vireo_160",
+        "vireo_112",
+        "vireo_071"
+      ],
+      "81d7a73e0c717cf42653216a56e22a54c678264d1f0a358ae6e7a37f0eb9eabd": [
+        "vireo_160",
+        "vireo_112",
+        "vireo_024"
+      ],
+      "3bca86400a563164fb5e0c8cd05dbe278bb793794053bb0f607067e095f6e4e6": [
+        "vireo_160",
+        "vireo_112",
+        "vireo_042"
+      ],
+      "24007ef48091638dcd2691da283ff5e5d789fd906ce5d37d795fe1f34da50032": [
+        "vireo_112",
+        "vireo_162",
+        "vireo_047"
+      ],
+      "5dd04088c90df9978b0fe31770c194b0c56b80640d8a59d89214d772ab136d1e": [
+        "vireo_163",
+        "vireo_097",
+        "vireo_098"
+      ],
+      "19525b0043d933d3c0322949f6f694709dd3162f3ac52a776fd8a5bc983156c5": [
+        "vireo_164",
+        "vireo_028",
+        "vireo_121"
+      ],
+      "b73b68db879bc3846031e7873669f69927882c29891099c0d3bf4b868ec86d42": [
+        "vireo_166",
+        "vireo_066",
+        "vireo_058"
+      ],
+      "5ef32d660e86cea044a776777fdb5d80d603abadd359f4a2541a22060e028b12": [
+        "vireo_166",
+        "vireo_119",
+        "vireo_090"
+      ],
+      "2f409a9a830c56597a6a14fae7caebd742048d7169fc1232667ffbcf0177e800": [
+        "vireo_169",
+        "vireo_134",
+        "vireo_044"
+      ],
+      "8931e54eba060f5aaab7d8716aaa0d949608ffab3f8c575be8b7ca2c71607570": [
+        "vireo_172",
+        "vireo_148",
+        "vireo_041"
+      ]
+    }
+  }
+}

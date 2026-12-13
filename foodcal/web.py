@@ -16,6 +16,7 @@ from .fused_portion import FusedPortionEstimator, upload_key
 from .ingredient_photo_portion import IngredientPhotoPortion
 from .ingredient_retrieval_portion import IngredientRetrievalPortion
 from .label_photo import available as label_photo_available
+from .mixed_plate import mixed_backend
 from .packaged import is_packaged_food, package_energy
 from .recipe import is_recipe_food, recipe_energy
 from .region_bag_preview import RegionBagPreview
@@ -97,12 +98,11 @@ class FoodApp:
         self.unified_classifier = None
         if chinese_classifier is None:
             from .vireo_classifier import VireoFoodClassifier
-            from .unified_classifier import COURSE_EXTRAS, COURSE_SHARED, ROOT, UnifiedDishClassifier
+            from .unified_classifier import ROOT, UnifiedDishClassifier
             # Explicit alternative checkpoints keep their own class and inference contracts.
-            if (self.checkpoint.resolve() == (ROOT / "models/food10/best.pt").resolve()
-                    and set(self.config["classes"]) == set(COURSE_EXTRAS) | set(COURSE_SHARED.values())):
-                unified = UnifiedDishClassifier(self.config, device)
-                if unified.available:
+            if self.checkpoint.resolve() == (ROOT / "models/food10/best.pt").resolve():
+                unified = UnifiedDishClassifier.for_web(self.config, device)
+                if unified and unified.available:
                     self.unified_classifier = unified
             chinese_classifier = self.unified_classifier or VireoFoodClassifier(device=device)
         self.chinese_classifier = chinese_classifier
@@ -310,6 +310,7 @@ class FoodApp:
                 "dpf_mass_model": {"available": self.dpf_estimator.available, "state": self.dpf_estimator.state,
                                    "metadata": self.dpf_estimator.metadata},
                 "chinese_plate_model": self.chinese_plate_estimator.info(),
+                "mixed_plate_backend": mixed_backend(),
                 "region_bag_preview": self.region_bag_preview.info(),
                 "named_portion_reference": self.named_portion_reference.info(),
                 "ingredient_photo_portion": self.ingredient_photo_portion.info(),
@@ -503,7 +504,7 @@ class FoodApp:
 
     def estimate_mixed_plate(self, payload):
         from .mixed_plate import predict_upload
-        return predict_upload(base64.b64decode(payload["image"], validate=True))
+        return predict_upload(base64.b64decode(payload["image"], validate=True), device=self.device)
 
     def _classify_images(self, images):
         if self.unified_classifier:

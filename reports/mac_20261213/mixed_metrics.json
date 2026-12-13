@@ -1,0 +1,299 @@
+{
+  "cohorts": {
+    "development": {
+      "people": 14,
+      "metrics": {
+        "baseline": {
+          "meals": 89,
+          "portions": 343,
+          "reported": 264,
+          "matched": 223,
+          "missed": 120,
+          "extra": 41,
+          "complete": 22,
+          "matched_abs_g": 2258.0,
+          "missed_g": 16067.0,
+          "extra_g": 5441.0,
+          "matched_abs_kcal": 2728.1099000000004,
+          "missed_kcal": 17806.9349,
+          "extra_kcal": 4514.1604,
+          "meal_abs_g": 13626.0,
+          "meal_abs_kcal": 16349.772,
+          "inclusive_g": 69.28862973760933,
+          "inclusive_kcal": 73.0297527696793,
+          "meal_mae_g": 153.1011235955056,
+          "meal_mae_kcal": 183.70530337078654,
+          "matched_mae_g": 10.125560538116591,
+          "matched_mae_kcal": 12.233676681614352,
+          "precision": 0.8446969696969697,
+          "recall": 0.6501457725947521,
+          "f1": 0.7347611202635914,
+          "complete_menu_rate": 0.24719101123595505
+        },
+        "local_base": {
+          "meals": 89,
+          "portions": 343,
+          "reported": 265,
+          "matched": 235,
+          "missed": 108,
+          "extra": 30,
+          "complete": 25,
+          "matched_abs_g": 2480.0,
+          "missed_g": 14593.0,
+          "extra_g": 4014.0,
+          "matched_abs_kcal": 2885.4934,
+          "missed_kcal": 16652.7827,
+          "extra_kcal": 3694.5341000000003,
+          "meal_abs_g": 12311.0,
+          "meal_abs_kcal": 15704.2732,
+          "inclusive_g": 61.478134110787174,
+          "inclusive_kcal": 67.73414052478134,
+          "meal_mae_g": 138.32584269662922,
+          "meal_mae_kcal": 176.45250786516854,
+          "matched_mae_g": 10.553191489361701,
+          "matched_mae_kcal": 12.278695319148936,
+          "precision": 0.8867924528301887,
+          "recall": 0.685131195335277,
+          "f1": 0.7730263157894737,
+          "complete_menu_rate": 0.2808988764044944
+        }
+      },
+      "paired_weighted_minus_baseline_95": {
+        "inclusive_g": {
+          "difference": -7.810495626822153,
+          "ci95": [
+            -13.565832239799759,
+            -2.7870575309231236
+          ],
+          "valid_draws": 4000
+        },
+        "inclusive_kcal": {
+          "difference": -5.295612244897967,
+          "ci95": [
+            -10.720953510928977,
+            -0.5241325360442355
+          ],
+          "valid_draws": 4000
+        },
+        "meal_mae_g": {
+          "difference": -14.775280898876389,
+          "ci95": [
+            -30.89386695719048,
+            2.5260579937304253
+          ],
+          "valid_draws": 4000
+        },
+        "meal_mae_kcal": {
+          "difference": -7.252795505617996,
+          "ci95": [
+            -26.136219619791692,
+            14.344288335865372
+          ],
+          "valid_draws": 4000
+        },
+        "matched_mae_g": {
+          "difference": 0.42763095124510997,
+          "ci95": [
+            0.09963901165409267,
+            0.7253162799358187
+          ],
+          "valid_draws": 4000
+        },
+        "matched_mae_kcal": {
+          "difference": 0.045018637534584016,
+          "ci95": [
+            -0.6812734294345886,
+            0.6303675434923537
+          ],
+          "valid_draws": 4000
+        },
+        "precision": {
+          "difference": 0.04209548313321898,
+          "ci95": [
+            0.009105104225255352,
+            0.08106831764282185
+          ],
+          "valid_draws": 4000
+        },
+        "recall": {
+          "difference": 0.03498542274052485,
+          "ci95": [
+            0.008494452313503344,
+            0.0635474308300395
+          ],
+          "valid_draws": 4000
+        },
+        "f1": {
+          "difference": 0.038265195525882256,
+          "ci95": [
+            0.015505132255211143,
+            0.0652025795681747
+          ],
+          "valid_draws": 4000
+        },
+        "complete_menu_rate": {
+          "difference": 0.03370786516853935,
+          "ci95": [
+            0.0,
+            0.0704225352112676
+          ],
+          "valid_draws": 4000
+        }
+      },
+      "gate": {
+        "lower_meal_mae_kcal": true,
+        "no_increase_inclusive_g": true,
+        "no_extra_misses": true
+      },
+      "eligible": true
+    },
+    "calibration": {
+      "people": 10,
+      "metrics": {
+        "baseline": {
+          "meals": 69,
+          "portions": 268,
+          "reported": 196,
+          "matched": 174,
+          "missed": 94,
+          "extra": 22,
+          "complete": 10,
+          "matched_abs_g": 3132.0,
+          "missed_g": 11967.0,
+          "extra_g": 2848.0,
+          "matched_abs_kcal": 3539.8299999999995,
+          "missed_kcal": 14255.626199999999,
+          "extra_kcal": 2597.7912,
+          "meal_abs_g": 11477.0,
+          "meal_abs_kcal": 14884.078200000002,
+          "inclusive_g": 66.96641791044776,
+          "inclusive_kcal": 76.0942067164179,
+          "meal_mae_g": 166.33333333333334,
+          "meal_mae_kcal": 215.7112782608696,
+          "matched_mae_g": 18.0,
+          "matched_mae_kcal": 20.34385057471264,
+          "precision": 0.8877551020408163,
+          "recall": 0.6492537313432836,
+          "f1": 0.75,
+          "complete_menu_rate": 0.14492753623188406
+        },
+        "local_base": {
+          "meals": 69,
+          "portions": 268,
+          "reported": 207,
+          "matched": 184,
+          "missed": 84,
+          "extra": 23,
+          "complete": 13,
+          "matched_abs_g": 3503.0,
+          "missed_g": 10389.0,
+          "extra_g": 2921.0,
+          "matched_abs_kcal": 4111.6283,
+          "missed_kcal": 11349.7348,
+          "extra_kcal": 3005.3762000000006,
+          "meal_abs_g": 10345.0,
+          "meal_abs_kcal": 12390.0607,
+          "inclusive_g": 62.735074626865675,
+          "inclusive_kcal": 68.90574365671642,
+          "meal_mae_g": 149.92753623188406,
+          "meal_mae_kcal": 179.5660971014493,
+          "matched_mae_g": 19.03804347826087,
+          "matched_mae_kcal": 22.34580597826087,
+          "precision": 0.8888888888888888,
+          "recall": 0.6865671641791045,
+          "f1": 0.7747368421052632,
+          "complete_menu_rate": 0.18840579710144928
+        }
+      },
+      "paired_weighted_minus_baseline_95": {
+        "inclusive_g": {
+          "difference": -4.231343283582085,
+          "ci95": [
+            -11.867828189645538,
+            2.2788364173556026
+          ],
+          "valid_draws": 4000
+        },
+        "inclusive_kcal": {
+          "difference": -7.188463059701476,
+          "ci95": [
+            -14.052695391544123,
+            -0.4668745423096405
+          ],
+          "valid_draws": 4000
+        },
+        "meal_mae_g": {
+          "difference": -16.40579710144928,
+          "ci95": [
+            -36.62916149068323,
+            -1.1052206851119755
+          ],
+          "valid_draws": 4000
+        },
+        "meal_mae_kcal": {
+          "difference": -36.145181159420304,
+          "ci95": [
+            -63.133891199792956,
+            -11.70955535714291
+          ],
+          "valid_draws": 4000
+        },
+        "matched_mae_g": {
+          "difference": 1.038043478260871,
+          "ci95": [
+            -0.10593294431477114,
+            2.2083863439091194
+          ],
+          "valid_draws": 4000
+        },
+        "matched_mae_kcal": {
+          "difference": 2.00195540354823,
+          "ci95": [
+            0.2876851599427266,
+            3.8948844278541648
+          ],
+          "valid_draws": 4000
+        },
+        "precision": {
+          "difference": 0.0011337868480725266,
+          "ci95": [
+            -0.0343538262942256,
+            0.04209860031565607
+          ],
+          "valid_draws": 4000
+        },
+        "recall": {
+          "difference": 0.03731343283582089,
+          "ci95": [
+            0.007632862160044024,
+            0.07063197026022305
+          ],
+          "valid_draws": 4000
+        },
+        "f1": {
+          "difference": 0.024736842105263168,
+          "ci95": [
+            -0.004129408250087546,
+            0.0586972818193545
+          ],
+          "valid_draws": 4000
+        },
+        "complete_menu_rate": {
+          "difference": 0.043478260869565216,
+          "ci95": [
+            -0.04411764705882354,
+            0.13043478260869565
+          ],
+          "valid_draws": 4000
+        }
+      },
+      "gate": {
+        "lower_meal_mae_kcal": true,
+        "no_increase_inclusive_g": true,
+        "no_extra_misses": true
+      },
+      "eligible": true
+    }
+  },
+  "truth_sha256": "e85cb8f7017f7d392c6cc0f60a444d1c7e33bfad6a87de543d6096641ae5ce8d"
+}
